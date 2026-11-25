@@ -1206,12 +1206,7 @@
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>                            
-                            <div class="pf-field"><label for="writer">نویسنده</label><input type="text" name="writer"
-                                    id="writer" placeholder="نام نویسنده" value="">
-                                @error('writer')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </div>
+                            
                         </div>
                     </section>
 
@@ -3194,22 +3189,25 @@ document.addEventListener('DOMContentLoaded', function () {
             popup.classList.remove('invisible', 'opacity-0');
             popup.setAttribute('aria-hidden', 'false');
 
-            $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" } });
+            // $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" } });
             $.ajax({
-                url: "{{ route('product.edit') }}",
-                type: 'POST',
+                // url: "{{ route('product.edit') }}",
+                url: api+"product/edit/"+id,
+                // type: 'POST',
+                type: 'GET',
                 dataType: 'json',
-                data: { id: id },
+                // data: { id: id },
                 success: function (data) {
-                   
+                    
                     console.log('----------------------------------------------------')
                     console.log(data)
                     const product = data.product || {};
+                    console.log(product.writer)
                     document.getElementById('product_id').value = product.id;
                     document.getElementById('title').value = product.title || '';
-                    document.getElementById('brand').value = product.brand_id ?? '';
-                    document.getElementById('writer').value = product.writer || '';
-                    document.getElementById('publication').value = product.publication || '';
+                    document.getElementById('brand_id').value = data.brands[0].id ?? '';
+                    document.getElementById('writer').value = product.writer ?? '';
+                    document.getElementById('publication_id').value = data.publications[0].id || '';
                     document.getElementById('summary').value = product.summary || '';
                     document.getElementById('count').value = product.count ?? 0;
                     document.getElementById('primary_price').value = product.primary_price ?? '';

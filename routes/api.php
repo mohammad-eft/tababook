@@ -36,5 +36,6 @@ Route::post('/order/acceptOrder', [OrdersController::class, 'acceptOrder']);
 
 Route::post('/uploadImage', [ProductController::class, 'uploadImage']);
 Route::get('/findProduct/{product}', [ProductController::class, 'findProduct']);
+Route::get('/product/edit/{product}', [ProductController::class, 'edit']);
 Route::get('/findPack/{pack}', [PackController::class, 'findPack']);
 Route::post('/cities', [CartsController::class, 'showCities']);

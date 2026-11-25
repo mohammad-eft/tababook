@@ -951,16 +951,16 @@ class ProductController extends Controller
      * |--------------------------------------------------------------------------
      */
 
-    public function edit(Request $request)
+    public function edit(product $product)
     {
-        $request->validate([
-            'id' => ['required', 'integer', 'exists:products,id'],
-        ]);
+        // $request->validate([
+        //     'id' => ['required', 'integer', 'exists:products,id'],
+        // ]);
 
         $product = product::with([
             'media',
             'categories',
-        ])->findOrFail($request->input('id'));
+        ])->findOrFail($product->id);
 
         $product->brand;
         $product->publication;
