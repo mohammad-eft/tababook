@@ -3,11 +3,11 @@
 @section('content')
 
 
-@session('clearStorage')
-    <script>
-        localStorage.clear();
-    </script>
-@endsession
+    @session('clearStorage')
+        <script>
+            localStorage.clear();
+        </script>
+    @endsession
     <main class="w-full flex flex-col gap-10 justify-start items-center mb-3 lg:mb-5">
         <!-- hero -->
         <section

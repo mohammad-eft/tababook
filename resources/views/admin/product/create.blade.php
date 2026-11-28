@@ -1177,9 +1177,6 @@
                         </div>
                         <div class="relative">
 
-
-
-
                             <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
                                 <div
                                     class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
