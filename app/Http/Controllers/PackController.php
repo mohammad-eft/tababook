@@ -230,7 +230,7 @@ class PackController extends Controller
             foreach($pack->gallery as $g){
                 Storage::disk('public')->delete($g->image);
             }
-            packGallery::wehre('pack_id', $pack->id)->delete();
+            packGallery::where('pack_id', $pack->id)->delete();
         }
         if ($pack->iamge) {
             Storage::disk('public')->delete($pack->image);

@@ -1036,7 +1036,7 @@ class ProductController extends Controller
 
         $uploadedFiles = [];
         $filesToDelete = [];
-
+        // dd($validated);
         try {
             DB::transaction(function () use (
                 $validated,
