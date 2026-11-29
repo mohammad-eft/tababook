@@ -430,6 +430,20 @@
                                             کاربران</a>
                                     </li>
                                 @endcan
+                                @can('access',['create_role'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('role.create') }}"
+                                            class="py-1 @if (Route::is('role.create')) text-[#FF0000] @endif">ایجاد نقش</a>
+                                    </li>
+                                @endcan
+                                @can('access',['list_role'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('role.list') }}"
+                                            class="py-1 @if (Route::is('role.list')) text-[#FF0000] @endif">لیست نقش ها</a>
+                                    </li>
+                                @endcan
 
                             </ul>
                         </div>

@@ -12,6 +12,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\RolePermisionController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\permision;
 use App\Models\role_permision;
 use App\Http\Controllers\ContactUsController;
@@ -87,7 +88,21 @@ Route::group([
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
 });
-
+Route::group([
+    'prefix'=>'role',
+    'as'=>'role.',
+    'controller'=>RoleController::class,
+    'middleware' => [AuthMiddleware::class]
+],function(){
+    Route::get('/create','create')->middleware(AdminMiddleware::class . ':create_role')->name('create');
+    Route::post('/store','store')->middleware(AdminMiddleware::class . ':create_role')->name('store');
+    Route::get('/list','list')->middleware(AdminMiddleware::class . ':list_role')->name('list');
+    Route::post('/update','update')->middleware(AdminMiddleware::class . ':edit_role')->name('update');
+    Route::get('/delete/{role}','delete')->middleware(AdminMiddleware::class . ':delete_role')->name('delete');
+    Route::get('/getRole/{role}','getRole')->name('getRole')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/get/role/users/{role}','getUsers')->name('getUsers')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/get/role/permisions/{role}','getpermisions')->name('getpermisions')->withoutMiddleware([AuthMiddleware::class]);
+});
 // category routes
 Route::group([
     'prefix' => 'category',
