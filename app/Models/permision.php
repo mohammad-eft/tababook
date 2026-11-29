@@ -10,4 +10,7 @@ class permision extends Model
         'en_title',
         'fa_title',
     ];
+    public function roles(){
+        return $this->belongsToMany(role::class,'role_permisions');
+    }
 }

@@ -11,6 +11,9 @@ use App\Http\Middleware\AuthMiddleware;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\RolePermisionController;
+use App\Http\Controllers\permision;
+use App\Models\role_permision;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\PackController;
@@ -22,6 +25,15 @@ use App\Models\product;
 use App\Models\User;
 use App\Models\role_user;
 
+
+Route::get('/permision',function(){
+    for ($i=1; $i <46 ; $i++) { 
+        role_permision::create([
+            'role_id'=>3,
+            'permision_id'=>$i,
+        ]);
+    }
+});
 Route::get('/test', function(){
     // Schema::table('packages', function (Blueprint $table) {
     //     $table->string('title')->nullable()->after('id');
