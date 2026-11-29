@@ -87,7 +87,7 @@ class PackController extends Controller
         }
         $cart = null;
         if(Auth::check()){
-            $cart = carts::where('user_id', Auth::id())->where('pack_id', $pack->id)->whereNull('order_id')->first();
+            $cart = carts::where('user_id', Auth::id())->first();
         }
         return view('user.pack.single', ['setting'=>$setting, 'pack'=>$pack, 'cart'=>$cart]);
     }
