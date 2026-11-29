@@ -72,5 +72,7 @@ class product extends Model
     public function publication(){
         return $this->belongsTo(Publication::class, 'publication_id');
     }
-
+    public function discunt_code(){
+        return $this->belongsToMany(discunt_code::class,'product_discunt_codes','product_id','discunt_code_id');
+    }
 }

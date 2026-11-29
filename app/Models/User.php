@@ -89,4 +89,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(address::class);
     }
+    public function discunt_code(){
+        return $this->belongsToMany(discunt_code::class,'user_discunt_codes','user_id','discunt_code_id');
+    }
 }
