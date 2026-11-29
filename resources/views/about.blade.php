@@ -36,7 +36,11 @@
             <div class="py-14 sm:py-20 lg:py-24 flex flex-col justify-center">
                 <div class="flex items-center gap-3 mb-5">
                     <span class="w-12 h-[3px] bg-brand rounded-full"></span>
+                    @if(isset($aboutUs->title ))
                     <span class="text-brand font-bold">{{ $aboutUs->title }}</span>
+                    @else
+                    <span class="text-brand font-bold">درباره ما</span>
+                    @endif
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.35] text-slate-900">
                     درباره ما
@@ -44,9 +48,15 @@
                 {{-- <p class="mt-5 text-lg sm:text-xl font-medium leading-9 text-slate-700">
                     ما اینجا هستیم تا کتاب، بخشی از زندگی شما باشد.
                 </p> --}}
+                @if(isset($aboutUs->description ))
                 <p class="mt-4 text-sm sm:text-base leading-8 text-slate-600 max-w-xl">
                    {{ $aboutUs->description }}
                 </p>
+                @else
+                <p class="mt-4 text-sm sm:text-base leading-8 text-slate-600 max-w-xl">
+                   توضیح در باره ما
+                </p>
+                @endif
                 {{-- <div class="mt-8 flex flex-wrap gap-3">
                     <a href="#story" class="px-6 py-3 rounded-xl bg-brand text-white font-bold hover:bg-brandDark transition">
                         داستان ما
