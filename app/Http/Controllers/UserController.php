@@ -26,6 +26,7 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $validated = $request->validate([
             'phoneNumber' => ['required'],
             'password' => ['required'],
@@ -47,10 +48,16 @@ class UserController extends Controller
             // 'phoneNumber' => $request->phoneNumber,
             // 'password' => $password,
             // ]);
+            $chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            $ref_code= substr(str_shuffle(str_repeat($chars, 5)), 0,6);
+            $invitation_code=$request->invitation_code ?? null;
+
             User::upsert([
                 'phoneNumber' => $request->phoneNumber,
                 'password' => $password,
-            ], ['phoneNumber'], ['password']);
+                'invitation_code'=>$invitation_code,
+                'ref_code'=>$ref_code,
+            ], ['phoneNumber'], ['password','invitation_code','ref_code']);
             $user_id = User::where('phoneNumber', $request->phoneNumber)->first();
             role_user::create(['role_id' => 2, 'user_id' => $user_id->id]);
             Auth::loginUsingId($user_id->id);
@@ -142,6 +149,13 @@ class UserController extends Controller
 
     public function update(Request $request)
     {
+        $validated = $request->validate([
+            'phoneNumber' => ['required'],
+            'password' => ['required'],
+        ], [
+            'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+            'password.required' => 'وارد کردن گذرواژه الزامی میباشد',
+        ]);
         $user = User::find($request->id);
         if (isset($request->role)) {
             $role = role_user::where('user_id', $user->id)->delete();
@@ -150,17 +164,20 @@ class UserController extends Controller
                 'role_id' => $request->role
             ]);
         }
-        $user->name = $request->name;
-        $user->family = $request->family;
-        if (isset($request->phoneNumber)) {
-            $user->phoneNumber = $request->phoneNumber;
+        if (isset($request->name)) {
+            $user->name = $request->name;
+        }
+        if (isset($request->family)) {
+            $user->family = $request->family;
+        }
+        if (isset($validated['phoneNumber'])) {
+            $user->phoneNumber = $validated['phoneNumber'];
         }
         if (isset($request->email)) {
             $user->email = $request->email;
         }
-
-        if ($request->password) {
-            $password = Hash::make($request->password);
+        if ($validated['password']) {
+            $password = Hash::make($validated['password']);
             $user->password = $password;
         }
         if ($request->main_image) {
@@ -373,5 +390,37 @@ class UserController extends Controller
     {
         $setting = homeSetting::document();
         return view('contact', ['setting' => $setting]);
+    }
+
+    public function adminUserCreate(){
+        $roles = role::all();
+        $setting = homeSetting::document();
+        return view('admin.users.adminUserCreate',[ 'roles' => $roles, 'setting' => $setting]);
+    }
+
+    public function adminUserStore(Request $request){
+        // dd($request->all());
+        $validated = $request->validate([
+            'phoneNumber' => ['required'],
+            'password' => ['required'],
+        ], [
+            'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+            'password.required' => 'وارد کردن گذرواژه الزامی میباشد',
+        ]);
+        $chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        $ref_code= substr(str_shuffle(str_repeat($chars, 5)), 0,6);
+        User::upsert([
+            'phoneNumber' => $validated['phoneNumber'],
+            'password' => $validated['password'],
+            'email' => $request->email,
+            'name' => $request->name,
+            'family' => $request->family,
+            'ref_code'=>$ref_code,
+        ], ['phoneNumber'], ['name','family','password','email','ref_code']);
+
+        $user = User::where('phoneNumber', $request->phoneNumber)->first();
+        role_user::create(['role_id' => $request->role, 'user_id' => $user->id]);
+
+        return to_route('user.list');
     }
 }

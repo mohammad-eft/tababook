@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\DiscuntCodeController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Middleware\AuthMiddleware;
@@ -12,6 +13,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\RolePermisionController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\permision;
 use App\Models\role_permision;
 use App\Http\Controllers\ContactUsController;
@@ -72,6 +74,8 @@ Route::group([
     Route::get("/", "index")->name('list')->middleware(AdminMiddleware::class . ':list_user');
     Route::get("/panel/{user}", "panel")->name('panel');
     Route::get('/profile/{user?}', 'profile')->name('profile');
+    Route::get('/adminUserCreate', 'adminUserCreate')->name('adminUserCreate')->middleware(AdminMiddleware::class . ':create_user');
+    Route::post('/adminUserStore', 'adminUserStore')->name('adminUserStore')->middleware(AdminMiddleware::class . ':create_user');
     Route::get('/show/{user}', 'show')->name('show')->middleware(AdminMiddleware::class . ':show_user');
     Route::get("/edit/{user}", "edit")->name('edit')->middleware(AdminMiddleware::class . ':edit_user');
     Route::post("/update", "update")->name('update')->middleware(AdminMiddleware::class . ':edit_user');
@@ -85,7 +89,21 @@ Route::group([
     Route::post('/store_user', 'store_user')->name('store_user');
     Route::get('/dashboard', 'dashboard')->name('dashboard');
 });
-
+Route::group([
+    'prefix'=>'role',
+    'as'=>'role.',
+    'controller'=>RoleController::class,
+    'middleware' => [AuthMiddleware::class]
+],function(){
+    Route::get('/create','create')->middleware(AdminMiddleware::class . ':create_role')->name('create');
+    Route::post('/store','store')->middleware(AdminMiddleware::class . ':create_role')->name('store');
+    Route::get('/list','list')->middleware(AdminMiddleware::class . ':list_role')->name('list');
+    Route::post('/update','update')->middleware(AdminMiddleware::class . ':edit_role')->name('update');
+    Route::get('/delete/{role}','delete')->middleware(AdminMiddleware::class . ':delete_role')->name('delete');
+    Route::get('/getRole/{role}','getRole')->name('getRole')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/get/role/users/{role}','getUsers')->name('getUsers')->withoutMiddleware([AuthMiddleware::class]);
+    Route::get('/get/role/permisions/{role}','getpermisions')->name('getpermisions')->withoutMiddleware([AuthMiddleware::class]);
+});
 // category routes
 Route::group([
     'prefix' => 'category',
@@ -265,3 +283,24 @@ Route::group([
     Route::get('/delete/{publication}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_publication');
     Route::get('/single/{publication}', 'single')->name('single')->middleware(AdminMiddleware::class . ':create_publication');
 });
+route::group([
+    'prefix'=>'discuntCode',
+    'as'=>'discuntCode.',
+    'controller'=>DiscuntCodeController::class,
+    'middleware'=>[AuthMiddleware::class],
+],function(){
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/list','list')->name('list');
+    Route::get('/edit/{discuntCode}','edit')->name('edit');
+    Route::post('/update/{discuntCode}','update')->name('update');
+    Route::get('/delete/{discuntCode}','delete')->name('delete');
+    Route::post('/checkCode','checkCode')->name('checkCode')->withoutMiddleware([AuthMiddleware::class]);
+});
+
+// ->middleware(AdminMiddleware::class . ':create_discuntCode')
+// ->middleware(AdminMiddleware::class . ':create_discuntCode')
+// ->middleware(AdminMiddleware::class . ':list_discuntCode')
+// ->middleware(AdminMiddleware::class . ':edit_discuntCode')
+// ->middleware(AdminMiddleware::class . ':edit_discuntCode')
+// ->middleware(AdminMiddleware::class . ':delete_discuntCode')

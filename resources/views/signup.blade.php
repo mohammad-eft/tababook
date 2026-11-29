@@ -147,6 +147,20 @@
                               <span class="text-red-500 text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>  
                             @enderror
                         </div>
+                        <!-- فیلد کد دعوت -->
+                        <div class="relative w-full group @error('invitation_code') mb-5 @enderror">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                                </svg>
+                            </span>
+                            <input type="text"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('invitation_code') border-red-500 @enderror border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-purple-200 bg-gray-50/50"
+                                name="invitation_code" 
+                                id="invitation_code"
+                                placeholder="کد دعوت (اختیاری)" value="{{ old('invitation_code') }}" >
+                        </div>
+
                         <div class="relative w-full group @error('password') mb-5 @enderror flex gap-3">
                             <div class="w-3/4">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
@@ -163,7 +177,7 @@
                             </div>
                             <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-purple-500 text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
                         </div>
-                        
+
                         <!-- چک‌باکس قوانین -->
                         <div class="w-full flex gap-3 items-center mt-2 p-3 bg-purple-50 rounded-xl border border-purple-200">
                             <input type="checkbox" name="rules" value="1" class="w-5 h-5 rounded border-gray-300 text-purple-500 focus:ring-purple-300"

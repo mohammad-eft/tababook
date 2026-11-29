@@ -24,11 +24,11 @@
                                     <input
                                         class="w-full lg:w-1/2 p-4 rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] "
                                         type="text" value="{{ $user->name }}" name="name" placeholder="نام"
-                                        required>
+                                        >
                                     <input
                                         class="w-full lg:w-1/2 p-4 rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] "
                                         type="text" value="{{ $user->family }}" name="family"
-                                        placeholder="نام خانوادگی" required>
+                                        placeholder="نام خانوادگی" >
                                 </div>
                             </div>
                             <div class="flex flex-col lg:flex-row">
@@ -37,7 +37,10 @@
                                     <input
                                         class="w-full lg:w-1/2 p-4 rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9]"
                                         type="number" name="phoneNumber" value="{{ $user->phoneNumber }}"
-                                        placeholder="شماره تلفن" required>
+                                        placeholder="شماره تلفن" >
+                                        @error('phoneNumber')
+                                            <span class="text-red-500 text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>  
+                                        @enderror    
                                 </div>
                             </div>
                             <div class="flex flex-col lg:flex-row">
@@ -54,9 +57,12 @@
                                     <input
                                         class="w-full p-4 rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9]"
                                         type="password" name="password" placeholder="رمز عبور">
+                                        @error('password')
+                                            <span class="text-red-500 text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>  
+                                        @enderror    
                                 </div>
                             </div>
-                            @can('access', ['admin'])
+                            @can('access', ['users'])
                                 <div class="flex flex-col lg:flex-row">
                                     <div class="w-full lg:w-2/12 text-sm py-4">نقش</div>
                                     <div class="w-full lg:w-10/12 text-sm py-4">
@@ -72,12 +78,11 @@
                                     </div>
                                 </div>
                             @endcan
-
                         </div>
                     </div>
                 </div>
                 <div class="w-full h-10  flex justify-end pl-6 gap-2">
-                    <button class="px-4 py-2 bg-[#F1F1F4] rounded-[7px] cursor-pointer" type="reset">لغو</button>
+                    <button type="button" onclick="history.back()" class="px-4 py-2 bg-[#F1F1F4] rounded-[7px] cursor-pointer">لغو</button>
                     <button class="px-4 py-2 bg-purple-700 rounded-[7px] text-white cursor-pointer" type="submit">ذخیره
                         تغییرات</button>
                 </div>
