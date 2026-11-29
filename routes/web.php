@@ -69,13 +69,13 @@ Route::group([
     Route::post("/store", "store")->name('store')->withoutMiddleware([AuthMiddleware::class]);
     Route::post("/check", "check")->name('check')->withoutMiddleware([AuthMiddleware::class]);
     Route::get("/logout", "logout")->name('logout');
-    Route::get("/", "index")->name('list');
+    Route::get("/", "index")->name('list')->middleware(AdminMiddleware::class . ':list_user');
     Route::get("/panel/{user}", "panel")->name('panel');
     Route::get('/profile/{user?}', 'profile')->name('profile');
-    Route::get('/show/{user}', 'show')->name('show');
-    Route::get("/edit/{user}", "edit")->name('edit');
-    Route::post("/update", "update")->name('update');
-    Route::get("/delete/{user}", "delete")->name('delete');
+    Route::get('/show/{user}', 'show')->name('show')->middleware(AdminMiddleware::class . ':show_user');
+    Route::get("/edit/{user}", "edit")->name('edit')->middleware(AdminMiddleware::class . ':edit_user');
+    Route::post("/update", "update")->name('update')->middleware(AdminMiddleware::class . ':edit_user');
+    Route::get("/delete/{user}", "delete")->name('delete')->middleware(AdminMiddleware::class . ':delete_user');
     Route::get('/compelete', 'compelete_form')->name('compelete_form');
     Route::post('/save', 'save')->name('save');
     Route::get('/setting', 'setting')->name('setting');
@@ -91,15 +91,14 @@ Route::group([
     'prefix' => 'category',
     'controller' => CategoryController::class,
     'as' => 'category.',
-    'middleware' => AdminMiddleware::class
 ], function () {
-    Route::get('/create', 'create')->name('create');
-    Route::post('/store', 'store')->name('store');
-    Route::get('/admin/list', 'adminIndex')->name('adminIndex');
-    Route::post('/admin/show', 'adminShow')->name('adminShow');
-    Route::post('/edit', 'edit')->name('edit');
-    Route::post('/update', 'update')->name('update');
-    Route::get('/delete/{id}', 'delete')->name('delete');
+    Route::get('/create', 'create')->name('create')->middleware(AdminMiddleware::class . ':create_category');
+    Route::post('/store', 'store')->name('store')->middleware(AdminMiddleware::class . ':create_category');
+    Route::get('/admin/list', 'adminIndex')->name('adminIndex')->middleware(AdminMiddleware::class . ':list_category');
+    Route::post('/admin/show', 'adminShow')->name('adminShow')->middleware(AdminMiddleware::class . ':show_category');
+    Route::post('/edit', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':edit_category');
+    Route::post('/update', 'update')->name('update')->middleware(AdminMiddleware::class . ':edit_category');
+    Route::get('/delete/{id}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_category');
     Route::get('/list', 'index')->withoutMiddleware(AdminMiddleware::class)->name('index');
     Route::get('/relatedProducts/{category}', 'relatedProducts')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
         return to_route('missing');
@@ -121,17 +120,16 @@ Route::group([
     'prefix' => 'product',
     'controller' => ProductController::class,
     'as' => 'product.',
-    'middleware' => AdminMiddleware::class
 ], function () {
-    Route::get('/create', 'create')->name('create');
-    Route::post('/store', 'store')->name('store');
-    Route::get('/admin/list', 'adminIndex')->name('adminIndex');
-    Route::post('/edit', 'edit')->name('edit');
-    Route::post('/update', 'update')->name('update');
-    Route::get('/delete/{id}', 'delete')->name('delete');
+    Route::get('/create', 'create')->name('create')->middleware(AdminMiddleware::class . ':create_product');
+    Route::post('/store', 'store')->name('store')->middleware(AdminMiddleware::class . ':create_product');
+    Route::get('/admin/list', 'adminIndex')->name('adminIndex')->middleware(AdminMiddleware::class . ':list_product');
+    Route::post('/edit', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':edit_product');
+    Route::post('/update', 'update')->name('update')->middleware(AdminMiddleware::class . ':edit_product');
+    Route::get('/delete/{id}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_product');
     Route::get('/show/{product}', 'show')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
         return to_route('missing');
-    })->name('show');
+    })->name('show')->middleware(AdminMiddleware::class . ':show_product');
     Route::get('/list', 'index')->withoutMiddleware(AdminMiddleware::class)->name('index');
     Route::post('/filterRelatedProducts', 'filter')->withoutMiddleware(AdminMiddleware::class)->name('filter');
     Route::post('/search', 'search')->withoutMiddleware(AdminMiddleware::class)->name('search');
@@ -145,22 +143,21 @@ Route::group([
 Route::group([
     'prefix'=>'setting',
     'controller'=>SettingController::class,
-    'middleware'=>[AdminMiddleware::class],
     'as'=>'setting.'
 
 ], function(){
-    Route::get('/headerSettings', 'headerSettings')->name('headerSettings');
-    Route::post('/storeHeaderSetting', 'storeHeaderSetting')->name('storeHeaderSetting');
-    Route::get('/bannerSettings', 'bannerSettings')->name('bannerSettings');
-    Route::post('/storeBanners', 'storeBanners')->name('storeBanners');
-    Route::get('/cardSettings', 'cardSettings')->name('cardSettings');
-    Route::post('/cardStore', 'cardStore')->name('cardStore');
-    Route::get('/serviceSettings', 'serviceSettings')->name('serviceSettings');
-    Route::post('/serviceStore', 'serviceStore')->name('serviceStore');
-    Route::get('/footerSettings', 'footerSettings')->name('footerSettings');
-    Route::post('/footerStore', 'footerStore')->name('footerStore');
-    Route::get('/packSetting', 'packSetting')->name('packSetting');
-    Route::post('/storePackSetting', 'storePackSetting')->name('storePackSetting');
+    Route::get('/headerSettings', 'headerSettings')->name('headerSettings')->middleware(AdminMiddleware::class .':hero_header_setting');
+    Route::post('/storeHeaderSetting', 'storeHeaderSetting')->name('storeHeaderSetting')->middleware(AdminMiddleware::class . ':hero_header_setting');
+    Route::get('/bannerSettings', 'bannerSettings')->name('bannerSettings')->middleware(AdminMiddleware::class . ':banner_setting');
+    Route::post('/storeBanners', 'storeBanners')->name('storeBanners')->middleware(AdminMiddleware::class . ':banner_setting');
+    Route::get('/cardSettings', 'cardSettings')->name('cardSettings')->middleware(AdminMiddleware::class . ':card_setteng');
+    Route::post('/cardStore', 'cardStore')->name('cardStore')->middleware(AdminMiddleware::class . ':card_setteng');
+    Route::get('/serviceSettings', 'serviceSettings')->name('serviceSettings')->middleware(AdminMiddleware::class . ':servise_setting');
+    Route::post('/serviceStore', 'serviceStore')->name('serviceStore')->middleware(AdminMiddleware::class . ':servise_setting');
+    Route::get('/footerSettings', 'footerSettings')->name('footerSettings')->middleware(AdminMiddleware::class . ':footer_setting');
+    Route::post('/footerStore', 'footerStore')->name('footerStore')->middleware(AdminMiddleware::class . ':footer_setting');
+    Route::get('/packSetting', 'packSetting')->name('packSetting')->middleware(AdminMiddleware::class . ':package_setting');
+    Route::post('/storePackSetting', 'storePackSetting')->name('storePackSetting')->middleware(AdminMiddleware::class . ':package_setting');
 });
 
 Route::group([
@@ -187,10 +184,10 @@ Route::group([
     'as' => 'aboutUs.',
     'middleware' => [AuthMiddleware::class]
 ], function () {
-    Route::get('/create_edit/{aboutUs?}', 'create_edit')->name('create_edit');
-    Route::post('/updateOrcreate', 'updateOrcreate')->name('updateOrcreate');
-    Route::get('/aboutUs', 'index')->name('list');
-    Route::get('/delete/{aboutUs}', 'delete')->name('delete');
+    Route::get('/create_edit/{aboutUs?}', 'create_edit')->name('create_edit')->middleware(AdminMiddleware::class . ':aboutUs');
+    Route::post('/updateOrcreate', 'updateOrcreate')->name('updateOrcreate')->middleware(AdminMiddleware::class . ':aboutUs');
+    Route::get('/aboutUs', 'index')->name('list')->middleware(AdminMiddleware::class . ':aboutUs');
+    Route::get('/delete/{aboutUs}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':aboutUs');
     Route::get('/clientList', 'clientList')->name('clientList')->withoutMiddleware([AuthMiddleware::class]);
 });
 
@@ -203,14 +200,14 @@ Route::group([
 ], function () {
     Route::get('/create', 'create')->name('create')->withoutMiddleware([AuthMiddleware::class]);
     Route::post('/store', 'store')->name('store')->withoutMiddleware([AuthMiddleware::class]);
-    Route::get('/myMessage', 'myMessage')->name('myMessage');
-    Route::get('/contactUs', 'index')->name('list');
-    Route::get('/single/{contactUs}', 'single')->name('single');
-    Route::get('/clientSingle/{contactUs}', 'clientSingle')->name('show');
-    Route::get('/edit/{contactUs}', 'edit')->name('edit');
-    Route::post('/update', 'update')->name('update');
-    Route::get('/delete/{contactUs}', 'delete')->name('delete');
-    Route::post('/deleteAll', 'deleteAll')->name('deleteAll');
+    Route::get('/myMessage', 'myMessage')->name('myMessage')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/contactUs', 'index')->name('list')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/single/{contactUs}', 'single')->name('single')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/clientSingle/{contactUs}', 'clientSingle')->name('show')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/edit/{contactUs}', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::post('/update', 'update')->name('update')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/delete/{contactUs}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::post('/deleteAll', 'deleteAll')->name('deleteAll')->middleware(AdminMiddleware::class . ':cuntactUs');
 });
 
 Route::group([
@@ -231,12 +228,12 @@ Route::group([
     'middleware'=>[AuthMiddleware::class],
     'as'=>'pack.'
 ], function(){
-    Route::get('/create', 'create')->name('create');
-    Route::Post('/store', 'store')->name('store');
-    Route::get('/edit/{pack}', 'edit')->name('edit');
-    Route::post('/update/{pack}', 'update')->name('update');
-    Route::get('/delete/{pack}', 'delete')->name('delete');
-    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create')->middleware(AdminMiddleware::class . ':create_package');
+    Route::Post('/store', 'store')->name('store')->middleware(AdminMiddleware::class . ':create_package');
+    Route::get('/edit/{pack}', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':edit_package');
+    Route::post('/update/{pack}', 'update')->name('update')->middleware(AdminMiddleware::class . ':edit_package');
+    Route::get('/delete/{pack}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_package');
+    Route::get('/', 'index')->name('index')->middleware(AdminMiddleware::class . ':list_package');
     Route::get('/list', 'list')->name('list')->withoutMiddleware([AuthMiddleware::class]);
     Route::get('/single/{pack}', 'single')->name('single')->withoutMiddleware([AuthMiddleware::class]);
 });
@@ -246,13 +243,13 @@ Route::group([
     'middleware'=>[AuthMiddleware::class],
     'as'=>'brand.'
 ], function(){
-    Route::get('/create', 'create')->name('create');
-    Route::Post('/store', 'store')->name('store');
-    Route::get('/list', 'list')->name('list');
-    Route::get('/edit/{brand}', 'edit')->name('edit');
-    Route::post('/update/{brand}', 'update')->name('update');
-    Route::get('/delete/{brand}', 'delete')->name('delete');
-    Route::get('/single/{brand}', 'single')->name('single');
+    Route::get('/create', 'create')->name('create')->middleware(AdminMiddleware::class . ':create_brand');
+    Route::Post('/store', 'store')->name('store')->middleware(AdminMiddleware::class . ':create_brand');
+    Route::get('/list', 'list')->name('list')->middleware(AdminMiddleware::class . ':list_brand');
+    Route::get('/edit/{brand}', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':edit_brand');
+    Route::post('/update/{brand}', 'update')->name('update')->middleware(AdminMiddleware::class . ':edit_brand');
+    Route::get('/delete/{brand}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_brand');
+    Route::get('/single/{brand}', 'single')->name('single')->middleware(AdminMiddleware::class . ':show_brand');
 });
 Route::group([
     'prefix'=>'publication',
@@ -260,11 +257,11 @@ Route::group([
     'middleware'=>[AuthMiddleware::class],
     'as'=>'publication.'
 ], function(){
-    Route::get('/create', 'create')->name('create');
-    Route::Post('/store', 'store')->name('store');
-    Route::get('/list', 'list')->name('list');
-    Route::get('/edit/{publication}', 'edit')->name('edit');
-    Route::post('/update/{publication}', 'update')->name('update');
-    Route::get('/delete/{publication}', 'delete')->name('delete');
-    Route::get('/single/{publication}', 'single')->name('single');
+    Route::get('/create', 'create')->name('create')->middleware(AdminMiddleware::class . ':create_publication');
+    Route::Post('/store', 'store')->name('store')->middleware(AdminMiddleware::class . ':create_publication');
+    Route::get('/list', 'list')->name('list')->middleware(AdminMiddleware::class . ':list_publication');
+    Route::get('/edit/{publication}', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':edit_publication');
+    Route::post('/update/{publication}', 'update')->name('update')->middleware(AdminMiddleware::class . ':edit_publication');
+    Route::get('/delete/{publication}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_publication');
+    Route::get('/single/{publication}', 'single')->name('single')->middleware(AdminMiddleware::class . ':create_publication');
 });
