@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\DiscuntCodeController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Middleware\AuthMiddleware;
@@ -282,3 +283,24 @@ Route::group([
     Route::get('/delete/{publication}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_publication');
     Route::get('/single/{publication}', 'single')->name('single')->middleware(AdminMiddleware::class . ':create_publication');
 });
+route::group([
+    'prefix'=>'discuntCode',
+    'as'=>'discuntCode.',
+    'controller'=>DiscuntCodeController::class,
+    'middleware'=>[AuthMiddleware::class],
+],function(){
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/list','list')->name('list');
+    Route::get('/edit/{discuntCode}','edit')->name('edit');
+    Route::post('/update/{discuntCode}','update')->name('update');
+    Route::get('/delete/{discuntCode}','delete')->name('delete');
+    Route::post('/checkCode','checkCode')->name('checkCode')->withoutMiddleware([AuthMiddleware::class]);
+});
+
+// ->middleware(AdminMiddleware::class . ':create_discuntCode')
+// ->middleware(AdminMiddleware::class . ':create_discuntCode')
+// ->middleware(AdminMiddleware::class . ':list_discuntCode')
+// ->middleware(AdminMiddleware::class . ':edit_discuntCode')
+// ->middleware(AdminMiddleware::class . ':edit_discuntCode')
+// ->middleware(AdminMiddleware::class . ':delete_discuntCode')

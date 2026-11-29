@@ -36,17 +36,21 @@ use Illuminate\Support\Str;
 use Log;
 use Illuminate\Validation\Rule;
 use Hekmatinasser\Verta\Verta;
+use App\classes\homeSetting;
+use App\Models\partnerRequests;
 class DiscuntCodeController extends Controller
 {
 
     public function create(){
-        $products   = product::select('id', 'title','price')->get();
+        $products   = product::select('id', 'title','primary_price')->get();
         $users      = User::select('id', 'name', 'phoneNumber')->get();
         $categories = category::select('id', 'title')->get();
+        $setting = homeSetting::document();
         return view('admin.discunt_code.create', [
             'products'   => $products,
             'users'      => $users,
             'categories' => $categories,
+            'setting' => $setting,
         ]);
     }
 
@@ -141,22 +145,25 @@ class DiscuntCodeController extends Controller
     }
     public function list(){
         $codes=discunt_code::all();
-        return view('admin.discunt_code.list',['codes'=>$codes]);
+        $setting = homeSetting::document();
+        return view('admin.discunt_code.list',['codes'=>$codes,'setting'=>$setting]);
         dd('list');
     }
     public function edit(discunt_code $discuntCode){
-        $products   = product::select('id', 'title','price')->get();
+        $products   = product::select('id', 'title','primary_price')->get();
         $users      = User::select('id', 'name', 'phoneNumber')->get();
         $categories = category::select('id', 'title')->get();
         $discuntCode->products;
         $discuntCode->categories;
         $discuntCode->users;
         // dd($discuntCode);
+        $setting = homeSetting::document();
         return view('admin.discunt_code.edit', [
             'discuntCode'=>$discuntCode,
             'products'   => $products,
             'users'      => $users,
             'categories' => $categories,
+            'setting' => $setting,
         ]);
         dd('edit');
     }
