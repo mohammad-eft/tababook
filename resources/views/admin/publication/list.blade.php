@@ -538,7 +538,9 @@
                             </span>
                         </td>
                         <td>
-                            <div class="vafadar-action-group justify-center">
+                            
+                        <div class="vafadar-action-group justify-center">
+                            @can('access',['publication_product'])
                                 <a href="{{route('publication.single',['publication'=>$publication->id])}}" class="vafadar-action-btn view" title="مشاهده برند">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -546,6 +548,8 @@
                                     </svg>
                                     <span class="hidden sm:inline">مشاهده</span>
                                 </a>
+                            @endcan
+                            @can('access',['publication_product'])
                                 <a href="{{route('publication.edit',['publication'=>$publication->id])}}" class="vafadar-action-btn edit" title="ویرایش برند">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -553,14 +557,17 @@
                                     </svg>
                                     <span class="hidden sm:inline">ویرایش</span>
                                 </a>
+                            @endcan
+                            @can('access',['publication_product'])                            
                                 <a href="{{route('publication.delete',['publication'=>$publication->id])}}" class="vafadar-action-btn delete" title="حذف برند" onclick="return confirm('آیا از حذف برند «{{$publication->title}}» مطمئن هستید؟')">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M3 6h18"/>
-                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                                    </svg>
-                                    <span class="hidden sm:inline">حذف</span>
-                                </a>
-                            </div>
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 6h18"/>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        <span class="hidden sm:inline">حذف</span>
+                                    </a>
+                                </div>
+                            @endcan
                         </td>
                     </tr>
                     @empty
