@@ -72,6 +72,8 @@ Route::group([
     Route::get("/", "index")->name('list')->middleware(AdminMiddleware::class . ':list_user');
     Route::get("/panel/{user}", "panel")->name('panel');
     Route::get('/profile/{user?}', 'profile')->name('profile');
+    Route::get('/adminUserCreate', 'adminUserCreate')->name('adminUserCreate')->middleware(AdminMiddleware::class . ':create_user');
+    Route::post('/adminUserStore', 'adminUserStore')->name('adminUserStore')->middleware(AdminMiddleware::class . ':create_user');
     Route::get('/show/{user}', 'show')->name('show')->middleware(AdminMiddleware::class . ':show_user');
     Route::get("/edit/{user}", "edit")->name('edit')->middleware(AdminMiddleware::class . ':edit_user');
     Route::post("/update", "update")->name('update')->middleware(AdminMiddleware::class . ':edit_user');

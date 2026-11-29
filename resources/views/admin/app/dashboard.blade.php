@@ -417,7 +417,7 @@
                                 @can('access',['create_user'])
                                     <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                         <span class="size-1 bg-white rounded-sm"></span>
-                                        <a href=""
+                                        <a href="{{ route('user.adminUserCreate') }}"
                                             class="py-1">ایجاد
                                             کاربران</a>
                                     </li>

@@ -56,7 +56,7 @@
                                         type="password" name="password" placeholder="رمز عبور">
                                 </div>
                             </div>
-                            @can('access', ['admin'])
+                            @can('access', ['users'])
                                 <div class="flex flex-col lg:flex-row">
                                     <div class="w-full lg:w-2/12 text-sm py-4">نقش</div>
                                     <div class="w-full lg:w-10/12 text-sm py-4">
@@ -72,7 +72,6 @@
                                     </div>
                                 </div>
                             @endcan
-
                         </div>
                     </div>
                 </div>
