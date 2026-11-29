@@ -14,4 +14,7 @@ class role extends Model
     public function users(){
         return $this->belongsToMany(User::class);
     }
+    public function permisions(){
+        return $this->belongsToMany(permision::class,'role_permisions');
+    }
 }

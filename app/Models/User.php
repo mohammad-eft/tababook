@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use App\Models\permision;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -50,6 +51,15 @@ class User extends Authenticatable
     public function roles()
     {
         return $this->belongsToMany(role::class, 'role_users');
+    }
+
+    public function hasAccess($permission){
+        foreach ($this->roles as $role) {
+            if ($role->permisions()->whereIn('en_title', (array) $permission)->exists()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public function hasRoles($role)
