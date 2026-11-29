@@ -149,6 +149,13 @@ class UserController extends Controller
 
     public function update(Request $request)
     {
+        $validated = $request->validate([
+            'phoneNumber' => ['required'],
+            'password' => ['required'],
+        ], [
+            'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+            'password.required' => 'وارد کردن گذرواژه الزامی میباشد',
+        ]);
         $user = User::find($request->id);
         if (isset($request->role)) {
             $role = role_user::where('user_id', $user->id)->delete();
@@ -157,17 +164,20 @@ class UserController extends Controller
                 'role_id' => $request->role
             ]);
         }
-        $user->name = $request->name;
-        $user->family = $request->family;
-        if (isset($request->phoneNumber)) {
-            $user->phoneNumber = $request->phoneNumber;
+        if (isset($request->name)) {
+            $user->name = $request->name;
+        }
+        if (isset($request->family)) {
+            $user->family = $request->family;
+        }
+        if (isset($validated['phoneNumber'])) {
+            $user->phoneNumber = $validated['phoneNumber'];
         }
         if (isset($request->email)) {
             $user->email = $request->email;
         }
-
-        if ($request->password) {
-            $password = Hash::make($request->password);
+        if ($validated['password']) {
+            $password = Hash::make($validated['password']);
             $user->password = $password;
         }
         if ($request->main_image) {
