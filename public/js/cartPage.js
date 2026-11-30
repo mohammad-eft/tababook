@@ -173,7 +173,10 @@
         const discountEl = totalBlock.querySelector('#discountEl');
         const discountBlock = totalBlock.querySelector('.discountBlock');
 
-        if (totalPriceEl) totalPriceEl.innerText = formatPrice(totalPrice);
+        if (totalPriceEl) {
+            totalPriceEl.innerText = formatPrice(totalPrice)
+            totalPriceEl.dataset.price = totalPrice
+        }
         if (discountEl) discountEl.innerText = `${formatPrice(totalDiscount)} تومان`;
         if (discountBlock) {
             discountBlock.classList.toggle('hidden', totalDiscount <= 0);
