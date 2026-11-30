@@ -1,18 +1,67 @@
 @extends('app.document')
 @section('title', 'طبابوک | فروشگاه کتاب و لوازم تحریر')
 @section('content')
-    @if (session('message'))
-        <div
-            class="modal fixed left-4 top-4 z-50 flex items-center gap-3 rounded-xl border border-[#DCE8DF] bg-white px-5 py-4 text-sm font-bold text-[#4C6B62] shadow-xl sm:left-8 sm:top-10">
-            <span class="flex size-7 items-center justify-center rounded-full bg-[#EDF3EF]">✓</span>
-            {{ session('message') }}
+   <div class="w-full h-dvh fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] flex justify-center items-center invisible opacity-0 transition-all duration-300" id="successMessage">
+
+        <div class="w-11/12 sm:w-8/12 lg:w-1/3 p-6 rounded-2xl bg-white relative shadow-2xl transition-all duration-300 whiteBlock scale-80">
+
+            <!-- Close Button -->
+            <button onclick="closeMessage()" class="absolute cursor-pointer top-4 left-4 text-gray-400 hover:text-gray-700 hover:bg-gray-100 p-2 rounded-full transition">
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
+                </svg>
+            </button>
+
+            <!-- Success Icon -->
+            <div class="flex justify-center mt-4 mb-5">
+                <div class="w-20 h-20 bg-green-50 rounded-full flex justify-center items-center ring-8 ring-[#00ff66]/50">
+                    <svg class="w-10 h-10 text-[#00ff66]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m5 12 4 4L19 6"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="text-center">
+
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-3">
+                    عملیات موفقیت‌آمیز بود!
+                </h3>
+
+                <p class="text-sm sm:text-base leading-7 text-gray-500 mb-6">
+                    محصولات شما با موفقیت ثبت شدند.
+                </p>
+
+                <!-- Button -->
+                <button onclick="closeMessage()" class="w-full cursor-pointer py-3 rounded-xl bg-[#00ff66] hover:bg-green-700 text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-green-600/20 active:scale-[0.98]">
+                    متوجه شدم
+                </button>
+
+            </div>
+
         </div>
-    @endif
+    </div>
+
+
     @session('clearStorage')
-        <script>
-            localStorage.clear();
-        </script>
+    <script>
+        localStorage.clear();
+        function openMessage(){
+            document.getElementById('successMessage').classList.remove('invisible', 'opacity-0')
+            document.getElementById('successMessage').querySelector('.whiteBlock').classList.remove('scale-80')
+        }
+
+        function closeMessage(){
+            document.getElementById('successMessage').classList.add('invisible', 'opacity-0')
+            document.getElementById('successMessage').querySelector('.whiteBlock').classList.add('scale-80')
+        }
+        openMessage()
+        setTimeout(()=>{
+            closeMessage()
+        }, 3000)
+    </script>
     @endsession
+
     <main class="w-full flex flex-col gap-10 justify-start items-center mb-3 lg:mb-5">
         <!-- hero -->
         <section
@@ -98,15 +147,19 @@
 
         <!-- category -->
         <!-- likly -->
+        @if(isset($products) && count($products) > 0)
         <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-start items-start">
             <div class="w-full flex flex-row gap-1 justify-between items-center">
                 <h3 class="text-xl font-bold text-(--primary-text-color)">محبوب ترین های این روز ها</h3>
-{{--                <p class="text-[#ADB4B2] max-lg:text-center max-lg:text-sm">انتخاب هایی که بیشتر از همه مورد توجه--}}
-{{--                    کاربران قرار گرفته است</p>--}}
+
                 <a href="#" class="text-sm text-(--secondary-text-color)">مشاهده همه</a>
             </div>
             <div class="max-w-full w-full py-2 px-1 grid grid-cols-2 lg:grid-cols-5 gap-4 justify-start overflow-x-auto lg:overflow-x-visible">
                 @foreach ($products as $product)
+                 @php
+                            $defaultValueIds = $product->default_value_ids ?? [];
+                            $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : '';
+                        @endphp
                     <div
                             class="w-full bg-white flex flex-col gap-2 justify-start items-center rounded-xl cart_shdow p-2 products" data-product-id="{{ $product->id }}">
                         <div class="w-full flex justify-center items-center relative py-7">
@@ -144,35 +197,30 @@
                                 </div>
                             @endif
                             </div>
-                            <div class="w-full h-12 addToCartBtns" data-product-id="{{ $product->id }}">
-                                @if ($product->count > 0)
-                                    <button onclick="addToCart(this)"
-                                            class="w-full px-4 h-full bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl cursor-pointer transition-all duration-300 hover:bg-(--green-btn) group"
-                                            >
-                                        <div>
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"
-                                                class="lg:size-4 size-3 fill-(--primary-text-color) transition-all duration-300 group-hover:fill-white">
-                                                <path
-                                                        d="M16 0H0V32H16 67.2l77.2 339.5 2.8 12.5H160 496h16V352H496 172.8l-14.5-64H496L566 64l10-32H542.5 100L95.6 12.5 92.8 0H80 16zm91.3 64H532.5l-60 192H151L107.3 64zM184 432a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm0 80a56 56 0 1 0 0-112 56 56 0 1 0 0 112zm248-56a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm80 0a56 56 0 1 0 -112 0 56 56 0 1 0 112 0z">
-                                                </path>
-                                            </svg>
-                                        </div>
-                                        <span class="lg:text-sm text-[10px] text-(--primary-text-color) font-bold transition-all duration-300 group-hover:text-white">افزودن به سبد خرید</span>
-                                    </button>
-                                @else
-                                    <button
-                                            class="w-full px-4 h-full bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl relative after:absolute after:w-full after:h-full after:content-[''] after:top-0 after:right-0 after:bg-white/30 after:rounded-xl transition-all duration-300 hover:bg-(--discount-color) cursor-no-drop group"
-                                            >
-                                        <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">عدم موجودی</span>
-                                    </button>     
-                                @endif
-                                {{-- @endif --}}
-                            </div>
+                            <div class="addToCartBtns"
+                                         data-product-id="{{ $product->id }}"
+                                         data-count="{{ $product->count }}"
+                                         data-value-ids='@json($defaultValueIds)'
+                                         data-feature-value-id="{{ $defaultFeatureValueId }}"
+                                         data-original-price="{{ $product->primary_price }}"
+                                         data-special-price="{{ $product->secondary_price }}">
+                                        @if ($product->count > 0)
+                                            <button type="button" onclick="addToCart(this)" aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید"
+                                                    class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
+                                                    <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z" />
+                                                </svg>
+                                            </button>
+                                        @else
+                                            <button type="button" disabled aria-label="ناموجود" class="grid h-[30px] w-[30px] place-items-center rounded-[7px] bg-neutral-700 md:h-8 md:w-8">×</button>
+                                        @endif
+                                    </div>
                         </div>
                     </div>
                 @endforeach
             </div>
         </section>
+        @endif
         <!-- likly -->
 
         <!-- baner1 -->
@@ -202,6 +250,7 @@
         </section>
         <!-- baner1 -->
         <!-- new product -->
+        @if(isset($newProducts) && count($newProducts) > 0)
         <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-start items-start">
             <div class="w-full flex flex-row justify-between items-center">
                 <h3 class="text-xl font-bold text-(--primary-text-color)">تازه به قفسه ها اضافه شده</h3>
@@ -210,6 +259,10 @@
             <div class="max-w-full w-full py-2 px-1 grid grid-cols-2 lg:grid-cols-5 gap-4 justify-start overflow-x-auto lg:overflow-x-visible">
 
                 @foreach ($newProducts as $product)
+                @php
+                            $defaultValueIds = $product->default_value_ids ?? [];
+                            $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : '';
+                        @endphp
                     <div
                             class="w-full bg-white flex flex-col gap-2 justify-start items-center rounded-xl cart_shdow p-2 pb-5 products" data-product-id="{{ $product->id }}">
                         <div class="w-full flex justify-center items-center relative py-7">
@@ -247,30 +300,24 @@
                                     </div>
                                 @endif
                             </div>
-                            <div class="w-full h-12 addToCartBtns" data-product-id="{{ $product->id }}">
-                                @if ($product->count > 0)
-                                    <button onclick="addToCart(this)"
-                                            class="w-full px-4 h-full bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl transition-all duration-300 hover:bg-(--green-btn) cursor-pointer group"
-                                            >
-                                        <div>
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"
-                                                class="lg:size-4 size-3 transition-all duration-300 group-hover:fill-white fill-(--primary-text-color)">
-                                                <path
-                                                        d="M16 0H0V32H16 67.2l77.2 339.5 2.8 12.5H160 496h16V352H496 172.8l-14.5-64H496L566 64l10-32H542.5 100L95.6 12.5 92.8 0H80 16zm91.3 64H532.5l-60 192H151L107.3 64zM184 432a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm0 80a56 56 0 1 0 0-112 56 56 0 1 0 0 112zm248-56a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zm80 0a56 56 0 1 0 -112 0 56 56 0 1 0 112 0z">
-                                                </path>
-                                            </svg>
-                                        </div>
-                                        <span class="lg:text-sm text-[10px] text-(--primary-text-color) transition-all duration-300 group-hover:text-white font-bold">افزودن به سبد خرید</span>
-                                    </button>
-                                @else
-                                    <button
-                                            class="w-full px-4 h-full bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl relative after:absolute after:w-full after:h-full after:content-[''] after:top-0 after:right-0 after:bg-white/30 after:rounded-xl transition-all duration-300 hover:bg-(--discount-color) cursor-no-drop group"
-                                            >
-                                        <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">عدم موجودی</span>
-                                    </button>
-                                @endif
-                                {{-- @endif --}}
-                            </div>
+                            <div class="addToCartBtns"
+                                         data-product-id="{{ $product->id }}"
+                                         data-count="{{ $product->count }}"
+                                         data-value-ids='@json($defaultValueIds)'
+                                         data-feature-value-id="{{ $defaultFeatureValueId }}"
+                                         data-original-price="{{ $product->primary_price }}"
+                                         data-special-price="{{ $product->secondary_price }}">
+                                        @if ($product->count > 0)
+                                            <button type="button" onclick="addToCart(this)" aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید"
+                                                    class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
+                                                    <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z" />
+                                                </svg>
+                                            </button>
+                                        @else
+                                            <button type="button" disabled aria-label="ناموجود" class="grid h-[30px] w-[30px] place-items-center rounded-[7px] bg-neutral-700 md:h-8 md:w-8">×</button>
+                                        @endif
+                                    </div>
                         </div>
                     </div>
                 @endforeach
@@ -278,7 +325,7 @@
 
             </div>
         </section>
-
+        @endif
 
         <section class="w-full flex justify-center ">
             <div class="max-w-[1800px] w-11/12 mx-auto lg:h-60 flex max-lg:flex-col justify-between gap-3">
