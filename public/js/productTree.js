@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }))
                 : [];
 
-            if (isNested && values.length) {
+            if (values.length) {
                 let defaultFound = false;
 
                 values.forEach(value => {
@@ -805,19 +805,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
                         ${valueTitle}
 
-                        ${isChildFeature ? `
-                            <label class="tree-default-option inline-flex items-center gap-1.5 text-xs text-slate-600 mr-2 cursor-pointer">
-                                <input
-                                    type="radio"
-                                    name="tree-default-${parentFeature.id}"
-                                    value="${value.id}"
-                                    data-default-feature-id="${parentFeature.id}"
-                                    data-default-value-id="${value.id}"
-                                    ${value.isDefault ? 'checked' : ''}
-                                >
-                                <span>پیش‌فرض</span>
-                            </label>
-                        ` : ''}
+                        <label class="tree-default-option inline-flex items-center gap-1.5 text-xs text-slate-600 mr-2 cursor-pointer">
+    <input
+        type="radio"
+        name="tree-default-${parentFeature.id}"
+        value="${value.id}"
+        data-default-feature-id="${parentFeature.id}"
+        data-default-value-id="${value.id}"
+        ${value.isDefault ? 'checked' : ''}
+    >
+    <span>پیش‌فرض</span>
+</label>
 
                         ${hasChildren
                 ? `<span class="pf-hint">دارای ${value.children.length} زیرشاخه</span>`
@@ -1027,7 +1025,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!feature || !name) return;
 
-        const shouldBeDefault = isNestedFeature(featureId) && feature.values.length === 0;
+        const shouldBeDefault = feature.values.length === 0;
 
         feature.values.push({
             id: uid(),
@@ -1251,20 +1249,54 @@ document.addEventListener('DOMContentLoaded', function () {
     // انتخاب مقدار پیش‌فرض در هر گروه از مقادیر هم‌سطح
     // --------------------------------------------------
 
+    // root.addEventListener('change', function (event) {
+    //     const radio = event.target.closest('[data-default-value-id]');
+
+    //     if (!radio) return;
+
+    //     const feature = findFeature(radio.dataset.defaultFeatureId);
+
+    //     if (!feature) return;
+
+    //     feature.values.forEach(value => {
+    //         value.isDefault = String(value.id) === String(radio.dataset.defaultValueId);
+    //     });
+
+    //     renderTree();
+    // });
+
     root.addEventListener('change', function (event) {
-        const radio = event.target.closest('[data-default-value-id]');
+        const radio = event.target;
 
-        if (!radio) return;
+        if (!radio.matches('[data-default-value-id]')) return;
 
-        const feature = findFeature(radio.dataset.defaultFeatureId);
+        const featureId = radio.dataset.defaultFeatureId;
+        const valueId = radio.dataset.defaultValueId;
+
+        const feature = findFeature(featureId);
 
         if (!feature) return;
 
         feature.values.forEach(value => {
-            value.isDefault = String(value.id) === String(radio.dataset.defaultValueId);
+            value.isDefault = String(value.id) === String(valueId);
         });
 
-        renderTree();
+        // بدون رندر مجدد کل درخت
+        feature.values.forEach(value => {
+            const valueElement = root.querySelector(
+                `[data-value-id="${value.id}"]`
+            );
+
+            if (!valueElement) return;
+
+            const hiddenInput = valueElement.querySelector(
+                `input[name$="[is_default]"]`
+            );
+
+            if (hiddenInput) {
+                hiddenInput.value = value.isDefault ? '1' : '0';
+            }
+        });
     });
 
     // --------------------------------------------------
@@ -1507,7 +1539,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     return { valid: false, reason: 'attribute' };
                 }
 
-                if (isNested && feature.values.length) {
+                if (feature.values.length) {
                     const defaultCount = feature.values.filter(value => value.isDefault).length;
 
                     if (defaultCount !== 1) {
