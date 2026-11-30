@@ -1,3 +1,4 @@
+
 (() => {
     'use strict';
 
@@ -31,7 +32,6 @@
     };
 
     // آماده‌سازی محصولات برای ارسال به سرور
-    // قیمت از سمت سرور و دیتابیس محاسبه می‌شود.
     const normalizeProducts = () => {
         return readArray('products')
             .map((item) => ({
@@ -69,6 +69,77 @@
         }
     };
 
+    // پیدا کردن قیمت ویژگی متغیر انتخاب‌شده
+    const findFeaturePrice = (nodes, featureValueId) => {
+        if (!nodes || !featureValueId) return null;
+
+        const targetId = Number(featureValueId);
+
+        const search = (node) => {
+            if (!node) return null;
+
+            if (Array.isArray(node)) {
+                for (const item of node) {
+                    const result = search(item);
+                    if (result) return result;
+                }
+
+                return null;
+            }
+
+            if (typeof node !== 'object') return null;
+
+            const nodeId = Number(
+                node.id ?? node.value_id ?? node.feature_value_id ?? 0
+            );
+
+            const hasPrice =
+                node.original_price !== undefined ||
+                node.primary_price !== undefined ||
+                node.special_price !== undefined ||
+                node.secondary_price !== undefined;
+
+            if (nodeId === targetId && hasPrice) {
+                return {
+                    primary_price: node.original_price ?? node.primary_price ?? 0,
+                    secondary_price: node.special_price ?? node.secondary_price ?? 0,
+                };
+            }
+
+            for (const key of Object.keys(node)) {
+                if (typeof node[key] === 'object' && node[key] !== null) {
+                    const result = search(node[key]);
+                    if (result) return result;
+                }
+            }
+
+            return null;
+        };
+
+        return search(nodes);
+    };
+
+    // استخراج قیمت نهایی محصول (ویژگی یا قیمت اصلی)
+    const getProductPrices = (source, item) => {
+        const featureValueId = item.feature_value_id;
+
+        if (featureValueId) {
+            const featurePrice = findFeaturePrice(
+                source.product_features,
+                featureValueId
+            );
+
+            if (featurePrice) {
+                return featurePrice;
+            }
+        }
+
+        return {
+            primary_price: source.primary_price ?? 0,
+            secondary_price: source.secondary_price ?? 0,
+        };
+    };
+
     let totalPrice = 0;
     let totalDiscount = 0;
 
@@ -101,7 +172,7 @@
 
         const price = document.createElement('span');
 
-        price.className = 'font-medium in-fa';
+        price.className = 'font-medium in-fa text-gray-800';
 
         price.textContent = `${formatPrice(lineTotal)} تومان`;
 
@@ -122,11 +193,15 @@
             );
         });
 
+        if (!source) return;
+
+        const prices = getProductPrices(source, item);
+
         appendSummary(
             source?.title || source?.product_name || `محصول ${index + 1}`,
             item.quantity,
-            source?.primary_price,
-            source?.secondary_price
+            prices.primary_price,
+            prices.secondary_price
         );
     });
 
@@ -221,7 +296,7 @@
         }
     };
 
-    // تنظیم نمایش فیلد رمز عبور، در صورت وجود گزینه setUser
+    // تنظیم نمایش فیلد رمز عبور
     if (setUser) {
         setUser.addEventListener('change', () => {
             const password = document.getElementById('password');

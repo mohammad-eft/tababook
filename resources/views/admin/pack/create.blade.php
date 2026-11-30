@@ -246,7 +246,7 @@
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <h1 class="text-xl md:text-2xl font-bold text-slate-800">ساخت پک کتاب</h1>
+                <h1 class="text-xl md:text-2xl font-bold text-slate-800">ساخت پک پهباد</h1>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-sm text-slate-500">تعداد انتخاب شده: <span id="selectedCount"
@@ -287,7 +287,7 @@
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">عنوان پک <span
                                 class="text-rose-500">*</span></label>
                         <input type="text" id="packTitle" name="title" required
-                            placeholder="مثلاً: پک کتاب‌های روانشناسی"
+                            placeholder="مثلاً: پک پهباد تفریحی"
                             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm">
                     </div>
                     <div>
@@ -378,10 +378,10 @@
                     خلاصه انتخاب‌ها
                 </h3>
                 <div id="selectedItemsList" class="space-y-2 text-sm text-slate-600">
-                    <p class="text-slate-400 italic text-center py-4">هنوز کتابی انتخاب نشده است</p>
+                    <p class="text-slate-400 italic text-center py-4">هنوز پهبادی انتخاب نشده است</p>
                 </div>
                 <div class="mt-4 pt-4 border-t border-indigo-100 flex justify-between items-center">
-                    <span class="text-sm font-medium text-slate-700">مجموع قیمت کتاب‌ها:</span>
+                    <span class="text-sm font-medium text-slate-700">مجموع قیمت پهباد ها:</span>
                     <span id="totalPrice" class="font-bold text-indigo-700">۰ تومان</span>
                 </div>
             </div>
@@ -397,13 +397,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                         </svg>
-                        انتخاب کتاب‌ها
+                        انتخاب پهبادها
                     </h2>
-                    <span class="text-xs text-slate-400">با کلیک روی کتاب‌ها، آن‌ها را به پک اضافه کنید</span>
+                    <span class="text-xs text-slate-400">با کلیک روی پهباد‌ها، آن‌ها را به پک اضافه کنید</span>
                 </div>
 
                 <select id="booksMultiSelect" class="w-full" name="product[]"
-                    data-placeholder="جستجو و انتخاب کتاب‌ها..." multiple data-multi-select>
+                    data-placeholder="جستجو و انتخاب پهباد‌ها..." multiple data-multi-select>
                     @foreach ($products as $product)
                         <option value="{{ $product->id }}"
                             data-html="<strong>{{ $product->title }}</strong><small class='in-fa'> {{ number_format($product->primary_price ?? 0) }} تومان </small>">
@@ -416,9 +416,9 @@
                 <div
                     class="mt-6 bg-slate-50 rounded-xl border border-slate-200 p-4 text-xs text-slate-500 leading-relaxed">
                     <p class="mb-1"><span class="font-bold text-slate-700">راهنما:</span> روی باکس بالا کلیک کنید تا
-                        لیست کتاب‌ها باز شود. می‌توانید جستجو کنید، همه را انتخاب کنید یا هر کتاب را به صورت جداگانه تیک
+                        لیست پهبادها باز شود. می‌توانید جستجو کنید، همه را انتخاب کنید یا هر پهباد را به صورت جداگانه تیک
                         بزنید.</p>
-                    <p>کتاب‌های انتخاب شده در باکس نمایش داده می‌شوند و با کلیک روی ضربدر هر کدام، بدون باز کردن لیست،
+                    <p>پهباد‌های انتخاب شده در باکس نمایش داده می‌شوند و با کلیک روی ضربدر هر کدام، بدون باز کردن لیست،
                         حذف می‌شوند.</p>
                 </div>
 
@@ -1293,7 +1293,7 @@
         }
 
         /* =========================================================
-           راه‌اندازی MultiSelect برای کتاب‌ها
+           راه‌اندازی MultiSelect برای پهباد‌ها
            ========================================================= */
         const booksData = {
             @foreach ($products as $product)
@@ -1327,7 +1327,7 @@
 
             if (selected.length === 0) {
                 selectedItemsList.innerHTML =
-                    '<p class="text-slate-400 italic text-center py-4">هنوز کتابی انتخاب نشده است</p>';
+                    '<p class="text-slate-400 italic text-center py-4">هنوز پهبادی انتخاب نشده است</p>';
             } else {
                 selectedItemsList.innerHTML = selected.map(item => `
                     <div class="flex justify-between items-center py-1.5 border-b border-slate-100 last:border-0">
@@ -1345,7 +1345,7 @@
 
         if (booksMultiSelectEl) {
             booksMultiSelect = new MultiSelect(booksMultiSelectEl, {
-                placeholder: 'جستجو و انتخاب کتاب‌ها...',
+                placeholder: 'جستجو و انتخاب پهباد‌ها...',
                 search: true,
                 selectAll: true,
                 listAll: true,
@@ -1533,7 +1533,7 @@
             }
             const selectedBooks = booksMultiSelect ? booksMultiSelect.selectedValues : [];
             if (selectedBooks.length === 0) {
-                alert('لطفاً حداقل یک کتاب برای پک انتخاب کنید.');
+                alert('لطفاً حداقل یک پهباد برای پک انتخاب کنید.');
                 return;
             }
 

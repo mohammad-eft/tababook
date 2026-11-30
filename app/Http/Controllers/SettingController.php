@@ -10,9 +10,134 @@ use App\Models\setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\CssSelector\Node\FunctionNode;
+use DB;
+use Log;
 
 class SettingController extends Controller
 {
+
+    private function resolveDefaultVariant(array $nodes): array
+    {
+        $result = [
+            'has_price'       => false,
+            'value_ids'       => [],
+            'primary_price'   => null,
+            'secondary_price' => null,
+            'count'           => 0,
+        ];
+
+        foreach ($nodes as $node) {
+            $values = collect($node['values']);
+            $value  = $values->firstWhere('is_default', true) ?? $values->first();
+
+            if (!$value) {
+                continue;
+            }
+
+            $result['value_ids'][] = $value['id'];
+
+            if ($value['original_price'] !== null) {
+                $result['has_price']       = true;
+                $result['primary_price']   = $value['original_price'];
+                $result['secondary_price'] = $value['special_price'];
+                $result['count']           = $value['count'];
+            }
+
+            if (!empty($value['children'])) {
+                $child = $this->resolveDefaultVariant($value['children']);
+
+                $result['value_ids'] = array_merge($result['value_ids'], $child['value_ids']);
+
+                if ($child['has_price']) {
+                    $result['has_price']       = true;
+                    $result['primary_price']   = $child['primary_price'];
+                    $result['secondary_price'] = $child['secondary_price'];
+                    $result['count']           = $child['count'];
+                }
+            }
+        }
+
+        return $result;
+    }
+
+    private function applyDefaultVariant($product): void
+    {
+        $tree = $this->buildProductFeatureTree((int) $product->id);
+        $product->setAttribute('product_features', $tree);
+
+        $variant = $this->resolveDefaultVariant($tree);
+
+        if ($variant['has_price']) {
+            // فقط روی مدل در حافظه؛ هیچ‌وقت save نکن
+            $product->primary_price   = $variant['primary_price'];
+            $product->secondary_price = $variant['secondary_price'];
+            $product->count           = $variant['count'];
+        }
+
+        $product->setAttribute('default_value_ids', $variant['value_ids']);
+    }
+
+    private function buildProductFeatureTree(int $productId): array
+    {
+        $features = DB::table('product_features')
+            ->where('product_id', $productId)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $values = DB::table('product_feature_values')
+            ->whereIn(
+                'product_feature_id',
+                $features->pluck('id')
+            )
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return $this->buildFeatureNodes(
+            $features,
+            $values,
+            null
+        );
+    }
+
+    private function buildFeatureNodes(
+        $features,
+        $values,
+        ?int $parentValueId
+    ): array {
+        return $features
+            ->where('parent_value_id', $parentValueId)
+            ->values()
+            ->map(function ($feature) use ($features, $values) {
+                $featureValues = $values
+                    ->where('product_feature_id', $feature->id)
+                    ->values()
+                    ->map(function ($value) use ($features, $values) {
+                        return [
+                            'id' => (int) $value->id,
+                            'name' => $value->name,
+                            'original_price' => $value->original_price,
+                            'special_price' => $value->special_price,
+                            'count' => (int) ($value->count ?? 0),
+                            'is_default' => (bool) ($value->is_default ?? false),
+                            'children' => $this->buildFeatureNodes(
+                                $features,
+                                $values,
+                                (int) $value->id
+                            ),
+                        ];
+                    });
+
+                return [
+                    'attribute_id' => (int) $feature->attribute_id,
+                    'name' => $feature->name,
+                    'type' => $feature->type,
+                    'values' => $featureValues,
+                ];
+            })
+            ->all();
+    }
     public function headerSettings()
     {
         $logo = setting::where('meta_key', 'logo')->first();
@@ -265,7 +390,9 @@ class SettingController extends Controller
         $categories = category::all();
         $products = product::where('show_in_home', 1)->get();
         $newProducts = product::where('show_in_home', 1)->orderBy('created_at', 'desc')->limit(6)->get();
+
         foreach ($products as $product) {
+            $this->applyDefaultVariant($product);
             if ($product->media->isNotEmpty()) {
                 foreach ($product->media as $media) {
                     if ($media->is_main) {
@@ -285,6 +412,7 @@ class SettingController extends Controller
             }
         }
         foreach ($newProducts as $product) {
+            $this->applyDefaultVariant($product);
             if ($product->media->isNotEmpty()) {
                 foreach ($product->media as $media) {
                     if ($media->is_main) {
@@ -321,7 +449,7 @@ class SettingController extends Controller
                 $category = $product->categories->first();
 
                 // درخت ویژگی‌ها همراه شناسه و موجودی هر مقدار برای انتخاب ترکیب در صفحه محصول
-                // $productFeatures = $this->buildProductFeatureTree((int) $product->id);
+//                 $productFeatures = $this->buildProductFeatureTree((int) $product->id);
 
                 $mainMedia = $product->media->firstWhere('is_main', true);
 
@@ -397,13 +525,14 @@ class SettingController extends Controller
 
                 $product->setAttribute('attributes', $attributes);
                 $product->setAttribute('variants', $variants);
-                // $product->setAttribute('product_features', $productFeatures);
+//                 $product->setAttribute('product_features', $productFeatures);
                 $product->load(['carts' => function ($q) {
                     $q->where('user_id', Auth::id())->whereNull('order_id')->first();
                 }]);
             }
         }
         $packs = pack::all();
+        Log::info($products[count($products)-1]);
         return view('home', [
             'setting' => $setting,
             'categories' => $categories,

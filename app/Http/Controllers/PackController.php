@@ -16,7 +16,8 @@ class PackController extends Controller
 {
     public function create()
     {
-        $products = product::all();
+//        $products = product::all();
+        $products = product::whereDoesntHave('productFeatures')->get();
         $setting = homeSetting::document();
         return view('admin.pack.create', ['setting' => $setting, 'products' => $products]);
     }

@@ -65,12 +65,14 @@ class product extends Model
             ->whereNull('parent_value_id')
             ->orderBy('sort_order');
     }
+
+
     public function brand(){
-        return $this->belongsTo(Brand::class, 'brand_id');
+        return $this->belongsTo(brand::class, 'brand_id');
     }
 
     public function publication(){
-        return $this->belongsTo(Publication::class, 'publication_id');
+        return $this->belongsTo(publication::class, 'publication_id');
     }
     public function discunt_code(){
         return $this->belongsToMany(discunt_code::class,'product_discunt_codes','product_id','discunt_code_id');
