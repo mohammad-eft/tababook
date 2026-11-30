@@ -7,26 +7,31 @@
 
 <style>
     :root {
-        --metronic-primary: #1B84FF;
-        --metronic-primary-dark: #0a6fd6;
-        --metronic-primary-light: #4a9fff;
-        --metronic-bg-content: #FCFCFC;
-        --metronic-bg-form: #FFFFFF;
-        --metronic-shadow-form: #F5F5F5;
-        --metronic-border: #DBDFE9;
-        --metronic-text: #9A9CAE;
-        --metronic-text-dark: #4A5568;
-        --metronic-text-hover: #1B84FF;
-        --metronic-danger: #dc2626;
+        --tababook-primary: #4C6B62;
+        --tababook-primary-dark: #3B554D;
+        --tababook-primary-light: #95ADA2;
+        --tababook-bg-content: #FBF6EF;
+        --tababook-bg-form: #FFFFFF;
+        --tababook-bg-soft: #F5EFE6;
+        --tababook-border: #E9E2D9;
+        --tababook-border-soft: #F0EAE2;
+        --tababook-text: #87978F;
+        --tababook-text-dark: #465F56;
+        --tababook-text-strong: #344B43;
+        --tababook-text-hover: #4C6B62;
+        --tababook-danger: #D96F7D;
+        --tababook-danger-soft: #FBEAEC;
+        --tababook-accent: #EA9CA1;
+        --tababook-accent-soft: #F5E8E6;
 
-        --shadow-sm: 0 2px 8px rgba(27, 132, 255, 0.06);
-        --shadow-md: 0 4px 20px rgba(27, 132, 255, 0.10);
+        --shadow-sm: 0 5px 22px rgba(76, 107, 98, 0.07);
+        --shadow-md: 0 8px 30px rgba(76, 107, 98, 0.10);
     }
 
     /* ===== کارت اصلی ===== */
     .vafadar-form-card {
-        background: var(--metronic-bg-form);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-bg-form);
+        border: 1px solid var(--tababook-border);
         border-radius: 20px;
         box-shadow: var(--shadow-sm);
         transition: all 0.3s ease;
@@ -39,13 +44,13 @@
 
     /* ===== هدر فرم ===== */
     .vafadar-form-header {
-        background: var(--metronic-shadow-form);
-        border-bottom: 2px solid var(--metronic-border);
+        background: var(--tababook-bg-soft);
+        border-bottom: 2px solid var(--tababook-border);
         padding: 18px 28px;
     }
 
     .vafadar-form-header h2 {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-strong);
         font-size: 20px;
         font-weight: 700;
         display: flex;
@@ -56,18 +61,18 @@
     .vafadar-form-header .header-icon {
         width: 40px;
         height: 40px;
-        background: var(--metronic-primary);
+        background: var(--tababook-primary);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        box-shadow: 0 4px 12px rgba(27, 132, 255, 0.25);
+        box-shadow: 0 4px 12px rgba(76, 107, 98, 0.25);
     }
 
     /* ===== فیلدها ===== */
     .vafadar-label {
-        color: var(--metronic-text);
+        color: var(--tababook-text-dark);
         font-size: 12px;
         font-weight: 600;
         display: block;
@@ -79,56 +84,56 @@
     .vafadar-input {
         width: 100%;
         padding: 12px 16px;
-        background: var(--metronic-shadow-form);
-        border: 1.5px solid var(--metronic-border);
+        background: var(--tababook-bg-soft);
+        border: 1.5px solid var(--tababook-border);
         border-radius: 12px;
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-strong);
         font-size: 13px;
         transition: all 0.3s ease;
         outline: none;
     }
 
     .vafadar-input::placeholder {
-        color: var(--metronic-text);
+        color: var(--tababook-text);
         font-size: 12px;
     }
 
     .vafadar-input:hover {
-        border-color: var(--metronic-primary-light);
+        border-color: var(--tababook-primary-light);
     }
 
     .vafadar-input:focus {
-        border-color: var(--metronic-primary);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.08);
-        background: var(--metronic-bg-form);
+        border-color: var(--tababook-primary);
+        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.08);
+        background: var(--tababook-bg-form);
     }
 
     /* ===== سلکت ===== */
     .vafadar-select {
         width: 100%;
         padding: 12px 16px;
-        background: var(--metronic-shadow-form);
-        border: 1.5px solid var(--metronic-border);
+        background: var(--tababook-bg-soft);
+        border: 1.5px solid var(--tababook-border);
         border-radius: 12px;
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-strong);
         font-size: 13px;
         transition: all 0.3s ease;
         outline: none;
         appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239A9CAE' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2387978F' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: left 14px center;
         cursor: pointer;
     }
 
     .vafadar-select:hover {
-        border-color: var(--metronic-primary-light);
+        border-color: var(--tababook-primary-light);
     }
 
     .vafadar-select:focus {
-        border-color: var(--metronic-primary);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.08);
-        background: var(--metronic-bg-form);
+        border-color: var(--tababook-primary);
+        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.08);
+        background: var(--tababook-bg-form);
     }
 
     /* =====================================================
@@ -150,10 +155,10 @@
     .discount-type-btn {
         min-width: 95px;
         padding: 0 14px;
-        border: 1.5px solid var(--metronic-border);
+        border: 1.5px solid var(--tababook-border);
         border-radius: 12px;
-        background: var(--metronic-shadow-form);
-        color: var(--metronic-text);
+        background: var(--tababook-bg-soft);
+        color: var(--tababook-text);
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
@@ -162,16 +167,16 @@
     }
 
     .discount-type-btn:hover {
-        border-color: var(--metronic-primary);
-        color: var(--metronic-primary);
-        background: #EFF7FF;
+        border-color: var(--tababook-primary);
+        color: var(--tababook-primary);
+        background: #EDF3EF;
     }
 
     .discount-type-btn.active {
-        background: var(--metronic-primary);
-        border-color: var(--metronic-primary);
+        background: var(--tababook-primary);
+        border-color: var(--tababook-primary);
         color: #fff;
-        box-shadow: 0 4px 12px rgba(27, 132, 255, .18);
+        box-shadow: 0 4px 12px rgba(76, 107, 98, .18);
     }
 
     /* =====================================================
@@ -185,8 +190,8 @@
         gap: 15px;
         min-height: 47px;
         padding: 10px 14px;
-        border: 1.5px solid var(--metronic-border);
-        background: var(--metronic-shadow-form);
+        border: 1.5px solid var(--tababook-border);
+        background: var(--tababook-bg-soft);
         border-radius: 12px;
         transition: all .25s ease;
     }
@@ -200,12 +205,12 @@
     .discount-status-title {
         font-size: 12px;
         font-weight: 700;
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-strong);
     }
 
     .discount-status-description {
         font-size: 10px;
-        color: var(--metronic-text);
+        color: var(--tababook-text);
     }
 
     .discount-status-toggle {
@@ -215,7 +220,7 @@
         position: relative;
         border: none;
         border-radius: 30px;
-        background: #CBD0DA;
+        background: #D8D0C5;
         cursor: pointer;
         transition: all .3s ease;
         padding: 3px;
@@ -232,7 +237,7 @@
     }
 
     .discount-status-toggle.active {
-        background: var(--metronic-primary);
+        background: var(--tababook-primary);
     }
 
     .discount-status-toggle.active .toggle-dot {
@@ -245,7 +250,7 @@
 
     .picker-box {
         width: 100%;
-        border: 1.5px solid var(--metronic-border);
+        border: 1.5px solid var(--tababook-border);
         border-radius: 14px;
         background: #fff;
         padding: 12px;
@@ -253,29 +258,29 @@
     }
 
     .picker-box:focus-within {
-        border-color: var(--metronic-primary);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, .06);
+        border-color: var(--tababook-primary);
+        box-shadow: 0 0 0 4px rgba(76, 107, 98, .06);
     }
 
     .picker-search {
         width: 100%;
         padding: 11px 14px;
-        border: 1px solid var(--metronic-border);
+        border: 1px solid var(--tababook-border);
         border-radius: 10px;
         outline: none;
-        background: var(--metronic-shadow-form);
-        color: var(--metronic-text-dark);
+        background: var(--tababook-bg-soft);
+        color: var(--tababook-text-strong);
         font-size: 12px;
         transition: all .2s ease;
         margin-bottom: 10px;
     }
 
     .picker-search::placeholder {
-        color: var(--metronic-text);
+        color: var(--tababook-text);
     }
 
     .picker-search:focus {
-        border-color: var(--metronic-primary);
+        border-color: var(--tababook-primary);
         background: #fff;
     }
 
@@ -293,12 +298,12 @@
     }
 
     .picker-list::-webkit-scrollbar-track {
-        background: #F1F3F6;
+        background: #F5EFE6;
         border-radius: 10px;
     }
 
     .picker-list::-webkit-scrollbar-thumb {
-        background: #C9DDF5;
+        background: #D5E2D9;
         border-radius: 10px;
     }
 
@@ -317,26 +322,26 @@
     }
 
     .picker-option:hover {
-        background: #F3F8FF;
-        border-color: #DCEBFC;
+        background: #F5EFE6;
+        border-color: #E9E2D9;
     }
 
     .picker-option.selected {
-        background: #EFF7FF;
-        border-color: #B9DAFF;
+        background: #EDF3EF;
+        border-color: #D5E2D9;
     }
 
     .picker-option input[type="checkbox"] {
         width: 16px;
         height: 16px;
         min-width: 16px;
-        accent-color: var(--metronic-primary);
+        accent-color: var(--tababook-primary);
         cursor: pointer;
         margin: 0;
     }
 
     .picker-option span {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-strong);
         font-size: 12px;
         font-weight: 500;
         line-height: 1.8;
@@ -344,7 +349,7 @@
     }
 
     .picker-option.selected span {
-        color: var(--metronic-primary-dark);
+        color: var(--tababook-primary-dark);
         font-weight: 700;
     }
 
@@ -354,8 +359,8 @@
         justify-content: space-between;
         padding: 10px 5px 5px;
         margin-top: 8px;
-        border-top: 1px solid var(--metronic-border);
-        color: var(--metronic-text);
+        border-top: 1px solid var(--tababook-border);
+        color: var(--tababook-text);
         font-size: 11px;
         font-weight: 600;
     }
@@ -363,7 +368,7 @@
     .picker-no-result {
         padding: 20px 10px;
         text-align: center;
-        color: var(--metronic-text);
+        color: var(--tababook-text);
         font-size: 12px;
     }
 
@@ -379,9 +384,9 @@
         align-items: center;
         gap: 7px;
         padding: 6px 10px;
-        background: #EFF7FF;
-        border: 1px solid #CDE4FF;
-        color: var(--metronic-primary-dark);
+        background: #EDF3EF;
+        border: 1px solid #D5E2D9;
+        color: var(--tababook-primary-dark);
         border-radius: 8px;
         font-size: 11px;
         font-weight: 600;
@@ -398,7 +403,7 @@
     .picker-chip button {
         border: none;
         background: transparent;
-        color: #E05252;
+        color: var(--tababook-danger);
         font-size: 16px;
         line-height: 1;
         cursor: pointer;
@@ -408,7 +413,7 @@
     /* ===== دکمه ثبت ===== */
     .vafadar-btn {
         padding: 12px 32px;
-        background: var(--metronic-primary);
+        background: var(--tababook-primary);
         border: none;
         border-radius: 12px;
         color: #fff;
@@ -419,13 +424,14 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.15);
+        box-shadow: 0 5px 12px rgba(76, 107, 98, 0.18);
         white-space: nowrap;
     }
 
     .vafadar-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(27, 132, 255, 0.25);
+        background: var(--tababook-primary-dark);
+        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
     }
 
     .vafadar-btn:active {
@@ -434,7 +440,7 @@
 
     /* ===== خطا ===== */
     .vafadar-error {
-        color: var(--metronic-danger);
+        color: var(--tababook-danger);
         font-size: 12px;
         margin-top: 4px;
         display: block;
@@ -516,16 +522,16 @@
     align-items: center;
     gap: 13px;
     padding: 15px;
-    border: 1.5px solid var(--metronic-border);
+    border: 1.5px solid var(--tababook-border);
     border-radius: 13px;
-    background: var(--metronic-shadow-form);
+    background: var(--tababook-bg-soft);
     cursor: pointer;
     transition: all .25s ease;
 }
 
 .free-shipping-option:hover {
-    border-color: var(--metronic-primary);
-    background: #F3F8FF;
+    border-color: var(--tababook-primary);
+    background: #F5EFE6;
 }
 
 .free-shipping-option input {
@@ -539,8 +545,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #E8F3FF;
-    color: var(--metronic-primary);
+    background: #EDF3EF;
+    color: var(--tababook-primary);
     border-radius: 11px;
     font-size: 18px;
 }
@@ -554,19 +560,19 @@
 
 .free-shipping-content strong {
     font-size: 13px;
-    color: var(--metronic-text-dark);
+    color: var(--tababook-text-strong);
 }
 
 .free-shipping-content small {
     font-size: 11px;
-    color: var(--metronic-text);
+    color: var(--tababook-text);
     line-height: 1.8;
 }
 
 .free-shipping-check {
     width: 23px;
     height: 23px;
-    border: 1.5px solid var(--metronic-border);
+    border: 1.5px solid var(--tababook-border);
     border-radius: 7px;
     display: flex;
     align-items: center;
@@ -577,19 +583,20 @@
 }
 
 .free-shipping-option:has(input:checked) {
-    border-color: var(--metronic-primary);
-    background: #EFF7FF;
+    border-color: var(--tababook-primary);
+    background: #EDF3EF;
 }
 
 .free-shipping-option:has(input:checked) .free-shipping-check {
-    background: var(--metronic-primary);
-    border-color: var(--metronic-primary);
+    background: var(--tababook-primary);
+    border-color: var(--tababook-primary);
     color: white;
 }
+
 .picker-extra-info {
-    color: var(--metronic-primary);
-    background: #EFF7FF;
-    border: 1px solid #DCEBFC;
+    color: var(--tababook-primary);
+    background: #EDF3EF;
+    border: 1px solid #DCE8DF;
     border-radius: 7px;
     padding: 5px 9px;
     font-size: 10px;
@@ -628,7 +635,7 @@
                 </span>
                 ایجاد کد تخفیف جدید
             </h2>
-            <p class="text-sm text-[#9A9CAE] mt-1 mr-12">اطلاعات کد تخفیف را وارد کنید</p>
+            <p class="text-sm text-[#87978F] mt-1 mr-12">اطلاعات کد تخفیف را وارد کنید</p>
         </div>
 
         <!-- ===== فرم ===== -->
@@ -744,7 +751,7 @@
                             autocomplete="off"
                             readonly>
 
-                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1B84FF] pointer-events-none">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#4C6B62] pointer-events-none">
                             <i class="fa fa-calendar-alt"></i>
                         </span>
                     </div>
@@ -770,7 +777,7 @@
                             autocomplete="off"
                             readonly>
 
-                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1B84FF] pointer-events-none">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#4C6B62] pointer-events-none">
                             <i class="fa fa-calendar-alt"></i>
                         </span>
                     </div>
@@ -810,7 +817,7 @@
                             dir="ltr"
                         >
 
-                        <button type="button" class='w-4/12 text-white rounded-xl bg-[#1B84FF] cursor-pointer' id="generateCodeBtn">
+                        <button type="button" class='w-4/12 text-white rounded-xl bg-[#4C6B62] hover:bg-[#3B554D] transition-colors cursor-pointer' id="generateCodeBtn">
                             <i class="fa fa-sync-alt "></i>
                             تولید کد
                         </button>
@@ -883,7 +890,7 @@
 
                 </div>
 
-                
+
             </div>
 
             {{-- ===== سه باکس انتخاب: محصولات / کاربران / دسته‌بندی‌ها ===== --}}
@@ -1076,7 +1083,7 @@
             </div>
 
             <!-- ===== فوتر ===== -->
-            <div class="vafadar-form-footer flex items-center justify-between mt-6 pt-6 border-t border-[#DBDFE9]">
+            <div class="vafadar-form-footer flex items-center justify-between mt-6 pt-6 border-t border-[#E9E2D9]">
 
                 <button type="submit" class="vafadar-btn">
                     <span>ثبت کد تخفیف</span>
@@ -1087,7 +1094,7 @@
                     </svg>
                 </button>
 
-                <span class="text-xs text-[#9A9CAE]">
+                <span class="text-xs text-[#87978F]">
                     * تمامی فیلدها ضروری هستند
                 </span>
 
@@ -1124,10 +1131,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             codeInput.value = randomCode;
 
-            codeInput.classList.add('ring-2', 'ring-[#1B84FF]');
+            codeInput.classList.add('ring-2', 'ring-[#4C6B62]');
 
             setTimeout(function () {
-                codeInput.classList.remove('ring-2', 'ring-[#1B84FF]');
+                codeInput.classList.remove('ring-2', 'ring-[#4C6B62]');
             }, 400);
 
             codeInput.focus();

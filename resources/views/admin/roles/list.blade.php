@@ -2,33 +2,41 @@
 @section('title', 'طبابوک | لیست نقش ها')
 @section('content')
 <style>
-    /* ===== پالت رنگی مترونیک (Metronic) ===== */
+    /* ===== پالت رنگی طبابوک ===== */
     :root {
-        --metronic-dark: #0D0E12;
-        --metronic-content-bg: #FCFCFC;
-        --metronic-form-bg: #FFFFFF;
-        --metronic-shadow: #F5F5F5;
-        --metronic-border: #DBDFE9;
-        --metronic-text-dark: #9A9CAE;
-        --metronic-text-hover: #F5F5F5;
-        --metronic-blue: #1B84FF;
+        --tababook-dark: #2B3E37;
+        --tababook-content-bg: #FFFFFF;
+        --tababook-form-bg: #FFFFFF;
+        --tababook-shadow: #F5EFE6;
+        --tababook-border: #E9E2D9;
+        --tababook-border-soft: #F0EAE2;
+        --tababook-text-dark: #87978F;
+        --tababook-text-strong: #344B43;
+        --tababook-text-hover: #F5EFE6;
+        --tababook-blue: #4C6B62;
+        --tababook-primary-dark: #3B554D;
+        --tababook-primary-light: #95ADA2;
+        --tababook-danger: #D96F7D;
+        --tababook-danger-soft: #FBEAEC;
+        --tababook-sage-soft: #EDF3EF;
+        --tababook-sage-border: #D5E2D9;
     }
-    
+
     /* ===== کارت اصلی ===== */
     .vafadar-table-card {
-        background: var(--metronic-content-bg);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-content-bg);
+        border: 1px solid var(--tababook-border);
         border-radius: 20px;
-        box-shadow: 0 4px 20px rgba(13,14,18,0.03);
+        box-shadow: 0 5px 22px rgba(76,107,98,0.07);
         transition: all 0.3s ease;
         overflow: hidden;
     }
     .vafadar-table-card:hover {
-        box-shadow: 0 8px 40px rgba(13,14,18,0.06);
+        box-shadow: 0 8px 30px rgba(76,107,98,0.10);
     }
     .dark .vafadar-table-card {
-        background: var(--metronic-dark);
-        border-color: var(--metronic-border);
+        background: var(--tababook-dark);
+        border-color: var(--tababook-border);
         box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
     .dark .vafadar-table-card:hover {
@@ -37,16 +45,16 @@
 
     /* ===== هدر جدول ===== */
     .vafadar-table-header {
-        background: var(--metronic-shadow);
-        border-bottom: 2px solid var(--metronic-border);
+        background: var(--tababook-shadow);
+        border-bottom: 2px solid var(--tababook-border);
     }
     .dark .vafadar-table-header {
-        background: var(--metronic-shadow);
-        border-bottom-color: var(--metronic-border);
+        background: rgba(255,255,255,0.04);
+        border-bottom-color: var(--tababook-border);
     }
 
     .vafadar-table-header th {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-dark);
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
@@ -55,36 +63,36 @@
         text-align: right;
     }
     .dark .vafadar-table-header th {
-        color: var(--metronic-text-dark);
+        color: #C8DBD1;
     }
 
     /* ===== ردیف‌ها ===== */
     .vafadar-table-row {
-        border-bottom: 1px solid var(--metronic-border);
+        border-bottom: 1px solid var(--tababook-border);
         transition: all 0.3s ease;
     }
     .vafadar-table-row:hover {
-        background: var(--metronic-shadow);
+        background: var(--tababook-shadow);
         transform: translateX(-4px);
     }
     .vafadar-table-row:last-child {
         border-bottom: none;
     }
     .dark .vafadar-table-row {
-        border-bottom-color: var(--metronic-border);
+        border-bottom-color: rgba(255,255,255,0.06);
     }
     .dark .vafadar-table-row:hover {
-        background: var(--metronic-shadow);
+        background: rgba(255,255,255,0.04);
     }
 
     .vafadar-table-row td {
         padding: 14px 20px;
-        color: var(--metronic-dark);
+        color: var(--tababook-dark);
         font-size: 14px;
         vertical-align: middle;
     }
     .dark .vafadar-table-row td {
-        color: var(--metronic-content-bg);
+        color: #E3EDE8;
     }
 
     /* ===== نشان نقش ===== */
@@ -96,14 +104,14 @@
         border-radius: 50px;
         font-size: 12px;
         font-weight: 600;
-        background: var(--metronic-shadow);
-        color: var(--metronic-text-dark);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-shadow);
+        color: var(--tababook-dark);
+        border: 1px solid var(--tababook-border);
     }
     .dark .vafadar-role-badge {
-        background: var(--metronic-shadow);
-        color: var(--metronic-text-dark);
-        border-color: var(--metronic-border);
+        background: rgba(255,255,255,0.06);
+        color: #C8DBD1;
+        border-color: rgba(255,255,255,0.08);
     }
 
     /* ===== دکمه‌های اکشن ===== */
@@ -136,86 +144,88 @@
     }
 
     .vafadar-action-btn.users {
-        color: var(--metronic-text-dark);
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
+        color: var(--tababook-blue);
+        background: #EDF3EF;
+        border-color: #D5E2D9;
     }
     .vafadar-action-btn.users:hover {
-        background: var(--metronic-blue);
+        background: var(--tababook-blue);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.25);
+        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
     }
 
     .vafadar-action-btn.permissions {
-        color: var(--metronic-text-dark);
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
+        color: var(--tababook-blue);
+        background: #EDF3EF;
+        border-color: #D5E2D9;
     }
     .vafadar-action-btn.permissions:hover {
-        background: var(--metronic-blue);
+        background: var(--tababook-blue);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.25);
+        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
     }
 
     .vafadar-action-btn.edit {
         color: #fff;
-        background: var(--metronic-blue);
-        border-color: var(--metronic-blue);
+        background: var(--tababook-blue);
+        border-color: var(--tababook-blue);
     }
     .vafadar-action-btn.edit:hover {
-        background: var(--metronic-blue);
+        background: var(--tababook-primary-dark);
+        border-color: var(--tababook-primary-dark);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.25);
+        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
     }
 
     .vafadar-action-btn.delete {
-        color: var(--metronic-dark);
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
+        color: var(--tababook-danger);
+        background: #FBEAEC;
+        border-color: #F2DCDD;
     }
     .vafadar-action-btn.delete:hover {
-        background: var(--metronic-dark);
+        background: var(--tababook-danger);
+        border-color: var(--tababook-danger);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(13, 14, 18, 0.25);
+        box-shadow: 0 4px 16px rgba(217, 111, 125, 0.25);
     }
 
     .dark .vafadar-action-btn.users {
-        color: var(--metronic-text-dark);
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
+        color: #C8DBD1;
+        background: rgba(76, 107, 98, 0.25);
+        border-color: rgba(149, 173, 162, 0.3);
     }
     .dark .vafadar-action-btn.users:hover {
-        background: var(--metronic-blue);
+        background: var(--tababook-blue);
         color: #fff;
     }
 
     .dark .vafadar-action-btn.permissions {
-        color: var(--metronic-text-dark);
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
+        color: #C8DBD1;
+        background: rgba(76, 107, 98, 0.25);
+        border-color: rgba(149, 173, 162, 0.3);
     }
     .dark .vafadar-action-btn.permissions:hover {
-        background: var(--metronic-blue);
+        background: var(--tababook-blue);
         color: #fff;
     }
 
     .dark .vafadar-action-btn.edit {
         color: #fff;
-        background: var(--metronic-blue);
-        border-color: var(--metronic-blue);
+        background: var(--tababook-blue);
+        border-color: var(--tababook-blue);
     }
     .dark .vafadar-action-btn.edit:hover {
-        background: var(--metronic-blue);
+        background: #95ADA2;
         color: #fff;
     }
 
     .dark .vafadar-action-btn.delete {
-        color: var(--metronic-text-dark);
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
+        color: #F5B8BF;
+        background: rgba(217, 111, 125, 0.15);
+        border-color: rgba(217, 111, 125, 0.25);
     }
     .dark .vafadar-action-btn.delete:hover {
-        background: var(--metronic-dark);
+        background: var(--tababook-danger);
         color: #fff;
     }
 
@@ -224,27 +234,27 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: var(--metronic-shadow);
-        color: var(--metronic-text-dark);
+        background: var(--tababook-shadow);
+        color: var(--tababook-dark);
         font-size: 13px;
         font-weight: 700;
         padding: 6px 16px;
         border-radius: 50px;
-        border: 1px solid var(--metronic-border);
+        border: 1px solid var(--tababook-border);
     }
     .dark .vafadar-counter {
-        background: var(--metronic-shadow);
-        color: var(--metronic-text-dark);
-        border-color: var(--metronic-border);
+        background: rgba(255,255,255,0.06);
+        color: #C8DBD1;
+        border-color: rgba(255,255,255,0.08);
     }
 
     /* ===== سرچ ===== */
     .vafadar-search {
-        background: var(--metronic-shadow);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-shadow);
+        border: 1px solid var(--tababook-border);
         border-radius: 12px;
         padding: 10px 16px 10px 44px;
-        color: var(--metronic-dark);
+        color: var(--tababook-dark);
         font-size: 14px;
         transition: all 0.3s ease;
         width: 100%;
@@ -252,25 +262,25 @@
         outline: none;
     }
     .vafadar-search::placeholder {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-dark);
     }
     .vafadar-search:focus {
-        border-color: var(--metronic-blue);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.06);
-        background: var(--metronic-form-bg);
+        border-color: #95ADA2;
+        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.10);
+        background: var(--tababook-form-bg);
     }
     .dark .vafadar-search {
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
-        color: var(--metronic-content-bg);
+        background: rgba(255,255,255,0.06);
+        border-color: rgba(255,255,255,0.08);
+        color: #E3EDE8;
     }
     .dark .vafadar-search::placeholder {
-        color: var(--metronic-text-dark);
+        color: #C8DBD1;
     }
     .dark .vafadar-search:focus {
-        border-color: var(--metronic-blue);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.08);
-        background: var(--metronic-shadow);
+        border-color: #95ADA2;
+        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.20);
+        background: rgba(255,255,255,0.08);
     }
 
     .vafadar-search-wrap {
@@ -281,10 +291,10 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-dark);
     }
     .dark .vafadar-search-wrap .search-icon {
-        color: var(--metronic-text-dark);
+        color: #C8DBD1;
     }
 
     /* ===== اسکرول ===== */
@@ -298,11 +308,11 @@
         background: transparent;
     }
     .vafadar-table-wrap::-webkit-scrollbar-thumb {
-        background: var(--metronic-text-dark);
+        background: #95ADA2;
         border-radius: 10px;
     }
     .dark .vafadar-table-wrap::-webkit-scrollbar-thumb {
-        background: var(--metronic-text-dark);
+        background: var(--tababook-blue);
     }
 
     /* ===== خالی ===== */
@@ -313,22 +323,24 @@
     .vafadar-empty svg {
         width: 64px;
         height: 64px;
-        fill: var(--metronic-border);
+        fill: var(--tababook-border);
+        stroke: #95ADA2;
         margin: 0 auto 16px;
     }
     .dark .vafadar-empty svg {
-        fill: var(--metronic-border);
+        fill: rgba(255,255,255,0.04);
+        stroke: #95ADA2;
     }
     .vafadar-empty h3 {
-        color: var(--metronic-dark);
+        color: var(--tababook-dark);
         font-size: 18px;
         font-weight: 600;
     }
     .dark .vafadar-empty h3 {
-        color: var(--metronic-content-bg);
+        color: #E3EDE8;
     }
     .vafadar-empty p {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-dark);
         font-size: 14px;
         margin-top: 4px;
     }
@@ -339,7 +351,7 @@
         align-items: center;
         gap: 8px;
         padding: 10px 20px;
-        background: var(--metronic-blue);
+        background: var(--tababook-blue);
         color: #fff;
         border-radius: 12px;
         font-weight: 600;
@@ -347,177 +359,390 @@
         transition: all 0.3s ease;
         text-decoration: none;
         border: none;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.15);
+        box-shadow: 0 5px 12px rgba(76, 107, 98, 0.18);
     }
     .vafadar-add-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(27, 132, 255, 0.25);
+        background: var(--tababook-primary-dark);
+        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
         color: #fff;
     }
     .vafadar-add-btn:active {
         transform: translateY(0) scale(0.97);
     }
     .dark .vafadar-add-btn {
-        background: var(--metronic-blue);
+        background: var(--tababook-blue);
     }
     .dark .vafadar-add-btn:hover {
-        box-shadow: 0 8px 24px rgba(27, 132, 255, 0.25);
+        background: #95ADA2;
+        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.35);
     }
 
-    /* ===== مودال ویرایش ===== */
-    .vafadar-modal-overlay {
+    /* ============================================================
+       🎨 استایل مودال‌های JS (طبابوک)
+    ============================================================ */
+
+    /* Overlay پس‌زمینه (برای مودال‌ها) */
+    .tb-js-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(4px);
+        background: rgba(43, 62, 55, 0.45);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
         z-index: 1000;
         display: flex;
         align-items: center;
         justify-content: center;
-        animation: fadeIn 0.3s ease;
+        padding: 20px;
+        animation: tbFadeIn .25s ease;
     }
-    @keyframes fadeIn {
+
+    @keyframes tbFadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
     }
 
-    .vafadar-modal {
-        background: var(--metronic-content-bg);
-        border-radius: 24px;
-        padding: 32px;
-        max-width: 420px;
-        width: 90%;
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
-        animation: slideUp 0.3s ease;
+    /* کارت مودال */
+    .tb-js-modal {
         position: relative;
+        background: var(--tababook-content-bg);
+        border: 1px solid var(--tababook-border);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 560px;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 25px 70px rgba(43, 62, 55, 0.25);
+        animation: tbSlideUp .3s cubic-bezier(.34,1.56,.64,1);
     }
-    @keyframes slideUp {
+
+    .tb-js-modal.tb-js-modal-wide {
+        max-width: 720px;
+    }
+
+    @keyframes tbSlideUp {
         from {
             opacity: 0;
-            transform: translateY(30px) scale(0.95);
+            transform: translateY(24px) scale(.96);
         }
         to {
             opacity: 1;
             transform: translateY(0) scale(1);
         }
     }
-    .dark .vafadar-modal {
-        background: var(--metronic-dark);
-    }
 
-    .vafadar-modal-header {
+    /* هدر مودال */
+    .tb-js-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 20px;
-        padding-bottom: 16px;
-        border-bottom: 2px solid var(--metronic-border);
-    }
-    .dark .vafadar-modal-header {
-        border-bottom-color: var(--metronic-border);
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--tababook-border);
+        background: var(--tababook-shadow);
+        flex-shrink: 0;
     }
 
-    .vafadar-modal-header h3 {
-        color: var(--metronic-dark);
-        font-size: 18px;
-        font-weight: 700;
+    .tb-js-header h3 {
         display: flex;
         align-items: center;
         gap: 10px;
-    }
-    .dark .vafadar-modal-header h3 {
-        color: var(--metronic-content-bg);
+        color: var(--tababook-text-strong);
+        font-size: 15px;
+        font-weight: 800;
+        margin: 0;
     }
 
-    .vafadar-modal-close {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        border: none;
-        background: var(--metronic-shadow);
-        color: var(--metronic-dark);
+    .tb-js-header h3 svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--tababook-blue);
+        flex-shrink: 0;
+    }
+
+    .tb-js-header .tb-js-subtitle {
+        display: block;
+        margin-top: 3px;
+        color: var(--tababook-text-dark);
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* دکمه بستن */
+    .tb-js-close {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        border: 1px solid var(--tababook-border);
+        background: var(--tababook-content-bg);
+        color: var(--tababook-text-dark);
         font-size: 16px;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
+        transition: all .2s ease;
     }
-    .vafadar-modal-close:hover {
-        background: var(--metronic-dark);
-        color: #fff;
+
+    .tb-js-close:hover {
+        background: var(--tababook-danger-soft);
+        border-color: #F2DCDD;
+        color: var(--tababook-danger);
         transform: rotate(90deg);
     }
-    .dark .vafadar-modal-close {
-        background: var(--metronic-shadow);
-        color: var(--metronic-text-dark);
-    }
-    .dark .vafadar-modal-close:hover {
-        background: var(--metronic-dark);
-        color: #fff;
+
+    /* بدنه */
+    .tb-js-body {
+        padding: 18px 20px;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
     }
 
-    .vafadar-modal .form-group {
-        margin-bottom: 16px;
+    .tb-js-body::-webkit-scrollbar {
+        width: 5px;
     }
-    .vafadar-modal .form-group label {
+    .tb-js-body::-webkit-scrollbar-thumb {
+        background: var(--tababook-sage-border);
+        border-radius: 10px;
+    }
+
+    /* گروه فرم در مودال JS */
+    .tb-js-field {
+        margin-bottom: 14px;
+    }
+
+    .tb-js-field:last-child {
+        margin-bottom: 0;
+    }
+
+    .tb-js-field label {
         display: block;
-        color: var(--metronic-text-dark);
+        margin-bottom: 6px;
+        color: var(--tababook-text-strong);
         font-size: 12px;
-        font-weight: 600;
-        margin-bottom: 5px;
-        padding-right: 4px;
-    }
-    .dark .vafadar-modal .form-group label {
-        color: var(--metronic-text-dark);
-    }
-    .vafadar-modal .form-group input {
-        width: 100%;
-        padding: 10px 14px;
-        background: var(--metronic-shadow);
-        border: 1.5px solid var(--metronic-border);
-        border-radius: 12px;
-        color: var(--metronic-dark);
-        font-size: 14px;
-        transition: all 0.3s ease;
-        outline: none;
-    }
-    .vafadar-modal .form-group input:focus {
-        border-color: var(--metronic-blue);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.06);
-        background: var(--metronic-form-bg);
-    }
-    .dark .vafadar-modal .form-group input {
-        background: var(--metronic-shadow);
-        border-color: var(--metronic-border);
-        color: var(--metronic-content-bg);
-    }
-    .dark .vafadar-modal .form-group input:focus {
-        border-color: var(--metronic-blue);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.08);
-        background: var(--metronic-shadow);
+        font-weight: 700;
+        padding-right: 2px;
     }
 
-    .vafadar-modal .modal-submit {
+    .tb-js-field input[type="text"] {
         width: 100%;
-        padding: 12px;
-        background: var(--metronic-blue);
-        border: none;
+        padding: 11px 14px;
+        background: var(--tababook-shadow);
+        border: 1.5px solid var(--tababook-border);
+        border-radius: 11px;
+        color: var(--tababook-text-strong);
+        font-size: 13px;
+        font-weight: 500;
+        outline: none;
+        transition: all .2s ease;
+    }
+
+    .tb-js-field input[type="text"]:focus {
+        border-color: var(--tababook-blue);
+        background: var(--tababook-form-bg);
+        box-shadow: 0 0 0 4px rgba(76,107,98,.08);
+    }
+
+    /* بخش دسترسی‌ها */
+    .tb-js-perm-box {
+        border: 1.5px solid var(--tababook-border);
+        background: var(--tababook-shadow);
         border-radius: 12px;
-        color: #fff;
-        font-size: 14px;
-        font-weight: 600;
+        padding: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    .tb-js-perm-box::-webkit-scrollbar {
+        width: 5px;
+    }
+    .tb-js-perm-box::-webkit-scrollbar-thumb {
+        background: var(--tababook-sage-border);
+        border-radius: 10px;
+    }
+
+    .tb-js-perm-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed var(--tababook-border);
+    }
+
+    .tb-js-perm-title span:first-child {
+        color: var(--tababook-text-strong);
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .tb-js-perm-title .tb-js-perm-count {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 50px;
+        background: var(--tababook-sage-soft);
+        color: var(--tababook-blue);
+        border: 1px solid var(--tababook-sage-border);
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .tb-js-perm-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 8px;
+    }
+
+    .tb-js-perm-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--tababook-content-bg);
+        border: 1px solid var(--tababook-border);
+        border-radius: 9px;
         cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: 8px;
+        transition: all .18s ease;
+        user-select: none;
     }
-    .vafadar-modal .modal-submit:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(27, 132, 255, 0.25);
+
+    .tb-js-perm-item:hover {
+        border-color: var(--tababook-primary-light);
+        background: var(--tababook-sage-soft);
     }
-    .dark .vafadar-modal .modal-submit {
-        background: var(--metronic-blue);
+
+    .tb-js-perm-item input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        accent-color: var(--tababook-blue);
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .tb-js-perm-item span {
+        color: var(--tababook-text-strong);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.6;
+        flex: 1;
+    }
+
+    /* فوتر */
+    .tb-js-footer {
+        padding: 14px 20px;
+        background: var(--tababook-shadow);
+        border-top: 1px solid var(--tababook-border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .tb-js-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .2s ease;
+        border: none;
+        text-decoration: none;
+    }
+
+    .tb-js-btn-secondary {
+        background: var(--tababook-content-bg);
+        color: var(--tababook-text-strong);
+        border: 1.5px solid var(--tababook-border);
+    }
+
+    .tb-js-btn-secondary:hover {
+        background: var(--tababook-shadow);
+        border-color: var(--tababook-primary-light);
+    }
+
+    .tb-js-btn-primary {
+        background: var(--tababook-blue);
+        color: #fff;
+        box-shadow: 0 5px 12px rgba(76,107,98,.18);
+    }
+
+    .tb-js-btn-primary:hover {
+        background: var(--tababook-primary-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(76,107,98,.25);
+    }
+
+    .tb-js-btn-primary:active {
+        transform: translateY(0) scale(.97);
+    }
+
+    /* جدول داخل مودال JS */
+    .tb-js-table-wrap {
+        border: 1px solid var(--tababook-border);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .tb-js-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .tb-js-table thead {
+        background: var(--tababook-shadow);
+    }
+
+    .tb-js-table thead th {
+        padding: 11px 14px;
+        color: var(--tababook-text-dark);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        text-align: right;
+        border-bottom: 1.5px solid var(--tababook-border);
+    }
+
+    .tb-js-table tbody tr {
+        border-bottom: 1px solid var(--tababook-border-soft);
+        transition: background .15s ease;
+    }
+
+    .tb-js-table tbody tr:hover {
+        background: var(--tababook-shadow);
+    }
+
+    .tb-js-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .tb-js-table tbody td {
+        padding: 11px 14px;
+        color: var(--tababook-text-strong);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .tb-js-table tbody td.tb-center {
+        text-align: center;
+    }
+
+    .tb-js-empty {
+        padding: 30px 15px;
+        text-align: center;
+        color: var(--tababook-text-dark);
+        font-size: 12px;
     }
 
     /* ===== ریسپانسیو ===== */
@@ -541,8 +766,20 @@
             max-width: 100%;
             font-size: 13px;
         }
-        .vafadar-modal {
-            padding: 24px 20px;
+        .tb-js-modal {
+            max-height: 95vh;
+        }
+        .tb-js-header {
+            padding: 12px 14px;
+        }
+        .tb-js-body {
+            padding: 14px;
+        }
+        .tb-js-footer {
+            padding: 12px 14px;
+        }
+        .tb-js-perm-grid {
+            grid-template-columns: 1fr;
         }
     }
 
@@ -563,16 +800,22 @@
             font-size: 11px;
             padding: 4px 10px;
         }
+        .tb-js-footer {
+            flex-direction: column-reverse;
+        }
+        .tb-js-footer .tb-js-btn {
+            width: 100%;
+        }
     }
 </style>
 
 <div class="w-full" id="table">
-    
+
     <!-- ===== هدر لیست ===== -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold" style="color: var(--metronic-dark);"> لیست نقش‌ها</h2>
-            <p class="text-sm mt-1" style="color: var(--metronic-text-dark);">مدیریت نقش‌های کاربری و دسترسی‌ها</p>
+            <h2 class="text-xl font-bold" style="color: var(--tababook-dark);"> لیست نقش‌ها</h2>
+            <p class="text-sm mt-1" style="color: var(--tababook-text-dark);">مدیریت نقش‌های کاربری و دسترسی‌ها</p>
         </div>
         <div class="flex items-center gap-3 flex-wrap">
             <span class="vafadar-counter">
@@ -592,9 +835,9 @@
 
     <!-- ===== کارت جدول ===== -->
     <div class="vafadar-table-card">
-        
+
         <!-- ===== نوار جستجو ===== -->
-        <div class="p-4 border-b" style="border-color: var(--metronic-border);">
+        <div class="p-4 border-b" style="border-color: var(--tababook-border);">
             <div class="vafadar-search-wrap">
                 <svg class="search-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"/>
@@ -622,10 +865,10 @@
                             <span class="vafadar-role-badge">{{$role->id}}</span>
                         </td>
                         <td>
-                            <span class="font-semibold" style="color: var(--metronic-dark);">{{$role->fa_title}}</span>
+                            <span class="font-semibold" style="color: var(--tababook-dark);">{{$role->fa_title}}</span>
                         </td>
                         <td class="hidden sm:table-cell">
-                            <code class="text-sm px-2 py-1 rounded" style="background: var(--metronic-shadow); color: var(--metronic-text-dark);">{{$role->en_title}}</code>
+                            <code class="text-sm px-2 py-1 rounded" style="background: var(--tababook-shadow); color: var(--tababook-text-dark);">{{$role->en_title}}</code>
                         </td>
                         <td>
                             <div class="vafadar-action-group justify-center">
@@ -685,47 +928,15 @@
         </div>
 
         <!-- ===== فوتر جدول ===== -->
-        <div class="vafadar-table-header px-4 py-3 border-t" style="border-color: var(--metronic-border);">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--metronic-text-dark);">
-                <span>تعداد کل: <strong style="color: var(--metronic-dark);">{{ count($roles) }}</strong> نقش</span>
-                <span>آخرین بروزرسانی: <strong style="color: var(--metronic-dark);">{{ now()->format('Y/m/d H:i') }}</strong></span>
+        <div class="vafadar-table-header px-4 py-3 border-t" style="border-color: var(--tababook-border);">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--tababook-text-dark);">
+                <span>تعداد کل: <strong style="color: var(--tababook-dark);">{{ count($roles) }}</strong> نقش</span>
+                <span>آخرین بروزرسانی: <strong style="color: var(--tababook-dark);">{{ now()->format('Y/m/d H:i') }}</strong></span>
             </div>
         </div>
 
     </div>
 </div>
-
-<!-- ============================================================ -->
-<!-- ===== مودال ویرایش ===== -->
-<!-- ============================================================ -->
-<!-- <div id="editModal" class="vafadar-modal-overlay" style="display: none;">
-    <div class="vafadar-modal">
-        <div class="vafadar-modal-header">
-            <h3>
-                <svg class="w-5 h-5 fill-blue-600 dark:fill-blue-400" viewBox="0 0 24 24">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                </svg>
-                ویرایش نقش
-            </h3>
-            <button class="vafadar-modal-close" onclick="closeModal()">✕</button>
-        </div>
-        <form id="editForm">
-            <input type="hidden" id="editId" name="id">
-            <div class="form-group">
-                <label>📝 عنوان فارسی</label>
-                <input type="text" id="editFaTitle" name="fa_title" placeholder="عنوان فارسی نقش">
-            </div>
-            <div class="form-group">
-                <label>🔤 عنوان انگلیسی</label>
-                <input type="text" id="editEaTitle" name="en_title" placeholder="عنوان انگلیسی نقش">
-            </div>
-            <button type="submit" class="modal-submit">
-                <span>ذخیره تغییرات</span>
-            </button>
-        </form>
-    </div>
-</div> -->
 
 <script>
     // ===== جستجو =====
@@ -753,217 +964,194 @@
 
 let table = document.getElementById('table');
 
-    // function editForm(id, permisions) {
-    //     console.log(id);
-        
-    //     $.ajaxSetup({
-    //         headers: {
-    //             'X-CSRF-TOKEN': "{{ csrf_token() }}"
-    //         }
-    //     });
-        
-    //     $.ajax({
-    //         url: "{{url('role/getRole')}}/" + id,
-    //         type: "get",
-    //         dataType: "json",
-    //         success: function(data) {
-    //             console.log(data);
-                
-    //             let permisionsssss = '';
-    //             let div = document.createElement('div');
-                
-    //             // ===== پالت رنگی مترونیک با تیلویند =====
-               
-    //             div.classList = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-8/12 lg:w-5/12 mx-auto rounded-2xl shadow-2xl flex flex-col p-6 gap-4 items-center z-50 h-50 overflow-y-auto`;
-    //             div.style.background = 'var(--metronic-content-bg)';
-    //             div.style.border = '2px solid #d8d8d8';
-    //             div.style.boxShadow = '#ededed 0px 0px 24px 21px';
-                
-    //             // ===== ساخت فرم =====
-    //             let form = document.createElement('form');
-    //             form.action = "{{route('role.update')}}";
-    //             form.method = 'post';
-    //             form.className = `relative flex flex-col gap-5 items-center text-center w-full `;
-    //             form.innerHTML = `
-    //                 <input type='hidden' name="role_id" value="${id}">
-    //                 <input type='hidden' name="_token" value="{{ csrf_token() }}">
-                    
-    //                 <div class="w-full">
-    //                     <label class="text-sm font-bold block mb-1 text-right" style="color: var(--metronic-dark);">عنوان فارسی</label>
-    //                     <input type='text' name="fa_title" value="${data.fa_title }" class="w-full p-3 rounded-xl font-semibold transition-all" style="background: var(--metronic-shadow); border: 2px solid var(--metronic-border); color: var(--metronic-dark);">
-    //                 </div>
-                    
-    //                 <div class="w-full">
-    //                     <label class="text-sm font-bold block mb-1 text-right" style="color: var(--metronic-dark);">عنوان انگلیسی</label>
-    //                     <input type='text' name="en_title" value="${data.en_title}" class="w-full p-3 rounded-xl font-semibold transition-all" style="background: var(--metronic-shadow); border: 2px solid var(--metronic-border); color: var(--metronic-dark);">
-    //                 </div>
-                    
-    //                 <input type='hidden' name="id" value="${id}">
-                    
-    //                 <div class="w-full rounded-xl p-4" style="border: 2px solid var(--metronic-blue); background: var(--metronic-shadow);">
-    //                     <label class="text-sm font-bold block mb-3 text-right" style="color: var(--metronic-dark);">دسترسی‌ها</label>
-    //                     <div class="flex flex-wrap gap-3 justify-center">
-    //             `;
-                
-    //             // ===== اضافه کردن چک‌باکس‌ها =====
-    //             permisions.forEach(permision => {
-    //                 let checkboxDiv = document.createElement('div');
-    //                 checkboxDiv.className = `flex items-center gap-2 px-3 py-2 rounded-lg border`;
-    //                 checkboxDiv.style.background = 'var(--metronic-content-bg)';
-    //                 checkboxDiv.style.borderColor = 'var(--metronic-border)';
+    /* ============================================================
+       🎨 ابزارهای کمکی برای مودال‌های JS (Overlay + Esc)
+    ============================================================ */
 
-    //                 const isChecked = (data.permisions || []).some(rolePermision => rolePermision.id == permision.id);
+    function tbCloseOverlay(overlay) {
+        if (!overlay) return;
+        overlay.style.opacity = '0';
+        overlay.style.transition = 'opacity .2s ease';
+        setTimeout(() => {
+            if (overlay.parentElement) overlay.remove();
+        }, 200);
+    }
 
-    //                 checkboxDiv.innerHTML = `
-    //                     <input type="checkbox" value="${permision.id}" name="permisions[]" class="w-4 h-4 cursor-pointer" ${isChecked ? 'checked' : ''} style="accent-color: var(--metronic-blue);">
-    //                     <span class="text-xs font-semibold" style="color: var(--metronic-dark);">${permision.fa_title || permision.en_title || ''}</span>
-    //                 `;
+    function tbBuildOverlay(modalEl) {
+        const overlay = document.createElement('div');
+        overlay.className = 'tb-js-overlay';
+        overlay.appendChild(modalEl);
 
-    //                 form.appendChild(checkboxDiv);
-    //             });
-                
-    //             // ===== ادامه فرم =====
-    //             let buttonDiv = document.createElement('div');
-    //             buttonDiv.className = `w-full mt-2`;
-    //             buttonDiv.innerHTML = `
-    //                 <button class="w-full p-3 text-white font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5" style="background: var(--metronic-blue);">
-    //                      ذخیره تغییرات
-    //                 </button>
-    //             `;
-    //             form.appendChild(buttonDiv);
-                
-    //             // ===== دکمه بستن =====
-    //             let Xmark = document.createElement('div');
-    //             Xmark.className = `absolute -top-11 -right-11 w-10 h-10 text-white font-bold text-lg rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-all duration-300 hover:scale-110 hover:rotate-90`;
-    //             Xmark.style.background = 'var(--metronic-blue)';
-    //             Xmark.innerHTML = '✕';
-    //             Xmark.setAttribute('onclick', 'deleteFom(this)');
-    //             form.appendChild(Xmark);
-                
-    //             div.appendChild(form);
-    //             table.parentElement.appendChild(div);
-    //         },
-    //         error: function() {
-    //             alert('خطا در دریافت اطلاعات نقش');
-    //         }
-    //     });
-    // }
-function editForm(id, permisions) {
-    console.log(id);
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) tbCloseOverlay(overlay);
+        });
 
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': "{{ csrf_token() }}"
-        }
-    });
+        const escHandler = function (e) {
+            if (e.key === 'Escape') {
+                tbCloseOverlay(overlay);
+                document.removeEventListener('keydown', escHandler);
+            }
+        };
+        document.addEventListener('keydown', escHandler);
 
-    $.ajax({
-        url: "{{url('role/getRole')}}/" + id,
-        type: "get",
-        dataType: "json",
-        success: function(data) {
-            console.log(data);
+        document.body.appendChild(overlay);
+        return overlay;
+    }
 
-            let div = document.createElement('div');
+    function tbCloseByBtn(btn) {
+        const overlay = btn.closest('.tb-js-overlay');
+        tbCloseOverlay(overlay);
+    }
 
-            // ===== پالت رنگی مترونیک با تیلویند =====
-            div.classList = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11/12 md:w-8/12 lg:w-5/12 mx-auto rounded-2xl shadow-2xl flex flex-col p-6 gap-4 items-center z-50 h-50 overflow-y-auto`;
-            div.style.background = 'var(--metronic-content-bg)';
-            div.style.border = '2px solid #d8d8d8';
-            div.style.boxShadow = '#ededed 0px 0px 24px 21px';
+    /* ============================================================
+       ویرایش نقش — همون منطق قبلی، ظاهر طبابوک
+    ============================================================ */
+    function editForm(id, permisions) {
+        console.log(id);
 
-            // ===== ساخت فرم =====
-            let form = document.createElement('form');
-            form.action = "{{route('role.update')}}";
-            form.method = 'post';
-            form.className = `relative flex flex-col gap-5 items-center text-center w-full `;
-            form.innerHTML = `
-                <input type='hidden' name="role_id" value="${id}">
-                <input type='hidden' name="_token" value="{{ csrf_token() }}">
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': "{{ csrf_token() }}"
+            }
+        });
 
-                <div class="w-full">
-                    <label class="text-sm font-bold block mb-1 text-right" style="color: var(--metronic-dark);">عنوان فارسی</label>
-                    <input type='text' name="fa_title" value="${data.fa_title}" class="w-full p-3 rounded-xl font-semibold transition-all" style="background: var(--metronic-shadow); border: 2px solid var(--metronic-border); color: var(--metronic-dark);">
-                </div>
+        $.ajax({
+            url: "{{url('role/getRole')}}/" + id,
+            type: "get",
+            dataType: "json",
+            success: function(data) {
+                console.log(data);
 
-                <div class="w-full">
-                    <label class="text-sm font-bold block mb-1 text-right" style="color: var(--metronic-dark);">عنوان انگلیسی</label>
-                    <input type='text' name="en_title" value="${data.en_title}" class="w-full p-3 rounded-xl font-semibold transition-all" style="background: var(--metronic-shadow); border: 2px solid var(--metronic-border); color: var(--metronic-dark);">
-                </div>
+                // ===== کارت مودال =====
+                let modal = document.createElement('div');
+                modal.className = 'tb-js-modal';
 
-                <input type='hidden' name="id" value="${id}">
+                // ===== هدر =====
+                let header = document.createElement('div');
+                header.className = 'tb-js-header';
+                header.innerHTML = `
+                    <h3>
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                        <div>
+                            ویرایش نقش
+                            <span class="tb-js-subtitle">اطلاعات نقش و دسترسی‌ها را ویرایش کنید</span>
+                        </div>
+                    </h3>
+                    <button type="button" class="tb-js-close" onclick="tbCloseByBtn(this)" aria-label="بستن">✕</button>
+                `;
+                modal.appendChild(header);
 
-                <div class="w-full rounded-xl p-4" style="border: 2px solid var(--metronic-blue); background: var(--metronic-shadow);">
-                    <label class="text-sm font-bold block mb-3 text-right" style="color: var(--metronic-dark);">دسترسی‌ها</label>
-                    <div class="flex flex-wrap gap-3 justify-center">
-            `;
+                // ===== بدنه =====
+                let body = document.createElement('div');
+                body.className = 'tb-js-body';
 
-            // ===== اضافه کردن چک‌باکس‌ها =====
-            permisions.forEach(permision => {
-                let checkboxDiv = document.createElement('div');
-                checkboxDiv.className = `flex items-center gap-2 px-3 py-2 rounded-lg border`;
-                checkboxDiv.style.background = 'var(--metronic-content-bg)';
-                checkboxDiv.style.borderColor = 'var(--metronic-border)';
+                let form = document.createElement('form');
+                form.action = "{{route('role.update')}}";
+                form.method = 'post';
 
-                const isChecked = (data.permisions || []).some(rolePermision => rolePermision.id == permision.id);
-
-                checkboxDiv.innerHTML = `
-                    <input type="checkbox" value="${permision.id}" class="permision-checkbox w-4 h-4 cursor-pointer" ${isChecked ? 'checked' : ''} style="accent-color: var(--metronic-blue);">
-                    <span class="text-xs font-semibold" style="color: var(--metronic-dark);">${permision.fa_title || permision.en_title || ''}</span>
+                // فیلدهای مخفی
+                form.innerHTML = `
+                    <input type='hidden' name="role_id" value="${id}">
+                    <input type='hidden' name="_token" value="{{ csrf_token() }}">
+                    <input type='hidden' name="id" value="${id}">
                 `;
 
-                form.appendChild(checkboxDiv);
-            });
+                // فیلد فارسی
+                let faField = document.createElement('div');
+                faField.className = 'tb-js-field';
+                faField.innerHTML = `
+                    <label>عنوان فارسی</label>
+                    <input type="text" name="fa_title" value="${data.fa_title ?? ''}" placeholder="مثلاً مدیر سیستم">
+                `;
+                form.appendChild(faField);
 
-            // ===== input های hidden برای آیدی دسترسی‌های انتخاب‌شده =====
-            let hiddenContainer = document.createElement('div');
-            form.appendChild(hiddenContainer);
+                // فیلد انگلیسی
+                let enField = document.createElement('div');
+                enField.className = 'tb-js-field';
+                enField.innerHTML = `
+                    <label>عنوان انگلیسی</label>
+                    <input type="text" name="en_title" value="${data.en_title ?? ''}" placeholder="مثلاً admin" dir="ltr">
+                `;
+                form.appendChild(enField);
 
-            const updateHiddenPermisions = () => {
-                hiddenContainer.innerHTML = '';
-                form.querySelectorAll('.permision-checkbox:checked').forEach(cb => {
-                    const hidden = document.createElement('input');
-                    hidden.type = 'hidden';
-                    hidden.name = 'permisions_selected[]';
-                    hidden.value = cb.value;
-                    hiddenContainer.appendChild(hidden);
+                // بخش دسترسی‌ها
+                let permBox = document.createElement('div');
+                permBox.className = 'tb-js-field';
+                permBox.innerHTML = `
+                    <label>دسترسی‌ها</label>
+                    <div class="tb-js-perm-box">
+                        <div class="tb-js-perm-title">
+                            <span>انتخاب دسترسی‌های نقش</span>
+                            <span class="tb-js-perm-count" data-perm-count>0 انتخاب‌شده</span>
+                        </div>
+                        <div class="tb-js-perm-grid" data-perm-grid></div>
+                    </div>
+                `;
+                form.appendChild(permBox);
+
+                let permGrid = permBox.querySelector('[data-perm-grid]');
+                let permCount = permBox.querySelector('[data-perm-count]');
+
+                permisions.forEach(permision => {
+                    const isChecked = (data.permisions || []).some(rp => rp.id == permision.id);
+
+                    let item = document.createElement('label');
+                    item.className = 'tb-js-perm-item';
+                    item.innerHTML = `
+                        <input type="checkbox" class="permision-checkbox" value="${permision.id}" ${isChecked ? 'checked' : ''}>
+                        <span>${permision.fa_title || permision.en_title || ''}</span>
+                    `;
+                    permGrid.appendChild(item);
                 });
-            };
 
-            // مقدار اولیه بر اساس تیک‌های فعلی
-            updateHiddenPermisions();
+                // hidden inputs (همون منطق قبلی)
+                let hiddenContainer = document.createElement('div');
+                form.appendChild(hiddenContainer);
 
-            // با هر تیک/برداشتن تیک، لیست hidden ها رو دوباره بساز
-            form.querySelectorAll('.permision-checkbox').forEach(cb => {
-                cb.addEventListener('change', updateHiddenPermisions);
-            });
+                const updateHiddenPermisions = () => {
+                    hiddenContainer.innerHTML = '';
+                    form.querySelectorAll('.permision-checkbox:checked').forEach(cb => {
+                        const hidden = document.createElement('input');
+                        hidden.type = 'hidden';
+                        hidden.name = 'permisions_selected[]';
+                        hidden.value = cb.value;
+                        hiddenContainer.appendChild(hidden);
+                    });
 
-            // ===== ادامه فرم =====
-            let buttonDiv = document.createElement('div');
-            buttonDiv.className = `w-full mt-2`;
-            buttonDiv.innerHTML = `
-                <button class="w-full p-3 text-white font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5" style="background: var(--metronic-blue);">
-                     ذخیره تغییرات
-                </button>
-            `;
-            form.appendChild(buttonDiv);
+                    const n = form.querySelectorAll('.permision-checkbox:checked').length;
+                    permCount.textContent = n + ' انتخاب‌شده';
+                };
 
-            // ===== دکمه بستن =====
-            let Xmark = document.createElement('div');
-            Xmark.className = `absolute -top-11 -right-11 w-10 h-10 text-white font-bold text-lg rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-all duration-300 hover:scale-110 hover:rotate-90`;
-            Xmark.style.background = 'var(--metronic-blue)';
-            Xmark.innerHTML = '✕';
-            Xmark.setAttribute('onclick', 'deleteFom(this)');
-            form.appendChild(Xmark);
+                updateHiddenPermisions();
+                permGrid.addEventListener('change', updateHiddenPermisions);
 
-            div.appendChild(form);
-            table.parentElement.appendChild(div);
-        },
-        error: function() {
-            alert('خطا در دریافت اطلاعات نقش');
-        }
-    });
-}
+                // ===== فوتر داخل فرم (دکمه submit داخل form) =====
+                let footer = document.createElement('div');
+                footer.className = 'tb-js-footer';
+                footer.innerHTML = `
+                    <button type="button" class="tb-js-btn tb-js-btn-secondary" onclick="tbCloseByBtn(this)">انصراف</button>
+                    <button type="submit" class="tb-js-btn tb-js-btn-primary">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                        ذخیره تغییرات
+                    </button>
+                `;
+                form.appendChild(footer);
+
+                body.appendChild(form);
+                modal.appendChild(body);
+
+                tbBuildOverlay(modal);
+            },
+            error: function() {
+                alert('خطا در دریافت اطلاعات نقش');
+            }
+        });
+    }
+
     function confirmEdit(el){
         let fa_title= el.parentElement.children[0].value;
         let en_title= el.parentElement.children[1].value;
@@ -992,6 +1180,10 @@ function editForm(id, permisions) {
     function deleteFom(el){
         el.parentElement.parentElement.remove();
     }
+
+    /* ============================================================
+       نمایش کاربران — همون منطق، ظاهر طبابوک
+    ============================================================ */
     function showUsers(id) {
 
         $.ajaxSetup({
@@ -999,146 +1191,159 @@ function editForm(id, permisions) {
                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
             }
         })
-        
+
         $.ajax({
             url: "{{url('role/get/role/users/')}}/" + id,
             type: "get",
             dataType: "json",
             success: function(data) {
                 console.log(data)
-                
-                let div = document.createElement('div');
-                // ===== پالت رنگی مترونیک با تیلویند =====
-                div.classList = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8/12 max-w-2xl mx-auto rounded-2xl shadow-2xl flex flex-col p-6 gap-4 items-center z-50 h-100 overflow-y-auto`;
-                div.style.background = 'var(--metronic-content-bg)';
-                div.style.border = '4px solid var(--metronic-dark)';
-                
-                // ===== هدر جدول =====
-                let table = document.createElement('table');
-                table.className = `w-full border-collapse`;
-                table.id = "userTable";
-                
-                let thead = document.createElement('thead');
-                thead.className = `text-white rounded-t-xl`;
-                thead.style.background = 'var(--metronic-dark)';
-                
-                let headerRow = document.createElement('tr');
-                headerRow.className = `flex justify-around gap-4 p-3`;
-                headerRow.innerHTML = `
-                    <th class="text-sm font-bold" style="color: var(--metronic-content-bg);">نام</th>
-                    <th class="text-sm font-bold" style="color: var(--metronic-content-bg);">فامیلی</th>
-                    <th class="text-sm font-bold" style="color: var(--metronic-content-bg);">شماره موبایل</th>
+
+                let modal = document.createElement('div');
+                modal.className = 'tb-js-modal tb-js-modal-wide';
+
+                // هدر
+                let header = document.createElement('div');
+                header.className = 'tb-js-header';
+                header.innerHTML = `
+                    <h3>
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                        <div>
+                            کاربران این نقش
+                            <span class="tb-js-subtitle">لیست کاربرانی که این نقش را دارند</span>
+                        </div>
+                    </h3>
+                    <button type="button" class="tb-js-close" onclick="tbCloseByBtn(this)" aria-label="بستن">✕</button>
                 `;
-                thead.appendChild(headerRow);
-                table.appendChild(thead);
-                
-                // ===== بدنه جدول =====
-                let tbody = document.createElement('tbody');
-                tbody.className = `divide-y`;
-                tbody.style.borderColor = 'var(--metronic-border)';
-                
-                data.forEach(user => {
-                    let row = document.createElement('tr');
-                    row.className = `flex justify-around gap-4 p-3 transition-colors duration-200 h-50 overflow-y-auto`;
-                    row.style.color = 'var(--metronic-dark)';
-                    row.innerHTML = `
-                        <td class="text-sm font-semibold text-center" style="color: var(--metronic-dark);">${user.name  || 'ثبت نشده' }</td>
-                        <td class="text-sm font-semibold text-center" style="color: var(--metronic-dark);">${user.family  || 'ثبت نشده' }</td>
-                        <td class="text-sm font-semibold text-center" style="color: var(--metronic-text-dark);">${user.phoneNumber}</td>
+                modal.appendChild(header);
+
+                // بدنه
+                let body = document.createElement('div');
+                body.className = 'tb-js-body';
+
+                if (!data || data.length === 0) {
+                    body.innerHTML = `<div class="tb-js-empty">هیچ کاربری برای این نقش یافت نشد</div>`;
+                } else {
+                    let wrap = document.createElement('div');
+                    wrap.className = 'tb-js-table-wrap';
+
+                    let table = document.createElement('table');
+                    table.className = 'tb-js-table';
+
+                    table.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th>نام</th>
+                                <th>نام خانوادگی</th>
+                                <th>شماره موبایل</th>
+                            </tr>
+                        </thead>
                     `;
-                    tbody.appendChild(row);
-                });
-                
-                table.appendChild(tbody);
-                div.appendChild(table);
-                
-                // ===== دکمه بستن =====
-                let Xmark = document.createElement('div');
-                Xmark.className = `absolute -top-3 -right-3 w-10 h-10 text-white font-bold text-lg rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-all duration-300 hover:scale-110 hover:rotate-90`;
-                Xmark.style.background = 'var(--metronic-blue)';
-                Xmark.innerHTML = '✕';
-                Xmark.setAttribute('onclick', "hiddenList(this)");
-                div.appendChild(Xmark);
-                
-                // ===== اضافه کردن به صفحه =====
-                document.body.appendChild(div);
+
+                    let tbody = document.createElement('tbody');
+                    data.forEach(user => {
+                        let row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${user.name || 'ثبت نشده'}</td>
+                            <td>${user.family || 'ثبت نشده'}</td>
+                            <td class="tb-center" style="direction: ltr; font-family: monospace;">${user.phoneNumber || '—'}</td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                    table.appendChild(tbody);
+                    wrap.appendChild(table);
+                    body.appendChild(wrap);
+                }
+
+                modal.appendChild(body);
+                tbBuildOverlay(modal);
             },
             error: function() {
                 alert('خطا در دریافت اطلاعات کاربران');
             }
         })
     }
+
+    /* ============================================================
+       نمایش دسترسی‌ها — همون منطق، ظاهر طبابوک
+    ============================================================ */
     function showPermisions(id){
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
             }
         })
-        
+
         $.ajax({
             url: "{{url('role/get/role/permisions/')}}/" + id,
             type: "get",
             dataType: "json",
             success: function(data) {
                 console.log(data)
-                
-                let div = document.createElement('div');
-                // ===== پالت رنگی مترونیک با تیلویند =====
-                div.classList = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8/12 max-w-2xl mx-auto rounded-2xl shadow-2xl flex flex-col p-6 gap-4 items-center z-50 h-100 overflow-y-auto`;
-                div.style.background = 'var(--metronic-content-bg)';
-                div.style.border = '4px solid var(--metronic-dark)';
-                
-                // ===== هدر جدول =====
-                let table = document.createElement('table');
-                table.className = `w-full border-collapse`;
-                table.id = "userTable";
-                
-                let thead = document.createElement('thead');
-                thead.className = `text-white rounded-t-xl`;
-                thead.style.background = 'var(--metronic-dark)';
-                
-                let headerRow = document.createElement('tr');
-                headerRow.className = `flex justify-around gap-4 p-3`;
-                headerRow.innerHTML = `
-                    <th class="text-sm font-bold" style="color: var(--metronic-content-bg);">دسترسی ها</th>
+
+                let modal = document.createElement('div');
+                modal.className = 'tb-js-modal tb-js-modal-wide';
+
+                // هدر
+                let header = document.createElement('div');
+                header.className = 'tb-js-header';
+                header.innerHTML = `
+                    <h3>
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        <div>
+                            دسترسی‌های این نقش
+                            <span class="tb-js-subtitle">لیست دسترسی‌هایی که این نقش دارد</span>
+                        </div>
+                    </h3>
+                    <button type="button" class="tb-js-close" onclick="tbCloseByBtn(this)" aria-label="بستن">✕</button>
                 `;
-                thead.appendChild(headerRow);
-                table.appendChild(thead);
-                
-                // ===== بدنه جدول =====
-                let tbody = document.createElement('tbody');
-                tbody.className = `divide-y`;
-                tbody.style.borderColor = 'var(--metronic-border)';
-                
-                data.forEach(permision => {
-                    let row = document.createElement('tr');
-                    row.className = `flex justify-around gap-4 p-3 transition-colors duration-200`;
-                    row.style.color = 'var(--metronic-dark)';
-                    row.innerHTML = `
-                        <td class="text-sm font-semibold text-center" style="color: var(--metronic-dark);">${permision.fa_title}</td>
+                modal.appendChild(header);
+
+                // بدنه
+                let body = document.createElement('div');
+                body.className = 'tb-js-body';
+
+                if (!data || data.length === 0) {
+                    body.innerHTML = `<div class="tb-js-empty">هیچ دسترسی‌ای برای این نقش یافت نشد</div>`;
+                } else {
+                    let wrap = document.createElement('div');
+                    wrap.className = 'tb-js-table-wrap';
+
+                    let table = document.createElement('table');
+                    table.className = 'tb-js-table';
+
+                    table.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th>دسترسی</th>
+                            </tr>
+                        </thead>
                     `;
-                    tbody.appendChild(row);
-                });
-                
-                table.appendChild(tbody);
-                div.appendChild(table);
-                
-                // ===== دکمه بستن =====
-                let Xmark = document.createElement('div');
-                Xmark.className = `absolute -top-3 -right-3 w-10 h-10 text-white font-bold text-lg rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-all duration-300 hover:scale-110 hover:rotate-90`;
-                Xmark.style.background = 'var(--metronic-blue)';
-                Xmark.innerHTML = '✕';
-                Xmark.setAttribute('onclick', "hiddenList(this)");
-                div.appendChild(Xmark);
-                
-                // ===== اضافه کردن به صفحه =====
-                document.body.appendChild(div);
+
+                    let tbody = document.createElement('tbody');
+                    data.forEach(permision => {
+                        let row = document.createElement('tr');
+                        row.innerHTML = `<td>${permision.fa_title || permision.en_title || '—'}</td>`;
+                        tbody.appendChild(row);
+                    });
+                    table.appendChild(tbody);
+                    wrap.appendChild(table);
+                    body.appendChild(wrap);
+                }
+
+                modal.appendChild(body);
+                tbBuildOverlay(modal);
             },
             error: function() {
-                alert('خطا در دریافت اطلاعات کاربران');
+                alert('خطا در دریافت اطلاعات دسترسی‌ها');
             }
         })
     }
+
     function hiddenList(el){
         el.parentElement.remove();
     }

@@ -2,46 +2,52 @@
 @section('title', 'طبابوک | سینگل برند')
 @section('content')
 <style>
-    /* ===== پالت رنگی مترونیک (Metronic) ===== */
+    /* ===== پالت رنگی طبابوک ===== */
     :root {
-        --metronic-dark: #0D0E12;
-        --metronic-content-bg: #FCFCFC;
-        --metronic-form-bg: #FFFFFF;
-        --metronic-shadow: #F5F5F5;
-        --metronic-border: #DBDFE9;
-        --metronic-text-dark: #9A9CAE;
-        --metronic-text-hover: #F5F5F5;
-        --metronic-blue: #1B84FF;
+        --tababook-primary: #4C6B62;
+        --tababook-primary-dark: #3B554D;
+        --tababook-primary-light: #95ADA2;
+        --tababook-content-bg: #FBF6EF;
+        --tababook-form-bg: #FFFFFF;
+        --tababook-soft: #F5EFE6;
+        --tababook-border: #E9E2D9;
+        --tababook-border-soft: #F0EAE2;
+        --tababook-text-dark: #344B43;
+        --tababook-text-muted: #87978F;
+        --tababook-accent: #EA9CA1;
+        --tababook-accent-soft: #F5E8E6;
+        --tababook-danger: #D96F7D;
+        --tababook-danger-soft: #FBEAEC;
     }
 
-    /* ===== استایل‌های جدید با پالت مترونیک ===== */
+    /* ===== استایل‌های جدید با پالت طبابوک ===== */
     .brand-container {
-        background: var(--metronic-content-bg);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-form-bg);
+        border: 1px solid var(--tababook-border);
         border-radius: 24px;
         padding: 24px;
-        box-shadow: 0 4px 20px rgba(13,14,18,0.03);
+        box-shadow: 0 5px 22px rgba(76, 107, 98, 0.07);
         transition: all 0.3s ease;
     }
     .brand-container:hover {
-        box-shadow: 0 8px 40px rgba(13,14,18,0.06);
+        box-shadow: 0 8px 30px rgba(76, 107, 98, 0.10);
     }
 
     .brand-item {
-        background: var(--metronic-form-bg);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-content-bg);
+        border: 1px solid var(--tababook-border);
         border-radius: 14px;
         padding: 16px 20px;
         transition: all 0.3s ease;
         min-width: 120px;
     }
     .brand-item:hover {
-        border-color: var(--metronic-blue);
-        box-shadow: 0 4px 12px rgba(27, 132, 255, 0.04);
+        border-color: var(--tababook-primary-light);
+        box-shadow: 0 4px 12px rgba(76, 107, 98, 0.06);
     }
 
     .brand-item .label {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-muted);
         font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
@@ -51,18 +57,18 @@
     }
 
     .brand-item .value {
-        color: var(--metronic-dark);
+        color: var(--tababook-text-dark);
         font-size: 15px;
         font-weight: 600;
     }
 
     .brand-item .status-active {
-        color: var(--metronic-blue);
+        color: var(--tababook-primary);
         font-weight: 600;
     }
 
     .brand-item .status-inactive {
-        color: var(--metronic-text-dark);
+        color: var(--tababook-text-muted);
         font-weight: 600;
     }
 
@@ -87,33 +93,37 @@
     }
 
     .brand-action-btn.view {
-        background: var(--metronic-shadow);
-        color: var(--metronic-text-dark);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-soft);
+        color: var(--tababook-primary);
+        border: 1px solid var(--tababook-border);
     }
     .brand-action-btn.view:hover {
-        background: var(--metronic-blue);
+        background: var(--tababook-primary);
         color: #fff;
-        border-color: var(--metronic-blue);
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.2);
+        border-color: var(--tababook-primary);
+        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.2);
     }
 
     .brand-action-btn.edit {
-        background: var(--metronic-blue);
+        background: var(--tababook-primary);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.15);
+        box-shadow: 0 5px 12px rgba(76, 107, 98, 0.18);
     }
     .brand-action-btn.edit:hover {
-        box-shadow: 0 8px 24px rgba(27, 132, 255, 0.25);
+        background: var(--tababook-primary-dark);
+        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
     }
 
     .brand-action-btn.delete {
-        background: var(--metronic-dark);
-        color: #fff;
-        box-shadow: 0 4px 16px rgba(13, 14, 18, 0.15);
+        background: var(--tababook-danger-soft);
+        color: var(--tababook-danger);
+        border: 1px solid #F2DCDD;
     }
     .brand-action-btn.delete:hover {
-        box-shadow: 0 8px 24px rgba(13, 14, 18, 0.25);
+        background: var(--tababook-danger);
+        color: #fff;
+        border-color: var(--tababook-danger);
+        box-shadow: 0 8px 24px rgba(217, 111, 125, 0.25);
     }
 
     /* ===== ریسپانسیو ===== */
@@ -164,7 +174,7 @@
         gap: 12px;
         flex-wrap: wrap;
         padding-top: 20px;
-        border-top: 2px solid var(--metronic-border);
+        border-top: 2px solid var(--tababook-border-soft);
     }
 </style>
 
@@ -186,9 +196,9 @@
             <div class="brand-item">
                 <span class="label"> نمایش در خانه</span>
                 <span class="value">
-                    @if($brand->show_in_home !=0) 
+                    @if($brand->show_in_home !=0)
                         <span class="status-active"> فعال</span>
-                    @else 
+                    @else
                         <span class="status-inactive"> غیرفعال</span>
                     @endif
                 </span>
@@ -196,9 +206,9 @@
             <div class="brand-item">
                 <span class="label"> وضعیت</span>
                 <span class="value">
-                    @if($brand->is_active !=0) 
+                    @if($brand->is_active !=0)
                         <span class="status-active"> فعال</span>
-                    @else 
+                    @else
                         <span class="status-inactive"> غیرفعال</span>
                     @endif
                 </span>
