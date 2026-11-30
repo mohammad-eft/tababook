@@ -218,14 +218,14 @@ Route::group([
 ], function () {
     Route::get('/create', 'create')->name('create')->withoutMiddleware([AuthMiddleware::class]);
     Route::post('/store', 'store')->name('store')->withoutMiddleware([AuthMiddleware::class]);
-    Route::get('/myMessage', 'myMessage')->name('myMessage')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/myMessage', 'myMessage')->name('myMessage');
     Route::get('/contactUs', 'index')->name('list')->middleware(AdminMiddleware::class . ':cuntactUs');
     Route::get('/single/{contactUs}', 'single')->name('single')->middleware(AdminMiddleware::class . ':cuntactUs');
-    Route::get('/clientSingle/{contactUs}', 'clientSingle')->name('show')->middleware(AdminMiddleware::class . ':cuntactUs');
-    Route::get('/edit/{contactUs}', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':cuntactUs');
-    Route::post('/update', 'update')->name('update')->middleware(AdminMiddleware::class . ':cuntactUs');
-    Route::get('/delete/{contactUs}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':cuntactUs');
-    Route::post('/deleteAll', 'deleteAll')->name('deleteAll')->middleware(AdminMiddleware::class . ':cuntactUs');
+    Route::get('/clientSingle/{contactUs}', 'clientSingle')->name('show');
+    Route::get('/edit/{contactUs}', 'edit')->name('edit');
+    Route::post('/update', 'update')->name('update');
+    Route::get('/delete/{contactUs}', 'delete')->name('delete');
+    Route::post('/deleteAll', 'deleteAll')->name('deleteAll');
 });
 
 Route::group([
