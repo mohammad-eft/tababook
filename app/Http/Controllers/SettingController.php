@@ -321,7 +321,7 @@ class SettingController extends Controller
                 $category = $product->categories->first();
 
                 // درخت ویژگی‌ها همراه شناسه و موجودی هر مقدار برای انتخاب ترکیب در صفحه محصول
-                $productFeatures = $this->buildProductFeatureTree((int) $product->id);
+                // $productFeatures = $this->buildProductFeatureTree((int) $product->id);
 
                 $mainMedia = $product->media->firstWhere('is_main', true);
 
@@ -397,7 +397,7 @@ class SettingController extends Controller
 
                 $product->setAttribute('attributes', $attributes);
                 $product->setAttribute('variants', $variants);
-                $product->setAttribute('product_features', $productFeatures);
+                // $product->setAttribute('product_features', $productFeatures);
                 $product->load(['carts' => function ($q) {
                     $q->where('user_id', Auth::id())->whereNull('order_id')->first();
                 }]);
