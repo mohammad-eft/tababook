@@ -1,5 +1,5 @@
 @extends('app.document')
-@section('title', 'طبابوک | پرداخت')
+@section('title', 'فروشگاه پهباد | پرداخت')
 @section('content')
     <style>
         .card-glow {
@@ -16,6 +16,10 @@
             direction: ltr;
             font-family: 'Courier New', monospace;
             letter-spacing: 0.06em;
+        }
+
+        label, input, select, textarea{
+            color: #0a0a0a;
         }
     </style>
     <form action="{{ route('order.store') }}" method="POST" enctype="multipart/form-data"
