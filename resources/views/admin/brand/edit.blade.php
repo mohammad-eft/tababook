@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'فروشگاه پهباد | ویرایش برند')
+@section('title', 'طبابوک | ویرایش برند')
 @section('content')
 <style>
     /* ===== پالت رنگی مترونیک ===== */
