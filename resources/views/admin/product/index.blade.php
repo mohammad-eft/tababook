@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'طبابوک | همه محصولات')
+@section('title', 'پهپاد استور | همه محصولات')
 @section('content')
 
     @if (session('message'))
@@ -54,7 +54,7 @@
             <div class="w-full overflow-x-auto">
                 <table class="w-full min-w-[900px] border-collapse text-right" dir="rtl">
                     <thead class="sticky top-0 z-10 bg-slate-100/95">
-                        <tr class="text-xs font-semibold text-slate-600">
+                        <tr class="text-xs font-bold text-slate-600">
                             <th scope="col" class="w-20 px-4 py-4 text-center">ردیف</th>
                             <th scope="col" class="w-[22%] px-4 py-4">عنوان محصول</th>
                             <th scope="col" class="w-28 px-4 py-4 text-center">تصویر</th>
@@ -79,7 +79,7 @@
 
                                 <td class="px-4 py-4">
                                     <a href="{{ route('product.show', $product->id) }}">
-                                        <span class="block max-w-xs truncate text-sm font-semibold text-slate-800"
+                                        <span class="block max-w-xs truncate text-sm font-bold text-slate-800"
                                             title="{{ $product->title }}">{{ $product->title }}</span>
                                         <span class="mt-1 block text-[11px] text-slate-400">شناسه:
                                             {{ $product->id }}</span>
@@ -168,7 +168,7 @@
                                                     d="M528.1 301.3l47.3-118.2c3.9-9.8-3.3-20.6-13.9-20.6H14.5C3.9 162.5-3.3 173.3.6 183.1l47.3 118.2c3.9 9.8 13.3 16.2 23.8 16.2H504.3c10.5 0 19.9-6.4 23.8-16.2zM64 352v96c0 17.7 14.3 32 32 32h384c17.7 0 32-14.3 32-32v-96H64z" />
                                             </svg>
                                         </span>
-                                        <p class="text-sm font-semibold text-slate-700">هنوز محصولی ثبت نشده است</p>
+                                        <p class="text-sm font-bold text-slate-700">هنوز محصولی ثبت نشده است</p>
                                         <p class="mt-1 text-xs text-slate-400">بعد از افزودن محصول، فهرست آن در این قسمت
                                             نمایش داده می‌شود.</p>
                                     </div>
@@ -754,7 +754,7 @@
         }
 
         /* ==========================================
-       Product Tree - Tababook
+       Product Tree - diycenter
     ========================================== */
 
         .product-form-shell .tree-product-intro {
@@ -1191,25 +1191,25 @@
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
-                            <div class="pf-field"><label for="writer">نویسنده</label><input type="text" name="writer"
-                                    id="writer" placeholder="نام نویسنده" value="">
-                                @error('writer')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </div>
-                            <div class="pf-field sm:col-span-2"><label for="publication_id">انتشارات</label>
-                                <select id="publication_id" name="publication_id">
-                                    @foreach ($publications as $publication)
-                                        <option value="{{ $publication->id }}"
-                                            @if (old('publication') == $publication->id) selected @endif>
-                                            {{ $publication->title }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('publication')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </div>                            
+{{--                            <div class="pf-field"><label for="writer">نویسنده</label><input type="text" name="writer"--}}
+{{--                                    id="writer" placeholder="نام نویسنده" value="">--}}
+{{--                                @error('writer')--}}
+{{--                                    <span class="pf-error">{{ $message }}</span>--}}
+{{--                                @enderror--}}
+{{--                            </div>--}}
+{{--                            <div class="pf-field sm:col-span-2"><label for="publication_id">انتشارات</label>--}}
+{{--                                <select id="publication_id" name="publication_id">--}}
+{{--                                    @foreach ($publications as $publication)--}}
+{{--                                        <option value="{{ $publication->id }}"--}}
+{{--                                            @if (old('publication') == $publication->id) selected @endif>--}}
+{{--                                            {{ $publication->title }}--}}
+{{--                                        </option>--}}
+{{--                                    @endforeach--}}
+{{--                                </select>--}}
+{{--                                @error('publication')--}}
+{{--                                    <span class="pf-error">{{ $message }}</span>--}}
+{{--                                @enderror--}}
+{{--                            </div>                            --}}
                             
                         </div>
                     </section>
@@ -1388,7 +1388,7 @@
                                 </svg></span>
                         </div>
                         <div class="flex items-center justify-between gap-3 rounded-xl bg-[#FBF6EF] p-3"><span
-                                class="text-sm font-semibold text-[#465F56]">نمایش در صفحه اصلی</span><label
+                                class="text-sm font-bold text-[#465F56]">نمایش در صفحه اصلی</span><label
                                 for="show_in_home" class="pf-switch mb-0"><input type="checkbox" name="show_in_home"
                                     value="1" id="show_in_home"
 ><span></span><span></span></label>
@@ -1584,6 +1584,8 @@
                     const indicator = label.querySelector('.category-check-indicator');
                     label.classList.toggle('is-selected', input.checked);
                     indicator.classList.toggle('hidden', !input.checked);
+                    console.log(input)
+                    console.log(indicator)
                 });
                 resultCount.textContent = selected.length + ' مورد انتخاب شده';
             }
@@ -3206,12 +3208,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.log('----------------------------------------------------')
                     console.log(data)
                     const product = data.product || {};
-                    console.log(product.writer)
+                    // console.log(product.writer)
                     document.getElementById('product_id').value = product.id;
                     document.getElementById('title').value = product.title || '';
-                    document.getElementById('brand_id').value = data.brands[0].id ?? '';
-                    document.getElementById('writer').value = product.writer ?? '';
-                    document.getElementById('publication_id').value = data.publications[0].id || '';
+                    document.getElementById('brand_id').value = data.brands.length ? data.brands[0].id ?? '' : '';
+                    // document.getElementById('writer').value = product.writer ?? '';
+                    // document.getElementById('publication_id').value = data.publications.length ? data.publications[0].id || '' : '';
                     document.getElementById('summary').value = product.summary || '';
                     document.getElementById('count').value = product.count ?? 0;
                     document.getElementById('primary_price').value = product.primary_price ?? '';
@@ -3244,7 +3246,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         const wrapper = document.createElement('div');
                         wrapper.className = 'relative';
                         const image = document.createElement('img');
-                        image.src = media.media_path;
+                        image.src = imgPath+media.media_path;
                         image.alt = media.is_main ? 'تصویر اصلی محصول' : 'تصویر گالری محصول';
                         image.className = 'h-20 w-28 rounded-xl border border-[#E9E2D9] object-cover';
                         const remove = document.createElement('button');
