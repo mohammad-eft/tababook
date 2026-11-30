@@ -1,8 +1,13 @@
 @extends('app.document')
 @section('title', 'طبابوک | فروشگاه کتاب و لوازم تحریر')
 @section('content')
-
-
+    @if (session('message'))
+        <div
+            class="modal fixed left-4 top-4 z-50 flex items-center gap-3 rounded-xl border border-[#DCE8DF] bg-white px-5 py-4 text-sm font-bold text-[#4C6B62] shadow-xl sm:left-8 sm:top-10">
+            <span class="flex size-7 items-center justify-center rounded-full bg-[#EDF3EF]">✓</span>
+            {{ session('message') }}
+        </div>
+    @endif
     @session('clearStorage')
         <script>
             localStorage.clear();

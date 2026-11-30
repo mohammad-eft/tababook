@@ -29,6 +29,14 @@
             user = "{{ Auth::user() }}"
         }
     </script>
+     <style>
+        .ellipsis-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
 </head>
 
 <body>
@@ -236,9 +244,9 @@
                     @can('access',['products'])
                         <div class="pb-3">
                             <div
-                                class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('product.*')) bg-[#383c4d] @endif">
+                                class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('discuntCode.*')) bg-[#383c4d] @endif">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('product.*')) rotate-180 @endif">
+                                    class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('discuntCode.*')) rotate-180 @endif">
                                     <path fill-rule="evenodd"
                                         d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
                                         clip-rule="evenodd" />
@@ -417,14 +425,14 @@
                         <div class="overflow-y-auto transition-all duration-300 @if (Route::is('order.*')) max-h-100 @else max-h-0 @endif"
                             style="scrollbar-width: none;">
                             <ul class="gap-2.5 pr-3">
-                                @can('access', ['admin'])
+                                {{-- @can('access', ['admin']) --}}
                                     <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('order.index') }}"
                                             class="py-1 @if (Route::is('order.index')) text-[#FF0000] @endif">لیست
                                             سفارشات</a>
                                     </li>
-                                @endcan
+                                {{-- @endcan --}}
                                 <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                     <span class="size-1 bg-white rounded-sm"></span>
                                     <a href="{{ route('order.userOrders') }}"
@@ -928,14 +936,14 @@
                             <div class="overflow-y-auto transition-all duration-300 @if (Route::is('order.*')) max-h-100 @else max-h-0 @endif"
                                 style="scrollbar-width: none;">
                                 <ul class="gap-2.5 pr-3">
-                                    @can('access', ['admin'])
+                                    {{-- @can('access', ['admin']) --}}
                                         <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                             <span class="size-1 bg-white rounded-sm"></span>
                                             <a href="{{ route('order.index') }}"
                                                 class="py-1 @if (Route::is('order.index')) text-[#FF0000] @endif">لیست
                                                 سفارشات</a>
                                         </li>
-                                    @endcan
+                                    {{-- @endcan --}}
                                     <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('order.userOrders') }}"
@@ -1009,14 +1017,14 @@
                                 <div class="overflow-y-auto transition-all duration-300 @if (Route::is('aboutUs.*')) max-h-100 @else max-h-0 @endif"
                                     style="scrollbar-width: none;">
                                     <ul class="gap-2.5 pr-3">
-                                        @can('access', ['admin'])
+                                        {{-- @can('access', ['admin']) --}}
                                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('aboutUs.create_edit') }}"
                                                     class="py-1 @if (Route::is('aboutUs.create_edit')) text-[#FF0000] @endif">ایجاد
                                                     درباره ما</a>
                                             </li>
-                                        @endcan
+                                        {{-- @endcan --}}
                                         <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                             <span class="size-1 bg-white rounded-sm"></span>
                                             <a href="{{ route('aboutUs.clientList') }}"
@@ -1049,14 +1057,14 @@
                                 <div class="overflow-y-auto transition-all duration-300 @if (Route::is('contactUs.*')) max-h-100 @else max-h-0 @endif"
                                     style="scrollbar-width: none;">
                                     <ul class="gap-2.5 pr-3">
-                                        @can('access', ['admin'])
+                                        {{-- @can('access', ['admin']) --}}
                                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('contactUs.list') }}"
                                                     class="py-1 @if (Route::is('contactUs.list')) text-[#FF0000] @endif">لیست
                                                     تیکت ها</a>
                                             </li>
-                                        @endcan
+                                        {{-- @endcan --}}
                                         <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                             <span class="size-1 bg-white rounded-sm"></span>
                                             <a href="{{ route('contactUs.create') }}"

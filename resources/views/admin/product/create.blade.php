@@ -975,8 +975,6 @@
         </div>
     @endif
 
-
-
     <div class="product-form-shell w-full rounded-2xl bg-blue-900/3 p-3 pb-10 sm:p-5">
         <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -1024,7 +1022,7 @@
                             <div class="pf-field">
                                 <label for="brand_id">برند</label>
                                 <select id="brand_id" name='brand_id'>
-                                    <option value="0">انتخاب کنید</option>
+                                    <option value="0" disabled selected>انتخاب کنید</option>
                                     @php
                                         $selectedBrands = old('brand_id', []);
                                         $selectedBrands = is_array($selectedBrands) ? $selectedBrands : [];
@@ -1044,7 +1042,7 @@
                             <div class="pf-field">
                                 <label for="publication_id">انتشارات</label>
                                 <select id="publication_id" name='publication_id'>
-                                    <option value="0">انتخاب کنید</option>
+                                    <option value="0" selected disabled>انتخاب کنید</option>
                                     @foreach ($publications as $publication)
                                         <option value="{{ $publication->id }}"
                                             @if (in_array($publication->id, old('publication_id', []))) selected @endif>

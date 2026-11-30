@@ -98,7 +98,7 @@
 
                                 <td class="px-4 py-4">
                                     <a href="{{ route('product.show', $product->id) }}">
-                                        <p class="max-w-xs text-xs leading-6 text-slate-600">
+                                        <p class="max-w-xs text-xs leading-6 text-slate-600 max-h-14 ellipsis-2">
                                             {{ $product->summary ?: 'خلاصه‌ای برای این محصول ثبت نشده است.' }}
                                         </p>
                                     </a>

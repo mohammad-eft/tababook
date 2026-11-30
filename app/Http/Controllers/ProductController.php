@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use Log;
 
 class ProductController extends Controller
 {
@@ -86,16 +87,16 @@ class ProductController extends Controller
             'show_in_home' => ['nullable', 'boolean'],
             // دسته‌بندی‌ها
             'category_ids' => ['nullable', 'array'],
-            'category_ids.*' => [
-                'required',
-                'integer',
-                'distinct',
-                'exists:categories,id',
-            ],
+            // 'category_ids.*' => [
+            //     'required',
+            //     'integer',
+            //     'distinct',
+            //     'exists:categories,id',
+            // ],
             // تصاویر
-            'mainImage' => ['nullable', 'image', 'max:5120'],
+            // 'mainImage' => ['nullable', 'image', 'max:5120'],
             'gallery' => ['nullable', 'array'],
-            'gallery.*' => ['image', 'max:1024'],
+            // 'gallery.*' => ['image', 'max:1024'],
             // ویژگی‌های عمومی
             'attributes' => ['nullable', 'array'],
             'attributes.*' => ['required', 'array'],
@@ -146,11 +147,11 @@ class ProductController extends Controller
             'count.min' => 'موجودی نمی‌تواند منفی باشد.',
             'primary_price.integer' => 'قیمت اصلی باید عدد صحیح باشد.',
             'secondary_price.integer' => 'قیمت ویژه باید عدد صحیح باشد.',
-            'category_ids.*.exists' => 'یکی از دسته‌بندی‌های انتخاب‌شده معتبر نیست.',
+            // 'category_ids.*.exists' => 'یکی از دسته‌بندی‌های انتخاب‌شده معتبر نیست.',
             'mainImage.image' => 'فایل تصویر اصلی باید یک تصویر معتبر باشد.',
-            'mainImage.max' => 'حجم تصویر اصلی نباید بیشتر از ۵ مگابایت باشد.',
+            // 'mainImage.max' => 'حجم تصویر اصلی نباید بیشتر از ۵ مگابایت باشد.',
             'gallery.*.image' => 'فایل‌های گالری باید تصویر باشند.',
-            'gallery.*.max' => 'حجم هر تصویر گالری نباید بیشتر از یک مگابایت باشد.',
+            // 'gallery.*.max' => 'حجم هر تصویر گالری نباید بیشتر از یک مگابایت باشد.',
             'packages.*.count.required' => 'تعداد هر محصول متغیر الزامی است.',
             'packages.*.count.min' => 'تعداد محصول متغیر باید حداقل یک باشد.',
         ];
@@ -809,30 +810,27 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+
+    Log::info($request->all());
         // return $request->all();
-        $validated = $this->validateProductRequest($request, false);
+        // $validated = $this->validateProductRequest($request, false);
         // return $validated;
         // dd($validated);
 
         $uploadedFiles = [];
 
-        try {
-            DB::transaction(function () use (
-                $validated,
-                $request,
-                &$uploadedFiles
-            ) {
+       
                 // ایجاد محصول
                 $productId = product::insertGetId([
-                    'title' => $validated['title'],
-                    'description' => $validated['description'] ?? null,
-                    'summary' => $validated['summary'] ?? null,
-                    'count' => $validated['count'] ?? 0,
-                    'primary_price' => $validated['primary_price'] ?? null,
-                    'secondary_price' => $validated['secondary_price'] ?? null,
-                    'writer' => $validated['writer'] ?? null,
-                    'brand_id' => $validated['brand_id'] ?? null,
-                    'publication_id' => $validated['publication_id'] ?? null,
+                    'title' => $request->title,
+                    'description' => $request->description ?? null,
+                    'summary' => $request->summary ?? null,
+                    'count' => $request->count ?? 0,
+                    'primary_price' => $request->primary_price ?? null,
+                    'secondary_price' => $request->secondary_price ?? null,
+                    'writer' => $request->writer ?? null,
+                    'brand_id' => $request->brand_id ?? null,
+                    'publication_id' => $request->publication_id ?? null,
                     'show_in_home' => $request->boolean('show_in_home'),
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -840,7 +838,7 @@ class ProductController extends Controller
 
                 // دسته‌بندی‌ها
                 $categoryIds = $this->getProductCategoryIds(
-                    $validated['category_ids'] ?? []
+                    $request->category_ids ?? []
                 );
 
                 $categoryRows = [];
@@ -865,7 +863,7 @@ class ProductController extends Controller
                 }
 
                 // گالری اختیاری
-                foreach ($validated['gallery'] ?? [] as $image) {
+                foreach ($request->gallery ?? [] as $image) {
                     $this->storeMedia(
                         $productId,
                         $image,
@@ -877,34 +875,26 @@ class ProductController extends Controller
                 // ویژگی‌های عمومی
                 $this->saveProductAttributes(
                     $productId,
-                    $validated['attributes'] ?? []
+                    $request->input('attributes', [])
                 );
 
                 // پکیج‌ها
                 $this->savePackages(
                     $productId,
-                    $validated['packages'] ?? []
+                    $request->packages ?? []
                 );
 
                 // درخت ویژگی‌ها
                 $this->saveProductFeatures(
                     $productId,
-                    $validated['product_features'] ?? []
+                    $request->product_features ?? []
                 );
-            });
-        } catch (\Throwable $exception) {
-            // پاک کردن فایل‌های آپلودشده در صورت شکست تراکنش
-            foreach ($uploadedFiles as $path) {
-                Storage::disk('public')->delete($path);
-            }
-
-            throw $exception;
-        }
+          
 
         return to_route('product.adminIndex')
             ->with(
                 'message',
-                'محصول ' . $validated['title'] . ' با موفقیت ایجاد شد.'
+                'محصول ' . $request->title . ' با موفقیت ایجاد شد.'
             );
     }
 
@@ -1423,7 +1413,7 @@ class ProductController extends Controller
         $product->setAttribute('attributes', $attributes);
         $product->setAttribute('variants', $variants);
         $product->setAttribute('product_features', $productFeatures);
-
+        // dd($product);
         return view('admin.product.single', [
             'product' => $product,
             'setting' => homeSetting::document(),
