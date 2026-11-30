@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'پهپاد استور | همه محصولات')
+@section('title', 'طبابوک | همه محصولات')
 @section('content')
 
     @if (session('message'))

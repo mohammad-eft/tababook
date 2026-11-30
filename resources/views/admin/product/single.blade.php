@@ -6,12 +6,11 @@
 
 @section('content')
     <!-- breadcrumb -->
-    <section
-        class="w-11/12 mx-auto lg:mb-5 py-5 flex flex-row justify-between items-center text-[#beb1d6] text-xs lg:text-sm mt-5">
+    <section class="w-11/12 mx-auto lg:mb-5 py-5 flex flex-row justify-between items-center text-[#beb1d6] text-xs lg:text-sm mt-5">
         <nav class="flex flex-row items-center text-xs lg:text-base">
             <div>
                 <a href="{{ route('home') }}" class="leading-[2.17]">
-                    <span class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple)">طبابوک</span>
+                    <span class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple)">فروشگاه پهباد</span>
                     <span class="mx-3 text-(--primary-text-color)">/</span>
                 </a>
             </div>
@@ -21,8 +20,7 @@
                     <form action="{{ route('search.page') }}" method="POST" class="leading-[2.17]">
                         @csrf
                         <input type="hidden" name="categoryId" value="{{ $category->id }}">
-                        <button type="submit"
-                            class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple) cursor-pointer">
+                        <button type="submit" class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple) cursor-pointer">
                             {{ $category->title }}
                         </button>
                         <span class="mx-3 text-(--primary-text-color)">/</span>
@@ -53,21 +51,20 @@
             <!-- gallery -->
             <div class="lg:ml-4 shrink-0 lg:w-[36%] overflow-hidden">
                 <div class="flex flex-col items-center lg:items-start lg:max-w-[368px] xl:max-w-[580px]">
-                    <div
-                        class="w-full h-[250px] lg:h-[432px] flex justify-center items-center cursor-pointer bg-(--cream-color) lg:bg-white">
-                        <img class="gallery_pack_single_primary_img w-full h-full object-cover rounded-lg" id="mainImage"
-                            src="{{ $mainImage }}" alt="{{ $product->title }}">
+                    <div class="w-full h-[250px] lg:h-[432px] flex justify-center items-center cursor-pointer">
+                        <img class="gallery_pack_single_primary_img w-full h-full object-cover rounded-lg"
+                             id="mainImage" src="{{ $mainImage }}" alt="{{ $product->title }}">
                     </div>
 
                     @if ($galleryMedia->isNotEmpty())
                         <div class="w-full overflow-x-auto touch-pan-x" style="scrollbar-width:none;">
                             <div class="flex flex-row items-center mt-5 mb-3">
                                 @foreach ($galleryMedia as $media)
-                                    <div class="cursor-pointer rounded border border-(--color-border) p-1 ml-2 gallery">
+                                    <div class="cursor-pointer rounded borderborder-gray-800 p-1 ml-2 gallery">
                                         <div class="w-[72px] h-[72px] gallery_pack_single">
                                             <img class="size-full object-cover" loading="lazy"
-                                                src="{{ asset('storage/' . $media->media_path) }}"
-                                                alt="{{ $product->title }}">
+                                                 src="{{ asset('storage/' . $media->media_path) }}"
+                                                 alt="{{ $product->title }}">
                                         </div>
                                     </div>
                                 @endforeach
@@ -77,41 +74,49 @@
                 </div>
             </div>
             <!-- /gallery -->
+
             <div class="grow min-w-0 flex flex-row gap-3">
 
                 <!-- product info -->
                 <div class="w-full lg:w-1/2 xl:w-7/12">
-                    <h1
-                        class="text-base xl:text-3xl text-(--primary-text-color) font-bold mt-3 mb-2 pointer-events-none px-2 lg:px-0">
+                    <h1 class="text-base xl:text-3xl text-(--primary-text-color) font-bold mt-3 mb-2 pointer-events-none px-2 lg:px-0">
                         {{ $product->title }}
                     </h1>
+
                     @if ($product->brand)
-                        <div class="lg:pb-5 mb-5 lg:border-b border-(--color-border) px-2 lg:px-0">
-                            <span class="text-xs text-[#beb1d6]">{{ $product->brand }}</span>
+                        <div class="lg:pb-5 mb-5 lg:border-bborder-gray-800 px-2 lg:px-0">
+                            <span class="text-xs text-[#beb1d6]">{{ $product->brand->title }}</span>
                         </div>
                     @endif
+
                     @if (!empty($product->product_features))
                         <div class="mt-5 space-y-4" id="productFeatureSelector">
                             <div>
                                 <h3 class="font-bold text-sm">انتخاب ویژگی‌های محصول</h3>
-                                <p class="text-xs text-[#9B91A9] mt-1">برای مشاهده گزینه‌های بعدی، ابتدا یک مورد را انتخاب
-                                    کنید.</p>
+                                <p class="text-xs text-[#9B91A9] mt-1">
+                                    برای مشاهده گزینه‌های بعدی، ابتدا یک مورد را انتخاب کنید.
+                                </p>
                             </div>
+
                             <div id="productFeatureLevels" class="space-y-4"></div>
-                            <p id="featureSelectionHint" class="text-xs text-[#9B91A9]">لطفاً ویژگی‌های محصول را انتخاب
-                                کنید.</p>
+
+                            <p id="featureSelectionHint" class="text-xs text-[#9B91A9]">
+                                لطفاً ویژگی‌های محصول را انتخاب کنید.
+                            </p>
                         </div>
                     @endif
+
                     @if (count($product->attributes) > 0)
-                        <div class="w-full pb-3 lg:pb-0 border-b border-(--color-border) lg:border-none px-2 lg:px-0">
+                        <div class="w-full pb-3 lg:pb-0 border-bborder-gray-800 lg:border-none px-2 lg:px-0">
                             <h3 class="text-lg font-bold py-3 hidden lg:block">ویژگی ها</h3>
+
                             <h3 class="text-base font-bold py-3 lg:hidden flex flex-row justify-between items-center">
                                 <span>ویژگی ها</span>
                                 <a href="#phoneDetails" class="text-xs flex flex-row items-center">
                                     <span>مشاهده همه</span>
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 320 512">
                                         <path fill="var(--color-fill)"
-                                            d="M52.7 267.3c-6.2-6.2-6.2-16.4 0-22.6l160-160c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L86.6 256 235.3 404.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0l-160-160z" />
+                                              d="M52.7 267.3c-6.2-6.2-6.2-16.4 0-22.6l160-160c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L86.6 256 235.3 404.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 0-22.6 0l-160-160z" />
                                     </svg>
                                 </a>
                             </h3>
@@ -126,9 +131,9 @@
                                                     {{ $attr['key'] }}
                                                 </p>
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="size-3 mr-2 lg:hidden"
-                                                    viewBox="0 0 320 512">
+                                                     viewBox="0 0 320 512">
                                                     <path fill="var(--color-fill)"
-                                                        d="M52.7 267.3c-6.2-6.2-6.2-16.4 0-22.6l160-160c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L86.6 256 235.3 404.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0l-160-160z" />
+                                                          d="M52.7 267.3c-6.2-6.2-6.2-16.4 0-22.6l160-160c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L86.6 256 235.3 404.7c6.2 6.2 16.4 0 22.6 0s6.2-16.4 0-22.6l-160-160z" />
                                                 </svg>
                                             </div>
                                             <p class="text-sm text-(--primary-text-color) font-bold">
@@ -141,27 +146,28 @@
                         </div>
 
                         <div class="hidden lg:flex flex-row gap-4 justify-center items-center mt-4">
-                            <hr class="border-t border-(--color-border) w-1/6 xl:w-full">
+                            <hr class="border-tborder-gray-800 w-1/6 xl:w-full">
+
                             <a href="#attrDesktop"
-                                class="px-4 py-2 rounded-md flex flex-row gap-2 items-center justify-center border border-(--color-border) cursor-pointer w-4/6 xl:w-full">
+                               class="px-4 py-2 rounded-md flex flex-row gap-2 items-center justify-center borderborder-gray-800 cursor-pointer w-4/6 xl:w-full">
                                 <span class="text-(--primary-text-color) text-sm font-bold w-[120px]">مشاهده ویژگی ها</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 320 512">
                                     <path fill="var(--color-fill)"
-                                        d="M52.7 267.3c-6.2-6.2-6.2-16.4 0-22.6l160-160c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L86.6 256 235.3 404.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0l-160-160z" />
+                                          d="M52.7 267.3c-6.2-6.2-6.2-16.4 0-22.6l160-160c6.2-6.2 16.4 0 22.6 0s6.2-16.4 0-22.6L86.6 256 235.3 404.7c6.2 6.2 16.4 0 22.6 0s6.2-16.4 0-22.6l-160-160z" />
                                 </svg>
                             </a>
-                            <hr class="border-t border-(--color-border) w-1/6 xl:w-full">
+
+                            <hr class="border-tborder-gray-800 w-1/6 xl:w-full">
                         </div>
                     @endif
 
                     @if ($product->summary)
                         <div class="my-3 hidden lg:flex flex-row gap-2">
-                            <span
-                                class="size-[18px] shrink-0 flex justify-center items-center bg-(--pastel-purple) rounded-full">
+                            <span class="size-[18px] shrink-0 flex justify-center items-center bg-(--pastel-purple) rounded-full">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="size-[18px] fill-white"
-                                    viewBox="0 0 192 512">
+                                     viewBox="0 0 192 512">
                                     <path
-                                        d="M64 64a32 32 0 1 1 64 0A32 32 0 1 1 64 64zM16 176c0-8.8 7.2-16 16-16H96c8.8 0 16 7.2 16 16V448h64c8.8 0 16 7.2 16 16s-7.2 16-16 16H16c-8.8 0-16-7.2-16-16s7.2-16 16-16H80V192H32c-8.8 0-16-7.2-16-16z" />
+                                            d="M64 64a32 32 0 1 1 128 0A32 32 0 1 1 64 64zM16 176c-8.8 0-16 7.2-16 16V448h64V192H32c-8.8 0-16-7.2-16-16z" />
                                 </svg>
                             </span>
                             <p class="text-sm leading-[2.15] text-[#beb1d6] text-justify">
@@ -175,41 +181,59 @@
                 <!-- buy box (desktop) -->
                 <div class="hidden lg:block lg:w-1/2 xl:w-5/12">
                     <div class="sticky top-10">
-                        <div class="bg-(--second-cream-color) rounded-md p-5 text-(--primary-text-color) cart_shdow">
+                        <div class="bg-[#0a0a0a] rounded-md p-5 text-(--primary-text-color)" style="box-shadow: 0 0 3px 2px rgb(60 94 68);">
                             <h3 class="pb-2 font-medium">فروشنده</h3>
 
-                            <div class="flex flex-row items-start gap-4 py-4 border-b border-(--color-border)">
-                                <div class="size-6 rounded-full bg-(--discount-color) mt-[5px]"></div>
-                                <h3 class="leading-[2.15] mb-1">طبابوک</h3>
+                            <div class="flex flex-row items-start gap-4 py-4 border-b border-gray-800">
+                                <div class="size-6 rounded-full bg-g mt-[5px]"></div>
+                                <h3 class="leading-[2.15] mb-1">فروشگاه پهباد</h3>
                             </div>
 
                             <div class="py-4 products" data-product-id="{{ $product->id }}">
                                 <div class="flex flex-row justify-end mb-3" id="priceBox">
                                     <div class="text-left">
                                         <div class="hidden flex-row items-end gap-3 secondary-price"
-                                            id="featureOldPriceWrap">
+                                             id="featureOldPriceWrap">
                                             <span class="text-xs text-[#beb1d6] line-through in-fa abolished"
-                                                id="featureOldPrice"></span>
-                                            <span
-                                                class="hidden px-2 leading-[1.9] bg-[var(--color-discount-bg)] text-(--discount-color-text) text-xs font-medium rounded-full percent in-fa"
-                                                id="featureDiscount"></span>
+                                                  id="featureOldPrice"></span>
+                                            <span class="hidden px-2 leading-[1.9] bg-[var(--color-discount-bg)] text-(--discount-color-text) text-xs font-medium rounded-full percent in-fa"
+                                                  id="featureDiscount"></span>
                                         </div>
+
                                         <div class="flex flex-row gap-1 mt-1 items-end">
                                             <span class="text-lg font-bold in-fa mainPrice"
-                                                id="featureMainPrice">{{ number_format($product->secondary_price ?: $product->primary_price) }}</span>
+                                                  id="featureMainPrice">{{ number_format($product->secondary_price ?: $product->primary_price) }}</span>
                                             <span class="text-xs pb-1.5">تومان</span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="h-12 addToCartBtns" data-product-id="{{ $product->id }}"
-                                    data-count="{{ $product->count ?? 0 }}" data-feature-value-id="" data-cart-key="">
-                                    <button type="button" {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
-                                        onclick="addToCart(this)" data-product-id="{{ $product->id }}"
-                                        class="w-full px-2 h-full transition-all duration-300 {{ ($product->count ?? 0) < 1 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-(--green-btn) group cursor-pointer' }} bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl">
-                                        <span
-                                            class="text-sm text-(--primary-text-color) font-bold">{{ ($product->count ?? 0) < 1 ? 'ناموجود' : 'افزودن به سبد خرید' }}</span>
+
+                                <div class="w-1/2 h-12 addToCartBtns"
+                                     data-product-id="{{ $product->id }}"
+                                     data-count="{{ $product->count ?? 0 }}"
+                                     data-value-ids="[]"
+                                     data-feature-value-id=""
+                                     data-cart-key=""
+                                     data-original-price="{{ $product->primary_price ?? 0 }}"
+                                     data-special-price="{{ $product->secondary_price ?? '' }}"
+                                     data-selected-features="[]">
+
+                                    <button type="button"
+                                            {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
+                                            onclick="addToCart(this)"
+                                            aria-label="افزودن به سبد خرید"
+                                            title="افزودن به سبد خرید"
+                                            data-product-id="{{ $product->id }}"
+                                            class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 576 512"
+                                             class="size-full">
+                                            <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
+                                        </svg>
                                     </button>
                                 </div>
+
                                 <p class="text-xs text-rose-500 mt-2 hidden" data-feature-stock-message></p>
                             </div>
                         </div>
@@ -227,9 +251,10 @@
         <section class="w-11/12 mx-auto lg:hidden text-(--primary-text-color)" id="phoneDetails">
             <div class="py-5 px-2">
                 <h3 class="text-lg font-bold leading-[180%] mb-4">جدول مشخصات</h3>
+
                 @foreach ($product->attributes as $attribute)
                     @if ($attribute['key'] !== 'رنگ')
-                        <div class="flex flex-row border-b border-(--color-border)">
+                        <div class="flex flex-row border-b border-gray-800">
                             <div class="w-1/4 p-1 text-[10px] bg-[var(--color-secondary-bg)] leading-[180%]">
                                 {{ $attribute['key'] }}
                             </div>
@@ -248,15 +273,14 @@
     @if ($product->description)
         <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 lg:pb-10">
             <div class="hidden lg:block sticky top-0 bg-white">
-                <div class="flex flex-row border-b border-(--color-border)">
-                    <span
-                        class="text-sm font-medium leading-[180%] py-2 px-4 text-(--discount-color) border-b-4 border-(--discount-color) rounded-b-sm">
+                <div class="flex flex-row border-b border-gray-800">
+                    <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">
                         معرفی
                     </span>
                 </div>
             </div>
+
             <div class="py-3">
-                {{-- محتوا HTML خام است؛ مطمئن شو در پنل ادمین sanitize می‌شود --}}
                 {!! $product->description !!}
             </div>
         </section>
@@ -266,10 +290,9 @@
     <!-- specifications table (desktop) -->
     @if (count($product->attributes) > 0)
         <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 pb-28 lg:pb-10 hidden lg:block">
-            <div class="sticky top-0 bg-white z-[555]">
-                <div class="flex flex-row border-b border-(--color-border)">
-                    <span
-                        class="text-sm font-medium leading-[180%] py-2 px-4 text-(--discount-color) border-b-4 border-(--discount-color) rounded-b-sm">
+            <div class="sticky top-0 bg-panel z-[555]">
+                <div class="flex flex-row border-b border-gray-800">
+                    <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">
                         مشخصات
                     </span>
                 </div>
@@ -278,13 +301,14 @@
             <div class="2xl:w-9/12 w-full mt-4">
                 <div class="py-3">
                     <h2 class="font-bold leading-[2.17]">مشخصات</h2>
-                    <div class="w-[70px] h-0.5 bg-(--discount-color) mt-2"></div>
+                    <div class="w-[70px] h-0.5 bg-g mt-2"></div>
                 </div>
 
                 <div class="mt-4 pt-4 flex flex-row items-start" id="attrDesktop">
                     <div class="w-1/4">
                         <h2 class="font-bold leading-[2.17]">مشخصات کلی</h2>
                     </div>
+
                     <div class="w-3/4">
                         @foreach ($product->attributes as $attribute)
                             @if ($attribute['key'] !== 'رنگ')
@@ -292,8 +316,8 @@
                                     <div class="w-1/4 text-[#beb1d6] text-sm py-3 leading-[2.17]">
                                         {{ $attribute['key'] }}
                                     </div>
-                                    <div
-                                        class="w-3/4 text-sm py-3 leading-[2.17] {{ $loop->last ? '' : 'border-b border-(--color-border)' }}">
+
+                                    <div class="w-3/4 text-sm py-3 leading-[2.17] {{ $loop->last ? '' : 'border-bborder-gray-800' }}">
                                         {{ $attribute['value'] }}
                                     </div>
                                 </div>
@@ -308,19 +332,20 @@
 
     <!-- login popup -->
     <div class="w-full h-svh bg-black/30 transition-all duration-300 fixed top-0 right-0 z-[22222] pt-[5%] opacity-0 invisible"
-        id="login">
+         id="login">
         <div class="size-full relative">
             <div class="absolute size-10 right-[30%] -top-[10%] cursor-pointer bg-white rounded-full flex flex-row justify-center items-center"
-                onclick="login('close')">
+                 onclick="login('close')">
                 <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
                     <path fill="var(--color-fill)"
-                        d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" />
+                          d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8 0-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8 0-45.3 0s-32.8 12.5 0 45.3L146.7 256 41.4 361.4c-12.5-12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5-12.5 32.8 0 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" />
                 </svg>
             </div>
 
             <div class="kt-card max-w-[370px] m-auto transition-all duration-300 opacity-0 scale-75">
                 <form action="{{ route('user.check') }}" method="post" class="flex flex-col gap-5 p-10 bg-white">
                     @csrf
+
                     <div class="text-center mb-2.5">
                         <h3 class="text-lg font-medium text-mono leading-none mb-2.5">ورود</h3>
                         <div class="flex items-center justify-center">
@@ -332,12 +357,13 @@
                     <div class="grid grid-cols-2 gap-2.5">
                         <a href="#" class="kt-btn kt-btn-outline flex items-center justify-center">
                             <img src="https://keenthemes.com/static/metronic/tailwind/dist/assets/media/brand-logos/google.svg"
-                                class="size-3.5 shrink-0" alt="Google">
+                                 class="size-3.5 shrink-0" alt="Google">
                             استفاده از گوگل
                         </a>
+
                         <a href="#" class="kt-btn kt-btn-outline flex items-center justify-center">
                             <img src="https://keenthemes.com/static/metronic/tailwind/dist/assets/media/brand-logos/apple-black.svg"
-                                class="size-3.5 shrink-0" alt="Apple">
+                                 class="size-3.5 shrink-0" alt="Apple">
                             استفاده از اپل
                         </a>
                     </div>
@@ -350,8 +376,8 @@
 
                     <div class="flex flex-col gap-1">
                         <label for="phoneNumber" class="kt-form-label text-[#0b0809]">شماره تلفن</label>
-                        <input type="tel" inputmode="numeric" name="phoneNumber" id="phoneNumber" class="kt-input"
-                            placeholder="09141234567" required>
+                        <input type="tel" inputmode="numeric" name="phoneNumber" id="phoneNumber"
+                               class="kt-input" placeholder="09141234567" required>
                     </div>
 
                     <div class="flex flex-col gap-1">
@@ -367,7 +393,7 @@
                     </div>
 
                     <button type="submit"
-                        class="py-1.5 rounded-md text-white text-sm font-bold bg-[#2b7fff] cursor-pointer hover:bg-[#2b7fff]/90">
+                            class="py-1.5 rounded-md text-white text-sm font-bold bg-[#2b7fff] cursor-pointer hover:bg-[#2b7fff]/90">
                         ورود
                     </button>
                 </form>
@@ -377,29 +403,44 @@
     <!-- /login popup -->
 
     <!-- buy bar (mobile) -->
-    <div
-        class="w-full px-2 py-3 bg-white fixed bottom-0 right-0 lg:hidden border-t border-(--color-border) text-(--primary-text-color) z-40">
+    <div class="w-full px-2 py-3 bg-[#0a0a0a] fixed bottom-0 right-0 lg:hidden border-tborder-gray-800 text-(--primary-text-color) z-40">
         <div class="flex flex-row justify-between items-center py-2 gap-3">
-            <div class="w-1/2 h-12 addToCartBtns" data-product-id="{{ $product->id }}"
-                data-count="{{ $product->count ?? 0 }}" data-feature-value-id="" data-cart-key="">
-                <button type="button" {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }} onclick="addToCart(this)"
-                    data-product-id="{{ $product->id }}"
-                    class="w-full px-2 h-full transition-all duration-300 {{ ($product->count ?? 0) < 1 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-(--green-btn) group cursor-pointer' }} bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl">
-                    <span
-                        class="text-[10px] text-(--primary-text-color) font-bold">{{ ($product->count ?? 0) < 1 ? 'ناموجود' : 'افزودن به سبد خرید' }}</span>
+            <div class="w-1/2 h-12 addToCartBtns pr-5"
+                 data-product-id="{{ $product->id }}"
+                 data-count="{{ $product->count ?? 0 }}"
+                 data-value-ids="[]"
+                 data-feature-value-id=""
+                 data-cart-key=""
+                 data-original-price="{{ $product->primary_price ?? 0 }}"
+                 data-special-price="{{ $product->secondary_price ?? '' }}"
+                 data-selected-features="[]">
+
+                <button type="button"
+                        {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
+                        onclick="addToCart(this)"
+                        aria-label="افزودن به سبد خرید"
+                        title="افزودن به سبد خرید"
+                        data-product-id="{{ $product->id }}"
+                        class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 576 512"
+                         class="size-full">
+                        <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
+                    </svg>
                 </button>
             </div>
+
             <div class="flex flex-row items-center gap-2 text-sm" id="footer-price">
                 <span class="hidden font-bold text-xs text-gray-400 in-fa line-through abolished"
-                    id="mobileOldPrice"></span>
+                      id="mobileOldPrice"></span>
                 <span class="font-bold in-fa mainPrice"
-                    id="mobileMainPrice">{{ number_format($product->secondary_price ?: $product->primary_price) }}</span>
+                      id="mobileMainPrice">{{ number_format($product->secondary_price ?: $product->primary_price) }}</span>
                 <span class="font-medium text-xs">تومان</span>
             </div>
         </div>
     </div>
     <!-- /buy bar (mobile) -->
-
 
     <script>
         window.productId = @json((string) $product->id);
@@ -409,12 +450,16 @@
             item.addEventListener('click', () => {
                 const image = item.querySelector('img');
                 const main = document.getElementById('mainImage');
+
                 if (image && main) main.src = image.src;
             });
         });
 
         (() => {
-            const tree = Array.isArray(window.productFeatureTree) ? window.productFeatureTree : [];
+            const tree = Array.isArray(window.productFeatureTree)
+                ? window.productFeatureTree
+                : [];
+
             const levels = document.getElementById('productFeatureLevels');
             const hint = document.getElementById('featureSelectionHint');
             const selectorExists = !!levels;
@@ -424,6 +469,7 @@
             const money = value => Number(value || 0).toLocaleString('fa-IR');
             const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];
             const getChildren = value => Array.isArray(value?.children) ? value.children : [];
+
             const isDefaultValue = value =>
                 value?.is_default === true ||
                 value?.is_default === 1 ||
@@ -432,11 +478,6 @@
                 value?.isDefault === 1 ||
                 value?.isDefault === '1';
 
-            /**
-             * از یک مقدار انتخاب‌شده، زنجیره پیش‌فرض‌ها را تا ترکیب نهایی دنبال می‌کند.
-             * در این ساختار هر مقدار باید حداکثر یک ویژگی فرزند داشته باشد تا
-             * قیمت و موجودی یک ترکیب نهایی به‌صورت قطعی قابل تشخیص باشد.
-             */
             function resolveDefaultLeaf(value) {
                 if (!value) return null;
 
@@ -448,8 +489,6 @@
 
                     const childFeatures = getChildren(currentValue);
 
-                    // اگر چند ویژگی مستقل زیر یک مقدار وجود داشته باشد،
-                    // انتخاب یک مسیر پیش‌فرض واحد از روی این ساختار ممکن نیست.
                     if (childFeatures.length !== 1) return null;
 
                     const childFeature = childFeatures[0];
@@ -469,26 +508,12 @@
                 const siblings = option.parentElement?.children || [];
 
                 [...siblings].forEach(element => {
-                    element.classList.remove(
-                        'ring-3',
-                        'ring-blue-500'
-                    );
-
-                    element.classList.add(
-                        'ring-1',
-                        'ring-gray-400'
-                    );
+                    element.classList.remove('ring-3', 'ring-blue-500');
+                    element.classList.add('ring-1', 'ring-gray-400');
                 });
 
-                option.classList.remove(
-                    'ring-1',
-                    'ring-gray-400'
-                );
-
-                option.classList.add(
-                    'ring-3',
-                    'ring-blue-500'
-                );
+                option.classList.remove('ring-1', 'ring-gray-400');
+                option.classList.add('ring-3', 'ring-blue-500');
             }
 
             function updatePrice(value) {
@@ -496,6 +521,7 @@
                 const special = Number(value?.special_price || 0);
                 const hasDiscount = special > 0 && primary > special;
                 const finalPrice = hasDiscount ? special : primary;
+
                 const oldWrap = document.getElementById('featureOldPriceWrap');
                 const oldPrice = document.getElementById('featureOldPrice');
                 const discount = document.getElementById('featureDiscount');
@@ -505,8 +531,10 @@
 
                 if (main) main.textContent = money(finalPrice);
                 if (mobileMain) mobileMain.textContent = money(finalPrice);
+
                 if (oldWrap) oldWrap.classList.toggle('hidden', !hasDiscount);
                 if (oldWrap) oldWrap.classList.toggle('flex', hasDiscount);
+
                 if (oldPrice) oldPrice.textContent = money(primary);
 
                 if (mobileOld) {
@@ -515,15 +543,17 @@
                 }
 
                 if (discount) {
-                    discount.textContent = hasDiscount ?
-                        Math.round((1 - special / primary) * 100).toLocaleString('fa-IR') + '٪' :
-                        '';
+                    discount.textContent = hasDiscount
+                        ? Math.round((1 - special / primary) * 100).toLocaleString('fa-IR') + '٪'
+                        : '';
+
                     discount.classList.toggle('hidden', !hasDiscount);
                 }
             }
 
             function updateCartControls(value, path = []) {
                 selectedLeaf = value;
+
                 const isLeaf = !!value && getChildren(value).length === 0;
                 const stock = isLeaf ? Number(value.count || 0) : 0;
                 const valueId = isLeaf ? value.id : '';
@@ -531,23 +561,28 @@
                 const selectedFeatures = isLeaf ? path : [];
 
                 document.querySelectorAll('.addToCartBtns').forEach(control => {
-                    // کنترل قبلی ممکن است از دکمه افزودن به کنترل تعداد (+ / -) تبدیل شده باشد.
-                    // هر بار بر اساس ترکیب فعلی، کل محتوای کنترل را از نو و با ساختار درست می‌سازیم.
                     if (isLeaf) {
                         let cartProducts = [];
+
                         try {
                             cartProducts = JSON.parse(localStorage.getItem('products') || '[]');
-                            if (!Array.isArray(cartProducts)) cartProducts = [];
+
+                            if (!Array.isArray(cartProducts)) {
+                                cartProducts = [];
+                            }
                         } catch (error) {
                             cartProducts = [];
                         }
 
                         const inCart = cartProducts.find(product => {
-                            const key = typeof getProductCartKey === 'function' ?
-                                getProductCartKey(product) :
-                                (product.cart_key || (product.feature_value_id ?
-                                    `${product.id}:${product.feature_value_id}` :
-                                    `product:${product.id}`));
+                            const key = typeof getProductCartKey === 'function'
+                                ? getProductCartKey(product)
+                                : (product.cart_key || (
+                                    product.feature_value_id
+                                        ? `${product.id}:${product.feature_value_id}`
+                                        : `product:${product.id}`
+                                ));
+
                             return String(key) === String(cartKey);
                         });
 
@@ -557,10 +592,18 @@
                             restoreProductAddButton(control);
                         } else {
                             control.innerHTML = `
-                                <button type="button" onclick="addToCart(this)" class="w-full px-4 h-full bg-(--light-green-btn) flex gap-2 justify-center items-center rounded-xl cursor-pointer transition-all duration-300 hover:bg-(--green-btn) group">
-                                    <span class="text-sm font-bold">افزودن به سبد خرید</span>
-                                </button>
-                            `;
+                            <button type="button"
+                                    onclick="addToCart(this)"
+                                    aria-label="افزودن به سبد خرید"
+                                    title="افزودن به سبد خرید"
+                                    class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     viewBox="0 0 576 512"
+                                     class="size-full">
+                                    <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
+                                </svg>
+                            </button>
+                        `;
                         }
                     } else {
                         if (typeof restoreProductAddButton === 'function') {
@@ -572,53 +615,88 @@
                     control.dataset.featureValueId = isLeaf ? String(valueId) : '';
                     control.dataset.cartKey = cartKey;
                     control.dataset.count = String(stock);
-                    control.dataset.originalPrice = isLeaf && value.original_price != null ? String(value
-                        .original_price) : '';
-                    control.dataset.specialPrice = isLeaf && value.special_price != null ? String(value
-                        .special_price) : '';
+
+                    control.dataset.originalPrice = isLeaf && value.original_price != null
+                        ? String(value.original_price)
+                        : '';
+
+                    control.dataset.specialPrice = isLeaf && value.special_price != null
+                        ? String(value.special_price)
+                        : '';
+
                     control.dataset.selectedFeatures = JSON.stringify(selectedFeatures);
 
-                    // موجودی ترکیب انتخابی ممکن است با مقداری که قبلاً در localStorage ذخیره شده متفاوت باشد.
-                    // وضعیت دکمه + را با موجودی فعلی همین ترکیب همگام می‌کنیم.
+                    control.dataset.valueIds = JSON.stringify(
+                        isLeaf ? path.map(item => Number(item.id)) : []
+                    );
+
                     const quantityControl = control.querySelector('input[type="number"]');
                     const plusButton = control.querySelector('button[data-state="+"]');
+
                     if (quantityControl && plusButton) {
                         const currentQuantity = Number(quantityControl.value || 0);
                         const reachedStock = stock < 1 || currentQuantity >= stock;
+
                         plusButton.disabled = reachedStock;
                         plusButton.classList.toggle('cursor-no-drop', reachedStock);
                         plusButton.classList.toggle('opacity-50', reachedStock);
                         plusButton.classList.toggle('cursor-pointer', !reachedStock);
                     }
 
-                    // اگر این ترکیب قبلاً به سبد اضافه شده، کنترل تعداد را دست‌کاری نکن؛
-                    // چون دکمه‌های + و - داخل آن هستند و نباید متن افزودن جایگزینشان شود.
                     const quantityInput = control.querySelector('input[type="number"]');
+
                     if (quantityInput) return;
 
                     const button = control.querySelector('button');
+
                     if (!button) return;
 
                     button.disabled = !isLeaf || stock < 1;
+
                     button.classList.toggle('opacity-50', !isLeaf || stock < 1);
                     button.classList.toggle('cursor-not-allowed', !isLeaf || stock < 1);
 
-                    button.innerHTML = !isLeaf ?
-                        '<span class="text-xs font-bold">ابتدا زیرمجموعه را انتخاب کنید</span>' :
-                        stock < 1 ?
-                        '<span class="text-xs font-bold">ناموجود</span>' :
-                        '<span class="text-sm font-bold">افزودن به سبد خرید</span>';
+                    if (!isLeaf) {
+                        button.innerHTML = `
+                        <span class="text-xs font-bold">
+                            ابتدا زیرمجموعه را انتخاب کنید
+                        </span>
+                    `;
 
-                    if (isLeaf && stock > 0) button.setAttribute('onclick', 'addToCart(this)');
-                    else button.removeAttribute('onclick');
+                        button.removeAttribute('onclick');
+                    } else if (stock < 1) {
+                        button.innerHTML = `
+                        <span class="text-xs flex items-center justify-center">
+                            <svg class="size-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
+                            </svg>
+
+                        </span>
+                    `;
+
+                        button.removeAttribute('onclick');
+                    } else {
+                        button.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 576 512"
+                             class="size-full">
+                            <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
+                        </svg>
+                    `;
+
+                        button.setAttribute('onclick', 'addToCart(this)');
+                        button.setAttribute('aria-label', 'افزودن به سبد خرید');
+                        button.setAttribute('title', 'افزودن به سبد خرید');
+                    }
                 });
 
                 document.querySelectorAll('[data-feature-stock-message]').forEach(stockMessage => {
-                    stockMessage.textContent = isLeaf ?
-                        (stock > 0 ?
-                            `موجودی: ${stock.toLocaleString('fa-IR')} عدد` :
-                            'این ترکیب در حال حاضر موجود نیست.') :
-                        '';
+                    stockMessage.textContent = isLeaf
+                        ? (stock > 0
+                            ? `موجودی: ${stock.toLocaleString('fa-IR')} عدد`
+                            : 'این ترکیب در حال حاضر موجود نیست.')
+                        : '';
+
                     stockMessage.classList.toggle('hidden', !isLeaf);
                 });
 
@@ -629,7 +707,6 @@
                 if (!feature || !levels) return;
 
                 const values = getValues(feature);
-
                 if (!values.length) return;
 
                 const wrapper = document.createElement('section');
@@ -638,6 +715,7 @@
                 const title = document.createElement('h4');
                 title.className = 'text-sm font-bold';
                 title.textContent = feature.name || feature.title || 'انتخاب ویژگی';
+
                 wrapper.appendChild(title);
 
                 const options = document.createElement('div');
@@ -645,21 +723,24 @@
 
                 values.forEach(value => {
                     const option = document.createElement('button');
+
                     option.type = 'button';
                     option.dataset.valueId = String(value.id ?? '');
                     option.dataset.featureDepth = String(depth);
+
                     if (feature.name == 'رنگ') {
                         option.className =
-                            `rounded-full border border-(--color-border) size-7 bg-[${value.name}] text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons`;
+                            `rounded-full borderborder-gray-800 size-7 bg-[${value.name}] text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons`;
                     } else {
                         option.className =
-                            'rounded-lg border border-(--color-border) px-3 py-2 text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons';
+                            'rounded-lg borderborder-gray-800 px-3 py-2 text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons';
 
                         option.textContent = value.name || value.title || '—';
                     }
 
                     option.addEventListener('click', () => {
                         selectedPath.splice(depth);
+
                         selectedPath.push({
                             feature: feature.name || feature.title || '',
                             value: value.name || value.title || '',
@@ -675,9 +756,12 @@
                         const children = getChildren(value);
 
                         if (children.length) {
-                            children.forEach(childFeature => renderFeature(childFeature, depth + 1));
+                            children.forEach(childFeature =>
+                                renderFeature(childFeature, depth + 1)
+                            );
 
                             const defaultLeaf = resolveDefaultLeaf(value);
+
                             if (defaultLeaf) {
                                 const defaultPath = [...selectedPath];
                                 let currentValue = value;
@@ -685,7 +769,9 @@
 
                                 while (getChildren(currentValue).length) {
                                     const childFeature = getChildren(currentValue)[0];
+
                                     const defaultValue = getValues(childFeature).find(isDefaultValue);
+
                                     if (!defaultValue) break;
 
                                     defaultPath.push({
@@ -695,32 +781,47 @@
                                         is_default: true
                                     });
 
-                                    const defaultOption = [...levels.querySelectorAll(
-                                            '[data-feature-depth]')]
-                                        .find(element =>
-                                            element.dataset.featureDepth === String(defaultDepth) &&
-                                            element.dataset.valueId === String(defaultValue.id)
-                                        );
+                                    const defaultOption = [
+                                        ...levels.querySelectorAll('[data-feature-depth]')
+                                    ].find(element =>
+                                        element.dataset.featureDepth === String(defaultDepth) &&
+                                        element.dataset.valueId === String(defaultValue.id)
+                                    );
 
-                                    markOptionSelected(defaultOption);
+                                    if (defaultOption) {
+                                        markOptionSelected(defaultOption);
+                                    }
+
                                     defaultDepth++;
                                     currentValue = defaultValue;
                                 }
 
-                                selectedPath.splice(0, selectedPath.length, ...defaultPath);
+                                selectedPath.splice(
+                                    0,
+                                    selectedPath.length,
+                                    ...defaultPath
+                                );
+
                                 updateCartControls(defaultLeaf, defaultPath);
+
                                 if (hint) {
                                     hint.textContent =
                                         'قیمت و موجودی بر اساس زیرشاخه پیش‌فرض محاسبه شده است؛ در صورت تمایل می‌توانید گزینه دیگری انتخاب کنید.';
                                 }
                             } else {
                                 updateCartControls(null);
-                                if (hint) hint.textContent =
-                                    'برای مشاهده قیمت و موجودی، زیرشاخه را انتخاب کنید.';
+
+                                if (hint) {
+                                    hint.textContent =
+                                        'برای مشاهده قیمت و موجودی، زیرشاخه را انتخاب کنید.';
+                                }
                             }
                         } else {
                             updateCartControls(value, [...selectedPath]);
-                            if (hint) hint.textContent = 'ترکیب موردنظر انتخاب شد.';
+
+                            if (hint) {
+                                hint.textContent = 'ترکیب موردنظر انتخاب شد.';
+                            }
                         }
                     });
 
@@ -734,38 +835,97 @@
             if (selectorExists && tree.length) {
                 tree.forEach(feature => renderFeature(feature, 0));
 
-                // ویژگی ریشه is_default ندارد؛ بنابراین اولین مقدار ریشه
-                // به‌عنوان شاخه آغازین انتخاب می‌شود و زنجیره is_default
-                // در تمام ویژگی‌های فرزند تا ترکیب نهایی دنبال خواهد شد.
-                const firstRootFeature = tree[0];
-                const firstRootValue = getValues(firstRootFeature)[0];
+                // پیدا کردن محصول و نسخه ذخیره‌شده در سبد خرید
+                let cartProducts = [];
 
-                if (firstRootValue) {
-                    const firstRootOption = [...levels.querySelectorAll('[data-feature-depth="0"]')]
-                        .find(element => element.dataset.valueId === String(firstRootValue.id));
+                try {
+                    cartProducts = JSON.parse(localStorage.getItem('products') || '[]');
 
-                    if (firstRootOption) {
-                        firstRootOption.click();
+                    if (!Array.isArray(cartProducts)) {
+                        cartProducts = [];
+                    }
+                } catch (error) {
+                    cartProducts = [];
+                }
+
+                const cartProduct = cartProducts.find(item =>
+                    String(item.id) === String(window.productId) &&
+                    Array.isArray(item.selected_features) &&
+                    item.selected_features.length
+                );
+
+                let restored = false;
+
+                // بازیابی مسیر انتخاب‌شده از سبد خرید
+                if (cartProduct) {
+                    const savedPath = cartProduct.selected_features;
+
+                    for (let depth = 0; depth < savedPath.length; depth++) {
+                        const savedFeature = savedPath[depth];
+
+                        const option = [...levels.querySelectorAll('[data-feature-depth]')]
+                            .find(element =>
+                                element.dataset.featureDepth === String(depth) &&
+                                element.dataset.valueId === String(savedFeature.id)
+                            );
+
+                        // اگر گزینه در این سطح هنوز وجود ندارد، ادامه نده
+                        if (!option) {
+                            break;
+                        }
+
+                        option.click();
+                        restored = true;
+                    }
+                }
+
+                // اگر نسخه از سبد خرید بازیابی نشد، انتخاب پیش‌فرض
+                if (!restored) {
+                    const firstRootFeature = tree[0];
+                    const firstRootValue = getValues(firstRootFeature)[0];
+
+                    if (firstRootValue) {
+                        const firstRootOption = [
+                            ...levels.querySelectorAll('[data-feature-depth="0"]')
+                        ].find(element =>
+                            element.dataset.valueId === String(firstRootValue.id)
+                        );
+
+                        if (firstRootOption) {
+                            firstRootOption.click();
+                        } else {
+                            updateCartControls(null);
+                        }
                     } else {
                         updateCartControls(null);
                     }
-                } else {
-                    updateCartControls(null);
                 }
+
             } else if (selectorExists) {
                 document.getElementById('productFeatureSelector')?.classList.add('hidden');
+
             } else {
-                // محصول ساده: موجودی صفر از همان ابتدا دکمه افزودن را غیرفعال می‌کند.
                 document.querySelectorAll('.addToCartBtns').forEach(control => {
                     const stock = Number(control.dataset.count || 0);
                     const button = control.querySelector('button');
+
                     if (!button) return;
+
                     if (stock < 1) {
                         button.disabled = true;
                         button.removeAttribute('onclick');
+
                         button.classList.add('opacity-50', 'cursor-not-allowed');
-                        button.classList.remove('cursor-pointer', 'hover:bg-(--green-btn)', 'group');
-                        button.innerHTML = '<span class="text-xs font-bold">ناموجود</span>';
+                        button.classList.remove(
+                            'cursor-pointer',
+                            'hover:bg-(--green-btn)',
+                            'group'
+                        );
+
+                        button.innerHTML =
+                            `<span class="text-xs flex items-center justify-center"><svg class="size-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
+                            </svg></span>`;
                     }
                 });
             }
