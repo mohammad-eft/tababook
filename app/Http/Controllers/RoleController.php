@@ -50,8 +50,8 @@ class RoleController extends Controller
         $role->fa_title=$request->fa_title;
         $role->en_title=$request->en_title;
         $role->save();
+        Role_permision::where('role_id',$request->role_id)->delete();
         if(isset($request->permisions_selected)){
-            Role_permision::where('role_id',$request->role_id)->delete();
             foreach ($request->permisions_selected as $permision_id) {
                 Role_permision::create([
                     'role_id'=>$role->id,

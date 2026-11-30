@@ -2,31 +2,35 @@
 @section('title', 'طبابوک | ایجاد نقش')
 @section('content')
 <style>
-    /* ===== پالت رنگی مترونیک ===== */
+    /* ===== پالت رنگی طبابوک ===== */
     :root {
-        --metronic-primary: #1B84FF;
-        --metronic-primary-dark: #0a6fd6;
-        --metronic-primary-light: #4a9fff;
-        --metronic-sidebar: #0D0E12;
-        --metronic-bg-content: #FCFCFC;
-        --metronic-bg-form: #FFFFFF;
-        --metronic-shadow-form: #F5F5F5;
-        --metronic-border: #DBDFE9;
-        --metronic-text: #9A9CAE;
-        --metronic-text-hover: #1B84FF;
-        --metronic-success: #059669;
-        --metronic-danger: #dc2626;
-        --metronic-warning: #d97706;
-        
-        --shadow-sm: 0 2px 8px rgba(27, 132, 255, 0.06);
-        --shadow-md: 0 4px 20px rgba(27, 132, 255, 0.10);
-        --shadow-lg: 0 8px 40px rgba(27, 132, 255, 0.14);
+        --tababook-primary: #4C6B62;
+        --tababook-primary-dark: #3B554D;
+        --tababook-primary-light: #95ADA2;
+        --tababook-bg-content: #FBF6EF;
+        --tababook-bg-form: #FFFFFF;
+        --tababook-bg-soft: #F5EFE6;
+        --tababook-border: #E9E2D9;
+        --tababook-border-soft: #F0EAE2;
+        --tababook-text: #87978F;
+        --tababook-text-dark: #465F56;
+        --tababook-text-strong: #344B43;
+        --tababook-danger: #D96F7D;
+        --tababook-danger-soft: #FBEAEC;
+        --tababook-accent: #EA9CA1;
+        --tababook-accent-soft: #F5E8E6;
+        --tababook-sage-soft: #EDF3EF;
+        --tababook-sage-border: #D5E2D9;
+
+        --shadow-sm: 0 5px 22px rgba(76, 107, 98, 0.07);
+        --shadow-md: 0 8px 30px rgba(76, 107, 98, 0.10);
+        --shadow-lg: 0 12px 40px rgba(76, 107, 98, 0.14);
     }
 
     /* ===== کارت اصلی ===== */
     .vafadar-form-card {
-        background: var(--metronic-bg-form);
-        border: 1px solid var(--metronic-border);
+        background: var(--tababook-bg-form);
+        border: 1px solid var(--tababook-border);
         border-radius: 24px;
         box-shadow: var(--shadow-sm);
         transition: all 0.3s ease;
@@ -39,13 +43,13 @@
 
     /* ===== هدر فرم ===== */
     .vafadar-form-header {
-        background: linear-gradient(135deg, #F5F5F5, #DBDFE9);
-        border-bottom: 2px solid var(--metronic-border);
+        background: linear-gradient(135deg, #FBF6EF, #F5E8E6);
+        border-bottom: 2px solid var(--tababook-border);
         padding: 20px 28px;
     }
 
     .vafadar-form-header h1 {
-        color: #1e293b;
+        color: var(--tababook-text-strong);
         font-size: 18px;
         font-weight: 700;
         display: flex;
@@ -56,17 +60,17 @@
     .vafadar-form-header .header-icon {
         width: 40px;
         height: 40px;
-        background: linear-gradient(135deg, var(--metronic-primary), var(--metronic-primary-dark));
+        background: linear-gradient(135deg, var(--tababook-primary), var(--tababook-primary-dark));
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        box-shadow: 0 4px 12px rgba(27, 132, 255, 0.25);
+        box-shadow: 0 4px 12px rgba(76, 107, 98, 0.25);
     }
 
     .vafadar-form-header .sub-text {
-        color: #9A9CAE;
+        color: var(--tababook-text);
         font-size: 14px;
         margin-top: 4px;
         margin-right: 52px;
@@ -74,7 +78,7 @@
 
     /* ===== فیلدها ===== */
     .vafadar-label {
-        color: #64748b;
+        color: var(--tababook-text-dark);
         font-size: 12px;
         font-weight: 600;
         display: block;
@@ -85,30 +89,30 @@
     .vafadar-input {
         width: 100%;
         padding: 11px 16px;
-        background: #F5F5F5;
-        border: 1.5px solid var(--metronic-border);
+        background: var(--tababook-bg-soft);
+        border: 1.5px solid var(--tababook-border);
         border-radius: 12px;
-        color: #1e293b;
+        color: var(--tababook-text-strong);
         font-size: 14px;
         transition: all 0.3s ease;
         outline: none;
     }
     .vafadar-input::placeholder {
-        color: #9A9CAE;
+        color: var(--tababook-text);
     }
     .vafadar-input:hover {
-        border-color: var(--metronic-primary-light);
+        border-color: var(--tababook-primary-light);
     }
     .vafadar-input:focus {
-        border-color: var(--metronic-primary);
-        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.08);
-        background: var(--metronic-bg-form);
+        border-color: var(--tababook-primary);
+        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.08);
+        background: var(--tababook-bg-form);
     }
 
     /* ===== بخش دسترسی‌ها ===== */
     .vafadar-permisions-box {
-        background: #F5F5F5;
-        border: 1.5px solid var(--metronic-border);
+        background: var(--tababook-bg-soft);
+        border: 1.5px solid var(--tababook-border);
         border-radius: 12px;
         padding: 8px 4px;
         max-height: 160px;
@@ -116,7 +120,7 @@
         transition: all 0.3s ease;
     }
     .vafadar-permisions-box:hover {
-        border-color: var(--metronic-primary-light);
+        border-color: var(--tababook-primary-light);
     }
 
     .vafadar-permisions-box::-webkit-scrollbar {
@@ -126,7 +130,7 @@
         background: transparent;
     }
     .vafadar-permisions-box::-webkit-scrollbar-thumb {
-        background: var(--metronic-primary-light);
+        background: var(--tababook-primary-light);
         border-radius: 10px;
     }
 
@@ -141,25 +145,25 @@
         margin: 1px 0;
     }
     .vafadar-permision-item:hover {
-        background: rgba(27, 132, 255, 0.06);
+        background: var(--tababook-sage-soft);
         transform: translateX(4px);
     }
 
-    .vafadar-permision-item label {
-        color: #1e293b;
+    .vafadar-permision-item span {
+        color: var(--tababook-text-strong);
         font-size: 13px;
         cursor: pointer;
         user-select: none;
         transition: all 0.2s ease;
     }
-    .vafadar-permision-item:hover label {
-        color: var(--metronic-primary);
+    .vafadar-permision-item:hover span {
+        color: var(--tababook-primary);
     }
 
     .vafadar-checkbox {
         width: 17px;
         height: 17px;
-        accent-color: var(--metronic-primary);
+        accent-color: var(--tababook-primary);
         cursor: pointer;
         border-radius: 5px;
         transition: all 0.2s ease;
@@ -173,7 +177,7 @@
     .vafadar-btn {
         width: 100%;
         padding: 13px 24px;
-        background: linear-gradient(135deg, var(--metronic-primary), var(--metronic-primary-dark));
+        background: linear-gradient(135deg, var(--tababook-primary), var(--tababook-primary-dark));
         border: none;
         border-radius: 12px;
         color: #fff;
@@ -185,11 +189,11 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.15);
+        box-shadow: 0 5px 12px rgba(76, 107, 98, 0.18);
     }
     .vafadar-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 30px rgba(27, 132, 255, 0.25);
+        box-shadow: 0 12px 30px rgba(76, 107, 98, 0.25);
     }
     .vafadar-btn:active {
         transform: translateY(0) scale(0.97);
@@ -222,10 +226,10 @@
     .vafadar-section-title svg {
         width: 18px;
         height: 18px;
-        fill: var(--metronic-primary);
+        fill: var(--tababook-primary);
     }
     .vafadar-section-title span {
-        color: #64748b;
+        color: var(--tababook-text-dark);
         font-size: 12px;
         font-weight: 600;
         text-transform: uppercase;
@@ -234,18 +238,18 @@
     .vafadar-section-title .line {
         flex: 1;
         height: 1.5px;
-        background: var(--metronic-border);
+        background: var(--tababook-border);
     }
 
     /* ===== فوتر ===== */
     .vafadar-form-footer {
         padding: 16px 28px;
-        background: #F5F5F5;
-        border-top: 1px solid var(--metronic-border);
+        background: var(--tababook-bg-soft);
+        border-top: 1px solid var(--tababook-border);
         text-align: center;
     }
     .vafadar-form-footer span {
-        color: #9A9CAE;
+        color: var(--tababook-text);
         font-size: 11px;
     }
 
@@ -270,7 +274,7 @@
         .vafadar-permision-item {
             padding: 6px 10px;
         }
-        .vafadar-permision-item label {
+        .vafadar-permision-item span {
             font-size: 12px;
         }
         .vafadar-btn {
@@ -359,9 +363,9 @@
                         <span>{{$permision->fa_title}}</span>
                         <input type="checkbox" name="permisions[]" value="{{$permision->id}}" class="vafadar-checkbox">
                     </label>
-                    @endforeach            
+                    @endforeach
                 </div>
-                <p class="text-xs text-[#9A9CAE] mt-2 pr-1">* برای انتخاب چند دسترسی، گزینه‌های مورد نظر را علامت بزنید</p>
+                <p class="text-xs text-[#87978F] mt-2 pr-1">* برای انتخاب چند دسترسی، گزینه‌های مورد نظر را علامت بزنید</p>
             </div>
 
             <!-- ===== دکمه ثبت ===== -->
