@@ -1,32 +1,31 @@
 @extends('admin.app.dashboard')
-@section('title', 'طبابوک | ویرایش برند')
+@section('title', 'فروشگاه پهباد | ویرایش برند')
 @section('content')
 <style>
-    /* ===== پالت رنگی طبابوک ===== */
+    /* ===== پالت رنگی مترونیک ===== */
     :root {
-        --tababook-primary: #4C6B62;
-        --tababook-primary-dark: #3B554D;
-        --tababook-primary-light: #95ADA2;
-        --tababook-bg-content: #FBF6EF;
-        --tababook-bg-form: #FFFFFF;
-        --tababook-bg-soft: #FBF6EF;
-        --tababook-border: #E9E2D9;
-        --tababook-border-soft: #F0EAE2;
-        --tababook-text: #87978F;
-        --tababook-text-strong: #465F56;
-        --tababook-text-hover: #4C6B62;
-        --tababook-accent: #EA9CA1;
-        --tababook-accent-soft: #F5E8E6;
-        --tababook-danger: #D96F7D;
-
-        --shadow-sm: 0 5px 22px rgba(76, 107, 98, 0.07);
-        --shadow-md: 0 8px 30px rgba(76, 107, 98, 0.10);
-        --shadow-lg: 0 12px 40px rgba(76, 107, 98, 0.14);
+        --metronic-primary: #1B84FF;
+        --metronic-primary-dark: #0a6fd6;
+        --metronic-primary-light: #4a9fff;
+        --metronic-sidebar: #0D0E12;
+        --metronic-bg-content: #FCFCFC;
+        --metronic-bg-form: #FFFFFF;
+        --metronic-shadow-form: #F5F5F5;
+        --metronic-border: #DBDFE9;
+        --metronic-text: #9A9CAE;
+        --metronic-text-hover: #1B84FF;
+        --metronic-success: #059669;
+        --metronic-danger: #dc2626;
+        --metronic-warning: #d97706;
+        
+        --shadow-sm: 0 2px 8px rgba(27, 132, 255, 0.06);
+        --shadow-md: 0 4px 20px rgba(27, 132, 255, 0.10);
+        --shadow-lg: 0 8px 40px rgba(27, 132, 255, 0.14);
     }
 
     /* ===== کانتینر اصلی ===== */
     .vafadar-brand-edit {
-        background: var(--tababook-bg-content);
+        background: var(--metronic-bg-content);
         min-height: 100vh;
         padding: 30px 20px;
     }
@@ -35,7 +34,7 @@
     .vafadar-page-title {
         font-size: 24px;
         font-weight: 700;
-        color: #344B43;
+        color: #1e293b;
         text-align: center;
         margin-bottom: 30px;
         position: relative;
@@ -49,7 +48,7 @@
         transform: translateX(-50%);
         width: 80px;
         height: 4px;
-        background: linear-gradient(135deg, var(--tababook-primary), var(--tababook-primary-dark));
+        background: linear-gradient(135deg, var(--metronic-primary), var(--metronic-primary-dark));
         border-radius: 4px;
     }
 
@@ -59,14 +58,13 @@
         height: 100px;
         border-radius: 12px;
         overflow: hidden;
-        border: 2px solid var(--tababook-border);
+        border: 2px solid var(--metronic-border);
         position: relative;
         transition: all 0.3s ease;
-        padding: 10px;
-        background: var(--tababook-bg-soft);
+        padding:10px;
     }
     .vafadar-image-box:hover {
-        border-color: var(--tababook-primary);
+        border-color: var(--metronic-primary);
         box-shadow: var(--shadow-sm);
     }
     .vafadar-image-box img {
@@ -77,8 +75,8 @@
 
     /* ===== کارت فرم ===== */
     .vafadar-brand-form {
-        background: var(--tababook-bg-form);
-        border: 1px solid var(--tababook-border);
+        background: var(--metronic-bg-form);
+        border: 1px solid var(--metronic-border);
         border-radius: 20px;
         box-shadow: var(--shadow-sm);
         padding: 30px 35px 35px;
@@ -99,7 +97,7 @@
 
     /* ===== فیلدها ===== */
     .vafadar-label {
-        color: var(--tababook-text-strong);
+        color: #64748b;
         font-size: 12px;
         font-weight: 600;
         display: block;
@@ -111,30 +109,30 @@
     .vafadar-input {
         width: 100%;
         padding: 12px 16px;
-        background: var(--tababook-bg-soft);
-        border: 1.5px solid var(--tababook-border);
+        background: #F5F5F5;
+        border: 1.5px solid var(--metronic-border);
         border-radius: 12px;
-        color: #344B43;
+        color: #1e293b;
         font-size: 13px;
         transition: all 0.3s ease;
         outline: none;
     }
     .vafadar-input::placeholder {
-        color: #A6ADA6;
+        color: #9A9CAE;
         font-size: 12px;
     }
     .vafadar-input:hover {
-        border-color: var(--tababook-primary-light);
+        border-color: var(--metronic-primary-light);
     }
     .vafadar-input:focus {
-        border-color: var(--tababook-primary);
-        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.08);
-        background: var(--tababook-bg-form);
+        border-color: var(--metronic-primary);
+        box-shadow: 0 0 0 4px rgba(27, 132, 255, 0.08);
+        background: var(--metronic-bg-form);
     }
 
     /* ===== خطا ===== */
     .vafadar-error {
-        color: var(--tababook-danger);
+        color: var(--metronic-danger);
         font-size: 12px;
         margin-top: 4px;
         display: block;
@@ -157,18 +155,18 @@
         height: 30px;
         padding: 2px;
         border-radius: 50px;
-        background: #EFE8DF;
+        background: #F5F5F5;
         display: flex;
         align-items: center;
         transition: all 0.3s ease;
-        border: 1.5px solid var(--tababook-border);
+        border: 1.5px solid var(--metronic-border);
         cursor: pointer;
         box-shadow: inset 0 2px 4px rgba(0,0,0,0.04);
         flex-shrink: 0;
     }
     .vafadar-toggle-track.active {
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
+        background: var(--metronic-primary);
+        border-color: var(--metronic-primary);
     }
 
     .vafadar-toggle-dot {
@@ -186,7 +184,7 @@
     /* ===== دکمه ثبت ===== */
     .vafadar-submit-btn {
         padding: 12px 32px;
-        background: linear-gradient(135deg, var(--tababook-primary), var(--tababook-primary-dark));
+        background: linear-gradient(135deg, var(--metronic-primary), var(--metronic-primary-dark));
         border: none;
         border-radius: 12px;
         color: #fff;
@@ -197,11 +195,11 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.15);
+        box-shadow: 0 4px 16px rgba(27, 132, 255, 0.15);
     }
     .vafadar-submit-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
+        box-shadow: 0 8px 24px rgba(27, 132, 255, 0.25);
     }
     .vafadar-submit-btn:active {
         transform: translateY(0) scale(0.97);
@@ -214,7 +212,7 @@
         justify-content: space-between;
         margin-top: 28px;
         padding-top: 20px;
-        border-top: 1px solid var(--tababook-border-soft);
+        border-top: 1px solid var(--metronic-border);
     }
 
     /* ===== ریسپانسیو ===== */
@@ -352,7 +350,7 @@
                     <path d="M5 13l4 4L19 7"/>
                 </svg>
             </button>
-            <span class="text-xs text-[#87978F]">* تمامی فیلدها ضروری هستند</span>
+            <span class="text-xs text-[#9A9CAE]">* تمامی فیلدها ضروری هستند</span>
         </div>
 
     </form>
@@ -362,7 +360,7 @@
 <script>
     function toggleState(el) {
         let input = el.parentElement.querySelector('input[type="number"]');
-
+        
         if (el.classList.contains('active')) {
             el.classList.remove('active');
             if (input) input.value = 0;
