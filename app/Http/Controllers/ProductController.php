@@ -76,8 +76,8 @@ class ProductController extends Controller
             // اطلاعات عمومی
             'title' => ['required', 'string', 'max:255'],
             'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
-            'publication_id' => ['nullable', 'integer', 'exists:publications,id'],
-            'writer' => ['nullable', 'string', 'max:255'],
+//            'publication_id' => ['nullable', 'integer', 'exists:publications,id'],
+//            'writer' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'summary' => ['nullable', 'string'],
             // موجودی و قیمت
@@ -139,8 +139,8 @@ class ProductController extends Controller
             'title.max' => 'نام محصول نباید بیشتر از ۲۵۵ کاراکتر باشد.',
             'brand_id.integer' => 'شناسه برند باید عدد باشد.',
             'brand_id.exists' => 'برند انتخاب‌شده معتبر نیست.',
-            'publication_id.integer' => 'شناسه انتشارات باید عدد باشد.',
-            'publication.exists' => 'انتشارات انتخاب‌شده معتبر نیست.',
+//            'publication_id.integer' => 'شناسه انتشارات باید عدد باشد.',
+//            'publication.exists' => 'انتشارات انتخاب‌شده معتبر نیست.',
             'product_id.required' => 'شناسه محصول برای ویرایش ارسال نشده است.',
             'product_id.exists' => 'محصول موردنظر پیدا نشد.',
             'count.integer' => 'موجودی باید عدد صحیح باشد.',
@@ -797,13 +797,13 @@ class ProductController extends Controller
     public function create()
     {
         $categories = category::with('attributes')->get();
-        $publications=publication::all();
+//        $publications=publication::all();
         $brands=brand::all();
         return view('admin.product.create', [
             'categories' => $categories,
             'categoriesData' => $this->buildCategoriesData($categories),
             'setting' => homeSetting::document(),
-            'publications' => $publications,
+//            'publications' => $publications,
             'brands' => $brands,
         ]);
     }
@@ -828,9 +828,9 @@ class ProductController extends Controller
                     'count' => $request->count ?? 0,
                     'primary_price' => $request->primary_price ?? null,
                     'secondary_price' => $request->secondary_price ?? null,
-                    'writer' => $request->writer ?? null,
+//                    'writer' => $request->writer ?? null,
                     'brand_id' => $request->brand_id ?? null,
-                    'publication_id' => $request->publication_id ?? null,
+//                    'publication_id' => $request->publication_id ?? null,
                     'show_in_home' => $request->boolean('show_in_home'),
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -912,12 +912,11 @@ class ProductController extends Controller
             },
             'categories',
             'brand',
-            'publication',
+//            'publication',
         ])->get();
 
         foreach ($products as $product) {
             $mainMedia = $product->media->first();
-
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
                 : 'default.jpg';
@@ -925,13 +924,14 @@ class ProductController extends Controller
 
         $setting = homeSetting::document();
         $brands = brand::all();
-        $publications = publication::all();
-
+//        $publications = publication::all();
+        $categories = category::all();
         return view('admin.product.index', [
             'products' => $products,
+            'categories' => $categories,
             'setting' => $setting,
             'brands' => $brands,
-            'publications' => $publications,
+//            'publications' => $publications,
         ]);
     }
 
@@ -953,7 +953,7 @@ class ProductController extends Controller
         ])->findOrFail($product->id);
 
         $product->brand;
-        $product->publication;
+//        $product->publication;
         $product->media->each(function ($media) {
             $media->url = asset('storage/' . $media->media_path);
             $media->media_path = $media->media_path;
@@ -1018,38 +1018,31 @@ class ProductController extends Controller
 
     public function update(Request $request)
     {
-        $validated = $this->validateProductRequest($request, true);
+//        $validated = $this->validateProductRequest($request, true);
 
-        $product = product::findOrFail($validated['product_id']);
+        $product = product::findOrFail($request->product_id);
 
         $oldTitle = $product->title;
 
         $uploadedFiles = [];
         $filesToDelete = [];
         // dd($validated);
-        try {
-            DB::transaction(function () use (
-                $validated,
-                $request,
-                $product,
-                &$uploadedFiles,
-                &$filesToDelete
-            ) {
+
                 // اطلاعات اصلی محصول
-                $product->title = $validated['title'];
+                $product->title = $request->title;
 
                 foreach ([
                     'description',
                     'summary',
                     'brand_id',
-                    'writer',
+//                    'writer',
                     'publication_id',
                     'count',
                     'primary_price',
                     'secondary_price',
                 ] as $field) {
-                    if (array_key_exists($field, $validated)) {
-                        $product->{$field} = $validated[$field];
+                    if (array_key_exists($field, $request->all())) {
+                        $product->{$field} = $request[$field];
                     }
                 }
 
@@ -1060,7 +1053,7 @@ class ProductController extends Controller
 
                 // جایگزینی دسته‌بندی‌ها
                 $categoryIds = $this->getProductCategoryIds(
-                    $validated['category_ids'] ?? []
+                    $request->category_ids ?? []
                 );
 
                 category_product::where(
@@ -1136,7 +1129,7 @@ class ProductController extends Controller
                 }
 
                 // تصاویر جدید گالری
-                foreach ($validated['gallery'] ?? [] as $image) {
+                foreach ($request->gallery ?? [] as $image) {
                     $this->storeMedia(
                         $product->id,
                         $image,
@@ -1144,7 +1137,6 @@ class ProductController extends Controller
                         $uploadedFiles
                     );
                 }
-
                 // جایگزینی ویژگی‌های عمومی
                 product_attributes::where(
                     'product_id',
@@ -1153,7 +1145,7 @@ class ProductController extends Controller
 
                 $this->saveProductAttributes(
                     $product->id,
-                    $validated['attributes'] ?? []
+                    $request['attributes'] ?? []
                 );
 
                 // جایگزینی پکیج‌ها
@@ -1169,7 +1161,7 @@ class ProductController extends Controller
 
                 $this->savePackages(
                     $product->id,
-                    $validated['packages'] ?? []
+                    $request->packages ?? []
                 );
 
                 // جایگزینی کامل درخت ویژگی‌ها
@@ -1177,17 +1169,12 @@ class ProductController extends Controller
 
                 $this->saveProductFeatures(
                     $product->id,
-                    $validated['product_features'] ?? []
+                    $request->product_features ?? []
                 );
-            });
-        } catch (\Throwable $exception) {
-            // پاک کردن فایل‌های جدید در صورت شکست تراکنش
-            foreach ($uploadedFiles as $path) {
-                Storage::disk('public')->delete($path);
-            }
 
-            throw $exception;
-        }
+
+
+
 
         // حذف فایل‌های قدیمی بعد از موفقیت تراکنش
         foreach (array_unique($filesToDelete) as $path) {
