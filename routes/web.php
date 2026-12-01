@@ -147,7 +147,7 @@ Route::group([
     Route::get('/delete/{id}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_product');
     Route::get('/show/{product}', 'show')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
         return to_route('missing');
-    })->name('show')->middleware(AdminMiddleware::class . ':show_product');
+    })->name('show');
     Route::get('/list', 'index')->withoutMiddleware(AdminMiddleware::class)->name('index');
     Route::post('/filterRelatedProducts', 'filter')->withoutMiddleware(AdminMiddleware::class)->name('filter');
     Route::post('/search', 'search')->withoutMiddleware(AdminMiddleware::class)->name('search');

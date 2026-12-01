@@ -181,10 +181,10 @@
                 <!-- buy box (desktop) -->
                 <div class="hidden lg:block lg:w-1/2 xl:w-5/12">
                     <div class="sticky top-10">
-                        <div class="bg-[#0a0a0a] rounded-md p-5 text-(--primary-text-color)" style="box-shadow: 0 0 3px 2px rgb(60 94 68);">
+                        <div class="bg-[#FBF6EF] rounded-md p-5 text-(--primary-text-color) shadow-md shadow-gray-300" >
                             <h3 class="pb-2 font-medium">فروشنده</h3>
 
-                            <div class="flex flex-row items-start gap-4 py-4 border-b border-gray-800">
+                            <div class="flex flex-row items-start gap-4 py-4 border-b border-(--border-color)">
                                 <div class="size-6 rounded-full bg-g mt-[5px]"></div>
                                 <h3 class="leading-[2.15] mb-1">فروشگاه پهباد</h3>
                             </div>
@@ -208,15 +208,15 @@
                                     </div>
                                 </div>
 
-                                <div class="w-1/2 h-12 addToCartBtns"
-                                     data-product-id="{{ $product->id }}"
-                                     data-count="{{ $product->count ?? 0 }}"
-                                     data-value-ids="[]"
-                                     data-feature-value-id=""
-                                     data-cart-key=""
-                                     data-original-price="{{ $product->primary_price ?? 0 }}"
-                                     data-special-price="{{ $product->secondary_price ?? '' }}"
-                                     data-selected-features="[]">
+                                <div class="w-full h-12 addToCartBtns"
+data-product-id="{{ $product->id }}"
+                 data-count="{{ $product->count ?? 0 }}"
+                 data-value-ids="[]"
+                 data-feature-value-id=""
+                 data-cart-key="product:{{ $product->id }}"
+                 data-original-price="{{ $product->primary_price ?? 0 }}"
+                 data-special-price="{{ $product->secondary_price ?? '' }}"
+                 data-selected-features="[]">
 
                                     <button type="button"
                                             {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
@@ -224,13 +224,9 @@
                                             aria-label="افزودن به سبد خرید"
                                             title="افزودن به سبد خرید"
                                             data-product-id="{{ $product->id }}"
-                                            class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                                            class="grid px-3 py-1.5 w-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-white font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 576 512"
-                                             class="size-full">
-                                            <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
-                                        </svg>
+                                            افزودن به سبد خرید
                                     </button>
                                 </div>
 
@@ -254,7 +250,7 @@
 
                 @foreach ($product->attributes as $attribute)
                     @if ($attribute['key'] !== 'رنگ')
-                        <div class="flex flex-row border-b border-gray-800">
+                        <div class="flex flex-row border-b border-(--border-color)">
                             <div class="w-1/4 p-1 text-[10px] bg-[var(--color-secondary-bg)] leading-[180%]">
                                 {{ $attribute['key'] }}
                             </div>
@@ -273,7 +269,7 @@
     @if ($product->description)
         <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 lg:pb-10">
             <div class="hidden lg:block sticky top-0 bg-white">
-                <div class="flex flex-row border-b border-gray-800">
+                <div class="flex flex-row border-b border-(--border-color)">
                     <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">
                         معرفی
                     </span>
@@ -291,7 +287,7 @@
     @if (count($product->attributes) > 0)
         <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 pb-28 lg:pb-10 hidden lg:block">
             <div class="sticky top-0 bg-panel z-[555]">
-                <div class="flex flex-row border-b border-gray-800">
+                <div class="flex flex-row border-b border-(--border-color)">
                     <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">
                         مشخصات
                     </span>
@@ -403,32 +399,28 @@
     <!-- /login popup -->
 
     <!-- buy bar (mobile) -->
-    <div class="w-full px-2 py-3 bg-[#0a0a0a] fixed bottom-0 right-0 lg:hidden border-tborder-gray-800 text-(--primary-text-color) z-40">
+    <div class="w-full px-2 py-3 bg-[#FBF6EF] fixed bottom-0 right-0 lg:hidden border-tborder-gray-800 text-(--primary-text-color) z-40">
         <div class="flex flex-row justify-between items-center py-2 gap-3">
             <div class="w-1/2 h-12 addToCartBtns pr-5"
-                 data-product-id="{{ $product->id }}"
+data-product-id="{{ $product->id }}"
                  data-count="{{ $product->count ?? 0 }}"
                  data-value-ids="[]"
                  data-feature-value-id=""
-                 data-cart-key=""
+                 data-cart-key="product:{{ $product->id }}"
                  data-original-price="{{ $product->primary_price ?? 0 }}"
                  data-special-price="{{ $product->secondary_price ?? '' }}"
                  data-selected-features="[]">
 
                 <button type="button"
-                        {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
-                        onclick="addToCart(this)"
-                        aria-label="افزودن به سبد خرید"
-                        title="افزودن به سبد خرید"
-                        data-product-id="{{ $product->id }}"
-                        class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                                            {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
+                                            onclick="addToCart(this)"
+                                            aria-label="افزودن به سبد خرید"
+                                            title="افزودن به سبد خرید"
+                                            data-product-id="{{ $product->id }}"
+                                            class="grid px-3 py-1.5 w-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-white font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 576 512"
-                         class="size-full">
-                        <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
-                    </svg>
-                </button>
+                                            افزودن به سبد خرید
+                                    </button>
             </div>
 
             <div class="flex flex-row items-center gap-2 text-sm" id="footer-price">
@@ -441,494 +433,489 @@
         </div>
     </div>
     <!-- /buy bar (mobile) -->
+<script>
+    window.productId = @json((string) $product->id);
+    window.productFeatureTree = @json($product->product_features ?? []);
 
-    <script>
-        window.productId = @json((string) $product->id);
-        window.productFeatureTree = @json($product->product_features ?? []);
+    // ---------- گالری ----------
+    document.querySelectorAll('.gallery').forEach(item => {
+        item.addEventListener('click', () => {
+            const image = item.querySelector('img');
+            const main = document.getElementById('mainImage');
 
-        document.querySelectorAll('.gallery').forEach(item => {
-            item.addEventListener('click', () => {
-                const image = item.querySelector('img');
-                const main = document.getElementById('mainImage');
-
-                if (image && main) main.src = image.src;
-            });
+            if (image && main) main.src = image.src;
         });
+    });
 
-        (() => {
-            const tree = Array.isArray(window.productFeatureTree)
-                ? window.productFeatureTree
-                : [];
+    (() => {
+        const tree = Array.isArray(window.productFeatureTree)
+            ? window.productFeatureTree
+            : [];
 
-            const levels = document.getElementById('productFeatureLevels');
-            const hint = document.getElementById('featureSelectionHint');
-            const selectorExists = !!levels;
-            const selectedPath = [];
-            let selectedLeaf = null;
+        const levels = document.getElementById('productFeatureLevels');
+        const hint = document.getElementById('featureSelectionHint');
+        const selectorExists = !!levels;
+        const selectedPath = [];
+        let selectedLeaf = null;
 
-            const money = value => Number(value || 0).toLocaleString('fa-IR');
-            const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];
-            const getChildren = value => Array.isArray(value?.children) ? value.children : [];
+        const CART_ICON = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
+                <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
+            </svg>`;
 
-            const isDefaultValue = value =>
-                value?.is_default === true ||
-                value?.is_default === 1 ||
-                value?.is_default === '1' ||
-                value?.isDefault === true ||
-                value?.isDefault === 1 ||
-                value?.isDefault === '1';
+        const ADD_BTN_CLASS =
+            'grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
 
-            function resolveDefaultLeaf(value) {
-                if (!value) return null;
+        const money = value => Number(value || 0).toLocaleString('fa-IR');
+        const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];
+        const getChildren = value => Array.isArray(value?.children) ? value.children : [];
 
-                let currentValue = value;
-                let safety = 0;
+        const isDefaultValue = value =>
+            value?.is_default === true ||
+            value?.is_default === 1 ||
+            value?.is_default === '1' ||
+            value?.isDefault === true ||
+            value?.isDefault === 1 ||
+            value?.isDefault === '1';
 
-                while (getChildren(currentValue).length) {
-                    if (++safety > 100) return null;
+        // ---------- ابزارهای سبد خرید ----------
+        function getCartProducts() {
+            try {
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                return Array.isArray(products) ? products : [];
+            } catch (error) {
+                return [];
+            }
+        }
 
-                    const childFeatures = getChildren(currentValue);
-
-                    if (childFeatures.length !== 1) return null;
-
-                    const childFeature = childFeatures[0];
-                    const defaults = getValues(childFeature).filter(isDefaultValue);
-
-                    if (defaults.length !== 1) return null;
-
-                    currentValue = defaults[0];
-                }
-
-                return currentValue;
+        function getCartItemKey(product) {
+            if (typeof getProductCartKey === 'function') {
+                return String(getProductCartKey(product));
             }
 
-            function markOptionSelected(option) {
-                if (!option) return;
+            return String(
+                product.cart_key ||
+                (product.feature_value_id
+                    ? `${product.id}:${product.feature_value_id}`
+                    : `product:${product.id}`)
+            );
+        }
 
-                const siblings = option.parentElement?.children || [];
+        function findInCart(cartKey, products = getCartProducts()) {
+            if (!cartKey) return null;
 
-                [...siblings].forEach(element => {
-                    element.classList.remove('ring-3', 'ring-blue-500');
-                    element.classList.add('ring-1', 'ring-gray-400');
-                });
+            return products.find(product => getCartItemKey(product) === String(cartKey)) || null;
+        }
 
-                option.classList.remove('ring-1', 'ring-gray-400');
-                option.classList.add('ring-3', 'ring-blue-500');
+        // همه‌ی کنترل‌ها (دسکتاپ + نوار پایین موبایل) را با سبد همگام می‌کند
+        function syncAllControls() {
+            if (typeof renderProductQuantityControl !== 'function') return;
+
+            const products = getCartProducts();
+
+            document.querySelectorAll('.addToCartBtns').forEach(control => {
+                const cartKey = String(control.dataset.cartKey || '');
+                if (!cartKey) return;
+
+                const saved = findInCart(cartKey, products);
+
+                if (saved) {
+                    renderProductQuantityControl(control, saved);
+                }
+            });
+        }
+
+        // ---------- پیش‌فرض‌ها ----------
+        function resolveDefaultLeaf(value) {
+            if (!value) return null;
+
+            let currentValue = value;
+            let safety = 0;
+
+            while (getChildren(currentValue).length) {
+                if (++safety > 100) return null;
+
+                const childFeatures = getChildren(currentValue);
+
+                if (childFeatures.length !== 1) return null;
+
+                const childFeature = childFeatures[0];
+                const defaults = getValues(childFeature).filter(isDefaultValue);
+
+                if (defaults.length !== 1) return null;
+
+                currentValue = defaults[0];
             }
 
-            function updatePrice(value) {
-                const primary = Number(value?.original_price || 0);
-                const special = Number(value?.special_price || 0);
-                const hasDiscount = special > 0 && primary > special;
-                const finalPrice = hasDiscount ? special : primary;
+            return currentValue;
+        }
 
-                const oldWrap = document.getElementById('featureOldPriceWrap');
-                const oldPrice = document.getElementById('featureOldPrice');
-                const discount = document.getElementById('featureDiscount');
-                const main = document.getElementById('featureMainPrice');
-                const mobileOld = document.getElementById('mobileOldPrice');
-                const mobileMain = document.getElementById('mobileMainPrice');
+        function markOptionSelected(option) {
+            if (!option) return;
 
-                if (main) main.textContent = money(finalPrice);
-                if (mobileMain) mobileMain.textContent = money(finalPrice);
+            const siblings = option.parentElement?.children || [];
 
-                if (oldWrap) oldWrap.classList.toggle('hidden', !hasDiscount);
-                if (oldWrap) oldWrap.classList.toggle('flex', hasDiscount);
+            [...siblings].forEach(element => {
+                element.classList.remove('ring-3', 'ring-blue-500');
+                element.classList.add('ring-1', 'ring-gray-400');
+            });
 
-                if (oldPrice) oldPrice.textContent = money(primary);
+            option.classList.remove('ring-1', 'ring-gray-400');
+            option.classList.add('ring-3', 'ring-blue-500');
+        }
 
-                if (mobileOld) {
-                    mobileOld.textContent = money(primary);
-                    mobileOld.classList.toggle('hidden', !hasDiscount);
-                }
+        function updatePrice(value) {
+            const primary = Number(value?.original_price || 0);
+            const special = Number(value?.special_price || 0);
+            const hasDiscount = special > 0 && primary > special;
+            const finalPrice = hasDiscount ? special : primary;
 
-                if (discount) {
-                    discount.textContent = hasDiscount
-                        ? Math.round((1 - special / primary) * 100).toLocaleString('fa-IR') + '٪'
-                        : '';
+            const oldWrap = document.getElementById('featureOldPriceWrap');
+            const oldPrice = document.getElementById('featureOldPrice');
+            const discount = document.getElementById('featureDiscount');
+            const main = document.getElementById('featureMainPrice');
+            const mobileOld = document.getElementById('mobileOldPrice');
+            const mobileMain = document.getElementById('mobileMainPrice');
 
-                    discount.classList.toggle('hidden', !hasDiscount);
-                }
+            if (main) main.textContent = money(finalPrice);
+            if (mobileMain) mobileMain.textContent = money(finalPrice);
+
+            if (oldWrap) {
+                oldWrap.classList.toggle('hidden', !hasDiscount);
+                oldWrap.classList.toggle('flex', hasDiscount);
             }
 
-            function updateCartControls(value, path = []) {
-                selectedLeaf = value;
+            if (oldPrice) oldPrice.textContent = money(primary);
 
-                const isLeaf = !!value && getChildren(value).length === 0;
-                const stock = isLeaf ? Number(value.count || 0) : 0;
-                const valueId = isLeaf ? value.id : '';
-                const cartKey = isLeaf ? `${window.productId}:${valueId}` : '';
-                const selectedFeatures = isLeaf ? path : [];
+            if (mobileOld) {
+                mobileOld.textContent = money(primary);
+                mobileOld.classList.toggle('hidden', !hasDiscount);
+            }
 
-                document.querySelectorAll('.addToCartBtns').forEach(control => {
-                    if (isLeaf) {
-                        let cartProducts = [];
+            if (discount) {
+                discount.textContent = hasDiscount
+                    ? Math.round((1 - special / primary) * 100).toLocaleString('fa-IR') + '٪'
+                    : '';
 
-                        try {
-                            cartProducts = JSON.parse(localStorage.getItem('products') || '[]');
+                discount.classList.toggle('hidden', !hasDiscount);
+            }
+        }
 
-                            if (!Array.isArray(cartProducts)) {
-                                cartProducts = [];
-                            }
-                        } catch (error) {
-                            cartProducts = [];
-                        }
+        function updateCartControls(value, path = []) {
+            selectedLeaf = value;
 
-                        const inCart = cartProducts.find(product => {
-                            const key = typeof getProductCartKey === 'function'
-                                ? getProductCartKey(product)
-                                : (product.cart_key || (
-                                    product.feature_value_id
-                                        ? `${product.id}:${product.feature_value_id}`
-                                        : `product:${product.id}`
-                                ));
+            const isLeaf = !!value && getChildren(value).length === 0;
+            const stock = isLeaf ? Number(value.count || 0) : 0;
+            const valueId = isLeaf ? value.id : '';
+            const cartKey = isLeaf ? `${window.productId}:${valueId}` : '';
+            const selectedFeatures = isLeaf ? path : [];
 
-                            return String(key) === String(cartKey);
-                        });
+            document.querySelectorAll('.addToCartBtns').forEach(control => {
+                if (isLeaf) {
+                    const inCart = findInCart(cartKey);
 
-                        if (inCart && typeof renderProductQuantityControl === 'function') {
-                            renderProductQuantityControl(control, inCart);
-                        } else if (typeof restoreProductAddButton === 'function') {
-                            restoreProductAddButton(control);
-                        } else {
-                            control.innerHTML = `
+                    if (inCart && typeof renderProductQuantityControl === 'function') {
+                        renderProductQuantityControl(control, inCart);
+                    } else if (typeof restoreProductAddButton === 'function') {
+                        restoreProductAddButton(control);
+                    } else {
+                        control.innerHTML = `
                             <button type="button"
                                     onclick="addToCart(this)"
                                     aria-label="افزودن به سبد خرید"
                                     title="افزودن به سبد خرید"
-                                    class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     viewBox="0 0 576 512"
-                                     class="size-full">
-                                    <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
-                                </svg>
-                            </button>
-                        `;
-                        }
-                    } else {
-                        if (typeof restoreProductAddButton === 'function') {
-                            restoreProductAddButton(control);
-                        }
+                                    class="${ADD_BTN_CLASS}">
+                                ${CART_ICON}
+                            </button>`;
                     }
+                } else if (typeof restoreProductAddButton === 'function') {
+                    restoreProductAddButton(control);
+                }
 
-                    control.dataset.productId = String(window.productId);
-                    control.dataset.featureValueId = isLeaf ? String(valueId) : '';
-                    control.dataset.cartKey = cartKey;
-                    control.dataset.count = String(stock);
+                control.dataset.productId = String(window.productId);
+                control.dataset.featureValueId = isLeaf ? String(valueId) : '';
+                control.dataset.cartKey = cartKey;
+                control.dataset.count = String(stock);
 
-                    control.dataset.originalPrice = isLeaf && value.original_price != null
-                        ? String(value.original_price)
-                        : '';
+                control.dataset.originalPrice = isLeaf && value.original_price != null
+                    ? String(value.original_price)
+                    : '';
 
-                    control.dataset.specialPrice = isLeaf && value.special_price != null
-                        ? String(value.special_price)
-                        : '';
+                control.dataset.specialPrice = isLeaf && value.special_price != null
+                    ? String(value.special_price)
+                    : '';
 
-                    control.dataset.selectedFeatures = JSON.stringify(selectedFeatures);
+                control.dataset.selectedFeatures = JSON.stringify(selectedFeatures);
 
-                    control.dataset.valueIds = JSON.stringify(
-                        isLeaf ? path.map(item => Number(item.id)) : []
-                    );
+                control.dataset.valueIds = JSON.stringify(
+                    isLeaf ? path.map(item => Number(item.id)) : []
+                );
 
-                    const quantityControl = control.querySelector('input[type="number"]');
-                    const plusButton = control.querySelector('button[data-state="+"]');
+                const quantityInput = control.querySelector('input[type="number"]');
+                const plusButton = control.querySelector('button[data-state="+"]');
 
-                    if (quantityControl && plusButton) {
-                        const currentQuantity = Number(quantityControl.value || 0);
-                        const reachedStock = stock < 1 || currentQuantity >= stock;
+                if (quantityInput && plusButton) {
+                    const currentQuantity = Number(quantityInput.value || 0);
+                    const reachedStock = stock < 1 || currentQuantity >= stock;
 
-                        plusButton.disabled = reachedStock;
-                        plusButton.classList.toggle('cursor-no-drop', reachedStock);
-                        plusButton.classList.toggle('opacity-50', reachedStock);
-                        plusButton.classList.toggle('cursor-pointer', !reachedStock);
-                    }
+                    plusButton.disabled = reachedStock;
+                    plusButton.classList.toggle('cursor-no-drop', reachedStock);
+                    plusButton.classList.toggle('opacity-50', reachedStock);
+                    plusButton.classList.toggle('cursor-pointer', !reachedStock);
+                }
 
-                    const quantityInput = control.querySelector('input[type="number"]');
+                // اگر کنترل +/- نمایش داده می‌شود، دیگر دکمه‌ی افزودن را دست نزن
+                if (quantityInput) return;
 
-                    if (quantityInput) return;
+                const button = control.querySelector('button');
+                if (!button) return;
 
-                    const button = control.querySelector('button');
+                button.disabled = !isLeaf || stock < 1;
+                button.classList.toggle('opacity-50', !isLeaf || stock < 1);
+                button.classList.toggle('cursor-not-allowed', !isLeaf || stock < 1);
 
-                    if (!button) return;
-
-                    button.disabled = !isLeaf || stock < 1;
-
-                    button.classList.toggle('opacity-50', !isLeaf || stock < 1);
-                    button.classList.toggle('cursor-not-allowed', !isLeaf || stock < 1);
-
-                    if (!isLeaf) {
-                        button.innerHTML = `
+                if (!isLeaf) {
+                    button.innerHTML = `
                         <span class="text-xs font-bold">
                             ابتدا زیرمجموعه را انتخاب کنید
-                        </span>
-                    `;
+                        </span>`;
 
-                        button.removeAttribute('onclick');
-                    } else if (stock < 1) {
-                        button.innerHTML = `
+                    button.removeAttribute('onclick');
+                } else if (stock < 1) {
+                    button.innerHTML = `
                         <span class="text-xs flex items-center justify-center">
                             <svg class="size-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
                             </svg>
+                        </span>`;
 
-                        </span>
-                    `;
+                    button.removeAttribute('onclick');
+                } else {
+                    button.innerHTML = CART_ICON;
+                    button.setAttribute('onclick', 'addToCart(this)');
+                    button.setAttribute('aria-label', 'افزودن به سبد خرید');
+                    button.setAttribute('title', 'افزودن به سبد خرید');
+                }
+            });
 
-                        button.removeAttribute('onclick');
-                    } else {
-                        button.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 576 512"
-                             class="size-full">
-                            <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
-                        </svg>
-                    `;
+            document.querySelectorAll('[data-feature-stock-message]').forEach(stockMessage => {
+                stockMessage.textContent = isLeaf
+                    ? (stock > 0
+                        ? `موجودی: ${stock.toLocaleString('fa-IR')} عدد`
+                        : 'این ترکیب در حال حاضر موجود نیست.')
+                    : '';
 
-                        button.setAttribute('onclick', 'addToCart(this)');
-                        button.setAttribute('aria-label', 'افزودن به سبد خرید');
-                        button.setAttribute('title', 'افزودن به سبد خرید');
-                    }
-                });
+                stockMessage.classList.toggle('hidden', !isLeaf);
+            });
 
-                document.querySelectorAll('[data-feature-stock-message]').forEach(stockMessage => {
-                    stockMessage.textContent = isLeaf
-                        ? (stock > 0
-                            ? `موجودی: ${stock.toLocaleString('fa-IR')} عدد`
-                            : 'این ترکیب در حال حاضر موجود نیست.')
-                        : '';
+            if (isLeaf) updatePrice(value);
+        }
 
-                    stockMessage.classList.toggle('hidden', !isLeaf);
-                });
+        function renderFeature(feature, depth) {
+            if (!feature || !levels) return;
 
-                if (isLeaf) updatePrice(value);
-            }
+            const values = getValues(feature);
+            if (!values.length) return;
 
-            function renderFeature(feature, depth) {
-                if (!feature || !levels) return;
+            const wrapper = document.createElement('section');
+            wrapper.className = 'space-y-2';
 
-                const values = getValues(feature);
-                if (!values.length) return;
+            const title = document.createElement('h4');
+            title.className = 'text-sm font-bold';
+            title.textContent = feature.name || feature.title || 'انتخاب ویژگی';
 
-                const wrapper = document.createElement('section');
-                wrapper.className = 'space-y-2';
+            wrapper.appendChild(title);
 
-                const title = document.createElement('h4');
-                title.className = 'text-sm font-bold';
-                title.textContent = feature.name || feature.title || 'انتخاب ویژگی';
+            const options = document.createElement('div');
+            options.className = 'flex flex-wrap gap-4';
 
-                wrapper.appendChild(title);
+            values.forEach(value => {
+                const option = document.createElement('button');
 
-                const options = document.createElement('div');
-                options.className = 'flex flex-wrap gap-4';
+                option.type = 'button';
+                option.dataset.valueId = String(value.id ?? '');
+                option.dataset.featureDepth = String(depth);
 
-                values.forEach(value => {
-                    const option = document.createElement('button');
+                if (feature.name == 'رنگ') {
+                    option.className =
+                        `rounded-full border border-gray-800 size-7 bg-[${value.name}] text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons`;
+                } else {
+                    option.className =
+                        'rounded-lg border border-gray-800 px-3 py-2 text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons';
 
-                    option.type = 'button';
-                    option.dataset.valueId = String(value.id ?? '');
-                    option.dataset.featureDepth = String(depth);
+                    option.textContent = value.name || value.title || '—';
+                }
 
-                    if (feature.name == 'رنگ') {
-                        option.className =
-                            `rounded-full borderborder-gray-800 size-7 bg-[${value.name}] text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons`;
-                    } else {
-                        option.className =
-                            'rounded-lg borderborder-gray-800 px-3 py-2 text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons';
+                option.addEventListener('click', () => {
+                    selectedPath.splice(depth);
 
-                        option.textContent = value.name || value.title || '—';
-                    }
-
-                    option.addEventListener('click', () => {
-                        selectedPath.splice(depth);
-
-                        selectedPath.push({
-                            feature: feature.name || feature.title || '',
-                            value: value.name || value.title || '',
-                            id: value.id
-                        });
-
-                        markOptionSelected(option);
-
-                        while (levels.children.length > depth + 1) {
-                            levels.lastElementChild.remove();
-                        }
-
-                        const children = getChildren(value);
-
-                        if (children.length) {
-                            children.forEach(childFeature =>
-                                renderFeature(childFeature, depth + 1)
-                            );
-
-                            const defaultLeaf = resolveDefaultLeaf(value);
-
-                            if (defaultLeaf) {
-                                const defaultPath = [...selectedPath];
-                                let currentValue = value;
-                                let defaultDepth = depth + 1;
-
-                                while (getChildren(currentValue).length) {
-                                    const childFeature = getChildren(currentValue)[0];
-
-                                    const defaultValue = getValues(childFeature).find(isDefaultValue);
-
-                                    if (!defaultValue) break;
-
-                                    defaultPath.push({
-                                        feature: childFeature.name || childFeature.title || '',
-                                        value: defaultValue.name || defaultValue.title || '',
-                                        id: defaultValue.id,
-                                        is_default: true
-                                    });
-
-                                    const defaultOption = [
-                                        ...levels.querySelectorAll('[data-feature-depth]')
-                                    ].find(element =>
-                                        element.dataset.featureDepth === String(defaultDepth) &&
-                                        element.dataset.valueId === String(defaultValue.id)
-                                    );
-
-                                    if (defaultOption) {
-                                        markOptionSelected(defaultOption);
-                                    }
-
-                                    defaultDepth++;
-                                    currentValue = defaultValue;
-                                }
-
-                                selectedPath.splice(
-                                    0,
-                                    selectedPath.length,
-                                    ...defaultPath
-                                );
-
-                                updateCartControls(defaultLeaf, defaultPath);
-
-                                if (hint) {
-                                    hint.textContent =
-                                        'قیمت و موجودی بر اساس زیرشاخه پیش‌فرض محاسبه شده است؛ در صورت تمایل می‌توانید گزینه دیگری انتخاب کنید.';
-                                }
-                            } else {
-                                updateCartControls(null);
-
-                                if (hint) {
-                                    hint.textContent =
-                                        'برای مشاهده قیمت و موجودی، زیرشاخه را انتخاب کنید.';
-                                }
-                            }
-                        } else {
-                            updateCartControls(value, [...selectedPath]);
-
-                            if (hint) {
-                                hint.textContent = 'ترکیب موردنظر انتخاب شد.';
-                            }
-                        }
+                    selectedPath.push({
+                        feature: feature.name || feature.title || '',
+                        value: value.name || value.title || '',
+                        id: value.id
                     });
 
-                    options.appendChild(option);
-                });
+                    markOptionSelected(option);
 
-                wrapper.appendChild(options);
-                levels.appendChild(wrapper);
-            }
-
-            if (selectorExists && tree.length) {
-                tree.forEach(feature => renderFeature(feature, 0));
-
-                // پیدا کردن محصول و نسخه ذخیره‌شده در سبد خرید
-                let cartProducts = [];
-
-                try {
-                    cartProducts = JSON.parse(localStorage.getItem('products') || '[]');
-
-                    if (!Array.isArray(cartProducts)) {
-                        cartProducts = [];
+                    while (levels.children.length > depth + 1) {
+                        levels.lastElementChild.remove();
                     }
-                } catch (error) {
-                    cartProducts = [];
-                }
 
-                const cartProduct = cartProducts.find(item =>
-                    String(item.id) === String(window.productId) &&
-                    Array.isArray(item.selected_features) &&
-                    item.selected_features.length
-                );
+                    const children = getChildren(value);
 
-                let restored = false;
-
-                // بازیابی مسیر انتخاب‌شده از سبد خرید
-                if (cartProduct) {
-                    const savedPath = cartProduct.selected_features;
-
-                    for (let depth = 0; depth < savedPath.length; depth++) {
-                        const savedFeature = savedPath[depth];
-
-                        const option = [...levels.querySelectorAll('[data-feature-depth]')]
-                            .find(element =>
-                                element.dataset.featureDepth === String(depth) &&
-                                element.dataset.valueId === String(savedFeature.id)
-                            );
-
-                        // اگر گزینه در این سطح هنوز وجود ندارد، ادامه نده
-                        if (!option) {
-                            break;
-                        }
-
-                        option.click();
-                        restored = true;
-                    }
-                }
-
-                // اگر نسخه از سبد خرید بازیابی نشد، انتخاب پیش‌فرض
-                if (!restored) {
-                    const firstRootFeature = tree[0];
-                    const firstRootValue = getValues(firstRootFeature)[0];
-
-                    if (firstRootValue) {
-                        const firstRootOption = [
-                            ...levels.querySelectorAll('[data-feature-depth="0"]')
-                        ].find(element =>
-                            element.dataset.valueId === String(firstRootValue.id)
+                    if (children.length) {
+                        children.forEach(childFeature =>
+                            renderFeature(childFeature, depth + 1)
                         );
 
-                        if (firstRootOption) {
-                            firstRootOption.click();
+                        const defaultLeaf = resolveDefaultLeaf(value);
+
+                        if (defaultLeaf) {
+                            const defaultPath = [...selectedPath];
+                            let currentValue = value;
+                            let defaultDepth = depth + 1;
+
+                            while (getChildren(currentValue).length) {
+                                const childFeature = getChildren(currentValue)[0];
+                                const defaultValue = getValues(childFeature).find(isDefaultValue);
+
+                                if (!defaultValue) break;
+
+                                defaultPath.push({
+                                    feature: childFeature.name || childFeature.title || '',
+                                    value: defaultValue.name || defaultValue.title || '',
+                                    id: defaultValue.id,
+                                    is_default: true
+                                });
+
+                                const defaultOption = [
+                                    ...levels.querySelectorAll('[data-feature-depth]')
+                                ].find(element =>
+                                    element.dataset.featureDepth === String(defaultDepth) &&
+                                    element.dataset.valueId === String(defaultValue.id)
+                                );
+
+                                if (defaultOption) markOptionSelected(defaultOption);
+
+                                defaultDepth++;
+                                currentValue = defaultValue;
+                            }
+
+                            selectedPath.splice(0, selectedPath.length, ...defaultPath);
+
+                            updateCartControls(defaultLeaf, defaultPath);
+
+                            if (hint) {
+                                hint.textContent =
+                                    'قیمت و موجودی بر اساس زیرشاخه پیش‌فرض محاسبه شده است؛ در صورت تمایل می‌توانید گزینه دیگری انتخاب کنید.';
+                            }
                         } else {
                             updateCartControls(null);
+
+                            if (hint) {
+                                hint.textContent =
+                                    'برای مشاهده قیمت و موجودی، زیرشاخه را انتخاب کنید.';
+                            }
                         }
                     } else {
-                        updateCartControls(null);
-                    }
-                }
+                        updateCartControls(value, [...selectedPath]);
 
-            } else if (selectorExists) {
-                document.getElementById('productFeatureSelector')?.classList.add('hidden');
-
-            } else {
-                document.querySelectorAll('.addToCartBtns').forEach(control => {
-                    const stock = Number(control.dataset.count || 0);
-                    const button = control.querySelector('button');
-
-                    if (!button) return;
-
-                    if (stock < 1) {
-                        button.disabled = true;
-                        button.removeAttribute('onclick');
-
-                        button.classList.add('opacity-50', 'cursor-not-allowed');
-                        button.classList.remove(
-                            'cursor-pointer',
-                            'hover:bg-(--green-btn)',
-                            'group'
-                        );
-
-                        button.innerHTML =
-                            `<span class="text-xs flex items-center justify-center"><svg class="size-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
-                            </svg></span>`;
+                        if (hint) hint.textContent = 'ترکیب موردنظر انتخاب شد.';
                     }
                 });
+
+                options.appendChild(option);
+            });
+
+            wrapper.appendChild(options);
+            levels.appendChild(wrapper);
+        }
+
+        // ---------- راه‌اندازی ----------
+        if (selectorExists && tree.length) {
+            tree.forEach(feature => renderFeature(feature, 0));
+
+            const cartProduct = getCartProducts().find(item =>
+                String(item.id) === String(window.productId) &&
+                Array.isArray(item.selected_features) &&
+                item.selected_features.length
+            );
+
+            let restored = false;
+
+            // بازیابی مسیر انتخاب‌شده از سبد خرید
+            if (cartProduct) {
+                const savedPath = cartProduct.selected_features;
+
+                for (let depth = 0; depth < savedPath.length; depth++) {
+                    const option = [...levels.querySelectorAll('[data-feature-depth]')]
+                        .find(element =>
+                            element.dataset.featureDepth === String(depth) &&
+                            element.dataset.valueId === String(savedPath[depth].id)
+                        );
+
+                    if (!option) break;
+
+                    option.click();
+                    restored = true;
+                }
             }
-        })();
-    </script>
+
+            // اگر چیزی بازیابی نشد، انتخاب پیش‌فرض
+            if (!restored) {
+                const firstRootValue = getValues(tree[0])[0];
+
+                const firstRootOption = firstRootValue
+                    ? [...levels.querySelectorAll('[data-feature-depth="0"]')]
+                        .find(element => element.dataset.valueId === String(firstRootValue.id))
+                    : null;
+
+                if (firstRootOption) {
+                    firstRootOption.click();
+                } else {
+                    updateCartControls(null);
+                }
+            }
+
+        } else if (selectorExists) {
+            document.getElementById('productFeatureSelector')?.classList.add('hidden');
+
+        } else {
+            document.querySelectorAll('.addToCartBtns').forEach(control => {
+                const stock = Number(control.dataset.count || 0);
+                const button = control.querySelector('button');
+
+                if (!button) return;
+
+                if (stock < 1) {
+                    button.disabled = true;
+                    button.removeAttribute('onclick');
+
+                    button.classList.add('opacity-50', 'cursor-not-allowed');
+                    button.classList.remove('cursor-pointer', 'hover:bg-(--green-btn)', 'group');
+
+                    button.innerHTML = `<span class="text-xs flex items-center justify-center"><svg class="size-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
+                        </svg></span>`;
+                }
+            });
+        }
+
+        // ---------- همگام‌سازی نهایی با سبد خرید ----------
+        // بعد از کامل شدن همه‌ی اسکریپت‌ها (رفرش، و برگشت از کش موبایل)
+        function runFinalSync() {
+            requestAnimationFrame(syncAllControls);
+        }
+
+        if (document.readyState === 'complete') {
+            runFinalSync();
+        } else {
+            window.addEventListener('load', runFinalSync, { once: true });
+        }
+
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) runFinalSync();
+        });
+    })();
+</script>
 @endsection
