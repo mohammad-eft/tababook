@@ -458,13 +458,10 @@ data-product-id="{{ $product->id }}"
         const selectedPath = [];
         let selectedLeaf = null;
 
-        const CART_ICON = `
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
-                <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
-            </svg>`;
+        const CART_ICON = `افزودن به سبد خرید`;
 
         const ADD_BTN_CLASS =
-            'grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
+            'grid w-full px-3 py-1.5 text-white font-bold text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
 
         const money = value => Number(value || 0).toLocaleString('fa-IR');
         const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];
