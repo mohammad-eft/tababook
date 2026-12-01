@@ -14,6 +14,8 @@ class orders extends Model
         'description',
         'receipt',
         'onlinePayment',
+        'cost',
+        'discuntCode_id',
         'date',
         'time'
     ];

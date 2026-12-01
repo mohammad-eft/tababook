@@ -125,6 +125,7 @@ class OrdersController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         $request->validate([
             'name' => ['required', 'string', 'max:191'],
             'family' => ['required', 'string', 'max:191'],
@@ -217,6 +218,8 @@ class OrdersController extends Controller
         $phoneNumber = $request->input('phoneNumber');
         $email = $request->input('email');
         $nationalCode = $request->input('nationalCode');
+        $discuntCode_id = $request->input('discuntCode');
+        $totalPrice = $request->input('totalPrice');
         $description = $request->input('description', $request->input('descriptoin'));
         $password = $request->filled('password')
             ? Hash::make($request->input('password'))
@@ -234,6 +237,8 @@ class OrdersController extends Controller
                 $nationalCode,
                 $description,
                 $password,
+                $discuntCode_id,
+                $totalPrice,
                 $receiptPath,
                 $products,
                 $packs
@@ -283,6 +288,7 @@ class OrdersController extends Controller
                     ? implode(':', array_slice(explode(':', $dateTime[1]), 0, 2))
                     : now()->format('H:i');
 
+
                 $order = orders::create([
                     'user_id' => $user->id,
                     'description' => $description,
@@ -290,6 +296,8 @@ class OrdersController extends Controller
                     'onlinePayment' => 0,
                     'address_id' => $address->id,
                     'order_status_id' => 1,
+                    'discuntCode_id' => $discuntCode_id ?? null,
+                    'cost' => $totalPrice,
                     'date' => $date,
                     'time' => $time,
                 ]);
