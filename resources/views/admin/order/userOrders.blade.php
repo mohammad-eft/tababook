@@ -88,20 +88,20 @@
                                 <td class="px-4 py-3">
                                     <div class="flex items-center justify-end gap-1.5">
                                         <button onclick="showItems(this, {{ $order->id }})"
-                                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 transition whitespace-nowrap order-show-btn-desktop"
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 transition whitespace-nowrap order-show-btn-desktop"
                                             title="مشاهده آیتم‌ها">  
                                             📋 آیتم‌ها
                                         </button>
+                                        <button onclick="showInvoice(this, {{ $order->id }})"
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-violet-50 hover:bg-violet-100 text-violet-700 transition whitespace-nowrap border border-violet-100"
+                                            title="مشاهده فاکتور">
+                                            🧾 فاکتور
+                                        </button>
                                         <button onclick="showReceipt(this, '{{ $order->receipt }}')"
-                                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-sky-50 hover:bg-sky-100 text-sky-700 transition whitespace-nowrap"
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-sky-50 hover:bg-sky-100 text-sky-700 transition whitespace-nowrap"
                                             title="مشاهده رسید">
                                             🧾 رسید
                                         </button>
-                                        {{-- <button onclick='deleteOrder(this, "{{ $order->id }}")'
-                                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-600 transition whitespace-nowrap"
-                                            title="حذف سفارش">
-                                            🗑️ حذف
-                                        </button> --}}
                                     </div>
                                 </td>
                             </tr>
@@ -143,15 +143,16 @@
                             <span class="font-medium text-gray-900 in-fa">{{ number_format($order->carts->sum(fn ($cart) => (int) ($cart->line_total ?? (($cart->unit_price ?? 0) * ($cart->quantity ?? 0))))) }} تومان</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button onclick="showInvoice(this, {{ $order->id }})"
+                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">🧾
+                                فاکتور</button>
                             <button onclick="showItems(this, {{ $order->id }})"
                                 class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">📋
                                 آیتم‌ها</button>
                             <button onclick="showReceipt(this, '{{ $order->receipt }}')"
                                 class="flex items-center justify-center gap-1 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium transition">🧾
                                 رسید</button>
-                            {{-- <button onclick='deleteOrder(this, "{{ $order->id }}")'
-                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium transition">🗑️
-                                حذف</button> --}}
+                            
                         </div>
                     </div>
                 @endforeach

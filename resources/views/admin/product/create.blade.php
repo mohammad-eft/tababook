@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 
-@section('title', 'فروشگاه پهباد | ایجاد محصول')
+@section('title', 'طبابوک | ایجاد محصول')
 
 @section('content')
     <style>
@@ -1370,7 +1370,7 @@
     </template>
 
     {{-- قالب محصول متغیر --}}
-    <template id="package-template">
+    {{-- <template id="package-template">
         <div class="package-item space-y-5">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <h3 class="package-heading text-sm font-extrabold text-[#344B43]">محصول متغیر جدید</h3><button
@@ -1392,7 +1392,7 @@
                 <div class="package-attributes-list space-y-3"></div>
             </div>
         </div>
-    </template>
+    </template> --}}
 
     {{-- ============================================== --}}
     {{-- ارسال اطلاعات دسته‌بندی‌ها به JavaScript --}}
@@ -1522,7 +1522,7 @@
 
     <script src="{{ url('js/product.js') }}"></script>
 
-    <script src="{{ url('js/packageForm.js') }}"></script>
+    {{-- <script src="{{ url('js/packageForm.js') }}"></script> --}}
     <script src="{{ url('js/productTree.js') }}"></script>
 
 

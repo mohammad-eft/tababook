@@ -18,27 +18,34 @@
                     <!-- servis -->
                     <div class="sm:w-1/2 w-full h-full flex flex-col gap-3 justify-start items-start">
                         <div class="flex w-full h-full">
-                            <div class="w-1/2 h-full flex flex-col gap-3 justify-start items-start">
-                                <h5 class="xl:text-2xl lg:text-xl font-bold text-[var(--text)] text-white">{{ $setting['footerServicesTitle'] }}</h5>
-                                <div
-                                    class="w-full flex flex-col gap-2 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#A4A4A5]">
-                                    @foreach ($setting['footerServices'] as $service)
-                                        <a href="{{ $service->url }}" class="hover:text-white transition duration-300 cursor-pointer">{{ $service->title }}</a>
-                                    @endforeach
-                                 
+                            @if(isset($setting['footerServicesTitle']))
+                                <div class="w-1/2 h-full flex flex-col gap-3 justify-start items-start">
+                                    <h5 class="xl:text-2xl lg:text-xl font-bold text-[var(--text)] text-white">{{ $setting['footerServicesTitle'] }}</h5>
+                                    <div
+                                        class="w-full flex flex-col gap-2 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#A4A4A5]">
+                                        @if(isset($setting['footerServices']) && count($setting['footerServices']) > 0)
+                                            @foreach ($setting['footerServices'] as $service)
+                                                <a href="{{ $service->url }}" class="hover:text-white transition duration-300 cursor-pointer">{{ $service->title }}</a>
+                                            @endforeach
+                                        @endif
 
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="w-1/2 h-full flex flex-col gap-3 justify-start items-start">
-                                <h5 class="xl:text-2xl lg:text-xl font-bold text-[var(--text)] text-white">{{ $setting['footerCategoriesTitle'] }}</h5>
-                                <div
-                                    class="w-full flex flex-col gap-1 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#A4A4A5]">
-                                    @foreach ($setting['footerCategories'] as $category)
-                                    <a href="{{ $category->url }}"
-                                        class="hover:text-white transition duration-300 cursor-pointer">{{ $category->title }}</a>
-                                    @endforeach
+                            @endif
+                            @if(isset($setting['footerCategoriesTitle']))
+                                <div class="w-1/2 h-full flex flex-col gap-3 justify-start items-start">
+                                    <h5 class="xl:text-2xl lg:text-xl font-bold text-[var(--text)] text-white">{{ $setting['footerCategoriesTitle'] }}</h5>
+                                    <div
+                                        class="w-full flex flex-col gap-1 items-start justify-start xl:text-md lg:text-sm text-xs font-bold text-[#A4A4A5]">
+                                        @if(isset($setting['footerCategories']) && count($setting['footerCategories']) > 0)
+                                            @foreach ($setting['footerCategories'] as $category)
+                                            <a href="{{ $category->url }}"
+                                                class="hover:text-white transition duration-300 cursor-pointer">{{ $category->title }}</a>
+                                            @endforeach
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
                     </div>
                     <!-- servis -->
