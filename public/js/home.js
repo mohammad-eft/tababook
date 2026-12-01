@@ -8,7 +8,7 @@ addToCartBtns.forEach(product => {
         localProducts.find(cartPro => {
             if (cartPro.id == (product.closest('.products') && product.closest('.products').dataset.productId)) {
                 product.innerHTML = `
-                    <div class="w-full p-2 h-full transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#00FF66] flex gap-2 justify-center items-center rounded-xl">
+                    <div class="w-full p-2 h-full transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#A2DDCE] flex gap-2 justify-center items-center rounded-xl">
                         <button onclick="setCount(this)" class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold ${cartPro.count == cartPro.quantity ? 'cursor-no-drop' : 'cursor-pointer'}" ${cartPro.count == cartPro.quantity ? 'disabled' : ''} data-state="+">+</button>
                         <input type="number" class="w-1/3 transition-all duration-300 text-black text-sm text-center outline-none in-fa" readonly value="${cartPro.quantity}">
                         <button onclick="setCount(this)" class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold cursor-pointer" data-state="-">-</button>
@@ -29,7 +29,7 @@ addToCartBtns.forEach(product => {
         localPacks.forEach(cartPro => {
             if (cartPro.id == (product.closest('.products') && product.closest('.products').dataset.productId)) {
                 product.innerHTML = `
-    <div class="w-full p-2 h-full transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#00FF66] flex gap-2 justify-center items-center rounded-xl">
+    <div class="w-full p-2 h-full transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#A2DDCE] flex gap-2 justify-center items-center rounded-xl">
         <button onclick="setPackCount(this)" class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold ${cartPro.count == cartPro.quantity ? 'cursor-no-drop' : 'cursor-pointer'}" ${cartPro.count == cartPro.quantity ? 'disabled' : ''} data-state="+">+</button>
         <input type="number" class="w-1/3 transition-all duration-300 text-black text-sm text-center outline-none in-fa" readonly value="${cartPro.quantity}">
         <button onclick="setPackCount(this)" class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold cursor-pointer" data-state="-">-</button>

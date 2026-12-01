@@ -197,7 +197,7 @@
                                 </div>
                             @endif
                             </div>
-                            <div class="addToCartBtns"
+                            <div class="addToCartBtns w-full"
                                          data-product-id="{{ $product->id }}"
                                          data-count="{{ $product->count }}"
                                          data-value-ids='@json($defaultValueIds)'
@@ -206,10 +206,8 @@
                                          data-special-price="{{ $product->secondary_price }}">
                                         @if ($product->count > 0)
                                             <button type="button" onclick="addToCart(this)" aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید"
-                                                    class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
-                                                    <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z" />
-                                                </svg>
+                                                    class="grid px-3 py-1.5 text-xs w-full font-bold text-white shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
+                                                افزودن به سبد خرید
                                             </button>
                                         @else
                                             <button type="button" disabled aria-label="ناموجود" class="grid h-[30px] w-[30px] place-items-center rounded-[7px] bg-neutral-700 md:h-8 md:w-8">×</button>
@@ -300,7 +298,7 @@
                                     </div>
                                 @endif
                             </div>
-                            <div class="addToCartBtns"
+                            <div class="addToCartBtns w-full"
                                          data-product-id="{{ $product->id }}"
                                          data-count="{{ $product->count }}"
                                          data-value-ids='@json($defaultValueIds)'
@@ -309,10 +307,8 @@
                                          data-special-price="{{ $product->secondary_price }}">
                                         @if ($product->count > 0)
                                             <button type="button" onclick="addToCart(this)" aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید"
-                                                    class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
-                                                    <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z" />
-                                                </svg>
+                                                    class="grid px-3 py-1.5 text-xs w-full font-bold text-white shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
+                                                    افزودن به سبد خرید
                                             </button>
                                         @else
                                             <button type="button" disabled aria-label="ناموجود" class="grid h-[30px] w-[30px] place-items-center rounded-[7px] bg-neutral-700 md:h-8 md:w-8">×</button>

@@ -50,14 +50,29 @@
         return special > 0 ? Math.max(0, primary - special) : 0;
     };
 
-    const getFeatureText = (product) => {
+    const getFeatureHtml = (product) => {
         const features = Array.isArray(product.selected_features) ? product.selected_features : [];
+
         return features.map((feature) => {
-            if (typeof feature === 'string') return feature;
-            const name = feature.name || feature.feature_name || '';
-            const value = feature.value || feature.value_name || feature.title || '';
-            return [name, value].filter(Boolean).join(': ');
-        }).filter(Boolean).join('، ');
+            if (typeof feature === 'string') {
+                return `<span>${escapeHtml(feature)}</span>`;
+            }
+
+            // در صفحه محصول کلید نام ویژگی «feature» ذخیره می‌شود
+            const name = String(feature.feature || feature.name || feature.feature_name || '').trim();
+            const value = String(feature.value || feature.value_name || feature.title || '').trim();
+
+            if (!value) return '';
+
+            // ویژگی رنگ: دایره ۲۰ پیکسلی با پس‌زمینه‌ی مقدار
+            if (name === 'رنگ') {
+                return `<span class="inline-block size-5 shrink-0 rounded-full border border-gray-300"
+                          style="background-color:${escapeHtml(value)}"
+                          title="${escapeHtml(value)}"></span>`;
+            }
+
+            return `<span>${escapeHtml(name ? `${name}: ${value}` : value)}</span>`;
+        }).filter(Boolean).join('');
     };
 
     let totalPrice = 0;
@@ -82,7 +97,7 @@
         const stock = Math.max(0, number(product.count));
         const unitPrice = getPrice(product);
         const discount = getDiscount(product);
-        const featureText = getFeatureText(product);
+        const featureHtml = getFeatureHtml(product);
         const image = product.mainImg || product.image || '';
         const description = product.summary || product.description || '';
 
@@ -99,7 +114,7 @@
                 <div class="flex-1 min-w-0">
                     <h3 class="font-bold text-gray-800 text-sm sm:text-base">${escapeHtml(product.title || 'محصول')}</h3>
                     ${description ? `<p class="text-xs text-gray-500 mt-0.5 mb-2">${escapeHtml(description)}</p>` : ''}
-                    ${featureText ? `<p class="text-xs text-indigo-700 mb-3">${escapeHtml(featureText)}</p>` : ''}
+                    ${featureHtml ? `<div class="flex flex-wrap items-center gap-2 text-xs text-indigo-700 mb-3">${featureHtml}</div>` : ''}
                     <div class="w-full lg:w-1/4 p-2 flex gap-2 justify-center items-center rounded-xl addToCartBtns"
                         data-product-id="${escapeHtml(product.id)}"
                         data-cart-key="${escapeHtml(key)}"
@@ -173,7 +188,7 @@
         const discountEl = totalBlock.querySelector('#discountEl');
         const discountBlock = totalBlock.querySelector('.discountBlock');
 
-        if (totalPriceEl) {
+        if (totalPriceEl){
             totalPriceEl.innerText = formatPrice(totalPrice)
             totalPriceEl.dataset.price = totalPrice
         }
