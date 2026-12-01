@@ -425,7 +425,7 @@
                         <div class="overflow-y-auto transition-all duration-300 @if (Route::is('order.*')) max-h-100 @else max-h-0 @endif"
                             style="scrollbar-width: none;">
                             <ul class="gap-2.5 pr-3">
-                                @can('access', ['list_order']) 
+                                @can('access', ['orders']) 
                                     <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('order.index') }}"
@@ -946,7 +946,7 @@
                             <div class="overflow-y-auto transition-all duration-300 @if (Route::is('order.*')) max-h-100 @else max-h-0 @endif"
                                 style="scrollbar-width: none;">
                                 <ul class="gap-2.5 pr-3">
-                                    @can('access', ['list_order']) 
+                                    @can('access', ['orders']) 
                                         <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                             <span class="size-1 bg-white rounded-sm"></span>
                                             <a href="{{ route('order.index') }}"
