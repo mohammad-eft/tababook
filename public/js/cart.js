@@ -62,7 +62,7 @@ function getProductPrice(product) {
 //     const count = Math.max(0, Number(product.count || 0))
 //     const reachedStock = count < 1 || quantity >= count
 //     container.innerHTML = `
-//         <div class="w-full h-full p-2 transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#00FF66] flex gap-2 justify-center items-center rounded-xl">
+//         <div class="w-full h-full p-2 transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#A2DDCE] flex gap-2 justify-center items-center rounded-xl">
 //             <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold ${reachedStock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${reachedStock ? 'disabled' : ''} data-state="+">+</button>
 //             <input type="number" class="w-1/3 transition-all duration-300 text-black text-sm text-center outline-none in-fa" readonly value="${quantity}">
 //             <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold cursor-pointer" data-state="-">-</button>
@@ -84,7 +84,7 @@ function renderProductQuantityControl(container, product) {
     const isPopup = container.closest('.parentItem') !== null
 
     container.innerHTML = `
-        <div class="${isPopup ? 'w-full' : 'w-full h-full p-2'} transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#00FF66] flex gap-2 justify-center items-center rounded-xl">
+        <div class="${isPopup ? 'w-full' : 'w-full h-full p-2'} transition-all duration-300 hover:brightness-110 group cursor-pointer bg-[#A2DDCE] flex gap-2 justify-center items-center rounded-xl">
 
             <button
                 onclick="event.stopPropagation(); setCount(this)"
@@ -123,11 +123,9 @@ function restoreProductAddButton(container) {
             ${unavailable ? 'disabled' : 'onclick="addToCart(this)"'}
             aria-label="${unavailable ? 'ناموجود' : 'افزودن به سبد خرید'}"
             title="${unavailable ? 'ناموجود' : 'افزودن به سبد خرید'}"
-            class="grid sm:size-[39px] size-[30px] shrink-0 place-items-center rounded-[7px] bg-[#00FF66] text-black transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+            class="grid px-3 py-1.5 w-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-white font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-full">
-                <path d="M24 0H0V48H24 76.1l60.3 316.5 3.7 19.5H160 488h24V336H488 179.9l-9.1-48H496L576 32H122l-2.4-12.5L115.9 0H96 24zM176 512a48 48 0 1 0 0-96 48 48 0 0 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 0 0 96 0zM316 180H256V140h60V80h40v60h60v40H356v60H316V180z"></path>
-            </svg>
+            افزودن به سبد خرید
         </button>`
     if (cartKey) container.dataset.cartKey = cartKey
 }
@@ -320,7 +318,7 @@ function setCount(btn) {
 
 
 
-        if (popupFlag && parentItem){
+        if (popupFlag && parentItem) {
             orderBasket.parentElement.children[1].classList.add('invisible', 'opacity-0')
             parentItem.remove()
         }
@@ -538,7 +536,7 @@ if (orderBasket) {
                 if (localProducts.length) {
                     localProducts.forEach((prod) => {
                         let element = document.createElement('div')
-                        element.classList = 'bg-[#0a0a0a] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-gray-800 parentItem'
+                        element.classList = 'bg-[#00000] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-(--border-color) parentItem'
                         element.innerHTML = `
                             <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl flex items-center justify-center text-2xl shrink-0">
                                 <img src="${imgPath + prod.mainImg}" class="size-full object-cover" alt="">
@@ -555,7 +553,7 @@ if (orderBasket) {
                         ).join('')}
     </div>
 ` : ''}
-                                <div class="w-full  bg-[#00FF66] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
+                                <div class="w-full  bg-[#A2DDCE] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
                                     <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 group-hover:text-white flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
                                     <input type="number" class="w-1/3 text-sm text-center outline-none text-(--primary-text-color) transition-all duration-300 group-hover:text-white in-fa" readonly value="${prod.quantity}">
                                     <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 group-hover:text-white flex justify-center items-center cursor-pointer" data-state="-">-</button>
@@ -574,7 +572,7 @@ if (orderBasket) {
                 if (localPacks.length) {
                     localPacks.forEach((pack) => {
                         let element = document.createElement('div')
-                        element.classList = 'bg-[#0a0a0a] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-gray-800 parentItem'
+                        element.classList = 'bg-[#00000] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-(--border-color) parentItem'
                         element.innerHTML = `
     <div class="w-16 h-20 sm:w-20 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-[#111]">
         <img src="${imgPath + prod.mainImg}" class="size-full object-cover" alt="${prod.title}">
@@ -592,13 +590,13 @@ if (orderBasket) {
             </p>
 
             ${Array.isArray(prod.selected_features) && prod.selected_features.length
-                            ? `<p class="text-[11px] text-gray-400 leading-5 break-words">
+                                ? `<p class="text-[11px] text-gray-400 leading-5 break-words">
                     ${prod.selected_features.map(item => `${item.feature}: ${item.value}`).join('، ')}
                 </p>`
-                            : ''}
+                                : ''}
         </div>
 
-        <div class="w-full bg-[#00FF66] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns"
+        <div class="w-full bg-[#A2DDCE] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns"
             data-product-id="${prod.id}"
             data-cart-key="${getProductCartKey(prod)}"
             data-feature-value-id="${prod.feature_value_id || ''}"
