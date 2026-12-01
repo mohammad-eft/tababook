@@ -27,7 +27,6 @@ use App\Models\product;
 use App\Models\User;
 use App\Models\role_user;
 
-
 Route::get('/permision',function(){
     for ($i=1; $i <46 ; $i++) { 
         role_permision::create([
@@ -50,6 +49,11 @@ Route::get('/test', function(){
     Schema::table('products', function(Blueprint $table){
         $table->dropColumn('publication');
         $table->integer('publication_id')->nullable()->after('description');
+    });
+});
+Route::get('fttest', function(){
+    Schema::table('products', function(Blueprint $table){
+        $table->integer('user_id')->nullable()->after('writer');
     });
 });
 

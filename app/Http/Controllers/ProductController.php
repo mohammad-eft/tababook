@@ -76,8 +76,8 @@ class ProductController extends Controller
             // اطلاعات عمومی
             'title' => ['required', 'string', 'max:255'],
             'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
-//            'publication_id' => ['nullable', 'integer', 'exists:publications,id'],
-//            'writer' => ['nullable', 'string', 'max:255'],
+           'publication_id' => ['nullable', 'integer', 'exists:publications,id'],
+           'writer' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'summary' => ['nullable', 'string'],
             // موجودی و قیمت
@@ -828,10 +828,11 @@ class ProductController extends Controller
                     'count' => $request->count ?? 0,
                     'primary_price' => $request->primary_price ?? null,
                     'secondary_price' => $request->secondary_price ?? null,
-//                    'writer' => $request->writer ?? null,
+                    'writer' => $request->writer ?? null,
                     'brand_id' => $request->brand_id ?? null,
-//                    'publication_id' => $request->publication_id ?? null,
+                    'publication_id' => $request->publication_id ?? null,
                     'show_in_home' => $request->boolean('show_in_home'),
+                    'user_id'=>Auth::id(),
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
@@ -912,7 +913,7 @@ class ProductController extends Controller
             },
             'categories',
             'brand',
-//            'publication',
+           'publication',
         ])->get();
 
         foreach ($products as $product) {
@@ -1035,7 +1036,7 @@ class ProductController extends Controller
                     'description',
                     'summary',
                     'brand_id',
-//                    'writer',
+                    'writer',
                     'publication_id',
                     'count',
                     'primary_price',

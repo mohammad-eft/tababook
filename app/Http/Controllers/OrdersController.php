@@ -522,6 +522,18 @@ class OrdersController extends Controller
         ]);
 
         $order->state;
+        $orderTotal = $order->carts->sum(function ($cart) {
+            return (float) ($cart->line_total ??
+                (float) ($cart->unit_price ?? 0) * (int) ($cart->quantity ?? 0));
+        });
+        $order->orderTotal = $orderTotal;
+        $totalDiscount = 0;
+        foreach($order->carts as $cart){
+            if($cart->product->secondary_price){
+                $totalDiscount += $cart->product->primary_price - $cart->product->secondary_price;
+            }
+        }
+        $order->totalDiscount = $totalDiscount;
 
         return response()->json($order);
     }
