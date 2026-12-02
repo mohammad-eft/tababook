@@ -1039,29 +1039,29 @@
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
-{{--                            <div class="pf-field">--}}
-{{--                                <label for="publication_id">انتشارات</label>--}}
-{{--                                <select id="publication_id" name='publication_id'>--}}
-{{--                                    <option value="0" selected disabled>انتخاب کنید</option>--}}
-{{--                                    @foreach ($publications as $publication)--}}
-{{--                                        <option value="{{ $publication->id }}"--}}
-{{--                                            @if (in_array($publication->id, old('publication_id', []))) selected @endif>--}}
-{{--                                            {{ $publication->title }}--}}
-{{--                                        </option>--}}
-{{--                                    @endforeach--}}
-{{--                                </select>--}}
-{{--                                @error('publication_id')--}}
-{{--                                    <span class="pf-error">{{ $message }}</span>--}}
-{{--                                @enderror--}}
-{{--                            </div>--}}
+                            <div class="pf-field">
+                                <label for="publication_id">انتشارات</label>
+                                <select id="publication_id" name='publication_id'>
+                                    <option value="0" selected disabled>انتخاب کنید</option>
+                                    @foreach ($publications as $publication)
+                                        <option value="{{ $publication->id }}"
+                                            @if (in_array($publication->id, old('publication_id', []))) selected @endif>
+                                            {{ $publication->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('publication_id')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
 
 
-{{--                            <div class="pf-field"><label for="writer">نویسنده</label><input type="text" name="writer"--}}
-{{--                                    id="writer" placeholder="نام نویسنده" value="{{ old('writer') }}">--}}
-{{--                                @error('writer')--}}
-{{--                                    <span class="pf-error">{{ $message }}</span>--}}
-{{--                                @enderror--}}
-{{--                            </div>--}}
+                            <div class="pf-field"><label for="writer">نویسنده</label><input type="text" name="writer"
+                                    id="writer" placeholder="نام نویسنده" value="{{ old('writer') }}">
+                                @error('writer')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
 
                         </div>
                     </section>
