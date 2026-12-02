@@ -199,6 +199,190 @@
         </div>
     </div>
 
+    <div id="invoice"
+        class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-9 invisible opacity-0 transition-all duration-300">
+        <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full">
+            <div class="w-11/12 lg:w-3/4 p-5 flex justify-center items-center rounded-lg bg-white relative invoice-panel">
+                <span class="absolute top-3 right-6 cursor-pointer print:hidden" onclick="closeInvoice()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-600" viewBox="0 0 384 512">
+                        <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
+                    </svg>
+                </span>
+                <div>
+
+                    <div class="rounded-xl p-5 shadow-sm sm:p-10 print:rounded-none print:p-2 print:shadow-none max-h-[calc(100vh-100px)] overflow-y-auto">
+
+                        <!-- HEADER -->
+                        <header class="flex items-center justify-between border-b-2 border-[#E8EEE9] pb-6">
+
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="grid h-14 w-14 place-items-center">
+                                   <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-full">
+                                </div>
+
+                                <div>
+                                    <div class="text-xl font-bold text-[#1E3F34]">طبابوک</div>
+                                    <div class="mt-2 text-xs text-gray-400">فروشگاه کتاب و لوازم تحریر</div>
+                                </div>
+                            </div>
+
+                            <div class="text-left">
+                                <h2 class="mb-2 text-xl font-bold text-[#1E3F34]">فاکتور فروش</h2>
+                                <span class="text-xs text-gray-400">نسخه مشتری</span>
+                            </div>
+
+                        </header>
+
+                        <!-- INVOICE INFO -->
+                        <div class="my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+
+                            <div class="rounded-lg bg-[#F5F8F5] p-3">
+                                <span class="mb-2 block text-xs text-gray-400">شماره فاکتور</span>
+                                <strong id="previewNumber" class="text-sm text-[#1E3F34] in-fa">1001258</strong>
+                            </div>
+
+                            <div class="rounded-lg bg-[#F5F8F5] p-3">
+                                <span class="mb-2 block text-xs text-gray-400">تاریخ صدور</span>
+                                <strong id="previewDate" class="text-sm text-[#1E3F34] in-fa">۱۴۰۵/۰۹/۱۰</strong>
+                            </div>
+
+                            <div class="col-span-2 rounded-lg bg-[#F5F8F5] p-3 sm:col-span-1">
+                                <span class="mb-2 block text-xs text-gray-400">وضعیت سفارش</span>
+                                <strong id="previewStatus" class="text-sm text-[#1E3F34]">در انتظار بررسی</strong>
+                            </div>
+
+                        </div>
+
+                        <!-- CUSTOMER -->
+                        <section class="mb-7">
+                            <div class="mb-4 flex items-center gap-2">
+                                <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
+                                <h3 class="font-bold text-[#1E3F34]">مشخصات خریدار</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-3 rounded-xl border border-gray-100 p-4 sm:grid-cols-2">
+
+                                <div class="text-sm">
+                                    <span class="text-xs text-gray-400">نام خریدار:</span>
+                                    <strong id="previewCustomerName" class="mr-1">-</strong>
+                                </div>
+
+                                <div class="text-sm">
+                                    <span class="text-xs text-gray-400">شماره تماس:</span>
+                                    <strong id="previewCustomerPhone" class="mr-1 in-fa">-</strong>
+                                </div>
+
+                                <div class="text-sm">
+                                    <span class="text-xs text-gray-400">استان و شهر:</span>
+                                    <strong id="previewCustomerCity" class="mr-1">-</strong>
+                                </div>
+
+                                <div class="text-sm">
+                                    <span class="text-xs text-gray-400">کد پستی:</span>
+                                    <strong id="previewPostalCode" class="mr-1 in-fa">-</strong>
+                                </div>
+
+                                <div class="text-sm sm:col-span-2">
+                                    <span class="text-xs text-gray-400">آدرس:</span>
+                                    <strong id="previewAddress" class="mr-1 font-medium in-fa">-</strong>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- PRODUCTS TABLE -->
+                        <section class="mb-7">
+                            <div class="mb-4 flex items-center gap-2">
+                                <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
+                                <h3 class="font-bold text-[#1E3F34]">جزئیات سفارش</h3>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full min-w-[550px] border-collapse text-right text-xs">
+                                    <thead>
+                                        <tr class="bg-[#1E3F34] text-white">
+                                            <th class="rounded-r-lg p-3 text-center">ردیف</th>
+                                            <th class="p-3">نام محصول</th>
+                                            <th class="p-3">نوع</th>
+                                            <th class="p-3 text-center">تعداد</th>
+                                            <th class="p-3 text-left">قیمت واحد</th>
+                                            <th class="rounded-l-lg p-3 text-left">مبلغ کل</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="previewProducts">
+                                        <tr class="border-b border-gray-100">
+                                            <td class="p-3 text-center">۱</td>
+                                            <td class="p-3">محصول نمونه</td>
+                                            <td class="p-3">محصول</td>
+                                            <td class="p-3 text-center">۱</td>
+                                            <td class="p-3 text-left">۰</td>
+                                            <td class="p-3 text-left">۰</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <!-- TOTALS -->
+                        <section class="mb-7 flex justify-end">
+                            <div class="w-full space-y-3 rounded-xl bg-[#F5F8F5] p-4 sm:max-w-[320px]">
+
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">جمع کل محصولات</span>
+                                    <strong id="previewSubtotal" class="in-fa">۰ تومان</strong>
+                                </div>
+
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">تخفیف</span>
+                                    <strong id="previewDiscount" class="text-red-600 in-fa">۰ تومان</strong>
+                                </div>
+
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">هزینه ارسال</span>
+                                    <strong id="previewShipping" class="in-fa">۰ تومان</strong>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-bold text-[#1E3F34]">مبلغ قابل پرداخت</span>
+                                        <strong id="previewTotal" class="text-lg font-bold text-[#1E3F34] in-fa">۰
+                                            تومان</strong>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- DESCRIPTION -->
+                        <section id="descriptionSection" class="mb-7 hidden">
+                            <h3 class="mb-2 font-bold text-[#1E3F34]">توضیحات</h3>
+                            <p id="previewDescription" class="whitespace-pre-line text-sm leading-7 text-gray-600"></p>
+                        </section>
+
+                        <!-- FOOTER -->
+                        <footer class="mt-10 border-t border-gray-200 pt-5 text-center">
+                            <p class="text-sm font-bold text-[#1E3F34]">از خرید شما سپاسگزاریم</p>
+                            <p class="mt-2 text-xs text-gray-400">طبابوک | فروشگاه کتاب و لوازم تحریر</p>
+                        </footer>
+
+                    </div>
+
+                    <!-- PRINT BUTTON -->
+                    <div class="mt-5 flex justify-end print:hidden">
+                        <button onclick="window.print()"
+                            class="rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">
+                            چاپ فاکتور
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- <script src="https://cdn.jsdeliver.net/npm/pusher-js8/dist/web/pusher.min.js"></script>
         <script src="{{ asset('assets/js/echo.js') }}"></script> --}}
     <script>
@@ -213,6 +397,244 @@
         let element = document.createElement('div')
         element.classList = "text-sm font-bold flex flex-row items-center justify-center py-3 gap-2 lg:gap-3"
         let receiptBlock = document.getElementById('receiptBlock')
+
+        const invoice = document.getElementById('invoice')
+
+        // تبدیل اعداد انگلیسی به فارسی
+        function toFaNum(num) {
+            if (num === null || num === undefined) return '-'
+            const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹']
+            return String(num).replace(/\d/g, d => fa[d])
+        }
+
+        // فرمت قیمت با جداکننده هزارگان
+        function formatPrice(num) {
+            if (num === null || num === undefined) return '۰'
+            return Number(num).toLocaleString('fa-IR')
+        }
+        
+        function showInvoice(el, orderId) {
+
+    invoice.classList.remove('invisible', 'opacity-0');
+    document.body.style.overflow = 'hidden';
+
+    const normalizePrice = (value) => {
+
+        if (value === null || value === undefined || value === '') {
+            return 0;
+        }
+
+        const numbers = {
+            '۰': '0',
+            '۱': '1',
+            '۲': '2',
+            '۳': '3',
+            '۴': '4',
+            '۵': '5',
+            '۶': '6',
+            '۷': '7',
+            '۸': '8',
+            '۹': '9'
+        };
+
+        const result = Number(
+            String(value)
+                .replace(/[۰-۹]/g, d => numbers[d])
+                .replace(/[,٬]/g, '')
+        );
+
+        return Number.isFinite(result) ? result : 0;
+    };
+
+    $.ajax({
+        url: api + 'order/showItems/' + orderId,
+        type: 'GET',
+        dataType: 'json',
+
+        success: function(data) {
+
+            console.log('اطلاعات فاکتور:', data);
+
+            // مشخصات فاکتور
+            document.getElementById('previewNumber').textContent =
+                toFaNum(data.order_code ?? data.id ?? '-');
+
+            document.getElementById('previewDate').textContent =
+                data.date ?? '-';
+
+            document.getElementById('previewStatus').textContent =
+                data.state?.title ?? '-';
+
+            // مشخصات خریدار
+            document.getElementById('previewCustomerName').textContent =
+                [data.user?.name, data.user?.family]
+                    .filter(Boolean)
+                    .join(' ') || '-';
+
+            document.getElementById('previewCustomerPhone').textContent =
+                data.user?.phoneNumber ?? '-';
+
+            document.getElementById('previewCustomerCity').textContent =
+                [
+                    data.address?.city?.province?.title,
+                    data.address?.city?.title
+                ]
+                    .filter(Boolean)
+                    .join('، ') || '-';
+
+            document.getElementById('previewPostalCode').textContent =
+                data.address?.postalCode ?? '-';
+
+            document.getElementById('previewAddress').textContent =
+                data.address?.address ?? '-';
+
+            // جدول محصولات
+            const tbody = document.getElementById('previewProducts');
+
+            tbody.innerHTML = '';
+
+            const carts = Array.isArray(data.carts) ? data.carts : [];
+
+            if (carts.length) {
+
+                carts.forEach((item, i) => {
+
+                    let type = 'محصول';
+
+                    if (item.pack) {
+
+                        type = item.pack.title
+                            ?? item.pack.name
+                            ?? 'پکیج';
+
+                    } else if (
+                        Array.isArray(item.snapshot_options) &&
+                        item.snapshot_options.length
+                    ) {
+
+                        type = item.snapshot_options.map(option => {
+                            return `${option.feature_name}: ${option.value_name}`;
+                        }).join('، ');
+
+                    } else if (item.featureValue) {
+
+                        type = item.featureValue.name ?? 'محصول';
+                    }
+
+                    const quantity = normalizePrice(item.quantity);
+
+                    const unitPrice = normalizePrice(item.unit_price);
+
+                    const lineTotal = normalizePrice(
+                        item.line_total ?? (unitPrice * quantity)
+                    );
+
+                    const tr = document.createElement('tr');
+
+                    tr.className = 'border-b border-gray-100';
+
+                    const values = [
+                        [toFaNum(i + 1), 'p-3 text-center'],
+                        [
+                            item.snapshot_title ?? item.product?.title ?? '-',
+                            'p-3'
+                        ],
+                        [type, 'p-3'],
+                        [toFaNum(quantity), 'p-3 text-center'],
+                        [formatPrice(unitPrice), 'p-3 text-left'],
+                        [formatPrice(lineTotal), 'p-3 text-left']
+                    ];
+
+                    values.forEach(([value, className]) => {
+
+                        const td = document.createElement('td');
+
+                        td.className = className;
+                        td.textContent = value;
+
+                        tr.appendChild(td);
+                    });
+
+                    tbody.appendChild(tr);
+                });
+
+            } else {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-3 text-center text-gray-400">
+                            محصولی یافت نشد
+                        </td>
+                    </tr>
+                `;
+            }
+
+            // محاسبات مالی
+            const orderTotal = normalizePrice(data.orderTotal);
+
+            const productDiscount = normalizePrice(data.totalDiscount);
+
+            const productsFinalTotal = normalizePrice(data.productsFinalTotal);
+
+            const shipping = normalizePrice(data.shippingCost);
+
+            const payableTotal = productsFinalTotal + shipping;
+
+            // نمایش مبالغ
+            document.getElementById('previewSubtotal').textContent =
+                formatPrice(orderTotal) + ' تومان';
+
+            document.getElementById('previewDiscount').textContent =
+                formatPrice(productDiscount) + ' تومان';
+
+            document.getElementById('previewShipping').textContent =
+                formatPrice(shipping) + ' تومان';
+
+            document.getElementById('previewTotal').textContent =
+                formatPrice(payableTotal) + ' تومان';
+
+            // توضیحات
+            const desc = (data.description ?? '').trim();
+
+            const descSection =
+                document.getElementById('descriptionSection');
+
+            if (desc) {
+
+                descSection.classList.remove('hidden');
+
+                document.getElementById('previewDescription').textContent =
+                    desc;
+
+            } else {
+
+                descSection.classList.add('hidden');
+
+                document.getElementById('previewDescription').textContent = '';
+            }
+        },
+
+        error: function(xhr) {
+
+            console.log('خطای دریافت فاکتور:', xhr);
+
+            showMessage('open');
+
+            closeInvoice();
+        }
+    });
+}
+
+        function closeInvoice() {
+            invoice.classList.add('invisible', 'opacity-0')
+            document.body.style.overflow = ''
+        }
+
+        invoice.addEventListener('click', (e) => {
+            if (!e.target.closest('.invoice-panel')) {
+                closeInvoice()
+            }
+        })
 
         function showItems(el, orderId) {
             el.disabled = true
@@ -263,7 +685,7 @@
                             || null;
                         const imageUrl = imagePath
                             ? `{{ asset('storage/') }}/${imagePath}`
-                            : `{{ asset('storage/resturan_img/807c88cc-7948-4f75-88e5-4c4598ab8175_1767800481_6872954f6e4630ba6c0eda84b2ca1882.jpg') }}`;
+                            : `{{ asset('img/defaultPicture.jpg') }}`;
 
                         let options = cart.snapshot_options || cart.selected_features || [];
                         if (typeof options === 'string') {

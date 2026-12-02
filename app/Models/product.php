@@ -16,6 +16,7 @@ class product extends Model
         'show_in_home',
         'publication',
         'writer',
+        'user_id',
         'brand',
     ];
 

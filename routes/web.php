@@ -55,6 +55,10 @@ Route::get('fttest', function(){
     Schema::table('products', function(Blueprint $table){
         $table->integer('user_id')->nullable()->after('writer');
     });
+    Schema::table('carts', function (Blueprint $table) {
+        $table->unsignedBigInteger('original_unit_price')->default(0);
+        $table->unsignedBigInteger('final_unit_price')->default(0);
+    });
 });
 
 Route::get('/', [SettingController::class, 'home'])->name('home');

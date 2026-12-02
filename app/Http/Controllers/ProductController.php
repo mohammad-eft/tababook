@@ -811,7 +811,6 @@ class ProductController extends Controller
     public function store(Request $request)
     {
 
-    Log::info($request->all());
         // return $request->all();
         // $validated = $this->validateProductRequest($request, false);
         // return $validated;
