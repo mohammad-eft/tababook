@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string("title");
             $table->string("description")->nullable();
             $table->string("logo_path")->nullable();
-            $table->string("is_active");
-            $table->string("show_in_home");
+            $table->tinyInteger("is_active")->default(0);
+            $table->tinyInteger("show_in_home")->default(0);
             $table->timestamps();
         });
     }

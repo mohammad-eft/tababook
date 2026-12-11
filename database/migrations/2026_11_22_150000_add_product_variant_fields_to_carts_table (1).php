@@ -15,11 +15,9 @@ return new class extends Migration
         Schema::table('carts', function (Blueprint $table) {
             // این ستون‌ها ممکن است توسط migration قبلی اضافه شده باشند.
             if (!Schema::hasColumn('carts', 'feature_value_id')) {
-                $table->foreignId('feature_value_id')
+                $table->integer('feature_value_id')
                     ->nullable()
-                    ->after('product_id')
-                    ->constrained('product_feature_values')
-                    ->nullOnDelete();
+                    ->after('product_id');
             }
 
             if (!Schema::hasColumn('carts', 'selected_features')) {

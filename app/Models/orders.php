@@ -33,3 +33,4 @@ class orders extends Model
         return $this->belongsTo(address::class);
     }
 }
+    

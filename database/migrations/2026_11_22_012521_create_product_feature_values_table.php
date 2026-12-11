@@ -12,23 +12,20 @@ return new class extends Migration
         Schema::create('product_feature_values', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('product_feature_id')
-                ->constrained('product_features')
-                ->cascadeOnDelete();
+            $table->integer('product_feature_id');
 
             $table->string('name');
 
             // قیمت اصلی این مقدار یا ترکیب
-            $table->unsignedBigInteger('original_price')->nullable();
+            $table->integer('original_price')->nullable();
 
             // قیمت ویژه این مقدار یا ترکیب
-            $table->unsignedBigInteger('special_price')->nullable();
+            $table->integer('special_price')->nullable();
 
             $table->unsignedInteger('sort_order')->default(0);
 
             $table->timestamps();
 
-            $table->index('product_feature_id');
         });
     }
 

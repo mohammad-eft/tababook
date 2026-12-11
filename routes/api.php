@@ -9,6 +9,7 @@ use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PackController;
 
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
@@ -19,6 +20,7 @@ Route::post('/checkCode', [UserController::class, 'checkCode']);
 Route::post('/checkPassKey', [UserController::class, 'checkPassKey']);
 Route::post('/sendActivationCode', [UserController::class, 'sendActivationCode']);
 Route::post('/getFilters', [SearchController::class, 'getFilters']);
+Route::post('/checkAuth', [UserController::class, 'checkAuth']);
 
 Route::post('/cart/store', [CartsController::class, 'store']);
 Route::post('/cart/pack/store', [CartsController::class, 'packStore']);
@@ -32,10 +34,11 @@ Route::post('/cart/saveOrder', [CartsController::class, 'saveOrder']);
 Route::post('/order/store', [OrdersController::class, 'store']);
 Route::get('/order/cancelAll/{user}', [OrdersController::class, 'cancelAll']);
 Route::get('/order/showItems/{order}', [OrdersController::class, 'showItems']);
+Route::get('/order/showItems/invoice/{order}', [OrdersController::class, 'showItemsInvoice']);
 Route::post('/order/acceptOrder', [OrdersController::class, 'acceptOrder']);
 
 Route::post('/uploadImage', [ProductController::class, 'uploadImage']);
-Route::get('/findProduct/{product}', [ProductController::class, 'findProduct']);
 Route::get('/product/edit/{product}', [ProductController::class, 'edit']);
+Route::get('/findProduct/{product}', [ProductController::class, 'findProduct']);
 Route::get('/findPack/{pack}', [PackController::class, 'findPack']);
 Route::post('/cities', [CartsController::class, 'showCities']);

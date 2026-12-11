@@ -16,7 +16,7 @@ return new class extends Migration
             $table->integer('user_id')->nullable();
             $table->integer('product_id')->nullable();
             $table->integer('pack_id')->nullable();
-            $table->integer('quantity');
+            $table->integer('quantity')->nullable();
             $table->integer('order_id')->nullable();
             $table->timestamps();
         });

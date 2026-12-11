@@ -23,6 +23,95 @@
         .through {
             font-size: 8px !important;
         }
+
+        @media print {
+
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+
+            html,
+            body {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+
+            /* مخفی کردن تمام فرزندان مستقیم body به جز فاکتور */
+            body.printing-invoice > *:not(#invoice) {
+                display: none !important;
+            }
+
+            /* نمایش فاکتور */
+            body.printing-invoice > #invoice {
+                display: block !important;
+                position: static !important;
+                inset: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                background: white !important;
+            }
+
+            #invoice,
+            #invoice * {
+                visibility: visible !important;
+            }
+
+            /* حذف ساختارهای محدودکننده ارتفاع */
+            #invoice > div {
+                display: block !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+
+            #invoice .invoice-panel {
+                position: relative !important;
+                width: 100% !important;
+                max-width: none !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+            }
+
+            #invoice .invoice-panel > div,
+            #invoice .invoice-panel > div > div {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+
+            /* مخفی کردن دکمه ضربدر و چاپ */
+            #invoice [class~="print:hidden"] {
+                display: none !important;
+            }
+
+            #invoice .overflow-x-auto {
+                overflow: visible !important;
+            }
+
+            #invoice table {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
     </style>
 
     <div class="absolute top-0 opacity-0 invisible right-1/2 translate-x-1/2 w-3/4 lg:w-1/3 bg-white rounded-lg shadow-md transition-all duration-500 z-99999999"
@@ -67,46 +156,73 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100">
 
-                    @if (isset($orders))
+                @if (isset($orders))
+                    @php
+                        $i = 0;
+                    @endphp
+                    @foreach ($orders as $order)
                         @php
-                            $i = 0;
+                            $i++;
+                            $orderTotal = $order->carts->sum(function ($cart) {
+                                $qty  = (int) ($cart->quantity ?? 0);
+                                $line = (float) ($cart->line_total ?? 0);
+
+                                if ($line > 0) {
+                                    return $line;
+                                }
+
+                                $unit = (float) ($cart->unit_price ?? 0);
+
+                                if ($unit <= 0) {
+                                    $unit = (float) (
+                                        $cart->pack
+                                            ? ($cart->pack->secondary_price ?: $cart->pack->primary_price)
+                                            : ($cart->featureValue?->special_price
+                                                ?: $cart->featureValue?->original_price
+                                                ?: $cart->product?->secondary_price
+                                                ?: $cart->product?->primary_price)
+                                    );
+                                }
+
+                                return $unit * $qty;
+                            });
                         @endphp
-                        @foreach ($orders as $order)
-                        @php
-                            $i++
-                        @endphp
-                            <tr class="hover:bg-gray-50 orders">
-                                <td class="px-4 py-3 font-medium whitespace-nowrap">{{ $i }}</td>
-                                <td class="px-4 py-3 font-medium whitespace-nowrap in-fa">#{{ $order->order_code }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap in-fa">{{ $order->user->name.' '.$order->user->family }}</td>
-                                <td class="px-4 py-3 text-gray-500 whitespace-nowrap in-fa">{{ $order->time . ' | ' . $order->date }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap in-fa">{{ number_format($order->carts->sum(fn ($cart) => (int) ($cart->line_total ?? (($cart->unit_price ?? 0) * ($cart->quantity ?? 0))))) }} تومان</td>
-                                <td class="px-4 py-3">
+                        <tr class="hover:bg-gray-50 orders" data-order-id="{{ $order->id }}">
+                            <td class="px-4 py-3 font-medium whitespace-nowrap">{{ $i }}</td>
+                            <td class="px-4 py-3 font-medium whitespace-nowrap in-fa">#{{ $order->order_code }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap in-fa">
+                                {{ $order->user->name . ' ' . $order->user->family }}</td>
+                            <td class="px-4 py-3 text-gray-500 whitespace-nowrap in-fa">
+                                {{ $order->time . ' | ' . $order->date }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap in-fa">{{ number_format($orderTotal) }} تومان</td>
+                            <td class="px-4 py-3">
                                     <span
-                                        class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[{{ $order->state->color }}] whitespace-nowrap order-status-desktop">{{ $order->state->title }}</span>
-                                </td>
-                                <td class="px-4 py-3">
-                                    <div class="flex items-center justify-end gap-1.5">
-                                        <button onclick="showItems(this, {{ $order->id }})"
+                                            class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[{{ $order->state->color }}] whitespace-nowrap order-status-desktop">{{ $order->state->title }}</span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <button onclick="showItems(this, {{ $order->id }})"
                                             class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-700 transition whitespace-nowrap order-show-btn-desktop"
-                                            title="مشاهده آیتم‌ها">  
-                                            📋 آیتم‌ها
-                                        </button>
-                                        <button onclick="showInvoice(this, {{ $order->id }})"
+                                            title="مشاهده آیتم‌ها">
+                                        📋 آیتم‌ها
+                                    </button>
+                                    <button onclick="showInvoice(this, {{ $order->id }})"
                                             class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-violet-50 hover:bg-violet-100 text-violet-700 transition whitespace-nowrap border border-violet-100"
                                             title="مشاهده فاکتور">
-                                            🧾 فاکتور
-                                        </button>
-                                        <button onclick="showReceipt(this, '{{ $order->receipt }}')"
+                                        🧾 فاکتور
+                                    </button>
+                                    <button onclick="showReceipt(this, '{{ $order->receipt }}')"
                                             class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-sky-50 hover:bg-sky-100 text-sky-700 transition whitespace-nowrap"
                                             title="مشاهده رسید">
-                                            🧾 رسید
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    @endif
+                                        🧾 رسید
+                                    </button>
+
+
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                @endif
 
                 </tbody>
             </table>
@@ -118,12 +234,36 @@
                     $i = 0;
                 @endphp
                 @foreach ($orders as $order)
-            
+
                     @php
                         $i++;
+                        $orderTotal = $order->carts->sum(function ($cart) {
+                            $qty  = (int) ($cart->quantity ?? 0);
+                            $line = (float) ($cart->line_total ?? 0);
+
+                            if ($line > 0) {
+                                return $line;
+                            }
+
+                            $unit = (float) ($cart->unit_price ?? 0);
+
+                            if ($unit <= 0) {
+                                $unit = (float) (
+                                    $cart->pack
+                                        ? ($cart->pack->secondary_price ?: $cart->pack->primary_price)
+                                        : ($cart->featureValue?->special_price
+                                            ?: $cart->featureValue?->original_price
+                                            ?: $cart->product?->secondary_price
+                                            ?: $cart->product?->primary_price)
+                                );
+                            }
+
+                            return $unit * $qty;
+                        });
                     @endphp
 
-                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 space-y-3 orders">
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 space-y-3 orders"
+                         data-order-id="{{ $order->id }}">
                         <div class="flex justify-between items-start">
                             <div>
                                 <p class="text-sm text-gray-500 mt-1">{{ $i }}</p>
@@ -136,23 +276,23 @@
                                 </p>
                             </div>
                             <span
-                                class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[{{ $order->state->color }}] order-status">{{ $order->state->admin_title }}</span>
+                                    class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[{{ $order->state->color }}] order-status">{{ $order->state->admin_title }}</span>
                         </div>
                         <div class="flex justify-between text-sm text-gray-600">
                             <span class="in-fa">{{ $order->time . ' | ' . $order->date }}</span>
-                            <span class="font-medium text-gray-900 in-fa">{{ number_format($order->carts->sum(fn ($cart) => (int) ($cart->line_total ?? (($cart->unit_price ?? 0) * ($cart->quantity ?? 0))))) }} تومان</span>
+                            <span class="font-medium text-gray-900 in-fa">{{ number_format($orderTotal) }} تومان</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="showInvoice(this, {{ $order->id }})"
-                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">🧾
-                                فاکتور</button>
                             <button onclick="showItems(this, {{ $order->id }})"
-                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">📋
+                                    class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">📋
                                 آیتم‌ها</button>
+                            <button onclick="showInvoice(this, {{ $order->id }})"
+                                    class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">🧾
+                                فاکتور</button>
                             <button onclick="showReceipt(this, '{{ $order->receipt }}')"
-                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium transition">🧾
+                                    class="flex items-center justify-center gap-1 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium transition">🧾
                                 رسید</button>
-                            
+
                         </div>
                     </div>
                 @endforeach
@@ -163,11 +303,14 @@
     </div>
 
     <div id="orderBlock"
-        class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-999999 transition-all duration-300 invisible opacity-0">
+         class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-999999 transition-all duration-300 invisible opacity-0">
         <div class="w-full h-full flex justify-center items-center lg:w-[calc(100%-265px)] lg:float-end">
-            <div class="w-11/12 lg:w-3/4 p-3 lg:p-5 rounded-xl bg-white relative pt-5">
+            <div class="w-11/12 lg:w-3/4 max-h-[90dvh] overflow-hidden p-3 lg:p-5 rounded-xl bg-white relative pt-5">
                 {{-- <span class="absolute -top-4 -right-2 text-md bg-white p-2 rounded-full cursor-pointer" onclick="hideItems()">❌</span> --}}
-                <div class="w-full flex flex-row items-center">
+                <div class="w-full flex flex-row items-center gap-2">
+                    <button type="button" onclick="hideItems()"
+                            class="shrink-0 size-8 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-600"
+                            aria-label="بستن">✕</button>
                     <h2 class="w-1/3 text-sm font-bold text-(--primary-text-color) in-fa" id="tableName"></h2>
                     <div class="w-1/3 flex flex-row justify-center">
                         <span id="orderStatus"></span>
@@ -178,8 +321,8 @@
                     <h4 class="text-xs text-(--primary-text-color) mb-2">آدرس :</h4>
                     <p class="text-xs text-(--secondary-text-color) text-center my-2 in-fa" id="address"></p>
                 </div>
-                <div class="w-full flex flex-col gap-2 max-h-[500px] overflow-y-auto p-3 mt-3 border-t-1 border-gray-200"
-                    style="scrollbar-width: thin;" id="itemList"></div>
+                <div class="w-full flex flex-col gap-3 max-h-[65dvh] overflow-y-auto p-1 lg:p-3 mt-3 border-t border-gray-200"
+                     style="scrollbar-width: thin;" id="itemList"></div>
             </div>
         </div>
     </div>
@@ -199,157 +342,387 @@
         </div>
     </div>
 
-    <div id="invoice"
-        class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-9 invisible opacity-0 transition-all duration-300">
-        <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full">
-            <div class="w-11/12 lg:w-3/4 p-5 flex justify-center items-center rounded-lg bg-white relative invoice-panel">
-                <span class="absolute top-3 right-6 cursor-pointer print:hidden" onclick="closeInvoice()">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-600" viewBox="0 0 384 512">
-                        <path
-                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                    </svg>
-                </span>
-                <div>
+{{--    <div id="invoice"--}}
+{{--         class="fixed inset-0 w-full h-dvh bg-black/50 z-[9999] invisible opacity-0 transition-all duration-300">--}}
 
-                    <div class="rounded-xl p-5 shadow-sm sm:p-10 print:rounded-none print:p-2 print:shadow-none max-h-[calc(100vh-100px)] overflow-y-auto">
+{{--        <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full p-2 sm:p-4">--}}
+
+{{--            <div class="w-full sm:w-11/12 lg:w-3/4 max-h-full p-3 sm:p-5 flex justify-center items-center rounded-lg bg-white relative invoice-panel">--}}
+
+{{--            <span class="absolute top-3 right-5 sm:right-6 cursor-pointer print:hidden z-10" onclick="closeInvoice()">--}}
+{{--                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-600" viewBox="0 0 384 512">--}}
+{{--                    <path--}}
+{{--                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />--}}
+{{--                </svg>--}}
+{{--            </span>--}}
+
+{{--                <div class="w-full min-w-0">--}}
+
+{{--                    <div class="invoice-content rounded-xl p-3 sm:p-5 lg:p-10 print:rounded-none print:p-2 print:shadow-none max-h-[calc(100dvh-110px)] overflow-y-auto overflow-x-hidden">--}}
+
+{{--                        <!-- HEADER -->--}}
+{{--                        <header class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#E8EEE9] pb-5 sm:pb-6">--}}
+
+{{--                            <div class="flex items-center gap-3 w-full sm:w-auto">--}}
+{{--                                <div class="grid h-11 w-11 sm:h-14 sm:w-14 shrink-0 place-items-center">--}}
+{{--                                    <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-full">--}}
+{{--                                </div>--}}
+
+{{--                                <div>--}}
+{{--                                    <div class="text-lg sm:text-xl font-bold text-[#1E3F34]">طبابوک</div>--}}
+{{--                                    <div class="mt-1 sm:mt-2 text-xs text-gray-400">فروشگاه لوازم پشمی</div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+
+{{--                            <div class="text-right sm:text-left w-full sm:w-auto">--}}
+{{--                                <h2 class="mb-1 sm:mb-2 text-lg sm:text-xl font-bold text-[#1E3F34]">فاکتور فروش</h2>--}}
+{{--                                <span class="text-xs text-gray-400">نسخه مشتری</span>--}}
+{{--                            </div>--}}
+
+{{--                        </header>--}}
+
+{{--                        <!-- INVOICE INFO -->--}}
+{{--                        <div class="my-5 sm:my-6 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">--}}
+
+{{--                            <div class="rounded-lg bg-[#F5F8F5] p-2.5 sm:p-3 min-w-0">--}}
+{{--                                <span class="mb-2 block text-xs text-gray-400">شماره فاکتور</span>--}}
+{{--                                <strong id="previewNumber" class="text-xs sm:text-sm text-[#1E3F34] in-fa">1001258</strong>--}}
+{{--                            </div>--}}
+
+{{--                            <div class="rounded-lg bg-[#F5F8F5] p-2.5 sm:p-3 min-w-0">--}}
+{{--                                <span class="mb-2 block text-xs text-gray-400">تاریخ صدور</span>--}}
+{{--                                <strong id="previewDate" class="text-xs sm:text-sm text-[#1E3F34] in-fa">۱۴۰۵/۰۹/۱۰</strong>--}}
+{{--                            </div>--}}
+
+{{--                            <div class="col-span-2 sm:col-span-1 rounded-lg bg-[#F5F8F5] p-2.5 sm:p-3 min-w-0">--}}
+{{--                                <span class="mb-2 block text-xs text-gray-400">وضعیت سفارش</span>--}}
+{{--                                <strong id="previewStatus" class="text-xs sm:text-sm text-[#1E3F34]">در انتظار بررسی</strong>--}}
+{{--                            </div>--}}
+
+{{--                        </div>--}}
+
+{{--                        <!-- CUSTOMER -->--}}
+{{--                        <section class="mb-6 sm:mb-7">--}}
+
+{{--                            <div class="mb-4 flex items-center gap-2">--}}
+{{--                                <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>--}}
+{{--                                <h3 class="font-bold text-sm sm:text-base text-[#1E3F34]">مشخصات مشتری</h3>--}}
+{{--                            </div>--}}
+
+{{--                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-gray-100 p-3 sm:p-4">--}}
+
+{{--                                <div class="text-xs sm:text-sm min-w-0">--}}
+{{--                                    <span class="text-xs text-gray-400">نام مشتری:</span>--}}
+{{--                                    <strong id="previewCustomerName" class="mr-1 break-words">-</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="text-xs sm:text-sm min-w-0">--}}
+{{--                                    <span class="text-xs text-gray-400">شماره تماس:</span>--}}
+{{--                                    <strong id="previewCustomerPhone" class="mr-1 in-fa break-words">-</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="text-xs sm:text-sm min-w-0">--}}
+{{--                                    <span class="text-xs text-gray-400">استان و شهر:</span>--}}
+{{--                                    <strong id="previewCustomerCity" class="mr-1 break-words">-</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="text-xs sm:text-sm min-w-0">--}}
+{{--                                    <span class="text-xs text-gray-400">کد پستی:</span>--}}
+{{--                                    <strong id="previewPostalCode" class="mr-1 in-fa break-words">-</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="text-xs sm:text-sm sm:col-span-2 min-w-0">--}}
+{{--                                    <span class="text-xs text-gray-400">آدرس:</span>--}}
+{{--                                    <strong id="previewAddress" class="mr-1 font-medium in-fa break-words">-</strong>--}}
+{{--                                </div>--}}
+
+{{--                            </div>--}}
+{{--                        </section>--}}
+
+{{--                        <!-- PRODUCTS TABLE -->--}}
+{{--                        <section class="mb-6 sm:mb-7">--}}
+
+{{--                            <div class="mb-4 flex items-center gap-2">--}}
+{{--                                <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>--}}
+{{--                                <h3 class="font-bold text-sm sm:text-base text-[#1E3F34]">جزئیات سفارش</h3>--}}
+{{--                            </div>--}}
+
+{{--                            <div class="overflow-x-auto w-full">--}}
+{{--                                <table class="w-full min-w-[550px] border-collapse text-right text-xs">--}}
+{{--                                    <thead>--}}
+{{--                                    <tr class="bg-[#1E3F34] text-white">--}}
+{{--                                        <th class="rounded-r-lg p-3 text-center">ردیف</th>--}}
+{{--                                        <th class="p-3">نام محصول</th>--}}
+{{--                                        <th class="p-3">نوع</th>--}}
+{{--                                        <th class="p-3 text-center">تعداد</th>--}}
+{{--                                        <th class="p-3 text-left">قیمت واحد</th>--}}
+{{--                                        <th class="rounded-l-lg p-3 text-left">مبلغ کل</th>--}}
+{{--                                    </tr>--}}
+{{--                                    </thead>--}}
+
+{{--                                    <tbody id="previewProducts">--}}
+{{--                                    <tr class="border-b border-gray-100">--}}
+{{--                                        <td class="p-3 text-center">۱</td>--}}
+{{--                                        <td class="p-3">محصول نمونه</td>--}}
+{{--                                        <td class="p-3">محصول</td>--}}
+{{--                                        <td class="p-3 text-center">۱</td>--}}
+{{--                                        <td class="p-3 text-left">۰</td>--}}
+{{--                                        <td class="p-3 text-left">۰</td>--}}
+{{--                                    </tr>--}}
+{{--                                    </tbody>--}}
+{{--                                </table>--}}
+{{--                            </div>--}}
+{{--                        </section>--}}
+
+{{--                        <!-- TOTALS -->--}}
+{{--                        <section class="mb-6 sm:mb-7 flex justify-end">--}}
+
+{{--                            <div class="w-full space-y-3 rounded-xl bg-[#F5F8F5] p-3 sm:p-4 sm:max-w-[320px]">--}}
+
+{{--                                <div class="flex justify-between gap-2 text-xs sm:text-sm">--}}
+{{--                                    <span class="text-gray-500">جمع کل محصولات</span>--}}
+{{--                                    <strong id="previewSubtotal" class="in-fa text-left">۰ تومان</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="flex justify-between gap-2 text-xs sm:text-sm">--}}
+{{--                                    <span class="text-gray-500">تخفیف</span>--}}
+{{--                                    <strong id="previewDiscount" class="text-red-600 in-fa text-left">۰ تومان</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="flex justify-between gap-2 text-xs sm:text-sm hidden">--}}
+{{--                                    <span class="text-gray-500">هزینه ارسال</span>--}}
+{{--                                    <strong id="previewShipping" class="in-fa text-left">۰ تومان</strong>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="border-t border-gray-200 pt-3">--}}
+{{--                                    <div class="flex items-center justify-between gap-2">--}}
+{{--                                        <span class="font-bold text-xs sm:text-sm text-[#1E3F34]">مبلغ قابل پرداخت</span>--}}
+{{--                                        <strong id="previewTotal" class="text-base sm:text-lg font-bold text-[#1E3F34] in-fa text-left">--}}
+{{--                                            ۰ تومان--}}
+{{--                                        </strong>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+
+{{--                            </div>--}}
+{{--                        </section>--}}
+
+{{--                        <!-- DESCRIPTION -->--}}
+{{--                        <section id="descriptionSection" class="mb-6 sm:mb-7 hidden">--}}
+{{--                            <h3 class="mb-2 font-bold text-sm sm:text-base text-[#1E3F34]">توضیحات</h3>--}}
+{{--                            <p id="previewDescription" class="whitespace-pre-line text-xs sm:text-sm leading-7 text-gray-600"></p>--}}
+{{--                        </section>--}}
+
+{{--                        <!-- FOOTER -->--}}
+{{--                        <footer class="mt-7 sm:mt-10 border-t border-gray-200 pt-5 text-center">--}}
+{{--                            <p class="text-sm font-bold text-[#1E3F34]">از خرید شما سپاسگزاریم</p>--}}
+{{--                            <p class="mt-2 text-xs text-gray-400">طبابوک | فروشگاه لوازم پشمی</p>--}}
+{{--                        </footer>--}}
+
+{{--                    </div>--}}
+
+{{--                    <!-- PRINT BUTTON -->--}}
+{{--                    <div class="mt-3 sm:mt-5 flex justify-center sm:justify-end print:hidden">--}}
+{{--                        <button onclick="printInvoice()"--}}
+{{--                                class="w-full sm:w-auto rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">--}}
+{{--                            چاپ فاکتور--}}
+{{--                        </button>--}}
+{{--                    </div>--}}
+
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+    <div id="invoice"
+         class="fixed inset-0 z-[999] invisible opacity-0 transition-all duration-300 bg-black/50 overflow-y-auto">
+
+        <div class="min-h-full w-full flex justify-center items-start lg:items-center lg:pr-[265px] p-2 sm:p-4">
+
+            <div class="w-full max-w-5xl rounded-xl sm:rounded-2xl bg-white relative invoice-panel">
+
+                <!-- Close Button -->
+                <span onclick="closeInvoice()"
+                      class="absolute top-3 left-3 sm:top-5 sm:left-5 z-10 cursor-pointer print:hidden w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-4 fill-gray-600"
+                     viewBox="0 0 384 512">
+                    <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </span>
+
+                <div class="p-3 sm:p-6 lg:p-8">
+
+                    <div class="rounded-xl sm:rounded-2xl border border-gray-100 p-3 sm:p-6 lg:p-8">
 
                         <!-- HEADER -->
-                        <header class="flex items-center justify-between border-b-2 border-[#E8EEE9] pb-6">
+                        <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b-2 border-[#E8EEE9] pb-5 sm:pb-6">
 
                             <div class="flex items-center gap-3">
-                                <div
-                                    class="grid h-14 w-14 place-items-center">
-                                   <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-full">
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0">
+                                    <img src="{{ asset('storage/' . $setting['logo']) }}"
+                                         alt=""
+                                         class="w-full h-full object-contain">
                                 </div>
 
                                 <div>
-                                    <div class="text-xl font-bold text-[#1E3F34]">طبابوک</div>
-                                    <div class="mt-2 text-xs text-gray-400">فروشگاه کتاب و لوازم تحریر</div>
+                                    <div class="text-lg sm:text-xl font-bold text-[#1E3F34]">
+                                        طبابوک
+                                    </div>
+                                    <div class="mt-1 sm:mt-2 text-[11px] sm:text-xs text-gray-400">
+                                        فروشگاه لوازم پشمی
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="text-left">
-                                <h2 class="mb-2 text-xl font-bold text-[#1E3F34]">فاکتور فروش</h2>
-                                <span class="text-xs text-gray-400">نسخه مشتری</span>
+                            <div class="text-right sm:text-left">
+                                <h2 class="mb-1 sm:mb-2 text-lg sm:text-xl font-bold text-[#1E3F34]">
+                                    فاکتور فروش
+                                </h2>
+                                <span class="text-[11px] sm:text-xs text-gray-400">
+                                نسخه فروشنده
+                            </span>
                             </div>
 
                         </header>
 
                         <!-- INVOICE INFO -->
-                        <div class="my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        <div class="my-4 sm:my-6 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
 
-                            <div class="rounded-lg bg-[#F5F8F5] p-3">
-                                <span class="mb-2 block text-xs text-gray-400">شماره فاکتور</span>
-                                <strong id="previewNumber" class="text-sm text-[#1E3F34] in-fa">1001258</strong>
+                            <div class="rounded-lg bg-[#F5F8F5] p-2 sm:p-3">
+                            <span class="mb-1 sm:mb-2 block text-[10px] sm:text-xs text-gray-400">
+                                شماره فاکتور
+                            </span>
+                                <strong id="previewNumber" class="text-xs sm:text-sm text-[#1E3F34] in-fa">
+                                    1001258
+                                </strong>
                             </div>
 
-                            <div class="rounded-lg bg-[#F5F8F5] p-3">
-                                <span class="mb-2 block text-xs text-gray-400">تاریخ صدور</span>
-                                <strong id="previewDate" class="text-sm text-[#1E3F34] in-fa">۱۴۰۵/۰۹/۱۰</strong>
+                            <div class="rounded-lg bg-[#F5F8F5] p-2 sm:p-3">
+                            <span class="mb-1 sm:mb-2 block text-[10px] sm:text-xs text-gray-400">
+                                تاریخ صدور
+                            </span>
+                                <strong id="previewDate" class="text-xs sm:text-sm text-[#1E3F34] in-fa">
+                                    ۱۴۰۵/۰۹/۱۰
+                                </strong>
                             </div>
 
-                            <div class="col-span-2 rounded-lg bg-[#F5F8F5] p-3 sm:col-span-1">
-                                <span class="mb-2 block text-xs text-gray-400">وضعیت سفارش</span>
-                                <strong id="previewStatus" class="text-sm text-[#1E3F34]">در انتظار بررسی</strong>
+                            <div class="col-span-2 sm:col-span-1 rounded-lg bg-[#F5F8F5] p-2 sm:p-3">
+                            <span class="mb-1 sm:mb-2 block text-[10px] sm:text-xs text-gray-400">
+                                وضعیت سفارش
+                            </span>
+                                <strong id="previewStatus" class="text-xs sm:text-sm text-[#1E3F34]">
+                                    در انتظار بررسی
+                                </strong>
                             </div>
 
                         </div>
 
                         <!-- CUSTOMER -->
-                        <section class="mb-7">
-                            <div class="mb-4 flex items-center gap-2">
+                        <section class="mb-5 sm:mb-7">
+
+                            <div class="mb-3 sm:mb-4 flex items-center gap-2">
                                 <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
-                                <h3 class="font-bold text-[#1E3F34]">مشخصات خریدار</h3>
+                                <h3 class="text-sm sm:text-base font-bold text-[#1E3F34]">
+                                    مشخصات خریدار
+                                </h3>
                             </div>
 
-                            <div class="grid grid-cols-1 gap-3 rounded-xl border border-gray-100 p-4 sm:grid-cols-2">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-gray-100 p-3 sm:p-4">
 
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">نام خریدار:</span>
+                                <div class="text-xs sm:text-sm">
+                                    <span class="text-[11px] sm:text-xs text-gray-400">نام خریدار:</span>
                                     <strong id="previewCustomerName" class="mr-1">-</strong>
                                 </div>
 
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">شماره تماس:</span>
+                                <div class="text-xs sm:text-sm">
+                                    <span class="text-[11px] sm:text-xs text-gray-400">شماره تماس:</span>
                                     <strong id="previewCustomerPhone" class="mr-1 in-fa">-</strong>
                                 </div>
 
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">استان و شهر:</span>
+                                <div class="text-xs sm:text-sm">
+                                    <span class="text-[11px] sm:text-xs text-gray-400">استان و شهر:</span>
                                     <strong id="previewCustomerCity" class="mr-1">-</strong>
                                 </div>
 
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">کد پستی:</span>
+                                <div class="text-xs sm:text-sm">
+                                    <span class="text-[11px] sm:text-xs text-gray-400">کد پستی:</span>
                                     <strong id="previewPostalCode" class="mr-1 in-fa">-</strong>
                                 </div>
 
-                                <div class="text-sm sm:col-span-2">
-                                    <span class="text-xs text-gray-400">آدرس:</span>
-                                    <strong id="previewAddress" class="mr-1 font-medium in-fa">-</strong>
+                                <div class="text-xs sm:text-sm sm:col-span-2 leading-7">
+                                    <span class="text-[11px] sm:text-xs text-gray-400">آدرس:</span>
+                                    <strong id="previewAddress" class="mr-1 font-medium in-fa break-words">-</strong>
                                 </div>
 
                             </div>
                         </section>
 
                         <!-- PRODUCTS TABLE -->
-                        <section class="mb-7">
-                            <div class="mb-4 flex items-center gap-2">
+                        <section class="mb-5 sm:mb-7">
+
+                            <div class="mb-3 sm:mb-4 flex items-center gap-2">
                                 <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
-                                <h3 class="font-bold text-[#1E3F34]">جزئیات سفارش</h3>
+                                <h3 class="text-sm sm:text-base font-bold text-[#1E3F34]">
+                                    جزئیات سفارش
+                                </h3>
                             </div>
 
-                            <div class="overflow-x-auto">
+                            <div class="overflow-x-auto rounded-lg border border-gray-100">
                                 <table class="w-full min-w-[550px] border-collapse text-right text-xs">
+
                                     <thead>
-                                        <tr class="bg-[#1E3F34] text-white">
-                                            <th class="rounded-r-lg p-3 text-center">ردیف</th>
-                                            <th class="p-3">نام محصول</th>
-                                            <th class="p-3">نوع</th>
-                                            <th class="p-3 text-center">تعداد</th>
-                                            <th class="p-3 text-left">قیمت واحد</th>
-                                            <th class="rounded-l-lg p-3 text-left">مبلغ کل</th>
-                                        </tr>
+                                    <tr class="bg-[#1E3F34] text-white">
+                                        <th class="rounded-r-lg p-3 text-center">ردیف</th>
+                                        <th class="p-3">نام محصول</th>
+                                        <th class="p-3">نوع</th>
+                                        <th class="p-3 text-center">تعداد</th>
+                                        <th class="p-3 text-left">قیمت واحد</th>
+                                        <th class="rounded-l-lg p-3 text-left">مبلغ کل</th>
+                                    </tr>
                                     </thead>
 
                                     <tbody id="previewProducts">
-                                        <tr class="border-b border-gray-100">
-                                            <td class="p-3 text-center">۱</td>
-                                            <td class="p-3">محصول نمونه</td>
-                                            <td class="p-3">محصول</td>
-                                            <td class="p-3 text-center">۱</td>
-                                            <td class="p-3 text-left">۰</td>
-                                            <td class="p-3 text-left">۰</td>
-                                        </tr>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="p-3 text-center">۱</td>
+                                        <td class="p-3">محصول نمونه</td>
+                                        <td class="p-3">محصول</td>
+                                        <td class="p-3 text-center">۱</td>
+                                        <td class="p-3 text-left">۰</td>
+                                        <td class="p-3 text-left">۰</td>
+                                    </tr>
                                     </tbody>
+
                                 </table>
                             </div>
                         </section>
 
                         <!-- TOTALS -->
-                        <section class="mb-7 flex justify-end">
-                            <div class="w-full space-y-3 rounded-xl bg-[#F5F8F5] p-4 sm:max-w-[320px]">
+                        <section class="mb-5 sm:mb-7 flex justify-end">
 
-                                <div class="flex justify-between text-sm">
+                            <div class="w-full space-y-3 rounded-xl bg-[#F5F8F5] p-3 sm:p-4 sm:max-w-[320px]">
+
+                                <div class="flex justify-between gap-2 text-xs sm:text-sm">
                                     <span class="text-gray-500">جمع کل محصولات</span>
                                     <strong id="previewSubtotal" class="in-fa">۰ تومان</strong>
                                 </div>
 
-                                <div class="flex justify-between text-sm">
+                                <div class="flex justify-between gap-2 text-xs sm:text-sm">
                                     <span class="text-gray-500">تخفیف</span>
                                     <strong id="previewDiscount" class="text-red-600 in-fa">۰ تومان</strong>
                                 </div>
 
-                                <div class="flex justify-between text-sm">
+                                <div class="flex justify-between gap-2 text-xs sm:text-sm">
                                     <span class="text-gray-500">هزینه ارسال</span>
                                     <strong id="previewShipping" class="in-fa">۰ تومان</strong>
                                 </div>
 
                                 <div class="border-t border-gray-200 pt-3">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="font-bold text-[#1E3F34]">مبلغ قابل پرداخت</span>
-                                        <strong id="previewTotal" class="text-lg font-bold text-[#1E3F34] in-fa">۰
-                                            تومان</strong>
+                                    <span class="text-sm sm:text-base font-bold text-[#1E3F34]">
+                                        مبلغ قابل پرداخت
+                                    </span>
+                                        <strong id="previewTotal" class="text-base sm:text-lg font-bold text-[#1E3F34] in-fa">
+                                            ۰ تومان
+                                        </strong>
                                     </div>
                                 </div>
 
@@ -357,23 +730,30 @@
                         </section>
 
                         <!-- DESCRIPTION -->
-                        <section id="descriptionSection" class="mb-7 hidden">
-                            <h3 class="mb-2 font-bold text-[#1E3F34]">توضیحات</h3>
-                            <p id="previewDescription" class="whitespace-pre-line text-sm leading-7 text-gray-600"></p>
+                        <section id="descriptionSection" class="mb-5 sm:mb-7 hidden">
+                            <h3 class="mb-2 text-sm sm:text-base font-bold text-[#1E3F34]">
+                                توضیحات
+                            </h3>
+                            <p id="previewDescription"
+                               class="whitespace-pre-line text-xs sm:text-sm leading-7 text-gray-600"></p>
                         </section>
 
                         <!-- FOOTER -->
-                        <footer class="mt-10 border-t border-gray-200 pt-5 text-center">
-                            <p class="text-sm font-bold text-[#1E3F34]">از خرید شما سپاسگزاریم</p>
-                            <p class="mt-2 text-xs text-gray-400">طبابوک | فروشگاه کتاب و لوازم تحریر</p>
+                        <footer class="mt-6 sm:mt-10 border-t border-gray-200 pt-4 sm:pt-5 text-center">
+                            <p class="text-xs sm:text-sm font-bold text-[#1E3F34]">
+                                از خرید شما سپاسگزاریم
+                            </p>
+                            <p class="mt-2 text-[10px] sm:text-xs text-gray-400">
+                                طبابوک | فروشگاه لوازم پشمی
+                            </p>
                         </footer>
 
                     </div>
 
                     <!-- PRINT BUTTON -->
-                    <div class="mt-5 flex justify-end print:hidden">
-                        <button onclick="window.print()"
-                            class="rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">
+                    <div class="mt-3 sm:mt-5 flex justify-center sm:justify-end print:hidden">
+                        <button onclick="printInvoice()"
+                                class="w-full sm:w-auto rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">
                             چاپ فاکتور
                         </button>
                     </div>
@@ -398,7 +778,225 @@
         element.classList = "text-sm font-bold flex flex-row items-center justify-center py-3 gap-2 lg:gap-3"
         let receiptBlock = document.getElementById('receiptBlock')
 
+        function printInvoice() {
+
+            const invoice = document.getElementById('invoice');
+
+            if (!invoice) return;
+
+            // ذخیره محل و وضعیت قبلی فاکتور
+            const originalParent = invoice.parentNode;
+            const originalNextSibling = invoice.nextSibling;
+            const originalClass = invoice.className;
+            const originalStyle = invoice.getAttribute('style');
+
+            const bodyWasPrinting = document.body.classList.contains('printing-invoice');
+
+            let restored = false;
+
+            // برگرداندن فاکتور به محل اولیه
+            function restoreInvoice() {
+
+                if (restored) return;
+
+                restored = true;
+
+                if (originalNextSibling && originalNextSibling.parentNode === originalParent) {
+                    originalParent.insertBefore(invoice, originalNextSibling);
+                } else {
+                    originalParent.appendChild(invoice);
+                }
+
+                invoice.className = originalClass;
+
+                if (originalStyle === null) {
+                    invoice.removeAttribute('style');
+                } else {
+                    invoice.setAttribute('style', originalStyle);
+                }
+
+                if (!bodyWasPrinting) {
+                    document.body.classList.remove('printing-invoice');
+                }
+
+                window.removeEventListener('afterprint', restoreInvoice);
+            }
+
+            // انتقال فاکتور به body
+            document.body.appendChild(invoice);
+
+            invoice.classList.remove('invisible', 'opacity-0');
+
+            document.body.classList.add('printing-invoice');
+
+            // بعد از بسته شدن پنجره چاپ، فاکتور به محل قبلی برگردد
+            window.addEventListener('afterprint', restoreInvoice);
+
+            try {
+                window.print();
+            } catch (error) {
+                restoreInvoice();
+                console.error('Print error:', error);
+            }
+        }
+
+        const numberFormat = new Intl.NumberFormat('fa-IR');
+        const money = (value) => `${numberFormat.format(Number(value || 0))} تومان`;
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        } [char]));
+
         const invoice = document.getElementById('invoice')
+
+        function printInvoice() {
+            const invoice = document.querySelector('#invoice');
+            const content = invoice?.querySelector('.invoice-content');
+
+            if (!content) return;
+
+            const iframe = document.createElement('iframe');
+
+            iframe.style.cssText = `
+        position: fixed;
+        width: 0;
+        height: 0;
+        border: 0;
+        left: -9999px;
+        top: 0;
+    `;
+
+            document.body.appendChild(iframe);
+
+            const printDocument = iframe.contentWindow.document;
+
+            // دریافت استایل‌های اصلی پروژه
+            const styles = [...document.querySelectorAll('link[rel="stylesheet"], style')]
+                .map(el => el.outerHTML)
+                .join('\n');
+
+            // فقط محتوای اصلی فاکتور
+            const invoiceContent = content.cloneNode(true);
+
+            invoiceContent.id = 'invoice-print-root';
+
+            // حذف عناصر غیرضروری
+            invoiceContent.querySelectorAll('button, .print\\:hidden').forEach(el => {
+                el.remove();
+            });
+
+            printDocument.open();
+
+            printDocument.write(`
+        <!DOCTYPE html>
+        <html lang="fa" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <base href="${document.baseURI}">
+
+            ${styles}
+
+            <style>
+                @page {
+                    size: A4;
+                    margin: 12mm;
+                }
+
+                html, body {
+                    width: 100%;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    background: #fff !important;
+                    direction: rtl;
+                }
+
+                body {
+                    display: block !important;
+                    overflow: visible !important;
+                }
+
+                #invoice-print-root {
+                    display: block !important;
+                    position: static !important;
+                    width: 100% !important;
+                    height: auto !important;
+                    max-height: none !important;
+                    min-height: 0 !important;
+                    margin: 0 auto !important;
+                    padding: 0 !important;
+                    overflow: visible !important;
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                    background: #fff !important;
+                    border-radius: 0 !important;
+                    box-shadow: none !important;
+                }
+
+                #invoice-print-root * {
+                    max-height: none !important;
+                    overflow: visible !important;
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                }
+
+                #invoice-print-root header {
+                    page-break-inside: avoid;
+                }
+
+                #invoice-print-root table {
+                    width: 100% !important;
+                    border-collapse: collapse;
+                    page-break-inside: auto;
+                }
+
+                #invoice-print-root tr {
+                    page-break-inside: avoid;
+                }
+
+                #invoice-print-root button {
+                    display: none !important;
+                }
+
+                img {
+                    max-width: 100%;
+                }
+            </style>
+        </head>
+
+        <body>
+            ${invoiceContent.outerHTML}
+        </body>
+        </html>
+    `);
+
+            printDocument.close();
+
+            iframe.onload = async function () {
+                const images = [...printDocument.images];
+
+                await Promise.all(images.map(img => {
+                    if (img.complete) return Promise.resolve();
+
+                    return new Promise(resolve => {
+                        img.onload = resolve;
+                        img.onerror = resolve;
+                    });
+                }));
+
+                setTimeout(() => {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                }, 700);
+            };
+
+            iframe.contentWindow.addEventListener('afterprint', () => {
+                iframe.remove();
+            });
+        }
 
         // تبدیل اعداد انگلیسی به فارسی
         function toFaNum(num) {
@@ -412,218 +1010,222 @@
             if (num === null || num === undefined) return '۰'
             return Number(num).toLocaleString('fa-IR')
         }
-        
+
         function showInvoice(el, orderId) {
 
-    invoice.classList.remove('invisible', 'opacity-0');
-    document.body.style.overflow = 'hidden';
+            invoice.classList.remove('invisible', 'opacity-0');
+            document.body.style.overflow = 'hidden';
 
-    const normalizePrice = (value) => {
+            const normalizePrice = (value) => {
 
-        if (value === null || value === undefined || value === '') {
-            return 0;
-        }
+                if (value === null || value === undefined || value === '') {
+                    return 0;
+                }
 
-        const numbers = {
-            '۰': '0',
-            '۱': '1',
-            '۲': '2',
-            '۳': '3',
-            '۴': '4',
-            '۵': '5',
-            '۶': '6',
-            '۷': '7',
-            '۸': '8',
-            '۹': '9'
-        };
+                const numbers = {
+                    '۰': '0',
+                    '۱': '1',
+                    '۲': '2',
+                    '۳': '3',
+                    '۴': '4',
+                    '۵': '5',
+                    '۶': '6',
+                    '۷': '7',
+                    '۸': '8',
+                    '۹': '9'
+                };
 
-        const result = Number(
-            String(value)
-                .replace(/[۰-۹]/g, d => numbers[d])
-                .replace(/[,٬]/g, '')
-        );
+                const result = Number(
+                    String(value)
+                        .replace(/[۰-۹]/g, d => numbers[d])
+                        .replace(/[,٬]/g, '')
+                );
 
-        return Number.isFinite(result) ? result : 0;
-    };
+                return Number.isFinite(result) ? result : 0;
+            };
 
-    $.ajax({
-        url: api + 'order/showItems/' + orderId,
-        type: 'GET',
-        dataType: 'json',
+            $.ajax({
+                url: api + 'order/showItems/invoice/' + orderId,
+                type: 'GET',
+                dataType: 'json',
 
-        success: function(data) {
+                success: function(data) {
 
-            console.log('اطلاعات فاکتور:', data);
+                    console.log(data)
 
-            // مشخصات فاکتور
-            document.getElementById('previewNumber').textContent =
-                toFaNum(data.order_code ?? data.id ?? '-');
+                    console.log('اطلاعات فاکتور:', data);
 
-            document.getElementById('previewDate').textContent =
-                data.date ?? '-';
+                    // مشخصات فاکتور
+                    document.getElementById('previewNumber').textContent =
+                        toFaNum(data.order_code ?? data.id ?? '-');
 
-            document.getElementById('previewStatus').textContent =
-                data.state?.title ?? '-';
+                    document.getElementById('previewDate').textContent =
+                        data.date ?? '-';
 
-            // مشخصات خریدار
-            document.getElementById('previewCustomerName').textContent =
-                [data.user?.name, data.user?.family]
-                    .filter(Boolean)
-                    .join(' ') || '-';
+                    document.getElementById('previewStatus').textContent =
+                        data.state?.title ?? '-';
 
-            document.getElementById('previewCustomerPhone').textContent =
-                data.user?.phoneNumber ?? '-';
+                    // مشخصات خریدار
+                    document.getElementById('previewCustomerName').textContent =
+                        [data.user?.name, data.user?.family]
+                            .filter(Boolean)
+                            .join(' ') || '-';
 
-            document.getElementById('previewCustomerCity').textContent =
-                [
-                    data.address?.city?.province?.title,
-                    data.address?.city?.title
-                ]
-                    .filter(Boolean)
-                    .join('، ') || '-';
+                    document.getElementById('previewCustomerPhone').textContent =
+                        data.user?.phoneNumber ?? '-';
 
-            document.getElementById('previewPostalCode').textContent =
-                data.address?.postalCode ?? '-';
+                    document.getElementById('previewCustomerCity').textContent =
+                        [
+                            data.address?.city?.province?.title,
+                            data.address?.city?.title
+                        ]
+                            .filter(Boolean)
+                            .join('، ') || '-';
 
-            document.getElementById('previewAddress').textContent =
-                data.address?.address ?? '-';
+                    document.getElementById('previewPostalCode').textContent =
+                        data.address?.postalCode ?? '-';
 
-            // جدول محصولات
-            const tbody = document.getElementById('previewProducts');
+                    document.getElementById('previewAddress').textContent =
+                        data.address?.address ?? '-';
 
-            tbody.innerHTML = '';
+                    // جدول محصولات
+                    const tbody = document.getElementById('previewProducts');
 
-            const carts = Array.isArray(data.carts) ? data.carts : [];
+                    tbody.innerHTML = '';
 
-            if (carts.length) {
+                    const carts = Array.isArray(data.carts) ? data.carts : [];
 
-                carts.forEach((item, i) => {
+                    if (carts.length) {
 
-                    let type = 'محصول';
+                        carts.forEach((item, i) => {
+                            console.log(item)
+                            let type = 'محصول';
 
-                    if (item.pack) {
+                            if (item.pack) {
 
-                        type = item.pack.title
-                            ?? item.pack.name
-                            ?? 'پکیج';
+                                type = item.pack.title
+                                    ?? item.pack.name
+                                    ?? 'پکیج';
 
-                    } else if (
-                        Array.isArray(item.snapshot_options) &&
-                        item.snapshot_options.length
-                    ) {
+                            } else if (
+                                Array.isArray(item.snapshot_options) &&
+                                item.snapshot_options.length
+                            ) {
 
-                        type = item.snapshot_options.map(option => {
-                            return `${option.feature_name}: ${option.value_name}`;
-                        }).join('، ');
+                                type = item.snapshot_options.map(option => {
+                                    return `${option.feature_name}: ${option.value_name}`;
+                                }).join('، ');
 
-                    } else if (item.featureValue) {
+                            }
+                            // else if (item.featureValue) {
+                            //
+                            //     type = item.featureValue.name ?? 'محصول';
+                            // }
 
-                        type = item.featureValue.name ?? 'محصول';
+                            const quantity = normalizePrice(item.quantity);
+
+                            // const unitPrice = normalizePrice(item.unit_price);
+                            const unitPrice = item.product.secondary_price ? normalizePrice(item.product.secondary_price) : normalizePrice(item.product.primary_price)
+
+                            const lineTotal = normalizePrice(
+                                item.line_total ?? (unitPrice * quantity)
+                            );
+
+                            const tr = document.createElement('tr');
+
+                            tr.className = 'border-b border-gray-100';
+
+                            const values = [
+                                [toFaNum(i + 1), 'p-3 text-center'],
+                                [
+                                    item.snapshot_title ?? item.product?.title ?? '-',
+                                    'p-3'
+                                ],
+                                [type, 'p-3'],
+                                [toFaNum(quantity), 'p-3 text-center'],
+                                [formatPrice(unitPrice), 'p-3 text-left'],
+                                [formatPrice(lineTotal), 'p-3 text-left']
+                            ];
+
+                            values.forEach(([value, className]) => {
+
+                                const td = document.createElement('td');
+
+                                td.className = className;
+                                td.textContent = value;
+
+                                tr.appendChild(td);
+                            });
+
+                            tbody.appendChild(tr);
+                        });
+
+                    } else {
+
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="6" class="p-3 text-center text-gray-400">
+                                    محصولی یافت نشد
+                                </td>
+                            </tr>
+                        `;
                     }
 
-                    const quantity = normalizePrice(item.quantity);
+                    // محاسبات مالی
+                    const orderTotal = normalizePrice(data.orderTotal);
 
-                    const unitPrice = normalizePrice(item.unit_price);
+                    const productDiscount = normalizePrice(data.totalDiscount);
 
-                    const lineTotal = normalizePrice(
-                        item.line_total ?? (unitPrice * quantity)
-                    );
+                    const productsFinalTotal = normalizePrice(data.productsFinalTotal);
 
-                    const tr = document.createElement('tr');
+                    const shipping = normalizePrice(data.shippingCost);
 
-                    tr.className = 'border-b border-gray-100';
+                    const payableTotal = productsFinalTotal + shipping;
 
-                    const values = [
-                        [toFaNum(i + 1), 'p-3 text-center'],
-                        [
-                            item.snapshot_title ?? item.product?.title ?? '-',
-                            'p-3'
-                        ],
-                        [type, 'p-3'],
-                        [toFaNum(quantity), 'p-3 text-center'],
-                        [formatPrice(unitPrice), 'p-3 text-left'],
-                        [formatPrice(lineTotal), 'p-3 text-left']
-                    ];
+                    // نمایش مبالغ
+                    document.getElementById('previewSubtotal').textContent =
+                        formatPrice(orderTotal) + ' تومان';
 
-                    values.forEach(([value, className]) => {
+                    document.getElementById('previewDiscount').textContent =
+                        formatPrice(productDiscount) + ' تومان';
 
-                        const td = document.createElement('td');
+                    document.getElementById('previewShipping').textContent =
+                        formatPrice(shipping) + ' تومان';
 
-                        td.className = className;
-                        td.textContent = value;
+                    document.getElementById('previewTotal').textContent =
+                        formatPrice(payableTotal) + ' تومان';
 
-                        tr.appendChild(td);
-                    });
+                    // توضیحات
+                    const desc = (data.description ?? '').trim();
 
-                    tbody.appendChild(tr);
-                });
+                    const descSection =
+                        document.getElementById('descriptionSection');
 
-            } else {
+                    if (desc) {
 
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="p-3 text-center text-gray-400">
-                            محصولی یافت نشد
-                        </td>
-                    </tr>
-                `;
-            }
+                        descSection.classList.remove('hidden');
 
-            // محاسبات مالی
-            const orderTotal = normalizePrice(data.orderTotal);
+                        document.getElementById('previewDescription').textContent =
+                            desc;
 
-            const productDiscount = normalizePrice(data.totalDiscount);
+                    } else {
 
-            const productsFinalTotal = normalizePrice(data.productsFinalTotal);
+                        descSection.classList.add('hidden');
 
-            const shipping = normalizePrice(data.shippingCost);
+                        document.getElementById('previewDescription').textContent = '';
+                    }
+                },
 
-            const payableTotal = productsFinalTotal + shipping;
+                error: function(xhr) {
 
-            // نمایش مبالغ
-            document.getElementById('previewSubtotal').textContent =
-                formatPrice(orderTotal) + ' تومان';
+                    console.log('خطای دریافت فاکتور:', xhr);
 
-            document.getElementById('previewDiscount').textContent =
-                formatPrice(productDiscount) + ' تومان';
+                    showMessage('open');
 
-            document.getElementById('previewShipping').textContent =
-                formatPrice(shipping) + ' تومان';
-
-            document.getElementById('previewTotal').textContent =
-                formatPrice(payableTotal) + ' تومان';
-
-            // توضیحات
-            const desc = (data.description ?? '').trim();
-
-            const descSection =
-                document.getElementById('descriptionSection');
-
-            if (desc) {
-
-                descSection.classList.remove('hidden');
-
-                document.getElementById('previewDescription').textContent =
-                    desc;
-
-            } else {
-
-                descSection.classList.add('hidden');
-
-                document.getElementById('previewDescription').textContent = '';
-            }
-        },
-
-        error: function(xhr) {
-
-            console.log('خطای دریافت فاکتور:', xhr);
-
-            showMessage('open');
-
-            closeInvoice();
+                    closeInvoice();
+                }
+            });
         }
-    });
-}
 
         function closeInvoice() {
             invoice.classList.add('invisible', 'opacity-0')
@@ -636,129 +1238,157 @@
             }
         })
 
-        function showItems(el, orderId) {
-            el.disabled = true
-            el.classList.add('cursor-no-drop')
-            el.classList.remove('cursor-pointer')
-            el.classList.add('opacity-50')
+        function showItems(button, orderId) {
+            if (button) {
+                button.disabled = true;
+                button.classList.add('opacity-50', 'cursor-wait');
+            }
+
             $.ajax({
-                url: "{{ url('api/order/showItems') }}/" + orderId,
-                type: "GET",
-                success: function(data) {
+                url: "{{ url('api/order/showItems') }}/" + encodeURIComponent(orderId),
+                type: 'GET',
+                dataType: 'json',
+                success: function (order) {
+                    itemList.innerHTML = '';
+                    tableName.textContent = order.user ?
+                        `${order.user.name || ''} ${order.user.family || ''}`.trim() :
+                        'جزئیات سفارش';
+                    orderCode.textContent = `#${order.order_code || ''}`;
 
-                    let formatter = new Intl.NumberFormat('en-US')
-
-                    itemList.innerHTML = ""
-                    orderBlock.classList.remove('invisible')
-                    orderBlock.classList.remove('opacity-0')
-                    el.disabled = false
-                    el.classList.remove('cursor-no-drop')
-                    el.classList.remove('opacity-50')
-                    el.classList.add('cursor-pointer')
-
-                    tableName.innerHTML = data.qr_code ? (data.qr_code.description ? data.qr_code.description :
-                        data.qr_code.slug) : `<svg xmlns="http://www.w3.org/2000/svg" onclick="hideItems()" class="w-4 cursor-pointer fill-gray-600" viewBox="0 0 384 512">
-                        <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                    </svg>`
-                    orderStatus.classList =
-                        `text-[10px] font-bold px-2 py-0.5 rounded-full border-1 border-[${ data.state.color }] text-[${ data.state.color }] bg-[${ data.state.color }]/10`
-                    orderStatus.innerText = data.state.title
-                    orderCode.innerText = '#' + data.order_code
-                    if (data.address) {
-                        address.parentElement.classList.remove('hidden')
-                        address.innerText = data.address
+                    if (order.state) {
+                        orderStatus.textContent = order.state.title || '';
+                        orderStatus.style.color = order.state.color || '#64748b';
+                        orderStatus.style.backgroundColor = `${order.state.color || '#64748b'}18`;
+                        orderStatus.style.border = `1px solid ${order.state.color || '#64748b'}`;
+                        orderStatus.className =
+                            'text-[10px] font-bold px-2 py-1 rounded-full whitespace-nowrap';
                     }
-                    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-                        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-                    })[char]);
 
-                    data.carts.forEach((cart) => {
+                    const carts = Array.isArray(order.carts) ? order.carts : [];
+                    if (!carts.length) {
+                        itemList.innerHTML =
+                            '<p class="text-center text-sm text-gray-500 py-8">برای این سفارش آیتمی ثبت نشده است.</p>';
+                    }
+
+                    let calculatedTotal = 0;
+                    carts.forEach((cart) => {
+                        const isPack = Boolean(cart.pack_id && cart.pack);
                         const product = cart.product || null;
                         const pack = cart.pack || null;
-                        const title = cart.snapshot_title || product?.title || pack?.title || 'محصول';
+                        const title = cart.snapshot_title || (isPack ? (pack.title || pack.name) :
+                            product?.title) || 'محصول';
                         const quantity = Number(cart.quantity || 0);
-                        const unitPrice = Number(cart.unit_price ?? (cart.snapshot_price ?? 0));
+                        const unitPrice = Number(cart.unit_price ?? (isPack ?
+                            (pack?.secondary_price || pack?.primary_price) :
+                            (cart.feature_value?.special_price ?? cart.feature_value
+                                ?.original_price ?? product?.secondary_price ?? product
+                                ?.primary_price)) ?? 0);
                         const lineTotal = Number(cart.line_total ?? (unitPrice * quantity));
-                        const imagePath = product?.media?.find(media => media.is_main == 1)?.media_path
-                            || product?.media?.[0]?.media_path
-                            || pack?.image
-                            || null;
-                        const imageUrl = imagePath
-                            ? `{{ asset('storage/') }}/${imagePath}`
-                            : `{{ asset('img/defaultPicture.jpg') }}`;
+                        calculatedTotal += lineTotal;
 
-                        let options = cart.snapshot_options || cart.selected_features || [];
+                        let options = cart.snapshot_options;
                         if (typeof options === 'string') {
-                            try { options = JSON.parse(options); } catch (_) { options = []; }
+                            try {
+                                options = JSON.parse(options);
+                            } catch (error) {
+                                options = [];
+                            }
                         }
-
-                        let optionsHtml = '';
-                        if (Array.isArray(options)) {
-                            optionsHtml = options.map(option => {
-                                const featureName = option.feature_name || option.name || '';
-                                const valueName = option.value_name || option.value || '';
-                                if (!featureName && !valueName) return '';
-                                return `<span class="px-2 py-1 rounded-full text-[10px] bg-gray-100 text-gray-600">
-                                    ${escapeHtml(featureName)}${featureName && valueName ? ' : ' : ''}${escapeHtml(valueName)}
-                                </span>`;
-                            }).filter(Boolean).join('');
-                        } else if (options && typeof options === 'object') {
-                            optionsHtml = Object.entries(options).map(([key, value]) =>
-                                `<span class="px-2 py-1 rounded-full text-[10px] bg-gray-100 text-gray-600">${escapeHtml(key)}: ${escapeHtml(value)}</span>`
-                            ).join('');
+                        if (!Array.isArray(options) || !options.length) {
+                            options = cart.selected_features;
+                            if (typeof options === 'string') {
+                                try {
+                                    options = JSON.parse(options);
+                                } catch (error) {
+                                    options = [];
+                                }
+                            }
                         }
+                        if (!Array.isArray(options)) options = [];
 
-                        const item = document.createElement('div');
-                        item.className = 'w-full p-3 bg-white rounded-xl flex flex-col sm:flex-row gap-3 items-center shadow_box';
-                        item.innerHTML = `
-                            <div class="w-full sm:w-24 shrink-0">
-                                <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(title)}"
-                                    class="w-full h-24 rounded-xl object-cover">
-                            </div>
-                            <div class="w-full flex-1 flex flex-col gap-2">
-                                <h3 class="text-sm font-bold text-gray-800">${escapeHtml(title)}</h3>
-                                <div class="flex flex-wrap gap-1">${optionsHtml}</div>
-                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
-                                    <span>تعداد: <b class="text-gray-800">${formatter.format(quantity)}</b></span>
-                                    <span>قیمت واحد: <b class="text-gray-800">${formatter.format(unitPrice)} تومان</b></span>
+                        const optionText = options.map((option) => {
+                            if (typeof option === 'string') return option;
+                            const featureName = option.feature_name || option.name || option
+                                .feature || '';
+                            const valueName = option.value_name || option.value || option
+                                .title || '';
+                            return [featureName, valueName].filter(Boolean).join(' : ');
+                        }).filter(Boolean);
+
+                        // const mediaPath = product?.media?.[0]?.media_path || product?.mainImg || null;
+                        // const mainMedia = product?.media?.find((m) => Number(m.is_main) === 1) || product?.media?.[0];
+                        const mainMedia = (product?.media || []).find((m) => Number(m.is_main) === 1)
+                            || product?.media?.[0]
+                            || null;
+
+                        const mediaPath = mainMedia?.media_path || null;
+                        const imagePath = isPack ? (pack?.image || null) : mediaPath;
+                        const imageUrl = imagePath ?
+                            `{{ asset('storage/') }}/${String(imagePath).replace(/^\/+/, '')}` :
+                            "{{ asset('img/defaultPicture.jpg') }}";
+
+                        const optionHtml = optionText.length ?
+                            `<div class="flex flex-wrap gap-1.5 mt-2">${optionText.map((text) => `<span class="text-[11px] px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml(text)}</span>`).join('')}</div>` :
+                            '';
+
+                        const card = document.createElement('article');
+                        card.className =
+                            'w-full rounded-xl border border-gray-100 bg-white p-3 shadow-sm';
+                        card.innerHTML = `
+                            <div class="flex gap-3 items-start">
+                                <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(title)}" class="w-20 h-20 rounded-lg object-cover bg-gray-50 shrink-0" onerror="this.onerror=null; this.src='{{ asset('img/defaultPicture.jpg') }}';">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] text-gray-400">${isPack ? 'پکیج' : 'محصول'}</span>
+                                            <h3 class="text-sm font-bold text-gray-800 leading-6">${escapeHtml(title)}</h3>
+                                        </div>
+                                        <span class="text-[11px] text-gray-500 whitespace-nowrap">${numberFormat.format(quantity)} عدد</span>
+                                    </div>
+                                    ${optionHtml}
+                                    <div class="flex flex-wrap justify-between gap-2 mt-3 pt-2 border-t border-dashed border-gray-200 text-xs">
+                                        <span class="text-gray-500">قیمت واحد: <b class="text-gray-700">${money(unitPrice)}</b></span>
+                                        <span class="font-bold text-(--primary-text-color)">جمع: ${money(lineTotal)}</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="w-full sm:w-auto text-left sm:text-right shrink-0">
-                                <span class="block text-[10px] text-gray-500 mb-1">جمع ردیف</span>
-                                <strong class="text-sm text-(--primary-text-color) in-fa">${formatter.format(lineTotal)} تومان</strong>
-                            </div>
-                        `;
-                        itemList.appendChild(item);
+                            </div>`;
+                        itemList.appendChild(card);
                     });
 
-                    const orderTotal = data.carts.reduce((sum, cart) => {
-                        const quantity = Number(cart.quantity || 0);
-                        const unitPrice = Number(cart.unit_price || 0);
-                        return sum + Number(cart.line_total ?? (unitPrice * quantity));
-                    }, 0);
+                    const totalBox = document.createElement('div');
+                    totalBox.className =
+                        'sticky bottom-0 flex items-center justify-between rounded-xl bg-gray-50 border border-gray-200 px-4 py-3 text-sm';
+                    totalBox.innerHTML =
+                        `<span class="text-gray-600">جمع اقلام سفارش</span><strong class="text-(--primary-text-color)">${money(calculatedTotal)}</strong>`;
+                    itemList.appendChild(totalBox);
 
-                    const totalElement = document.createElement('div');
-                    totalElement.className = 'w-full flex justify-between items-center border-t border-gray-200 pt-3 mt-2 text-sm font-bold';
-                    totalElement.innerHTML = `<span>مجموع سفارش</span><span class="in-fa">${formatter.format(orderTotal)} تومان</span>`;
-                    itemList.appendChild(totalElement);
+                    if (order.description) {
+                        const description = document.createElement('div');
+                        description.className = 'rounded-lg bg-amber-50 text-amber-800 p-3 text-xs leading-6';
+                        description.textContent = `توضیحات سفارش: ${order.description}`;
+                        itemList.appendChild(description);
+                    }
+
+                    orderBlock.classList.remove('invisible', 'opacity-0');
                 },
-                complete: function() {
-                    el.disabled = false;
-                    el.classList.remove('cursor-no-drop', 'opacity-50');
-                    el.classList.add('cursor-pointer');
-                },
-                error: function() {
-                    showMessage('open')
-                    element.innerHTML = `
-                        <span>خطا در دریافت اطلاعات</span>
-                        <span class="text-red-500">!</span>
-                        `
-                    message.children[0].appendChild(element)
+                error: function () {
+                    showMessage('open');
+                    const notice = document.createElement('div');
+                    notice.className = 'text-sm font-bold text-red-500 text-center py-3';
+                    notice.textContent = 'دریافت جزئیات سفارش با خطا مواجه شد.';
+                    message.children[0].appendChild(notice);
                     setTimeout(() => {
-                        showMessage('close')
-                    }, 2000)
+                        showMessage('close');
+                        notice.remove();
+                    }, 2500);
+                },
+                complete: function () {
+                    if (button) {
+                        button.disabled = false;
+                        button.classList.remove('opacity-50', 'cursor-wait');
+                    }
                 }
-            })
+            });
         }
 
         function hideItems() {

@@ -1,13 +1,13 @@
 @extends('app.document')
-@section('title', 'طبابوک | جست و جو')
+@section('title', 'جست و جو')
 @section('content')
     <script src="{{ asset('js/filters.js') }}"></script>
-    <main class="max-w-[1280px] mx-auto my-20 md:mb-20 md:mt-28 px-3 md:px-5">
+    <main class="max-w-[1280px] mx-auto  md:my-6 px-3 md:px-5">
         <div class="text-[#71717a] text-xs mb-[18px]">خانه / <b class="text-[#333]">جستجو</b></div>
 
-        <div class="flex items-end justify-between gap-2.5 mb-[18px]">
+        <div class="flex items-end justify-between gap-2.5 mb-[10px]">
             <div>
-                <h1 id="title" class="m-0 text-[18px] md:text-[22px] @if(!$title) hidden @endif">نتایج جستجو برای "{{ $title }}"</h1>
+                <h1 id="title" class="m-0 text-[18px] md:text-[22px]">نتایج جستجو برای "{{ $title }}"</h1>
                 <div id="resultCount" class="text-[#71717a] text-[13px]"></div>
             </div>
         </div>
@@ -22,7 +22,7 @@
                 </div>
 
                 <section class="p-[18px] border-b border-[#e4e4e7]">
-                    <div class="font-bold text-sm mb-[15px]">دسته‌بندی</div>
+                    <div class="font-semibold text-sm mb-[15px]">دسته‌بندی</div>
                     @foreach ($categories as $category)
                         <label class="flex items-center gap-2 my-3 text-[13px] text-[#52525b]"><input
                             class="accent-[#ef394e] w-[17px] h-[17px] categories" type="checkbox" data-filter="{{ $category->id }}">{{ $category->title }}</label>
@@ -30,7 +30,7 @@
                 </section>
 
                 <section class="p-[18px] border-b border-[#e4e4e7]">
-                    <div class="font-bold text-sm mb-[15px]">محدوده قیمت</div>
+                    <div class="font-semibold text-sm mb-[15px]">محدوده قیمت</div>
                     <div class="grid grid-cols-2 gap-2">
                         <input id="minPrice" type="number" placeholder="حداقل"
                             class="w-full border border-[#e4e4e7] rounded-lg p-[9px] outline-none text-[11px]">
@@ -99,27 +99,20 @@
                                 alt="{{ $product->title }}" loading="lazy"
                                 class="w-full aspect-square object-contain rounded-lg bg-[#f8f8f8] block mb-3.5">
                             <h3 class="m-0 mb-2.5 text-[13px] leading-[1.9] h-[50px] overflow-hidden">{{ $product->title }}</h3>
-                            @if($product->primary_price || $product->secondary_price)
-                                @if ($product->secondary_price)
-                                    <div class="flex items-center justify-between gap-2">
-                                        <strong class="text-[15px] in-fa">{{ $product->secondary_price }}</strong>
-                                        <span
-                                            class="text-[10px] text-[#71717a]">تومان
-                                        </span>
-                                    </div>
-                                    <div class="line-through text-[#a1a1aa] text-[10px] in-fa">{{ $product->primary_price }} تومان</div>                                
-                                @else
-                                    <div class="flex items-center justify-between gap-2">
-                                        <strong class="text-[15px] in-fa">{{ $product->primary_price }}</strong>
-                                        <span
-                                            class="text-[10px] text-[#71717a]">تومان
-                                        </span>
-                                    </div>
-                                @endif
+                           
+                            @if ($product->secondary_price)
+                                <div class="flex items-center justify-between gap-2">
+                                    <strong class="text-[15px] in-fa">{{ number_format($product->secondary_price) }}</strong>
+                                    <span
+                                        class="text-[10px] text-[#71717a]">تومان
+                                    </span>
+                                </div>
+                                <div class="line-through text-[#a1a1aa] text-[10px] in-fa">{{ number_format($product->primary_price) }} تومان</div>                                
                             @else
                                 <div class="flex items-center justify-between gap-2">
+                                    <strong class="text-[15px] in-fa">{{ number_format($product->primary_price) }}</strong>
                                     <span
-                                            class="text-[10px] text-[#71717a]">جهت استعلام قیمت تماس بگیرید
+                                        class="text-[10px] text-[#71717a]">تومان
                                     </span>
                                 </div>
                             @endif
@@ -142,18 +135,6 @@
             </section>
         </div>
     </main>
-
-    <script>
-        let mainTitle = document.getElementById('title')
-        let searchInputt = document.getElementById('searchInp')
-        searchInputt.addEventListener('input', function(){
-            if(searchInputt.value != ''){
-                mainTitle.classList.remove('hidden')
-            } else {
-                mainTitle.classList.add('hidden')
-            }
-        })
-    </script>
     
     <script src="{{ asset('js/filterStore.js') }}"></script>
 @endsection

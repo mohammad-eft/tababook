@@ -1,5 +1,5 @@
 @extends('app.document')
-@section('title', 'طبابوک | تماس با ما')
+@section('title', 'تماس با ما')
 @section('content')
     <script>
         tailwind.config = {
