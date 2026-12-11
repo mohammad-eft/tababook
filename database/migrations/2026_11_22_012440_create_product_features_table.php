@@ -12,28 +12,23 @@ return new class extends Migration
         Schema::create('product_features', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('product_id')
-                ->constrained('products')
-                ->cascadeOnDelete();
+            $table->integer('product_id');
 
-            $table->foreignId('attribute_id')
-                ->constrained('attributes')
-                ->restrictOnDelete();
+            $table->integer('attribute_id');
 
             // ویژگی زیرمجموعه کدام مقدار است؟
             // برای ویژگی اصلی مقدار null خواهد بود.
-            $table->unsignedBigInteger('parent_value_id')->nullable();
+            $table->integer('parent_value_id')->nullable();
 
             // نام و نوع ویژگی در زمان ثبت محصول
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('type')->nullable();
 
             $table->unsignedInteger('sort_order')->default(0);
 
             $table->timestamps();
 
-            $table->index(['product_id', 'attribute_id']);
-            $table->index('parent_value_id');
+          
         });
     }
 

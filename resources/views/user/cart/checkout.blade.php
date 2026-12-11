@@ -1,5 +1,5 @@
 @extends('app.document')
-@section('title', 'فروشگاه پهباد | پرداخت')
+@section('title', 'طبابوک | پرداخت')
 @section('content')
     <style>
         .card-glow {
@@ -32,6 +32,14 @@
                 @csrf
                 <input type="hidden" name="products" id="productsInput">
                 <input type="hidden" name="packs" id="packsInput">
+                <input type="hidden" name="totalPrice" id="totalPriceHidden" value="0">
+                <input type="hidden" name="discuntCode" id="discuntCodeId" value="">
+                @error('products')
+                    <p class="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">{{ $message }}</p>
+                @enderror
+                @error('packs')
+                    <p class="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">{{ $message }}</p>
+                @enderror
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium mb-2">نام <span class="text-red-500">*</span></label>
@@ -100,6 +108,10 @@
                     </div>
                 </div>
 
+                @error('cityId')
+                    <p class="text-xs text-red-500">{{ $message }}</p>
+                @enderror
+
                 <div>
                     <label class="block text-sm font-medium mb-2">جزئیات آدرس <span class="text-red-500">*</span></label>
                     <input type="text" name="address"
@@ -137,6 +149,9 @@
                     <div class="parentPass">
                         <label class="block text-sm font-medium mb-2"> رمز عبور <span class="text-red-500">*</span></label>
                         <input type="password" name="password" placeholder="رمز عبور خود را وارد کنید " id="password" class="in-fa w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none">
+                        @error('password')
+                            <p class="text-xs text-red-500">{{ $message }}</p>
+                        @enderror
                     </div>
                 @endif
 
@@ -146,6 +161,9 @@
                     <input type="email" name="email" value="{{ Auth::check() ? Auth::user()->email : '' }}"
                         class="w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                         dir="ltr">
+                    @error('email')
+                        <p class="text-xs text-red-500">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -190,7 +208,6 @@
                         <div class="flex items-center gap-2 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
                             <input
                                 type="text"
-                                name="totalPrice"
                                 readonly
                                 id="totalPriceCheckout"
                                 class="w-28 text-left font-bold text-gray-800 bg-transparent outline-none border-none p-0 text-sm"
@@ -215,13 +232,13 @@
                         <span class="text-sm font-medium text-gray-700">هزینه ارسال</span>
 
                         <div class="flex items-center gap-2">
-                            <span id='shipping' class="text-sm font-bold text-gray-800">150000</span>
+                            <span id='shipping' class="text-sm font-bold text-gray-800 in-fa">0</span>
                             <span class="text-xs text-gray-500">تومان</span>
                         </div>
                     </div>
 
                 </div>
-
+{{-- 
                 <div class='flex gap-1 text-center items-center mt-2'>
                     <input type="checkbox" id="addDiscuntCode" value=''  onclick='showDiscuntCodeForm(this)'>
                     <label class='xl:text-xs text-[9px]' for="addDiscuntCode"> کد تخفیف دارید؟ <span class='text-green-600'> برای نوشتن کد اینجا کلیک کنید </span> </label>
@@ -231,20 +248,15 @@
                         <input type="text" id="codeInput" maxlength="5" class="outline-none w-full px-4 py-2">
                         <div id='checkCodeButton' class="xl:text-sm text-xs text-nowrap xl:px-3 px-2 h-full flex justify-center items-center bg-green-500 rounded-full text-white font-bold cursor-pointer" onclick="checkCode(this)">اعمال کد تخفیف</div>
                     </div>
-                </div>
+                </div> --}}
                 <div class="mt-5 mb-3">
                     <div class="w-full max-w-[340px] sm:max-w-[380px] md:max-w-[420px] transition-all duration-300 mb-5">
                         <div
                             class="relative w-full rounded-2xl bg-gradient-to-br from-indigo-800 via-indigo-700 to-purple-800 p-5 sm:p-6 text-white shadow-2xl card-glow overflow-hidden transition hover:shadow-indigo-500/30 duration-300">
-
-                        
-
                             <!-- محتوای کارت -->
                             <div class="relative z-10 h-full flex flex-col justify-between">
-
                                 <!-- ردیف بالا: لوگو و تراشه -->
                                 <div class="flex items-center justify-between">
-
                                     <div class="flex items-center gap-2">
                                         <div
                                             class="size-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
@@ -252,8 +264,9 @@
                                                 <img src="{{ asset('img/bank.png') }}" class="size-10 rounded-full" alt="">
                                             </span>
                                         </div>
-                                        <span class="text-sm font-bold tracking-wide text-white/90">بانک مهر
-                                            ایران</span>
+                                        <span class="text-sm font-semibold tracking-wide text-white/90">
+                                            بانک ملی
+                                        </span>
                                     </div>
                                     <div
                                         class="w-10 h-8 rounded-md bg-gradient-to-br from-amber-200 to-amber-400/80 border border-amber-300/50 shadow-inner flex items-center justify-center">
@@ -267,7 +280,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <!-- شماره کارت -->
                                 <div class="w-full flex items-end justify-between">
                                     <div class="mt-3 sm:mt-4">
@@ -276,10 +288,10 @@
                                             کارت</p>
                                         <div
                                             class="card-number text-base sm:text-lg md:text-xl font-medium text-white/95 drop-shadow-sm">
-                                            6063 7311 2068 4353
+                                            6037 9982 6954 0653
                                         </div>
                                     </div>
-                                    <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('6063 7311 2068 4353')" aria-hidden="true"
+                                    <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('6037998269540653')" aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                                         viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
@@ -287,7 +299,6 @@
                                     </svg>
 
                                 </div>
-
                                 <!-- شماره شبا -->
                                 <div class="w-full flex items-end justify-between">
                                     <div class="mt-2 sm:mt-3">
@@ -297,10 +308,10 @@
                                         <div
                                             class="sheba-number flex items-center gap-1 text-[11px] sm:text-sm md:text-base font-medium text-white/95">
                                             <span class="text-white/70 font-sans">IR</span>
-                                            <span class="text-sm">67 0600 2002 7001 1408 8140 01</span>
+                                            <span class="text-sm">80 0170 0000 0011 1567 7000 04</span>
                                         </div>
                                     </div>
-                                    <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('67 0600 2002 7001 1408 8140 01')" aria-hidden="true"
+                                    <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('800170000000111567700004')" aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                                         viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
@@ -308,20 +319,16 @@
                                     </svg>
 
                                 </div>
-
                                 <!-- ردیف پایین: نام، تاریخ انقضا و شتاب -->
                                 <div class="flex items-end justify-between mt-2 sm:mt-3">
                                     <div>
                                         <p class="text-[9px] sm:text-[10px] text-white/50 uppercase tracking-wider">به نام
                                         </p>
-                                        <p class="text-sm sm:text-base font-medium text-white/90 tracking-wide">عباس ملکی
+                                        <p class="text-sm sm:text-base font-medium text-white/90 tracking-wide">
+                                            فریده میرغفاری مرزآباد 
                                         </p>
                                     </div>
-                                    <div class="text-left">
-                                        <p class="text-[9px] sm:text-[10px] text-white/50 uppercase tracking-wider">تاریخ
-                                            انقضا</p>
-                                        <p class="text-sm sm:text-base font-medium text-white/90 tracking-wider">۱۲/۲۸</p>
-                                    </div>
+                            
                                     <div class="flex items-center gap-1 opacity-80">
                                         <div
                                             class="w-6 h-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/20">
@@ -329,9 +336,7 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
-
                             <div
                                 class="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent">
                             </div>
@@ -339,12 +344,11 @@
                                 class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/5 via-transparent to-white/10 pointer-events-none">
                             </div>
                         </div>
-
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-2">رسید پرداخت <span
                                 class="text-red-500">*</span></label>
-                        <input type="file" dir="ltr" name="receipt"
+                        <input type="file" dir="ltr" name="receipt" accept="image/*"
                             class="w-full bg-gray-100 cursor-pointer border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                             required>
                         @error('receipt')
@@ -353,7 +357,7 @@
                     </div>
                 </div>
 
-                <button
+                <button onclick="loader('open')"
                     class="w-full bg-(--purple-btn) text-white font-bold py-3 px-4 rounded-lg transition duration-200 shadow-md cursor-pointer">
                     ثبت
                 </button>
@@ -361,9 +365,21 @@
         </div>
 
     </form>
-
+<div class="fixed w-full h-dvh top-0 right-0 z-9999999 bg-black/50 transition-all duration-300 flex justify-center items-center invisible opacity-0" id="loader">
+    <div class="w-11/12 lg:w-1/3 p-5 rounded-xl bg-white flex flex-col items-center justify-center gap-4 lg:gap-8">
+        <div class="size-16 rounded-full border-4 border-(--primary-text-color) border-t-4 border-t-white animate-spin"></div>
+        <span class="lg:text-lg font-bold text-(--primary-text-color)">لطفا شکیبا باشید ...</span>
+    </div>
+</div>
 
 <script>
+    function loader(status){
+        if(status === 'open'){
+            document.getElementById('loader').classList.remove('invisible', 'opacity-0')
+        } if(status === 'close'){
+            document.getElementById('loader').classList.remove('invisible', 'opacity-0')
+        }
+    }
 (() => {
     'use strict';
 
@@ -379,6 +395,8 @@
 
     const productsInput = document.getElementById('productsInput');
     const packsInput = document.getElementById('packsInput');
+    const totalPriceHidden = document.getElementById('totalPriceHidden');
+    const discuntCodeId = document.getElementById('discuntCodeId');
 
     const province = document.getElementById('province');
     const city = document.getElementById('city');
@@ -398,6 +416,8 @@
     // توابع عمومی
     // ==========================================
 
+    
+
     const number = (value) => {
         const parsed = Number(value);
         return Number.isFinite(parsed) ? parsed : 0;
@@ -405,6 +425,19 @@
 
     const formatPrice = (value) => {
         return number(value).toLocaleString('fa-IR');
+    };
+
+    // نمایش مبلغ برای کاربر + ذخیره عدد خام (لاتین و بدون جداکننده) برای ارسال به سرور
+    const setTotal = (amount) => {
+        const value = Math.max(0, Math.round(number(amount)));
+
+        if (totalPriceCheckout) {
+            totalPriceCheckout.value = formatPrice(value);
+        }
+
+        if (totalPriceHidden) {
+            totalPriceHidden.value = String(value);
+        }
     };
 
     const readArray = (key) => {
@@ -626,9 +659,7 @@
     // نمایش قیمت اولیه
     // ==========================================
 
-    if (totalPriceCheckout) {
-        totalPriceCheckout.value = `${formatPrice(totalPrice)}`;
-    }
+    setTotal(totalPrice);
 
     if (totalDiscountCheckout) {
         totalDiscountCheckout.textContent = `${formatPrice(totalDiscount)} تومان`;
@@ -763,8 +794,7 @@
         benefit = initialBenefit;
         discountApplied = false;
 
-        totalPriceCheckout.value =
-            `${formatPrice(finalAmount)} `;
+        setTotal(finalAmount);
 
         totalDiscountCheckout.textContent =
             `${formatPrice(benefit)} تومان`;
@@ -773,8 +803,9 @@
             shippingElement.textContent = initialShipping;
         }
 
-        addDiscuntCode.removeAttribute('name');
-        addDiscuntCode.removeAttribute('value');
+        if (discuntCodeId) {
+            discuntCodeId.value = '';
+        }
 
         enableButton();
     };
@@ -879,7 +910,7 @@
                     const percent = Math.min(100, discountValue);
 
                     appliedDiscount =
-                        finalAmount * percent / 100;
+                        Math.round(finalAmount * percent / 100);
                 }
 
                 else {
@@ -896,8 +927,7 @@
                 benefit += appliedDiscount;
 
                 // نمایش قیمت نهایی
-                totalPriceCheckout.value =
-                    `${formatPrice(finalAmount)} `;
+                setTotal(finalAmount);
 
                 totalDiscountCheckout.textContent =
                     `${formatPrice(benefit)} تومان`;
@@ -910,8 +940,9 @@
                 }
 
                 // ثبت شناسه کد تخفیف در فرم
-                addDiscuntCode.setAttribute('name', 'discuntCode');
-                addDiscuntCode.value = discountCode.id;
+                if (discuntCodeId) {
+                    discuntCodeId.value = discountCode.id;
+                }
 
                 discountApplied = true;
                 isChecking = false;
@@ -943,13 +974,11 @@
             resetDiscount();
         }
 
-        addDiscuntCode.removeAttribute('name');
-        addDiscuntCode.removeAttribute('value');
+        if (discuntCodeId) {
+            discuntCodeId.value = '';
+        }
     });
 
 })();
 </script>
-
-
-
 @endsection

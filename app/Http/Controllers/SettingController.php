@@ -9,26 +9,22 @@ use App\Models\product;
 use App\Models\setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\CssSelector\Node\FunctionNode;
 use DB;
-use Log;
-
 class SettingController extends Controller
 {
-
     private function resolveDefaultVariant(array $nodes): array
     {
         $result = [
-            'has_price'       => false,
-            'value_ids'       => [],
-            'primary_price'   => null,
+            'has_price' => false,
+            'value_ids' => [],
+            'primary_price' => null,
             'secondary_price' => null,
-            'count'           => 0,
+            'count' => 0,
         ];
 
         foreach ($nodes as $node) {
             $values = collect($node['values']);
-            $value  = $values->firstWhere('is_default', true) ?? $values->first();
+            $value = $values->firstWhere('is_default', true) ?? $values->first();
 
             if (!$value) {
                 continue;
@@ -37,10 +33,10 @@ class SettingController extends Controller
             $result['value_ids'][] = $value['id'];
 
             if ($value['original_price'] !== null) {
-                $result['has_price']       = true;
-                $result['primary_price']   = $value['original_price'];
+                $result['has_price'] = true;
+                $result['primary_price'] = $value['original_price'];
                 $result['secondary_price'] = $value['special_price'];
-                $result['count']           = $value['count'];
+                $result['count'] = $value['count'];
             }
 
             if (!empty($value['children'])) {
@@ -49,10 +45,10 @@ class SettingController extends Controller
                 $result['value_ids'] = array_merge($result['value_ids'], $child['value_ids']);
 
                 if ($child['has_price']) {
-                    $result['has_price']       = true;
-                    $result['primary_price']   = $child['primary_price'];
+                    $result['has_price'] = true;
+                    $result['primary_price'] = $child['primary_price'];
                     $result['secondary_price'] = $child['secondary_price'];
-                    $result['count']           = $child['count'];
+                    $result['count'] = $child['count'];
                 }
             }
         }
@@ -69,9 +65,9 @@ class SettingController extends Controller
 
         if ($variant['has_price']) {
             // فقط روی مدل در حافظه؛ هیچ‌وقت save نکن
-            $product->primary_price   = $variant['primary_price'];
+            $product->primary_price = $variant['primary_price'];
             $product->secondary_price = $variant['secondary_price'];
-            $product->count           = $variant['count'];
+            $product->count = $variant['count'];
         }
 
         $product->setAttribute('default_value_ids', $variant['value_ids']);
@@ -138,6 +134,7 @@ class SettingController extends Controller
             })
             ->all();
     }
+
     public function headerSettings()
     {
         $logo = setting::where('meta_key', 'logo')->first();
@@ -344,7 +341,9 @@ class SettingController extends Controller
         $footerAddress = setting::where('meta_key', 'footerAddress')->first();
         $footerInstagram = setting::where('meta_key', 'footerInstagram')->first();
         $footerTelegram = setting::where('meta_key', 'footerTelegram')->first();
-        $footerEmailSocial = setting::where('meta_key', 'footerEmailSocial')->first();
+        $footerRubika = setting::where('meta_key', 'footerRubika')->first();
+        $footerBale = setting::where('meta_key', 'footerBale')->first();
+        $footerEitaa = setting::where('meta_key', 'footerEitaa')->first();
         $footerCopyright = setting::where('meta_key', 'footerCopyright')->first();
         $footerDesignerText = setting::where('meta_key', 'footerDesignerText')->first();
         $footerDesignerPhone = setting::where('meta_key', 'footerDesignerPhone')->first();
@@ -365,7 +364,9 @@ class SettingController extends Controller
             'footerAddress' => $footerAddress,
             'footerInstagram' => $footerInstagram,
             'footerTelegram' => $footerTelegram,
-            'footerEmailSocial' => $footerEmailSocial,
+            'footerRubika' => $footerRubika,
+            'footerBale' => $footerBale,
+            'footerEitaa' => $footerEitaa,
             'footerCopyright' => $footerCopyright,
             'footerDesignerText' => $footerDesignerText,
             'footerDesignerPhone' => $footerDesignerPhone,

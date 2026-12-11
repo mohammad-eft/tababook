@@ -22,6 +22,8 @@ class carts extends Model
         'snapshot_sku',
         'unit_price',
         'line_total',
+        'original_unit_price',
+        'final_unit_price',
     ];
 
     protected $casts = [

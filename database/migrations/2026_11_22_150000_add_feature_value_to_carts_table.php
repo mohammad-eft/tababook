@@ -15,7 +15,6 @@ return new class extends Migration
         Schema::table('carts', function (Blueprint $table) {
             if (!Schema::hasColumn('carts', 'feature_value_id')) {
                 $table->unsignedBigInteger('feature_value_id')->nullable()->after('product_id');
-                $table->index('feature_value_id', 'carts_feature_value_id_index');
             }
 
             if (!Schema::hasColumn('carts', 'snapshot_title')) {
@@ -23,7 +22,7 @@ return new class extends Migration
             }
 
             if (!Schema::hasColumn('carts', 'snapshot_options')) {
-                $table->json('snapshot_options')->nullable();
+                $table->longText('snapshot_options')->nullable();
             }
 
             if (!Schema::hasColumn('carts', 'snapshot_sku')) {

@@ -24,8 +24,8 @@ class address extends Model
     public function city(){
         return $this->belongsTo(province_cities::class, 'city_id');
     }
-    
+
     public function orders(){
-        return $this->hasMany(order::class);
+        return $this->hasMany(orders::class);
     }
 }

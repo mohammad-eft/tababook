@@ -30,36 +30,21 @@ use App\Models\role_user;
 Route::get('/permision',function(){
     for ($i=1; $i <46 ; $i++) { 
         role_permision::create([
-            'role_id'=>3,
+            'role_id'=>1,
             'permision_id'=>$i,
         ]);
     }
 });
-Route::get('/test', function(){
-    // Schema::table('packages', function (Blueprint $table) {
-    //     $table->string('title')->nullable()->after('id');
-    // });
-    // Schema::table('carts', function (Blueprint $table) {
-    //     $table->integer('product_variety_id')->nullable()->after('product_id');
-    // });
-    Schema::table('products', function(Blueprint $table){
-        $table->dropColumn('brand');
-        $table->integer('brand_id')->nullable()->after('description');
-    });
-    Schema::table('products', function(Blueprint $table){
-        $table->dropColumn('publication');
-        $table->integer('publication_id')->nullable()->after('description');
-    });
-});
-Route::get('fttest', function(){
-    Schema::table('products', function(Blueprint $table){
-        $table->integer('user_id')->nullable()->after('writer');
-    });
-    Schema::table('carts', function (Blueprint $table) {
+
+Route::get('/x', function(){
+    Schema::table('carts', function(Blueprint $table){
         $table->unsignedBigInteger('original_unit_price')->default(0);
         $table->unsignedBigInteger('final_unit_price')->default(0);
     });
 });
+
+Route::get('/setPassword/{user}', [UserController::class, 'setPassword'])->name('setPassword');
+Route::post('/savePassword/{user}', [UserController::class, 'savePassword'])->name('savePassword');
 
 Route::get('/', [SettingController::class, 'home'])->name('home');
 

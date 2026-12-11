@@ -285,14 +285,14 @@ class UserController extends Controller
         return to_route('user.list');
     }
 
-    public function dashboard()
-    {
-        $user = Auth::user();
-        $partner = partnerRequests::where('user_id', $user->id)->where('status', 1)->get();
-        $partnerCount = $partner->count();
-        $setting = homeSetting::document();
-        return view('admin.users.dashboard', ['user' => $user, 'partnerCount' => $partnerCount, 'setting' => $setting]);
-    }
+    // public function dashboard()
+    // {
+    //     $user = Auth::user();
+    //     $partner = partnerRequests::where('user_id', $user->id)->where('status', 1)->get();
+    //     $partnerCount = $partner->count();
+    //     $setting = homeSetting::document();
+    //     return view('admin.users.dashboard', ['user' => $user, 'partnerCount' => $partnerCount, 'setting' => $setting]);
+    // }
 
     public function sendCode(Request $request)
     {
@@ -337,16 +337,25 @@ class UserController extends Controller
         return response()->json($flag);
     }
 
-    public function checkPassKey(Request $request)
-    {
-        $flag = false;
+    public function checkPassKey(Request $request){
+        // 1 => correct
+        // 2 => user not found
+        // 3 => incorrect password
+        // 4 => password null
+        $response = "userNotFount";
+        $userId = null;
         $user = User::where('phoneNumber', $request->phoneNumber)->first();
-        if ($user) {
-            if (Hash::check($request->password, $user->password)) {
-                $flag = true;
+        if($user){
+            $response = "incorrectPassword";
+            if(Hash::check($request->password, $user->password)){
+                $response = "correct";
+            }
+            if($user->password == null){
+                $userId = $user->id;
+                $response = "passwordNull";
             }
         }
-        return response()->json($flag);
+        return response()->json(['response'=>$response, 'userId'=>$userId]);
     }
 
     public function sendActivationCode(Request $request)
@@ -422,5 +431,16 @@ class UserController extends Controller
         role_user::create(['role_id' => $request->role, 'user_id' => $user->id]);
 
         return to_route('user.list');
+    }
+
+    public function setPassword(User $user){
+        return view('setPassword', ['user'=>$user]);
+    }
+
+    public function savePassword(Request $request, User $user){
+        $password = Hash::make($request->password);
+        $user->update(['password' => $password]);
+        Auth::login($user);
+        return redirect('/')->with('success', 'رمز عبور شما با موفقیت بروز شد');
     }
 }

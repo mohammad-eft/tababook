@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\classes\homeSetting;
 use App\Models\carts;
 use App\Models\category;
-use App\Models\pack;
 use App\Models\product;
 use App\Models\ProductFeatureValue;
 use App\Models\province_cities;
