@@ -272,67 +272,147 @@
     <!-- /specifications table (mobile) -->
 
     <!-- description -->
-    @if ($product->description)
-        <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 lg:pb-10">
-            <div class="hidden lg:block sticky top-0 bg-white">
-                <div class="flex flex-row border-b border-(--border-color)">
-                    <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">
+{{--    @if ($product->description)--}}
+{{--        <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 lg:pb-10">--}}
+{{--            <div class="hidden lg:block sticky top-0 bg-white">--}}
+{{--                <div class="flex flex-row border-b border-(--border-color)">--}}
+{{--                    <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">--}}
+{{--                        معرفی--}}
+{{--                    </span>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+
+{{--            <div class="py-3">--}}
+{{--                {!! $product->summary !!}--}}
+{{--            </div>--}}
+{{--        </section>--}}
+{{--    @endif--}}
+{{--    <!-- /description -->--}}
+
+{{--    <!-- specifications table (desktop) -->--}}
+{{--    @if (count($product->attributes) > 0)--}}
+{{--        <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 pb-28 lg:pb-10 hidden lg:block">--}}
+{{--            <div class="sticky top-0 bg-panel">--}}
+{{--                <div class="flex flex-row border-b border-(--border-color)">--}}
+{{--                    <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">--}}
+{{--                        مشخصات--}}
+{{--                    </span>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--            <div class="py-3">--}}
+{{--                {!! $product->description !!}--}}
+{{--            </div>--}}
+{{--            <div class="2xl:w-9/12 w-full mt-4">--}}
+{{--               --}}
+
+{{--                <div class="mt-4 pt-4 flex flex-row items-start" id="attrDesktop">--}}
+{{--                    <div class="w-1/4">--}}
+{{--                        <h2 class="font-bold leading-[2.17]">مشخصات کلی</h2>--}}
+{{--                    </div>--}}
+
+{{--                    <div class="w-3/4">--}}
+{{--                        @foreach ($product->attributes as $attribute)--}}
+{{--                            --}}{{-- @if ($attribute['key'] !== 'رنگ') --}}
+{{--                                <div class="flex flex-row items-start">--}}
+{{--                                    <div class="w-1/4 text-[#B4A0D4] text-sm py-3 leading-[2.17]">--}}
+{{--                                        {{ $attribute['key'] }}--}}
+{{--                                    </div>--}}
+{{--                                    @if ($attribute['key'] !== 'رنگ')--}}
+{{--                                    <div--}}
+{{--                                        class="w-3/4 text-sm py-3 leading-[2.17] {{ $loop->last ? '' : 'border-bborder-[#D5DFE4]' }}">--}}
+{{--                                        {{ $attribute['value'] }}--}}
+{{--                                    </div>--}}
+{{--                                    @else--}}
+{{--                                        <div class="size-8 rounded-full bg-[{{ $attribute['value'] }}] shadow-sm"></div>--}}
+{{--                                    @endif--}}
+{{--                                </div>--}}
+{{--                            --}}{{-- @endif --}}
+{{--                        @endforeach--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </section>--}}
+{{--    @endif--}}
+
+    <section class="w-11/12 mx-auto text-(--primary-text-color) mt-5 pb-12" id="productTabs">
+
+        <!-- Tabs Header -->
+        <div class="sticky top-0 bg-white">
+            <div class="flex flex-row items-center gap-6 border-b border-(--border-color)">
+
+                @if ($product->summary)
+                    <button type="button"
+                            class="product-tab-btn py-3 px-4 text-sm font-bold border-b-4 border-g text-g transition-all"
+                            data-tab="introduction">
                         معرفی
-                    </span>
-                </div>
-            </div>
+                    </button>
+                @endif
 
-            <div class="py-3">
-                {!! $product->summary !!}
-            </div>
-        </section>
-    @endif
-    <!-- /description -->
-
-    <!-- specifications table (desktop) -->
-    @if (count($product->attributes) > 0)
-        <section class="w-11/12 mx-auto text-(--primary-text-color) mt-4 pb-28 lg:pb-10 hidden lg:block">
-            <div class="sticky top-0 bg-panel">
-                <div class="flex flex-row border-b border-(--border-color)">
-                    <span class="text-sm font-medium leading-[180%] py-2 px-4 text-g border-b-4 border-g rounded-b-sm">
+                @if ($product->description)
+                    <button type="button"
+                            class="product-tab-btn py-3 px-4 text-sm font-medium border-b-4 border-transparent text-gray-500 transition-all"
+                            data-tab="specifications">
                         مشخصات
-                    </span>
+                    </button>
+                @endif
+
+            </div>
+        </div>
+
+        <!-- Introduction -->
+        <div class="product-tab-content py-5" id="introduction">
+            @if ($product->summary)
+                <div class="text-sm leading-8">
+                    {!! $product->summary !!}
                 </div>
-            </div>
-            <div class="py-3">
-                {!! $product->description !!}
-            </div>
-            <div class="2xl:w-9/12 w-full mt-4">
-               
+            @endif
+        </div>
 
-                <div class="mt-4 pt-4 flex flex-row items-start" id="attrDesktop">
-                    <div class="w-1/4">
-                        <h2 class="font-bold leading-[2.17]">مشخصات کلی</h2>
-                    </div>
+        <!-- Specifications -->
+        <div class="product-tab-content hidden py-5" id="specifications">
+            @if ($product->description)
+                <div class="text-sm leading-8">
+                    {!! $product->description !!}
+                </div>
+            @endif
+        </div>
 
-                    <div class="w-3/4">
-                        @foreach ($product->attributes as $attribute)
-                            {{-- @if ($attribute['key'] !== 'رنگ') --}}
-                                <div class="flex flex-row items-start">
-                                    <div class="w-1/4 text-[#B4A0D4] text-sm py-3 leading-[2.17]">
-                                        {{ $attribute['key'] }}
-                                    </div>
-                                    @if ($attribute['key'] !== 'رنگ')
-                                    <div
-                                        class="w-3/4 text-sm py-3 leading-[2.17] {{ $loop->last ? '' : 'border-bborder-[#D5DFE4]' }}">
+        <!-- General Specifications - Always Visible -->
+        @if (count($product->attributes) > 0)
+            <div class="w-full mt-5 pt-5 border-t border-(--border-color)">
+
+                <h3 class="font-bold text-base leading-[2.17] mb-4">
+                    مشخصات کلی
+                </h3>
+
+                <div class="w-full 2xl:w-9/12">
+
+                    @foreach ($product->attributes as $attribute)
+                        <div class="flex flex-row items-center border-b border-[#D5DFE4] last:border-0">
+
+                            <div class="w-1/3 sm:w-1/4 text-[#B4A0D4] text-xs sm:text-sm py-3 leading-[2.17]">
+                                {{ $attribute['key'] }}
+                            </div>
+
+                            <div class="w-2/3 sm:w-3/4 py-3 pr-3">
+
+                                @if ($attribute['key'] !== 'رنگ')
+                                    <div class="text-xs sm:text-sm leading-[2.17]">
                                         {{ $attribute['value'] }}
                                     </div>
-                                    @else
-                                        <div class="size-8 rounded-full bg-[{{ $attribute['value'] }}] shadow-sm"></div>
-                                    @endif
-                                </div>
-                            {{-- @endif --}}
-                        @endforeach
-                    </div>
+                                @else
+                                    <div class="size-7 rounded-full bg-[{{ $attribute['value'] }}] shadow-sm border border-black/5"></div>
+                                @endif
+
+                            </div>
+                        </div>
+                    @endforeach
+
                 </div>
             </div>
-        </section>
-    @endif
+        @endif
+
+    </section>
     <!-- /specifications table (desktop) -->
 
 
@@ -789,12 +869,29 @@
                 }
 
                 // اگر چیزی بازیابی نشد، انتخاب پیش‌فرض
-                if (!restored) {
-                    const firstRootValue = getValues(tree[0])[0];
+                // if (!restored) {
+                //     const firstRootValue = getValues(tree[0])[0];
+                //
+                //     const firstRootOption = firstRootValue ?
+                //         [...levels.querySelectorAll('[data-feature-depth="0"]')]
+                //         .find(element => element.dataset.valueId === String(firstRootValue.id)) :
+                //         null;
+                //
+                //     if (firstRootOption) {
+                //         firstRootOption.click();
+                //     } else {
+                //         updateCartControls(null);
+                //     }
+                // }
 
-                    const firstRootOption = firstRootValue ?
+
+                // اگر چیزی بازیابی نشد، انتخاب پیش‌فرض
+                if (!restored) {
+                    const defaultRootValue = getValues(tree[0]).find(isDefaultValue);
+
+                    const firstRootOption = defaultRootValue ?
                         [...levels.querySelectorAll('[data-feature-depth="0"]')]
-                        .find(element => element.dataset.valueId === String(firstRootValue.id)) :
+                        .find(element => element.dataset.valueId === String(defaultRootValue.id)) :
                         null;
 
                     if (firstRootOption) {
@@ -803,6 +900,7 @@
                         updateCartControls(null);
                     }
                 }
+
 
             } else if (selectorExists) {
                 document.getElementById('productFeatureSelector')?.classList.add('hidden');
@@ -846,5 +944,35 @@
                 if (event.persisted) runFinalSync();
             });
         })();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const tabs = document.querySelectorAll('.product-tab-btn');
+            const contents = document.querySelectorAll('.product-tab-content');
+
+            if (!tabs.length) return;
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+
+                    const target = this.dataset.tab;
+
+                    tabs.forEach(item => {
+                        item.classList.remove('border-g', 'text-g', 'font-bold');
+                        item.classList.add('border-transparent', 'text-gray-500', 'font-medium');
+                    });
+
+                    this.classList.add('border-g', 'text-g', 'font-bold');
+                    this.classList.remove('border-transparent', 'text-gray-500', 'font-medium');
+
+                    contents.forEach(content => {
+                        content.classList.toggle('hidden', content.id !== target);
+                    });
+
+                });
+            });
+
+        });
     </script>
 @endsection

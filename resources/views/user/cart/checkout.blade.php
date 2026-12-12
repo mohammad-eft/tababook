@@ -43,7 +43,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium mb-2">نام <span class="text-red-500">*</span></label>
-                        <input type="text" name="name" value="{{ Auth::check() ? Auth::user()->name : '' }}"
+                        <input type="text" id="name" name="name" value="{{ Auth::check() ? Auth::user()->name : '' }}"
                             class="w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                             required>
                         @error('name')
@@ -53,7 +53,7 @@
                     <div>
                         <label class="block text-sm font-medium mb-2">نام خانوادگی <span
                                 class="text-red-500">*</span></label>
-                        <input type="text" name="family" value="{{ Auth::check() ? Auth::user()->family : '' }}"
+                        <input type="text" id="family" name="family" value="{{ Auth::check() ? Auth::user()->family : '' }}"
                             class="w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                             required>
                         @error('family')
@@ -114,7 +114,7 @@
 
                 <div>
                     <label class="block text-sm font-medium mb-2">جزئیات آدرس <span class="text-red-500">*</span></label>
-                    <input type="text" name="address"
+                    <input type="text" name="address" id="address"
                         value="{{ Auth::check() ? (count(Auth::user()->addresses) ? Auth::user()->addresses[0]->address : '') : '' }}"
                         placeholder="نام خیابان و پلاک خانه"
                         class="in-fa w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
@@ -137,7 +137,7 @@
 
                 <div>
                     <label class="block text-sm font-medium mb-2">تلفن <span class="text-red-500">*</span></label>
-                    <input type="tel" name="phoneNumber" value="{{ Auth::check() ? Auth::user()->phoneNumber : '' }}"
+                    <input type="tel" name="phoneNumber" id="phoneNumber" value="{{ Auth::check() ? Auth::user()->phoneNumber : '' }}"
                         class="in-fa w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                         required>
                     @error('phoneNumber')
@@ -348,7 +348,7 @@
                     <div>
                         <label class="block text-sm font-medium mb-2">رسید پرداخت <span
                                 class="text-red-500">*</span></label>
-                        <input type="file" dir="ltr" name="receipt" accept="image/*"
+                        <input type="file" dir="ltr" name="receipt" id="receipt" accept="image/*"
                             class="w-full bg-gray-100 cursor-pointer border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                             required>
                         @error('receipt')
@@ -357,7 +357,7 @@
                     </div>
                 </div>
 
-                <button onclick="loader('open')"
+                <button onclick="submitForm()"
                     class="w-full bg-(--purple-btn) text-white font-bold py-3 px-4 rounded-lg transition duration-200 shadow-md cursor-pointer">
                     ثبت
                 </button>
@@ -373,6 +373,15 @@
 </div>
 
 <script>
+
+    function submitForm(e){
+        document.querySelector('#checkoutForm').preventDefault()
+        if(document.getElementById('name').value !== '' && document.getElementById('family').value !== '' && document.getElementById('address').value !== '' && document.getElementById('receipt').value !== ''){
+            loader('open')
+            document.querySelector('#checkoutForm').submit()
+        }
+    }
+
     function loader(status){
         if(status === 'open'){
             document.getElementById('loader').classList.remove('invisible', 'opacity-0')

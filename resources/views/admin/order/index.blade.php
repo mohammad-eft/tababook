@@ -1299,8 +1299,37 @@
                             `{{ asset('storage/') }}/${String(imagePath).replace(/^\/+/, '')}` :
                             "{{ asset('img/defaultPicture.jpg') }}";
 
-                        const optionHtml = optionText.length ?
-                            `<div class="flex flex-wrap gap-1.5 mt-2">${optionText.map((text) => `<span class="text-[11px] px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml(text)}</span>`).join('')}</div>` :
+                        // const optionHtml = optionText.length ?
+                        //     `<div class="flex flex-wrap gap-1.5 mt-2">${optionText.map((text) => `<span class="text-[11px] px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml(text)}</span>`).join('')}</div>` :
+                        //     '';
+                        const optionHtml = options.length ?
+                            `<div class="flex flex-wrap gap-1.5 mt-2">
+        ${options.map((option) => {
+                                if (typeof option === 'string') {
+                                    return `<span class="text-[11px] px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml(option)}</span>`;
+                                }
+
+                                const featureName = option.feature_name || option.name || option.feature || '';
+                                const valueName = option.value_name || option.value || option.title || '';
+
+                                if (featureName.trim() === 'رنگ') {
+                                    const color = String(valueName).trim();
+
+                                    return `
+                                        <div class="flex items-center gap-1.5 text-[11px] px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                                            <span>${escapeHtml(featureName)}:</span>
+                                            <span
+                                                class="size-4 rounded-full border border-black/10 shadow-sm"
+                                                style="background-color: ${escapeHtml(color)}"
+                                                title="${escapeHtml(color)}">
+                                            </span>
+                                        </div>
+                                    `;
+                                }
+
+                                return `<span class="text-[11px] px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700">${escapeHtml([featureName, valueName].filter(Boolean).join(' : '))}</span>`;
+                            }).join('')}
+                                </div>` :
                             '';
 
                         const card = document.createElement('article');

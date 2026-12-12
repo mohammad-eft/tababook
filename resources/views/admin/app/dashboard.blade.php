@@ -389,7 +389,7 @@
                                         clip-rule="evenodd" />
                                 </svg>
                                 <div class="flex flex-row-reverse items-center gap-2 text-white">
-                                    <span class="flex justify-end">انتشارات ها</span>
+                                    <span class="flex justify-end">انتشارات </span>
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="size-5 fill-white">
                                         <path
                                             d="M0 185.8c0-6.4 1.6-12.7 4.7-18.3L82.4 25C90.8 9.6 106.9 0 124.5 0h391c17.6 0 33.7 9.6 42.1 25l77.7 142.4c3.1 5.6 4.7 11.9 4.7 18.3c0 21.1-17.1 38.2-38.2 38.2H576V488c0 13.3-10.7 24-24 24s-24-10.7-24-24V224H384V472c0 22.1-17.9 40-40 40H104c-22.1 0-40-17.9-40-40V224H38.2C17.1 224 0 206.9 0 185.8zM112 224v96H336V224H112zM515.5 48l-391 0L54.7 176H585.3L515.5 48zM112 464H336V368H112v96z" />
@@ -801,7 +801,7 @@
                                                     دسته جدید</a>
                                             </li>
                                         @endcan
-                                        @can('acces',['list_category'])
+                                        @can('access',['list_category'])
                                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('category.adminIndex') }}"
@@ -824,7 +824,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <div class="flex flex-row-reverse items-center gap-2 text-white">
-                                        <span class="flex justify-end">محصولات</span>
+                                        <span class="flex justify-end">انتشارات</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
                                             class="size-5 fill-white">
                                             <path
@@ -835,20 +835,20 @@
                                 <div class="overflow-y-auto transition-all duration-300 @if (Route::is('publication.*')) max-h-100 @else max-h-0 @endif"
                                     style="scrollbar-width: none;">
                                     <ul class="gap-2.5 pr-3">
-                                        @can('access',['create_product'])
+                                        @can('access',['create_publication'])
                                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('publication.create') }}"
                                                     class="py-1 @if (Route::is('publication.create')) text-[#FF0000] @endif">ایجاد
-                                                    محصول جدید</a>
+                                                    انتشارات</a>
                                             </li>
                                         @endcan
-                                        @can('access',['list_product'])
+                                        @can('access',['list_publication'])
                                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('publication.list') }}"
                                                     class="py-1 @if (Route::is('publication.list')) text-[#FF0000] @endif">لیست
-                                                    محصولات</a>
+                                                    انتشارات</a>
                                             </li>
                                         @endcan
                                     </ul>
@@ -866,7 +866,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <div class="flex flex-row-reverse items-center gap-2 text-white">
-                                        <span class="flex justify-end">محصولات</span>
+                                        <span class="flex justify-end">برند</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
                                             class="size-5 fill-white">
                                             <path
@@ -882,7 +882,7 @@
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('brand.create') }}"
                                                     class="py-1 @if (Route::is('brand.create')) text-[#FF0000] @endif">ایجاد
-                                                    محصول جدید</a>
+                                                    برند</a>
                                             </li>
                                         @endcan
                                         @can('access',['list_product'])
@@ -890,7 +890,7 @@
                                                 <span class="size-1 bg-white rounded-sm"></span>
                                                 <a href="{{ route('brand.list') }}"
                                                     class="py-1 @if (Route::is('brand.list')) text-[#FF0000] @endif">لیست
-                                                    محصولات</a>
+                                                    برند ها</a>
                                             </li>
                                         @endcan
                                     </ul>

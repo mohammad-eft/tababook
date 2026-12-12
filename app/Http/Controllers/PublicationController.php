@@ -37,7 +37,7 @@ class PublicationController extends Controller
             'title'=>$validate['title'],
             'logo_path'=>$path,
             'description'=>$request['description'],
-            'show_in_home'=>$request['show_in_home'],
+            'show_in_home'=>1,
             'is_active'=>$request['is_active'],
         ]);
         return to_route('publication.list');
@@ -78,7 +78,7 @@ class PublicationController extends Controller
         }
         $publication->title=$validate['title'];
         $publication->description=$request['description'];
-        $publication->show_in_home=$request['show_in_home'];
+//        $publication->show_in_home=$request['show_in_home'];
         $publication->is_active=$request['is_active'];
         $publication->save();
         return to_route('publication.list');

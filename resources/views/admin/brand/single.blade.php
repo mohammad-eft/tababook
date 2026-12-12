@@ -49,7 +49,7 @@
     .brand-item .label {
         color: var(--tababook-text-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         display: block;
@@ -59,17 +59,17 @@
     .brand-item .value {
         color: var(--tababook-text-dark);
         font-size: 15px;
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .brand-item .status-active {
         color: var(--tababook-primary);
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .brand-item .status-inactive {
         color: var(--tababook-text-muted);
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .brand-action-btn {
@@ -79,7 +79,7 @@
         padding: 10px 20px;
         border-radius: 12px;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: bold;
         text-decoration: none;
         transition: all 0.3s ease;
         border: none;
@@ -193,16 +193,16 @@
                 <span class="label"> توضیحات</span>
                 <span class="value">{{$brand->description}}</span>
             </div>
-            <div class="brand-item">
-                <span class="label"> نمایش در خانه</span>
-                <span class="value">
-                    @if($brand->show_in_home !=0)
-                        <span class="status-active"> فعال</span>
-                    @else
-                        <span class="status-inactive"> غیرفعال</span>
-                    @endif
-                </span>
-            </div>
+{{--            <div class="brand-item">--}}
+{{--                <span class="label"> نمایش در خانه</span>--}}
+{{--                <span class="value">--}}
+{{--                    @if($brand->show_in_home !=0)--}}
+{{--                        <span class="status-active"> فعال</span>--}}
+{{--                    @else--}}
+{{--                        <span class="status-inactive"> غیرفعال</span>--}}
+{{--                    @endif--}}
+{{--                </span>--}}
+{{--            </div>--}}
             <div class="brand-item">
                 <span class="label"> وضعیت</span>
                 <span class="value">

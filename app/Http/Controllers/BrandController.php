@@ -39,7 +39,7 @@ class BrandController extends Controller
             'title'=>$validate['title'],
             'logo_path'=>$path,
             'description'=>$request['description'],
-            'show_in_home'=>$request['show_in_home'],
+            'show_in_home'=>1,
             'is_active'=>$request['is_active'],
         ]);
         return to_route('brand.list');
@@ -85,7 +85,7 @@ class BrandController extends Controller
         }
         $brand->title=$validate['title'];
         $brand->description=$request['description'];
-        $brand->show_in_home=$request['show_in_home'];
+//        $brand->show_in_home=$request['show_in_home'];
         $brand->is_active=$request['is_active'];
         $brand->save();
         return to_route('brand.list');

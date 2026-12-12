@@ -51,7 +51,7 @@
 
         .product-form-shell .pf-card-title {
             font-size: 15px;
-            font-weight: 800;
+            font-weight: bold;
             color: #344B43;
         }
 
@@ -67,7 +67,7 @@
             margin-bottom: 8px;
             color: #465F56;
             font-size: 13px;
-            font-weight: 650;
+            font-weight: bold;
         }
 
         /* چیدمان اختصاصی گزینه‌های دسته‌بندی؛ جلوگیری از override شدن flex توسط استایل عمومی label */
@@ -90,7 +90,7 @@
             margin: 0;
         }
 
-        .product-form-shell label[data-category-option]>span.flex-1 {
+        .product-form-shell label[data-category-option] > span.flex-1 {
             display: block;
             min-width: 0;
             flex: 1 1 auto;
@@ -150,7 +150,7 @@
             border-radius: 11px;
             padding: 10px 15px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -180,7 +180,7 @@
             border-radius: 9px;
             padding: 8px 11px;
             font-size: 12px;
-            font-weight: 650;
+            font-weight: bold;
         }
 
         .product-form-shell .pf-danger:hover {
@@ -252,7 +252,7 @@
             padding: 6px 9px;
             color: #4C6B62;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: bold;
         }
 
         .product-form-shell .category-chip button {
@@ -289,7 +289,7 @@
             color: #4C6B62;
         }
 
-        .product-form-shell .pf-icon:hover+p {
+        .product-form-shell .pf-icon:hover + p {
             visibility: visible;
             opacity: 1;
         }
@@ -327,15 +327,15 @@
             transition: .2s;
         }
 
-        .product-form-shell .pf-switch input:checked+span:first-of-type {
+        .product-form-shell .pf-switch input:checked + span:first-of-type {
             background: #4C6B62;
         }
 
-        .product-form-shell .pf-switch input:checked~span:last-of-type {
+        .product-form-shell .pf-switch input:checked ~ span:last-of-type {
             transform: translateX(21px);
         }
 
-        @media(max-width:640px) {
+        @media (max-width: 640px) {
             .product-form-shell .pf-card {
                 padding: 16px;
                 border-radius: 15px
@@ -425,7 +425,7 @@
             margin-bottom: 8px;
             color: #465F56;
             font-size: 12px;
-            font-weight: 750;
+            font-weight: bold;
         }
 
         /* ورودی‌های داخل ویژگی و پکیج */
@@ -503,7 +503,7 @@
             background: #EDF3EF;
             color: #4C6B62;
             font-size: 11px;
-            font-weight: 750;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -523,7 +523,7 @@
             background: #FBEAEC;
             color: #C65D6D;
             font-size: 11px;
-            font-weight: 750;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -544,7 +544,7 @@
         .product-form-shell .package-heading {
             color: #344B43;
             font-size: 13px;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         /* موبایل */
@@ -586,7 +586,7 @@
         .product-form-shell .tree-product-intro strong {
             color: #344B43;
             font-size: 13px;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-product-intro p {
@@ -602,7 +602,7 @@
             background: #E8F0EA;
             color: #4C6B62;
             font-size: 10px;
-            font-weight: 800;
+            font-weight: bold;
         }
 
         .product-form-shell .product-tree {
@@ -637,7 +637,7 @@
             min-width: 0;
             color: #344B43;
             font-size: 12px;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-toggle {
@@ -670,7 +670,7 @@
             background: #EDF3EF;
             color: #4C6B62;
             font-size: 10px;
-            font-weight: 750;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -709,7 +709,7 @@
             min-width: 0;
             color: #465F56;
             font-size: 12px;
-            font-weight: 750;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-default-option {
@@ -719,7 +719,7 @@
             margin: 0;
             color: #4C6B62;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: bold;
             white-space: nowrap;
         }
 
@@ -805,7 +805,7 @@
             padding: 8px 13px;
             border-radius: 9px;
             font-size: 11px;
-            font-weight: 750;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-add-confirm {
@@ -865,10 +865,10 @@
 
         .product-form-shell .product-tree-summary strong {
             color: #4C6B62;
-            font-weight: 850;
+            font-weight: bold;
         }
 
-        @media(max-width:640px) {
+        @media (max-width: 640px) {
             .product-form-shell .tree-feature {
                 padding: 11px;
             }
@@ -1114,22 +1114,24 @@
     </style>
     @if (session('message'))
         <div
-            class="modal fixed right-4 top-4 z-50 flex items-center gap-3 rounded-xl border border-[#DCE8DF] bg-white px-5 py-4 text-sm font-bold text-[#4C6B62] shadow-xl sm:right-8 sm:top-8">
+                class="modal fixed right-4 top-4 z-50 flex items-center gap-3 rounded-xl border border-[#DCE8DF] bg-white px-5 py-4 text-sm font-bold text-[#4C6B62] shadow-xl sm:right-8 sm:top-8">
             <span class="flex size-7 items-center justify-center rounded-full bg-[#EDF3EF]">✓</span>
             {{ session('message') }}
         </div>
     @endif
 
-    <div id="message" class="w-10/12 lg:w-2/3 text-center fixed top-20 left-1/2 -translate-x-1/2 z-[200] transition-all duration-500 invisible opacity-0 bg-white rounded-xl shadow-lg px-5 py-3"></div>
+    <div id="message"
+         class="w-10/12 lg:w-2/3 text-center fixed top-20 left-1/2 -translate-x-1/2 z-[200] transition-all duration-500 invisible opacity-0 bg-white rounded-xl shadow-lg px-5 py-3"></div>
 
     <div class="product-form-shell w-full rounded-2xl bg-blue-900/3 p-3 pb-10 sm:p-5">
         <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <span
-                    class="mb-2 inline-flex rounded-full bg-[#e8eeff] px-3 py-1 text-[11px] font-bold text-[#4C6B62]">مدیریت
+                        class="mb-2 inline-flex rounded-full bg-[#e8eeff] px-3 py-1 text-[11px] font-bold text-[#4C6B62]">مدیریت
                     فروشگاه / محصولات</span>
-                <h2 class="text-2xl font-extrabold tracking-tight text-[#344B43] sm:text-3xl">ایجاد محصول جدید</h2>
-                <p class="mt-2 text-xs leading-6 text-[#718078]">اطلاعات محصول، مشخصات، تصاویر و قیمت‌گذاری را تکمیل کنید.
+                <h2 class="text-2xl font-bold tracking-tight text-[#344B43] sm:text-3xl">ایجاد محصول جدید</h2>
+                <p class="mt-2 text-xs leading-6 text-[#718078]">اطلاعات محصول، مشخصات، تصاویر و قیمت‌گذاری را تکمیل
+                    کنید.
                 </p>
             </div>
             <span class="text-xs text-[#87978F]">فیلدهای ستاره‌دار الزامی هستند <b class="text-[#D96F7D]">*</b></span>
@@ -1147,10 +1149,10 @@
                             </div>
                             <span class="pf-icon cursor-pointer">
                                 <svg class="size-8" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                                    height="24" fill="none" viewBox="0 0 24 24">
+                                     height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="1.8"
-                                        d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                          stroke-width="1.8"
+                                          d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                                 </svg>
                             </span>
                             <p class="absolute text-xs w-[165px] left-1/10 invisible opacity-0 transition-all duration-300">
@@ -1161,62 +1163,62 @@
                             <div class="pf-field sm:col-span-2">
                                 <label for="title">نام محصول <span class="text-[#D96F7D]">*</span></label>
                                 <input type="text" name="title" id="title" placeholder="مثلاً: خودکار"
-                                    value="{{ old('title') }}" required>
+                                       value="{{ old('title') }}" required>
                                 @error('title')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
                         @if(count($brands)>0)
-                        <div class="pf-field">
-                            <label for="brand_id">برند</label>
-                            <select id="brand_id" name='brand_id'>
-                                <option value="0" disabled selected>انتخاب کنید</option>
-                                @php
-                                    $selectedBrands = old('brand_id', []);
-                                    $selectedBrands = is_array($selectedBrands) ? $selectedBrands : [];
-                                @endphp
-                                @foreach ($brands as $brand)
-                                    <option value="{{ $brand->id }}"
-                                        @if (in_array($brand->id, $selectedBrands)) selected @endif>
-                                        {{ $brand->title }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('brand_id')
+                            <div class="pf-field">
+                                <label for="brand_id">برند</label>
+                                <select id="brand_id" name='brand_id' class="!bg-[#F8F9FB]">
+                                    <option value="0" disabled selected>انتخاب کنید</option>
+                                    @php
+                                        $selectedBrands = old('brand_id', []);
+                                        $selectedBrands = is_array($selectedBrands) ? $selectedBrands : [];
+                                    @endphp
+                                    @foreach ($brands as $brand)
+                                        <option value="{{ $brand->id }}"
+                                                @if (in_array($brand->id, $selectedBrands)) selected @endif>
+                                            {{ $brand->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('brand_id')
                                 <span class="pf-error">{{ $message }}</span>
-                            @enderror
-                        </div>
+                                @enderror
+                            </div>
                         @endif
                         @if(count($publications)>0)
-                        <div class="pf-field">
-                            <label for="publication_id">انتشارات</label>
-                            <select id="publication_id" name='publication_id'>
-                                <option value="0" selected disabled>انتخاب کنید</option>
-                                @foreach ($publications as $publication)
-                                    <option value="{{ $publication->id }}"
-                                        @if (in_array($publication->id, old('publication_id', []))) selected @endif>
-                                        {{ $publication->title }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('publication_id')
+                            <div class="pf-field">
+                                <label for="publication_id">انتشارات</label>
+                                <select id="publication_id" name='publication_id' class="!bg-[#F8F9FB]">
+                                    <option value="0" selected disabled>انتخاب کنید</option>
+                                    @foreach ($publications as $publication)
+                                        <option value="{{ $publication->id }}"
+                                                @if (in_array($publication->id, old('publication_id', []))) selected @endif>
+                                            {{ $publication->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('publication_id')
                                 <span class="pf-error">{{ $message }}</span>
-                            @enderror
-                        </div>
+                                @enderror
+                            </div>
                         @endif
 
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div class="pf-field sm:col-span-2">
                                 <label for="writer">نویسنده</label>
                                 <input type="text" name="writer" id="writer" placeholder="مثلاً: صادق هدایت"
-                                    value="{{ old('writer') }}">
+                                       value="{{ old('writer') }}">
                                 @error('writer')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
-                        
+
                     </section>
 
                     <section class="pf-card">
@@ -1226,10 +1228,10 @@
                             </div>
                             <span class="pf-icon cursor-pointer">
                                 <svg class="size-8" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                                    height="24" fill="none" viewBox="0 0 24 24">
+                                     height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="1.8"
-                                        d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                          stroke-width="1.8"
+                                          d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                                 </svg>
                             </span>
                             <p class="absolute text-xs w-[165px] left-1/10 invisible opacity-0 transition-all duration-300">
@@ -1238,15 +1240,17 @@
                         </div>
                         <div class="space-y-4">
                             <div><label for="summary">خلاصه محصول</label>
-                                <textarea rows="3" name="summary" id="summary" placeholder="در چند جمله محصول را معرفی کنید...">{{ old('summary') }}</textarea>
+                                <textarea rows="3" name="summary" id="summary"
+                                          placeholder="در چند جمله محصول را معرفی کنید...">{{ old('summary') }}</textarea>
                                 @error('summary')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div><label for="editor">توضیحات محصول</label>
-                                <textarea name="description" id="editor" rows="5" placeholder="توضیحات کامل محصول را وارد کنید...">{!! old('description') !!}</textarea>
+                                <textarea name="description" id="editor" rows="5"
+                                          placeholder="توضیحات کامل محصول را وارد کنید...">{!! old('description') !!}</textarea>
                                 @error('description')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
@@ -1259,10 +1263,10 @@
                             </div>
                             <span class="pf-icon">
                                 <svg class="size-8" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                                    height="24" fill="none" viewBox="0 0 24 24">
+                                     height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="1.8"
-                                        d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                          stroke-width="1.8"
+                                          d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                                 </svg>
                             </span>
                             <p class="absolute text-xs w-[175px] left-1/10 invisible opacity-0 transition-all duration-300">
@@ -1276,7 +1280,7 @@
                         <div id="attrs-wrapper" dir="rtl"></div>
 
                         <button type="button" id="add-attr" style="background-color: #f8f9fb;"
-                            class="pf-btn pf-btn-soft mt-4">
+                                class="pf-btn pf-btn-soft mt-4">
                             ＋ افزودن ویژگی
                         </button>
                     </section>
@@ -1288,19 +1292,18 @@
                             </div>
                             <span class="pf-icon cursor-pointer">
                                 <svg class="size-8" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                                    height="24" fill="none" viewBox="0 0 24 24">
+                                     height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="1.8"
-                                        d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                          stroke-width="1.8"
+                                          d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                                 </svg>
                             </span>
                             <p
-                                class="absolute text-xs w-[250px] left-1/10 invisible opacity-0 transition-all duration-300">
+                                    class="absolute text-xs w-[250px] left-1/10 invisible opacity-0 transition-all duration-300">
                                 ویژگی‌های متغیر محصول را به‌صورت درختی تعریف کنید؛
                                 برای مثال رنگ، سپس سایز و در نهایت قیمت هر ترکیب.
                             </p>
                         </div>
-
 
 
                         <div id="product-tree" class="product-tree mb-5"></div>
@@ -1329,7 +1332,7 @@
 
                             <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
                                 <div
-                                    class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
+                                        class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
                                     <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>
                                     <span id="category-result-count" class="text-[11px] text-[#87978F]">
                                         {{ $categories->count() }} دسته‌بندی
@@ -1337,40 +1340,85 @@
                                 </div>
                                 <div id="category-options" class="max-h-64 overflow-y-auto p-2">
                                     <div
-                                        class="mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10 sticky top-0 z-2">
+                                            class="mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10 sticky top-0 z-2">
                                         <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
+                                             stroke="currentColor" stroke-width="2">
                                             <circle cx="11" cy="11" r="7"></circle>
                                             <path stroke-linecap="round" d="m16 16 4 4"></path>
                                         </svg>
                                         <input type="search" id="category-search" autocomplete="off"
-                                            class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
-                                            placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">
+                                               class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
+                                               placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">
                                         <button type="button" id="clear-category-search"
-                                            class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
+                                                class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
                                             پاک کردن
                                         </button>
                                     </div>
                                     {{-- min-h-8 --}}
                                     <div id="selected-category-chips" class="mb-3 flex flex-wrap gap-2"
-                                        aria-live="polite">
+                                         aria-live="polite">
                                     </div>
                                     @foreach ($categories as $category)
-                                        <label data-category-option
-                                            data-category-title="{{ mb_strtolower($category->title) }}"
-                                            class="!mb-0 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-[#f8f9fb]">
-                                            <input type="checkbox" name="category_ids[]" value="{{ $category->id }}"
-                                                class="category-checkbox size-4 flex-none accent-[#4C6B62]"
-                                                @if (in_array($category->id, old('category_ids', []))) checked @endif>
-                                            <span class="min-w-0 flex-1 truncate text-xs font-medium text-[#465F56]">
-                                                {{ $category->title }}
+                                        @php
+                                            $isChild = !empty($category->parent_id) && $category->parent_id != 0;
+                                        @endphp
+
+                                        <label
+                                                data-category-option
+                                                data-category-title="{{ mb_strtolower($category->title) }}"
+                                                class="group relative flex cursor-pointer items-center gap-3 rounded-xl py-1.5 !my-1.5 transition-all duration-200 hover:bg-[#F3F6F2] hover:shadow-sm"
+                                                style="
+                                                    padding-right: {{ $isChild ? '42px' : '13px' }};
+                                                    padding-left: 13px;
+                                                    background: {{ $isChild ? '#FAF8F3' : '#FFFFFF' }};
+                                                    border: 1px solid {{ $isChild ? '#E8E2D9' : '#E3EBE6' }};">
+                                            @if ($isChild)
+                                                <span class="absolute right-[22px] top-0 bottom-0 w-px bg-[#D9E2DC]"></span>
+                                                <span class="absolute right-[22px] top-1/2 w-3 h-px bg-[#D9E2DC]"></span>
+                                            @endif
+
+                                            <input
+                                                    type="checkbox"
+                                                    name="category_ids[]"
+                                                    value="{{ $category->id }}"
+                                                    class="category-checkbox size-4 flex-none cursor-pointer accent-[#4C6B62]"
+                                                    @if (in_array($category->id, old('category_ids', []))) checked @endif
+                                            >
+
+                                            @if ($isChild)
+                                                {{--                                                <span class="flex size-7 flex-none items-center justify-center rounded-lg bg-[#F0ECF6] text-[#9B83BE]">--}}
+                                                {{--                                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">--}}
+                                                {{--                                                        <path d="M5 5v8a4 4 0 0 0 4 4h9"/>--}}
+                                                {{--                                                        <path d="m14 13 4 4-4 4"/>--}}
+                                                {{--                                                    </svg>--}}
+                                                {{--                                                </span>--}}
+                                            @else
+                                                <span class="flex size-8 flex-none items-center justify-center rounded-lg bg-[#EAF1ED] text-[#4C6B62]">
+                                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                                         stroke="currentColor" stroke-width="1.8">
+                                                        <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/>
+                                                        <path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>
+                                                    </svg>
+                                                </span>
+                                            @endif
+
+                                            <span class="min-w-0 flex-1">
+                                                <span class="block truncate text-xs {{ $isChild ? 'font-medium text-[#687A70]' : 'font-bold text-[#3A554D]' }}">
+                                                    {{ $category->title }}
+                                                </span>
+
+                                                <span class="mt-1 block text-[10px] {{ $isChild ? 'text-[#A39AAB]' : 'text-[#95ADA2]' }}">
+                                                    {{ $isChild ? 'زیردسته' : 'دسته اصلی' }}
+                                                </span>
                                             </span>
-                                            <span
-                                                class="category-check-indicator hidden text-xs font-bold text-[#4C6B62]">✓</span>
+
+                                            <span class="category-check-indicator hidden size-6 flex-none items-center justify-center rounded-full bg-[#4C6B62] text-white text-xs font-bold shadow-sm">
+                                                ✓
+                                            </span>
                                         </label>
                                     @endforeach
                                     <p id="category-no-results"
-                                        class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
+                                       class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
                                         دسته‌بندی‌ای با این عبارت پیدا نشد.
                                     </p>
                                 </div>
@@ -1379,14 +1427,15 @@
                             {{-- این select برای سازگاری با اسکریپت قبلی ویژگی‌ها حفظ شده است. --}}
                             <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true">
                                 @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}" @if (in_array($category->id, old('category_ids', []))) selected @endif>
+                                    <option value="{{ $category->id }}"
+                                            @if (in_array($category->id, old('category_ids', []))) selected @endif>
                                         {{ $category->title }}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
                         @error('category_ids')
-                            <span class="pf-error">{{ $message }}</span>
+                        <span class="pf-error">{{ $message }}</span>
                         @enderror
                     </section>
 
@@ -1395,26 +1444,33 @@
                             <div>
                                 <h3 class="pf-card-title">وضعیت و موجودی</h3>
                                 <p class="pf-card-desc">نحوه نمایش و تعداد موجودی را مشخص کنید.</p>
-                            </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8">
+                            </div>
+                            <span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
+                                                       stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5" />
+                                          d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/>
                                 </svg></span>
                         </div>
                         <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3"><span
-                                class="text-sm font-semibold text-[#465F56]">نمایش در صفحه اصلی</span><label
-                                for="show_in_home" class="pf-switch mb-0"><input type="checkbox" name="show_in_home"
-                                    value="1" id="show_in_home"
-                                    @if (old('show_in_home')) checked @endif><span></span><span></span></label>
+                                    class="text-sm font-bold text-[#465F56]">نمایش در صفحه اصلی</span><label
+                                    for="show_in_home" class="pf-switch mb-0"><input type="checkbox" name="show_in_home"
+                                                                                     value="1" id="show_in_home"
+                                                                                     @if (old('show_in_home')) checked @endif><span></span><span></span></label>
                         </div>
                         <div class="mt-4"><label for="count">تعداد موجودی</label>
-                            <div class="flex items-center gap-2"><button type="button"
-                                    class="flex size-10 flex-none items-center justify-center rounded-xl bg-[#4C6B62] text-lg text-white hover:bg-[#3B554D]"
-                                    onclick="calculate('+')">＋</button><input type="number" min="0"
-                                    value="{{ old('count', 0) }}" name="count" id="count" dir="ltr"
-                                    class="text-center"><button type="button"
-                                    class="flex size-10 flex-none items-center justify-center rounded-xl bg-[#4C6B62] text-lg text-white hover:bg-[#3B554D]"
-                                    onclick="calculate('-')">−</button></div>
+                            <div class="flex items-center gap-2">
+                                <button type="button"
+                                        class="flex size-10 flex-none items-center justify-center rounded-xl bg-[#4C6B62] text-lg text-white hover:bg-[#3B554D]"
+                                        onclick="calculate('+')">＋
+                                </button>
+                                <input type="number" min="0"
+                                       value="{{ old('count', 0) }}" name="count" id="count" dir="ltr"
+                                       class="text-center">
+                                <button type="button"
+                                        class="flex size-10 flex-none items-center justify-center rounded-xl bg-[#4C6B62] text-lg text-white hover:bg-[#3B554D]"
+                                        onclick="calculate('-')">−
+                                </button>
+                            </div>
                             <p class="pf-hint mt-2">می‌توانید عدد موجودی را مستقیماً ویرایش کنید.</p>
                         </div>
                     </section>
@@ -1424,25 +1480,26 @@
                             <div>
                                 <h3 class="pf-card-title">تصاویر محصول</h3>
                                 <p class="pf-card-desc">تصویر اصلی و تصاویر تکمیلی را بارگذاری کنید.</p>
-                            </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8">
-                                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                                    <circle cx="8.5" cy="9" r="1.5" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 20" />
+                            </div>
+                            <span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
+                                                       stroke="currentColor" stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <circle cx="8.5" cy="9" r="1.5"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 20"/>
                                 </svg></span>
                         </div>
                         <div class="space-y-4">
                             <div><label for="mainImage">تصویر اصلی</label><input type="file" name="mainImage"
-                                    id="mainImage" accept="image/*">
+                                                                                 id="mainImage" accept="image/*">
                                 @error('mainImage')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div><label for="gallery">گالری تصاویر</label><input type="file" name="gallery[]"
-                                    id="gallery" accept="image/*" multiple>
+                                                                                 id="gallery" accept="image/*" multiple>
                                 <p class="pf-hint mt-2">حجم کل فایل‌ها نباید بیشتر از ۱ مگابایت باشد.</p>
                                 @error('gallery')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
@@ -1453,27 +1510,31 @@
                             <div>
                                 <h3 class="pf-card-title">قیمت‌گذاری</h3>
                                 <p class="pf-card-desc">قیمت اصلی و قیمت تخفیف‌خورده را وارد کنید.</p>
-                            </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.8">
+                            </div>
+                            <span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
+                                                       stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 3v18m5-14.5C17 5.1 15 4 12 4S7 5.1 7 6.8 9 9.5 12 10s5 1.7 5 3.5-2 3.5-5 3.5-5-1.1-5-2.5" />
+                                          d="M12 3v18m5-14.5C17 5.1 15 4 12 4S7 5.1 7 6.8 9 9.5 12 10s5 1.7 5 3.5-2 3.5-5 3.5-5-1.1-5-2.5"/>
                                 </svg></span>
                         </div>
                         <div class="space-y-4">
                             <div><label for="primary_price">قیمت اصلی</label><input type="number" name="primary_price"
-                                    id="primary_price" min="0" value="{{ old('primary_price') }}"
-                                    placeholder="مبلغ به تومان">
+                                                                                    id="primary_price" min="0"
+                                                                                    value="{{ old('primary_price') }}"
+                                                                                    placeholder="مبلغ به تومان">
                                 @error('primary_price')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                                 <p class="pf-hint mt-2">
                                     برای محصولاتی که نیاز به استعلام قیمت دارند، این فیلد را خالی بگذارید.</p>
                             </div>
                             <div><label for="secondary_price">قیمت ویژه</label><input type="number"
-                                    name="secondary_price" id="secondary_price" min="0"
-                                    value="{{ old('secondary_price') }}" placeholder="مبلغ به تومان">
+                                                                                      name="secondary_price"
+                                                                                      id="secondary_price" min="0"
+                                                                                      value="{{ old('secondary_price') }}"
+                                                                                      placeholder="مبلغ به تومان">
                                 @error('secondary_price')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
@@ -1481,7 +1542,7 @@
                 </aside>
             </div>
             <div
-                class=" flex flex-col-reverse gap-3 rounded-2xl border border-[#E9E2D9] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                    class=" flex flex-col-reverse gap-3 rounded-2xl border border-[#E9E2D9] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <p class="text-xs leading-6 text-[#87978F]">قبل از ثبت، اطلاعات و تصاویر محصول را بررسی کنید.</p>
                 <button type="submit" class="pf-btn pf-btn-primary w-full px-8 py-3 sm:w-auto cursor-pointer">ثبت محصول
                     <span>←</span></button>
@@ -1496,22 +1557,24 @@
             <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
                 <div class="min-w-0 flex-1"><label class="mb-2 block text-xs font-bold text-[#465F56]">عنوان
                         ویژگی</label><select
-                        class="attribute-select w-full rounded-xl border border-[#E8E3DA] bg-white p-3 text-sm"
-                        required></select></div>
+                            class="attribute-select w-full rounded-xl border border-[#E8E3DA] bg-white p-3 text-sm"
+                            required></select></div>
                 <button type="button" class="remove-attribute pf-danger">
                     <svg class="w-[20px] h-[20px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" fill="none" viewBox="0 0 24 24">
+                         height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                            d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                              d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
                     </svg>
 
                 </button>
             </div>
             <div class="attribute-values-container border-t border-[#E8E3DA] pt-4">
                 <div class="mb-3 flex items-center justify-between gap-3"><label class="mb-0 text-xs font-bold">مقادیر
-                        ویژگی</label><button type="button"
-                        class="add-attribute-value text-xs font-bold text-[#4C6B62] hover:text-[#3B554D]">＋
-                    </button></div>
+                        ویژگی</label>
+                    <button type="button"
+                            class="add-attribute-value text-xs font-bold text-[#4C6B62] hover:text-[#3B554D]">＋
+                    </button>
+                </div>
                 <div class="attribute-values space-y-2"></div>
             </div>
         </div>
@@ -1521,8 +1584,8 @@
     <template id="attribute-value-template">
         <div class="attribute-value-item flex items-center gap-2">
             <input type="text"
-                class="attribute-value-input min-w-0 flex-1 rounded-xl border border-[#E8E3DA] bg-white p-3 text-sm"
-                placeholder="مقدار ویژگی" required>
+                   class="attribute-value-input min-w-0 flex-1 rounded-xl border border-[#E8E3DA] bg-white p-3 text-sm"
+                   placeholder="مقدار ویژگی" required>
             <button type="button" class="remove-attribute-value pf-danger" aria-label="حذف مقدار">✕</button>
         </div>
     </template>
@@ -1568,8 +1631,11 @@
     {{-- فایل‌های JavaScript --}}
     {{-- ============================================== --}}
 
+
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
+
             const root = document.querySelector('.product-form-shell');
             if (!root) return;
 
@@ -1581,16 +1647,88 @@
             const resultCount = root.querySelector('#category-result-count');
             const noResults = root.querySelector('#category-no-results');
             const compatibilitySelect = root.querySelector('#category_ids');
-            const form = root.querySelector('form');
 
+            if (!searchInput || !chipsContainer || !resultCount) return;
+
+            const totalCategories = optionLabels.length;
+
+            // یکسان‌سازی حروف فارسی و عربی
+            function normalizeText(text) {
+                return String(text || '')
+                    .toLowerCase()
+                    .replace(/[يى]/g, 'ی')
+                    .replace(/ك/g, 'ک')
+                    .replace(/ۀ/g, 'ه')
+                    .replace(/ة/g, 'ه')
+                    .replace(/[\u064B-\u065F\u0670]/g, '')
+                    .replace(/[\u200c\u200f\u200e]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            // نمایش و مخفی کردن دسته‌بندی‌ها
+            function filterCategories() {
+                const query = normalizeText(searchInput.value);
+                let visibleCount = 0;
+
+                optionLabels.forEach(label => {
+
+                    const title = normalizeText(
+                        label.dataset.categoryTitle || label.textContent
+                    );
+
+                    const matches = !query || title.includes(query);
+
+                    // نمایش فقط دسته‌های مطابق جست‌وجو
+                    label.style.display = matches ? 'flex' : 'none';
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+                });
+
+                // پیام عدم وجود نتیجه
+                if (noResults) {
+                    noResults.classList.toggle('hidden', visibleCount !== 0);
+                }
+
+                // دکمه پاک کردن
+                if (clearSearchButton) {
+                    clearSearchButton.classList.toggle('hidden', !query);
+                }
+
+                // شمارنده
+                if (query) {
+                    resultCount.textContent = visibleCount + ' از ' + totalCategories + ' دسته‌بندی';
+                } else {
+                    const selectedCount = checkboxes.filter(input => input.checked).length;
+
+                    resultCount.textContent = selectedCount > 0
+                        ? selectedCount + ' مورد انتخاب شده'
+                        : totalCategories + ' دسته‌بندی';
+                }
+            }
+
+            // بروزرسانی دسته‌های انتخاب‌شده
             function updateSelectedCategories() {
+
                 const selected = checkboxes.filter(input => input.checked);
 
-                chipsContainer.querySelectorAll('.category-chip').forEach(chip => chip.remove());
+                // پاک کردن چیپ‌های قبلی
+                chipsContainer.querySelectorAll('.category-chip').forEach(chip => {
+                    chip.remove();
+                });
 
+                // ساخت چیپ برای هر دسته انتخاب‌شده
                 selected.forEach(input => {
+
                     const label = input.closest('[data-category-option]');
-                    const title = label.querySelector('span.flex-1').textContent.trim();
+                    if (!label) return;
+
+                    const titleElement = label.querySelector('.min-w-0.flex-1');
+                    const title = titleElement
+                        ? titleElement.querySelector('span')?.textContent.trim() || ''
+                        : label.dataset.categoryTitle || '';
 
                     const chip = document.createElement('span');
                     chip.className = 'category-chip';
@@ -1602,79 +1740,121 @@
                     removeButton.type = 'button';
                     removeButton.setAttribute('aria-label', 'حذف ' + title);
                     removeButton.textContent = '×';
-                    removeButton.addEventListener('click', function() {
+
+                    removeButton.addEventListener('click', function () {
+
                         input.checked = false;
+
                         input.dispatchEvent(new Event('change', {
                             bubbles: true
                         }));
+
                     });
 
                     chip.append(chipText, removeButton);
                     chipsContainer.appendChild(chip);
                 });
 
+                // هماهنگی با select قبلی
                 if (compatibilitySelect) {
+
                     Array.from(compatibilitySelect.options).forEach(option => {
-                        option.selected = selected.some(input => input.value === option.value);
+                        option.selected = selected.some(input => {
+                            return input.value === option.value;
+                        });
                     });
 
-                    // اطلاع‌رسانی به کدهای قبلی که روی تغییر دسته‌بندی گوش می‌دهند.
                     compatibilitySelect.dispatchEvent(new Event('change', {
                         bubbles: true
                     }));
                 }
 
+                // وضعیت ظاهری checkboxها
                 optionLabels.forEach(label => {
+
                     const input = label.querySelector('.category-checkbox');
                     const indicator = label.querySelector('.category-check-indicator');
+
+                    if (!input) return;
+
                     label.classList.toggle('is-selected', input.checked);
-                    indicator.classList.toggle('hidden', !input.checked);
+
+                    if (indicator) {
+                        indicator.classList.toggle('hidden', !input.checked);
+                    }
                 });
 
-                resultCount.textContent = selected.length + ' مورد انتخاب شده';
+                filterCategories();
             }
 
-            function filterCategories() {
-                const query = (searchInput.value || '').trim().toLocaleLowerCase('fa');
-                let visibleCount = 0;
-
-                optionLabels.forEach(label => {
-                    const title = (label.dataset.categoryTitle || '').toLocaleLowerCase('fa');
-                    const matches = !query || title.includes(query);
-                    label.classList.toggle('hidden', !matches);
-                    if (matches) visibleCount++;
-                });
-
-                noResults.classList.toggle('hidden', visibleCount !== 0);
-                clearSearchButton.classList.toggle('hidden', query.length === 0);
-                resultCount.textContent = visibleCount + ' از ' + optionLabels.length + ' دسته‌بندی';
-            }
-
+            // رویداد انتخاب دسته‌بندی
             checkboxes.forEach(input => {
                 input.addEventListener('change', updateSelectedCategories);
             });
 
-            searchInput.addEventListener('input', filterCategories);
-            clearSearchButton.addEventListener('click', function() {
-                searchInput.value = '';
+            // رویداد جست‌وجو
+            let hasScrolledToSearch = false;
+
+            searchInput.addEventListener('input', function () {
+
                 filterCategories();
-                searchInput.focus();
+
+                if (searchInput.value.trim() && !hasScrolledToSearch) {
+
+                    hasScrolledToSearch = true;
+
+                    root.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+
+                if (!searchInput.value.trim()) {
+                    hasScrolledToSearch = false;
+                }
+
             });
+
+            // پاک کردن جست‌وجو و نمایش دوباره همه دسته‌ها
+            if (clearSearchButton) {
+
+                clearSearchButton.addEventListener('click', function () {
+
+                    searchInput.value = '';
+
+                    filterCategories();
+
+                    hasScrolledToSearch = false;
+
+                    searchInput.focus();
+
+                });
+
+            }
+
+            // اجرای اولیه
             updateSelectedCategories();
-            filterCategories();
+
         });
 
 
-
-
+        // پیام اطلاع‌رسانی
         function showMessage(text) {
-            document.getElementById('message').classList.remove('invisible', 'opacity-0')
-            document.getElementById('message').innerText = text
+
+            const message = document.getElementById('message');
+            if (!message) return;
+
+            message.classList.remove('invisible', 'opacity-0');
+            message.innerText = text;
+
             setTimeout(() => {
-                document.getElementById('message').classList.add('invisible', 'opacity-0')
+                message.classList.add('invisible', 'opacity-0');
             }, 3000);
+
         }
     </script>
+
+
 
     <script src="{{ url('js/attribute.js') }}"></script>
 
@@ -1682,6 +1862,5 @@
 
     {{-- <script src="{{ url('js/packageForm.js') }}"></script> --}}
     <script src="{{ url('js/productTree.js') }}"></script>
-
 
 @endsection

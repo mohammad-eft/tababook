@@ -1513,71 +1513,158 @@
 
                 {{-- سایدبار تنظیمات --}}
                         <aside class="min-w-0 space-y-5 xl:col-span-1">
+{{--                            <section class="pf-card">--}}
+{{--                                <div class="pf-card-head">--}}
+{{--                                    <div>--}}
+{{--                                        <h3 class="pf-card-title">دسته‌بندی محصول</h3>--}}
+{{--                                        <p class="pf-card-desc">محصول را در دسته‌های مرتبط قرار دهید.</p>--}}
+{{--                                    </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"--}}
+{{--                                            stroke="currentColor" stroke-width="1.8">--}}
+{{--                                            <path stroke-linecap="round" stroke-linejoin="round"--}}
+{{--                                                d="M4 5.75A1.75 1.75 0 0 1 5.75 4h4.5L12 6h6.25A1.75 1.75 0 0 1 20 7.75v10.5A1.75 1.75 0 0 1 18.25 20h-12.5A1.75 1.75 0 0 1 4 18.25z" />--}}
+{{--                                        </svg></span>--}}
+{{--                                </div>--}}
+{{--                                <div class="relative">--}}
+{{--                                    <div--}}
+{{--                                        class="mb-3 flex items-center gap-2 rounded-xl border border-[#E8E3DA] bg-[#FBF6EF] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">--}}
+{{--                                        <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24" fill="none"--}}
+{{--                                            stroke="currentColor" stroke-width="2">--}}
+{{--                                            <circle cx="11" cy="11" r="7"></circle>--}}
+{{--                                            <path stroke-linecap="round" d="m16 16 4 4"></path>--}}
+{{--                                        </svg>--}}
+{{--                                        <input type="search" id="category-search" autocomplete="off"--}}
+{{--                                            class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"--}}
+{{--                                            placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">--}}
+{{--                                        <button type="button" id="clear-category-search"--}}
+{{--                                            class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">--}}
+{{--                                            پاک کردن--}}
+{{--                                        </button>--}}
+{{--                                    </div>--}}
+
+{{--                                    <div id="selected-category-chips" class="mb-3 flex min-h-8 flex-wrap gap-2"--}}
+{{--                                        aria-live="polite">--}}
+{{--                                        <span id="category-empty-selection" class="text-xs text-[#A6ADA6]">--}}
+{{--                                            هنوز دسته‌بندی‌ای انتخاب نشده است.--}}
+{{--                                        </span>--}}
+{{--                                    </div>--}}
+
+{{--                                    <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">--}}
+{{--                                        <div--}}
+{{--                                            class="flex items-center justify-between border-b border-[#F0EAE2] bg-[#FCF9F4] px-3 py-2.5">--}}
+{{--                                            <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>--}}
+{{--                                            <span id="category-result-count" class="text-[11px] text-[#87978F]">--}}
+{{--                                                دسته‌بندی‌ها--}}
+{{--                                            </span>--}}
+{{--                                        </div>--}}
+{{--                                        <div id="category-options" class="max-h-64 overflow-y-auto p-2">--}}
+{{--                                            --}}{{-- گزینه‌ها پس از دریافت اطلاعات محصول از AJAX ساخته می‌شوند. --}}
+{{--                                            <p id="category-no-results"--}}
+{{--                                                class="hidden px-3 py-8 text-center text-xs text-[#87978F]">--}}
+{{--                                                دسته‌بندی‌ای با این عبارت پیدا نشد.--}}
+{{--                                            </p>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+
+{{--                                    <p class="pf-hint mt-2">--}}
+{{--                                        می‌توانید نام دسته‌بندی را جست‌وجو کنید و چند مورد را هم‌زمان انتخاب کنید.--}}
+{{--                                    </p>--}}
+
+{{--                                    --}}{{-- این select برای سازگاری با اسکریپت قبلی ویژگی‌ها حفظ شده است. --}}
+{{--                                    <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true">--}}
+
+{{--                                    </select>--}}
+{{--                                </div>--}}
+{{--                                @error('category_ids')--}}
+{{--                                    <span class="pf-error">{{ $message }}</span>--}}
+{{--                                @enderror--}}
+{{--                            </section>--}}
+                            
                             <section class="pf-card">
                                 <div class="pf-card-head">
-                                    <div>
-                                        <h3 class="pf-card-title">دسته‌بندی محصول</h3>
-                                        <p class="pf-card-desc">محصول را در دسته‌های مرتبط قرار دهید.</p>
-                                    </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="1.8">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M4 5.75A1.75 1.75 0 0 1 5.75 4h4.5L12 6h6.25A1.75 1.75 0 0 1 20 7.75v10.5A1.75 1.75 0 0 1 18.25 20h-12.5A1.75 1.75 0 0 1 4 18.25z" />
-                                        </svg></span>
+                                    <h3 class="pf-card-title">دسته‌بندی محصول</h3>
                                 </div>
-                                <div class="relative">
-                                    <div
-                                        class="mb-3 flex items-center gap-2 rounded-xl border border-[#E8E3DA] bg-[#FBF6EF] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">
-                                        <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
-                                            <circle cx="11" cy="11" r="7"></circle>
-                                            <path stroke-linecap="round" d="m16 16 4 4"></path>
-                                        </svg>
-                                        <input type="search" id="category-search" autocomplete="off"
-                                            class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
-                                            placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">
-                                        <button type="button" id="clear-category-search"
-                                            class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
-                                            پاک کردن
-                                        </button>
-                                    </div>
 
-                                    <div id="selected-category-chips" class="mb-3 flex min-h-8 flex-wrap gap-2"
-                                        aria-live="polite">
-                                        <span id="category-empty-selection" class="text-xs text-[#A6ADA6]">
-                                            هنوز دسته‌بندی‌ای انتخاب نشده است.
-                                        </span>
-                                    </div>
+                                <div class="relative">
 
                                     <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
-                                        <div
-                                            class="flex items-center justify-between border-b border-[#F0EAE2] bg-[#FCF9F4] px-3 py-2.5">
-                                            <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>
+
+                                        <div class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
+                <span class="text-xs font-bold text-[#465F56]">
+                    همه دسته‌بندی‌ها
+                </span>
+
                                             <span id="category-result-count" class="text-[11px] text-[#87978F]">
-                                                دسته‌بندی‌ها
-                                            </span>
+                    دسته‌بندی‌ها
+                </span>
                                         </div>
+
                                         <div id="category-options" class="max-h-64 overflow-y-auto p-2">
+
+                                            {{-- جست‌وجوی دسته‌بندی --}}
+                                            <div
+                                                    class="sticky top-0 z-20 mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">
+
+                                                <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24"
+                                                     fill="none" stroke="currentColor" stroke-width="2">
+                                                    <circle cx="11" cy="11" r="7"></circle>
+                                                    <path stroke-linecap="round" d="m16 16 4 4"></path>
+                                                </svg>
+
+                                                <input
+                                                        type="search"
+                                                        id="category-search"
+                                                        autocomplete="off"
+                                                        class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
+                                                        placeholder="جست‌وجوی دسته‌بندی..."
+                                                        aria-label="جست‌وجوی دسته‌بندی">
+
+                                                <button
+                                                        type="button"
+                                                        id="clear-category-search"
+                                                        class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
+                                                    پاک کردن
+                                                </button>
+                                            </div>
+
+                                            {{-- دسته‌بندی‌های انتخاب‌شده --}}
+                                            <div
+                                                    id="selected-category-chips"
+                                                    class="mb-3 flex flex-wrap gap-2"
+                                                    aria-live="polite">
+
+                    <span id="category-empty-selection" class="text-xs text-[#A6ADA6]">
+                        هنوز دسته‌بندی‌ای انتخاب نشده است.
+                    </span>
+
+                                            </div>
+
                                             {{-- گزینه‌ها پس از دریافت اطلاعات محصول از AJAX ساخته می‌شوند. --}}
-                                            <p id="category-no-results"
-                                                class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
+
+                                            <p
+                                                    id="category-no-results"
+                                                    class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
                                                 دسته‌بندی‌ای با این عبارت پیدا نشد.
                                             </p>
+
                                         </div>
                                     </div>
 
-                                    <p class="pf-hint mt-2">
-                                        می‌توانید نام دسته‌بندی را جست‌وجو کنید و چند مورد را هم‌زمان انتخاب کنید.
-                                    </p>
-
                                     {{-- این select برای سازگاری با اسکریپت قبلی ویژگی‌ها حفظ شده است. --}}
-                                    <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true">
-
+                                    <select
+                                            id="category_ids"
+                                            multiple
+                                            hidden
+                                            tabindex="-1"
+                                            aria-hidden="true">
                                     </select>
+
                                 </div>
+
                                 @error('category_ids')
-                                    <span class="pf-error">{{ $message }}</span>
+                                <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </section>
+
 
                             <section class="pf-card">
                                 <div class="pf-card-head">
@@ -1737,93 +1824,334 @@
     </template>
 
 
-    <script>
-        window.PRODUCT_FEATURES = [];
-        window.CATEGORIES = {};
-    </script>
+{{--    <script>--}}
+{{--        window.PRODUCT_FEATURES = [];--}}
+{{--        window.CATEGORIES = {};--}}
+{{--    </script>--}}
+
+{{--    <script>--}}
+{{--        document.addEventListener('DOMContentLoaded', function() {--}}
+{{--            const root = document.querySelector('#editFormPopup .product-form-shell');--}}
+{{--            if (!root) return;--}}
+
+{{--            const searchInput = root.querySelector('#category-search');--}}
+{{--            const clearSearchButton = root.querySelector('#clear-category-search');--}}
+{{--            const getOptionLabels = () => Array.from(root.querySelectorAll('[data-category-option]'));--}}
+{{--            const getCheckboxes = () => Array.from(root.querySelectorAll('.category-checkbox'));--}}
+{{--            const chipsContainer = root.querySelector('#selected-category-chips');--}}
+{{--            const emptySelection = root.querySelector('#category-empty-selection');--}}
+{{--            const resultCount = root.querySelector('#category-result-count');--}}
+{{--            const noResults = root.querySelector('#category-no-results');--}}
+{{--            const compatibilitySelect = root.querySelector('#category_ids');--}}
+
+{{--            function updateSelectedCategories() {--}}
+{{--                const selected = getCheckboxes().filter(input => input.checked);--}}
+{{--                chipsContainer.querySelectorAll('.category-chip').forEach(chip => chip.remove());--}}
+{{--                emptySelection.classList.toggle('hidden', selected.length > 0);--}}
+
+{{--                selected.forEach(input => {--}}
+{{--                    const label = input.closest('[data-category-option]');--}}
+{{--                    const title = label.querySelector('span.flex-1').textContent.trim();--}}
+{{--                    const chip = document.createElement('span');--}}
+{{--                    chip.className = 'category-chip';--}}
+{{--                    const chipText = document.createElement('span');--}}
+{{--                    chipText.textContent = title;--}}
+{{--                    const removeButton = document.createElement('button');--}}
+{{--                    removeButton.type = 'button';--}}
+{{--                    removeButton.setAttribute('aria-label', 'حذف ' + title);--}}
+{{--                    removeButton.textContent = '×';--}}
+{{--                    removeButton.addEventListener('click', function() {--}}
+{{--                        input.checked = false;--}}
+{{--                        input.dispatchEvent(new Event('change', {--}}
+{{--                            bubbles: true--}}
+{{--                        }));--}}
+{{--                    });--}}
+{{--                    chip.append(chipText, removeButton);--}}
+{{--                    chipsContainer.appendChild(chip);--}}
+{{--                });--}}
+
+{{--                Array.from(compatibilitySelect.options).forEach(option => {--}}
+{{--                    option.selected = selected.some(input => input.value === option.value);--}}
+{{--                });--}}
+{{--                compatibilitySelect.dispatchEvent(new Event('change', {--}}
+{{--                    bubbles: true--}}
+{{--                }));--}}
+
+{{--                getOptionLabels().forEach(label => {--}}
+{{--                    const input = label.querySelector('.category-checkbox');--}}
+{{--                    const indicator = label.querySelector('.category-check-indicator');--}}
+{{--                    label.classList.toggle('is-selected', input.checked);--}}
+{{--                    indicator.classList.toggle('hidden', !input.checked);--}}
+{{--                });--}}
+{{--                resultCount.textContent = selected.length + ' مورد انتخاب شده';--}}
+{{--            }--}}
+
+{{--            function filterCategories() {--}}
+{{--                const query = (searchInput.value || '').trim().toLocaleLowerCase('fa');--}}
+{{--                let visibleCount = 0;--}}
+{{--                getOptionLabels().forEach(label => {--}}
+{{--                    const title = (label.dataset.categoryTitle || '').toLocaleLowerCase('fa');--}}
+{{--                    const matches = !query || title.includes(query);--}}
+{{--                    label.classList.toggle('hidden', !matches);--}}
+{{--                    if (matches) visibleCount++;--}}
+{{--                });--}}
+{{--                noResults.classList.toggle('hidden', visibleCount !== 0);--}}
+{{--                clearSearchButton.classList.toggle('hidden', query.length === 0);--}}
+{{--                resultCount.textContent = visibleCount + ' از ' + getOptionLabels().length + ' دسته‌بندی';--}}
+{{--            }--}}
+
+{{--            getCheckboxes().forEach(input => input.addEventListener('change', updateSelectedCategories));--}}
+{{--            searchInput.addEventListener('input', filterCategories);--}}
+{{--            clearSearchButton.addEventListener('click', function() {--}}
+{{--                searchInput.value = '';--}}
+{{--                filterCategories();--}}
+{{--                searchInput.focus();--}}
+{{--            });--}}
+
+{{--            window.populateEditCategories = function(categories) {--}}
+{{--                const optionsContainer = root.querySelector('#category-options');--}}
+{{--                optionsContainer.querySelectorAll('[data-category-option]').forEach(node => node.remove());--}}
+{{--                compatibilitySelect.innerHTML = '';--}}
+
+{{--                (categories || []).forEach(category => {--}}
+{{--                    const option = document.createElement('option');--}}
+{{--                    option.value = category.id;--}}
+{{--                    option.textContent = category.title;--}}
+{{--                    compatibilitySelect.appendChild(option);--}}
+
+{{--                    const label = document.createElement('label');--}}
+{{--                    label.dataset.categoryOption = '';--}}
+{{--                    label.dataset.categoryTitle = String(category.title || '').toLocaleLowerCase('fa');--}}
+{{--                    label.className =--}}
+{{--                        '!mb-0 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-[#FBF6EF]';--}}
+
+{{--                    const checkbox = document.createElement('input');--}}
+{{--                    checkbox.type = 'checkbox';--}}
+{{--                    checkbox.name = 'category_ids[]';--}}
+{{--                    checkbox.value = category.id;--}}
+{{--                    checkbox.className = 'category-checkbox size-4 flex-none accent-[#4C6B62]';--}}
+{{--                    checkbox.addEventListener('change', updateSelectedCategories);--}}
+
+{{--                    const title = document.createElement('span');--}}
+{{--                    title.className = 'min-w-0 flex-1 truncate text-xs font-medium text-[#465F56]';--}}
+{{--                    title.textContent = category.title;--}}
+
+{{--                    const indicator = document.createElement('span');--}}
+{{--                    indicator.className =--}}
+{{--                        'category-check-indicator hidden text-xs font-bold text-[#4C6B62]';--}}
+{{--                    indicator.textContent = '✓';--}}
+
+{{--                    label.append(checkbox, title, indicator);--}}
+{{--                    optionsContainer.insertBefore(label, noResults);--}}
+{{--                });--}}
+
+{{--                filterCategories();--}}
+{{--            };--}}
+
+{{--            window.setEditCategorySelection = function(ids) {--}}
+{{--                const selectedIds = (ids || []).map(String);--}}
+{{--                getCheckboxes().forEach(input => input.checked = selectedIds.includes(String(input.value)));--}}
+{{--                updateSelectedCategories();--}}
+{{--            };--}}
+
+{{--            updateSelectedCategories();--}}
+{{--            filterCategories();--}}
+{{--        });--}}
+{{--    </script>--}}
+
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        window.PRODUCT_FEATURES = window.PRODUCT_FEATURES || [];
+        window.CATEGORIES = window.CATEGORIES || {};
+
+        document.addEventListener('DOMContentLoaded', function () {
             const root = document.querySelector('#editFormPopup .product-form-shell');
             if (!root) return;
 
             const searchInput = root.querySelector('#category-search');
             const clearSearchButton = root.querySelector('#clear-category-search');
-            const getOptionLabels = () => Array.from(root.querySelectorAll('[data-category-option]'));
-            const getCheckboxes = () => Array.from(root.querySelectorAll('.category-checkbox'));
             const chipsContainer = root.querySelector('#selected-category-chips');
             const emptySelection = root.querySelector('#category-empty-selection');
             const resultCount = root.querySelector('#category-result-count');
             const noResults = root.querySelector('#category-no-results');
+            const optionsContainer = root.querySelector('#category-options');
             const compatibilitySelect = root.querySelector('#category_ids');
 
-            function updateSelectedCategories() {
-                const selected = getCheckboxes().filter(input => input.checked);
-                chipsContainer.querySelectorAll('.category-chip').forEach(chip => chip.remove());
-                emptySelection.classList.toggle('hidden', selected.length > 0);
+            if (
+                !searchInput ||
+                !chipsContainer ||
+                !resultCount ||
+                !optionsContainer ||
+                !compatibilitySelect
+            ) return;
 
+            const getOptionLabels = () =>
+                Array.from(optionsContainer.querySelectorAll('[data-category-option]'));
+
+            const getCheckboxes = () =>
+                Array.from(optionsContainer.querySelectorAll('.category-checkbox'));
+
+            let hasScrolledToSearch = false;
+
+            // یکسان‌سازی حروف فارسی و عربی
+            function normalizeText(text) {
+                return String(text || '')
+                    .toLowerCase()
+                    .replace(/[يى]/g, 'ی')
+                    .replace(/ك/g, 'ک')
+                    .replace(/[ۀة]/g, 'ه')
+                    .replace(/[\u064B-\u065F\u0670]/g, '')
+                    .replace(/[\u200c\u200f\u200e]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            // فیلتر دسته‌بندی‌ها
+            function filterCategories() {
+                const query = normalizeText(searchInput.value);
+                const labels = getOptionLabels();
+
+                let visibleCount = 0;
+
+                labels.forEach(label => {
+                    const title = normalizeText(
+                        label.dataset.categoryTitle || label.textContent
+                    );
+
+                    const matches = !query || title.includes(query);
+
+                    label.style.display = matches ? 'flex' : 'none';
+
+                    if (matches) visibleCount++;
+                });
+
+                noResults?.classList.toggle('hidden', visibleCount !== 0);
+                clearSearchButton?.classList.toggle('hidden', !query);
+
+                if (query) {
+                    resultCount.textContent =
+                        visibleCount + ' از ' + labels.length + ' دسته‌بندی';
+                } else {
+                    const selectedCount = getCheckboxes()
+                        .filter(input => input.checked).length;
+
+                    resultCount.textContent = selectedCount > 0
+                        ? selectedCount + ' مورد انتخاب شده'
+                        : labels.length + ' دسته‌بندی';
+                }
+            }
+
+            // بروزرسانی دسته‌بندی‌های انتخاب‌شده
+            function updateSelectedCategories() {
+                const checkboxes = getCheckboxes();
+                const labels = getOptionLabels();
+                const selected = checkboxes.filter(input => input.checked);
+
+                // پاک کردن چیپ‌های قبلی
+                chipsContainer.querySelectorAll('.category-chip').forEach(chip => {
+                    chip.remove();
+                });
+
+                emptySelection?.classList.toggle('hidden', selected.length > 0);
+
+                // ساخت چیپ‌ها
                 selected.forEach(input => {
                     const label = input.closest('[data-category-option]');
-                    const title = label.querySelector('span.flex-1').textContent.trim();
+                    if (!label) return;
+
+                    const titleElement = label.querySelector('.min-w-0.flex-1');
+                    const title = titleElement?.textContent.trim() ||
+                        label.dataset.categoryTitle ||
+                        '';
+
                     const chip = document.createElement('span');
                     chip.className = 'category-chip';
+
                     const chipText = document.createElement('span');
                     chipText.textContent = title;
+
                     const removeButton = document.createElement('button');
                     removeButton.type = 'button';
                     removeButton.setAttribute('aria-label', 'حذف ' + title);
                     removeButton.textContent = '×';
-                    removeButton.addEventListener('click', function() {
+
+                    removeButton.addEventListener('click', function () {
                         input.checked = false;
+
                         input.dispatchEvent(new Event('change', {
                             bubbles: true
                         }));
                     });
+
                     chip.append(chipText, removeButton);
                     chipsContainer.appendChild(chip);
                 });
 
+                // هماهنگی با select قبلی
                 Array.from(compatibilitySelect.options).forEach(option => {
-                    option.selected = selected.some(input => input.value === option.value);
+                    option.selected = selected.some(input =>
+                        String(input.value) === String(option.value)
+                    );
                 });
+
                 compatibilitySelect.dispatchEvent(new Event('change', {
                     bubbles: true
                 }));
 
-                getOptionLabels().forEach(label => {
+                // بروزرسانی وضعیت ظاهری گزینه‌ها
+                labels.forEach(label => {
                     const input = label.querySelector('.category-checkbox');
                     const indicator = label.querySelector('.category-check-indicator');
+
+                    if (!input) return;
+
                     label.classList.toggle('is-selected', input.checked);
-                    indicator.classList.toggle('hidden', !input.checked);
+                    indicator?.classList.toggle('hidden', !input.checked);
                 });
-                resultCount.textContent = selected.length + ' مورد انتخاب شده';
+
+                filterCategories();
             }
 
-            function filterCategories() {
-                const query = (searchInput.value || '').trim().toLocaleLowerCase('fa');
-                let visibleCount = 0;
-                getOptionLabels().forEach(label => {
-                    const title = (label.dataset.categoryTitle || '').toLocaleLowerCase('fa');
-                    const matches = !query || title.includes(query);
-                    label.classList.toggle('hidden', !matches);
-                    if (matches) visibleCount++;
-                });
-                noResults.classList.toggle('hidden', visibleCount !== 0);
-                clearSearchButton.classList.toggle('hidden', query.length === 0);
-                resultCount.textContent = visibleCount + ' از ' + getOptionLabels().length + ' دسته‌بندی';
-            }
+            // مدیریت تغییر چک‌باکس‌ها با یک رویداد مرکزی
+            optionsContainer.addEventListener('change', function (event) {
+                if (event.target.matches('.category-checkbox')) {
+                    updateSelectedCategories();
+                }
+            });
 
-            getCheckboxes().forEach(input => input.addEventListener('change', updateSelectedCategories));
-            searchInput.addEventListener('input', filterCategories);
-            clearSearchButton.addEventListener('click', function() {
+            // جست‌وجو
+            searchInput.addEventListener('input', function () {
+                filterCategories();
+
+                if (searchInput.value.trim() && !hasScrolledToSearch) {
+                    hasScrolledToSearch = true;
+
+                    root.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+
+                if (!searchInput.value.trim()) {
+                    hasScrolledToSearch = false;
+                }
+            });
+
+            // پاک کردن جست‌وجو
+            clearSearchButton?.addEventListener('click', function () {
                 searchInput.value = '';
                 filterCategories();
+
+                hasScrolledToSearch = false;
                 searchInput.focus();
             });
 
-            window.populateEditCategories = function(categories) {
-                const optionsContainer = root.querySelector('#category-options');
-                optionsContainer.querySelectorAll('[data-category-option]').forEach(node => node.remove());
+            // ساخت گزینه‌های دسته‌بندی بعد از دریافت AJAX
+            window.populateEditCategories = function (categories) {
+                optionsContainer.querySelectorAll('[data-category-option]').forEach(node => {
+                    node.remove();
+                });
+
                 compatibilitySelect.innerHTML = '';
 
                 (categories || []).forEach(category => {
@@ -1834,7 +2162,7 @@
 
                     const label = document.createElement('label');
                     label.dataset.categoryOption = '';
-                    label.dataset.categoryTitle = String(category.title || '').toLocaleLowerCase('fa');
+                    label.dataset.categoryTitle = normalizeText(category.title);
                     label.className =
                         '!mb-0 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-[#FBF6EF]';
 
@@ -1842,11 +2170,12 @@
                     checkbox.type = 'checkbox';
                     checkbox.name = 'category_ids[]';
                     checkbox.value = category.id;
-                    checkbox.className = 'category-checkbox size-4 flex-none accent-[#4C6B62]';
-                    checkbox.addEventListener('change', updateSelectedCategories);
+                    checkbox.className =
+                        'category-checkbox size-4 flex-none accent-[#4C6B62]';
 
                     const title = document.createElement('span');
-                    title.className = 'min-w-0 flex-1 truncate text-xs font-medium text-[#465F56]';
+                    title.className =
+                        'min-w-0 flex-1 truncate text-xs font-medium text-[#465F56]';
                     title.textContent = category.title;
 
                     const indicator = document.createElement('span');
@@ -1858,19 +2187,25 @@
                     optionsContainer.insertBefore(label, noResults);
                 });
 
-                filterCategories();
-            };
-
-            window.setEditCategorySelection = function(ids) {
-                const selectedIds = (ids || []).map(String);
-                getCheckboxes().forEach(input => input.checked = selectedIds.includes(String(input.value)));
                 updateSelectedCategories();
             };
 
+            // انتخاب دسته‌بندی‌های قبلی محصول
+            window.setEditCategorySelection = function (ids) {
+                const selectedIds = new Set((ids || []).map(String));
+
+                getCheckboxes().forEach(input => {
+                    input.checked = selectedIds.has(String(input.value));
+                });
+
+                updateSelectedCategories();
+            };
+
+            // وضعیت اولیه
             updateSelectedCategories();
-            filterCategories();
         });
     </script>
+
 
     <script src="{{ url('js/attribute.js') }}"></script>
     <script src="{{ url('js/product.js') }}"></script>

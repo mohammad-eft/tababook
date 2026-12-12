@@ -201,7 +201,8 @@ class UserController extends Controller
 
     public function login()
     {
-        return view('login');
+        $setting = homeSetting::document();
+        return view('login', ['setting' => $setting]);
     }
 
     public function compelete_form()

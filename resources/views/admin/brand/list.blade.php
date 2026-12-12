@@ -54,7 +54,7 @@
     .vafadar-table-header th {
         color: var(--tababook-text-muted);
         font-size: 11px;
-        font-weight: 700;
+        font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         padding: 16px 20px;
@@ -100,7 +100,7 @@
         padding: 4px 14px;
         border-radius: 50px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         background: var(--tababook-soft);
         color: var(--tababook-text-dark);
         border: 1px solid var(--tababook-border);
@@ -145,7 +145,7 @@
         padding: 4px 14px;
         border-radius: 50px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
     }
     .vafadar-status.active {
         background: #EDF3EF;
@@ -209,7 +209,7 @@
         padding: 7px 14px;
         border-radius: 10px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         transition: all 0.3s ease;
         text-decoration: none;
         border: 1px solid transparent;
@@ -297,7 +297,7 @@
         background: var(--tababook-soft);
         color: var(--tababook-text-muted);
         font-size: 13px;
-        font-weight: 700;
+        font-weight: bold;
         padding: 6px 16px;
         border-radius: 50px;
         border: 1px solid var(--tababook-border);
@@ -394,7 +394,7 @@
     .vafadar-empty h3 {
         color: var(--tababook-text-dark);
         font-size: 18px;
-        font-weight: 600;
+        font-weight: bold;
     }
     .dark .vafadar-empty h3 {
         color: #E3EDE8;
@@ -414,7 +414,7 @@
         background: var(--tababook-primary);
         color: #fff;
         border-radius: 12px;
-        font-weight: 600;
+        font-weight: bold;
         font-size: 14px;
         transition: all 0.3s ease;
         text-decoration: none;
@@ -522,9 +522,9 @@
                         <th class="hidden md:table-cell">لوگو</th>
                         <th>عنوان</th>
                         <th class="hidden lg:table-cell">توضیحات</th>
-                        <th class="hidden sm:table-cell">نمایش در خانه</th>
+{{--                        <th class="hidden sm:table-cell">نمایش در خانه</th>--}}
                         <th class="hidden sm:table-cell">وضعیت</th>
-                        <th class="text-center">عملیات</th>
+                        <th class="!text-center">عملیات</th>
                     </tr>
                 </thead>
                 <tbody id="brandTableBody">
@@ -541,7 +541,7 @@
                             @endif
                         </td>
                         <td>
-                            <span class="font-semibold" style="color: var(--tababook-text-dark);">{{$brand->title}}</span>
+                            <span class="font-bold" style="color: var(--tababook-text-dark);">{{$brand->title}}</span>
                             <div class="text-xs lg:hidden" style="color: var(--tababook-text-muted);">{{$brand->slug}}</div>
                         </td>
                         <td class="hidden lg:table-cell">
@@ -551,12 +551,12 @@
                                 <span class="text-xs" style="color: var(--tababook-text-muted);">—</span>
                             @endif
                         </td>
-                        <td class="hidden sm:table-cell text-center">
-                            <span class="vafadar-status {{ $brand->show_in_home != 0 ? 'active' : 'inactive' }}">
-                                <span class="dot"></span>
-                                {{ $brand->show_in_home != 0 ? 'فعال' : 'غیرفعال' }}
-                            </span>
-                        </td>
+{{--                        <td class="hidden sm:table-cell text-center">--}}
+{{--                            <span class="vafadar-status {{ $brand->show_in_home != 0 ? 'active' : 'inactive' }}">--}}
+{{--                                <span class="dot"></span>--}}
+{{--                                {{ $brand->show_in_home != 0 ? 'فعال' : 'غیرفعال' }}--}}
+{{--                            </span>--}}
+{{--                        </td>--}}
                         <td class="hidden sm:table-cell">
                             <span class="vafadar-status {{ $brand->is_active != 0 ? 'active' : 'inactive' }}">
                                 <span class="dot"></span>
