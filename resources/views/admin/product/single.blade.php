@@ -532,6 +532,24 @@
                 });
             }
 
+
+            // ---------- محصول ساده (بدون ویژگی) ----------
+            const OUT_OF_STOCK_ICON = `<span class="text-xs flex items-center justify-center"><svg class="size-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg></span>`;
+
+            function applySimpleProductStock() {
+                if (tree.length) return; // محصول متغیر کارش با updateCartControls است
+
+                document.querySelectorAll('.addToCartBtns').forEach(control => {
+                    if (Number(control.dataset.count || 0) >= 1) return;
+
+                    control.innerHTML = `
+            <button type="button" disabled aria-label="ناموجود" title="ناموجود"
+                    class="${ADD_BTN_CLASS} opacity-50 cursor-not-allowed">
+                ${OUT_OF_STOCK_ICON}
+            </button>`;
+                });
+            }
+
             // ---------- پیش‌فرض‌ها ----------
             function resolveDefaultLeaf(value) {
                 if (!value) return null;
@@ -925,11 +943,17 @@
                     }
                 });
             }
-
+            applySimpleProductStock();
             // ---------- همگام‌سازی نهایی با سبد خرید ----------
             // بعد از کامل شدن همه‌ی اسکریپت‌ها (رفرش، و برگشت از کش موبایل)
+            // function runFinalSync() {
+            //     requestAnimationFrame(syncAllControls);
+            // }
             function runFinalSync() {
-                requestAnimationFrame(syncAllControls);
+                requestAnimationFrame(() => {
+                    syncAllControls();
+                    applySimpleProductStock();
+                });
             }
 
             if (document.readyState === 'complete') {

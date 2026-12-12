@@ -1410,8 +1410,7 @@ class ProductController extends Controller
 
     public function index()
     {
-        $categories = category::with('products')
-            ->has('products')
+        $categories = category::whereNot('title', 'بدون دسته بندی')
             ->get();
 
         $products = product::with('media')->get();

@@ -141,12 +141,12 @@ sortBtn.forEach(btn => {
     btn.addEventListener('click', () => {
         sortBtn.forEach(button => {
             button.classList.remove('font-bold')
-            button.classList.remove('text-[#00FB54]')
+            button.classList.remove('text-[#ef394e]')
             button.classList.add('text-[#52525b]')
         })
         btn.classList.remove('text-[#52525b]')
         btn.classList.add('font-bold')
-        btn.classList.add('text-[#00FB54]')
+        btn.classList.add('text-[#ef394e]')
         filters.sortBy = btn.dataset.sortBy
         filters.sortType = btn.dataset.sortType
         getFilters()
