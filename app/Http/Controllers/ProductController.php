@@ -54,6 +54,7 @@ class ProductController extends Controller
             return [
                 $category->id => [
                     'name' => $category->title,
+                    'parent_id' => $category->parent_id,
                     'attributes' => $category->attributes->map(function ($attribute) {
                         return [
                             'id' => $attribute->id,
