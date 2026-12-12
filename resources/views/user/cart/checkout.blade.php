@@ -228,14 +228,14 @@
                     </div>
 
                     <!-- هزینه ارسال -->
-                    <div class="flex justify-between items-center px-4 py-4">
+                    {{-- <div class="flex justify-between items-center px-4 py-4">
                         <span class="text-sm font-medium text-gray-700">هزینه ارسال</span>
 
                         <div class="flex items-center gap-2">
                             <span id='shipping' class="text-sm font-bold text-gray-800 in-fa">0</span>
                             <span class="text-xs text-gray-500">تومان</span>
                         </div>
-                    </div>
+                    </div> --}}
 
                 </div>
 {{-- 

@@ -1,12 +1,14 @@
 @extends('app.document')
 @section('title', 'طبابوک | فروشگاه کتاب و لوازم تحریر')
 @section('content')
-   <div class="w-full h-dvh fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] flex justify-center items-center invisible opacity-0 transition-all duration-300" id="successMessage">
+    <div class="w-full h-dvh fixed inset-0 bg-[#4c6b62]/50 backdrop-blur-sm z-[999] flex justify-center items-center invisible opacity-0 transition-all duration-300"
+        id="successMessage">
 
-        <div class="w-11/12 sm:w-8/12 lg:w-1/3 p-6 rounded-2xl bg-white relative shadow-2xl transition-all duration-300 whiteBlock scale-80">
+        <div class="w-11/12 sm:w-8/12 lg:w-1/3 p-6 rounded-2xl bg-[#FBF6EF] relative shadow-2xl shadow-[#66827a]/15 border border-[#D5DFE4] transition-all duration-300 whiteBlock scale-80">
 
             <!-- Close Button -->
-            <button onclick="closeMessage()" class="absolute cursor-pointer top-4 left-4 text-gray-400 hover:text-gray-700 hover:bg-gray-100 p-2 rounded-full transition">
+            <button onclick="closeMessage()"
+                class="absolute cursor-pointer top-4 left-4 text-[#8c908e] hover:text-[#4c6b62] hover:bg-[#f7f2e8] p-2 rounded-full transition">
                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
                 </svg>
@@ -14,8 +16,8 @@
 
             <!-- Success Icon -->
             <div class="flex justify-center mt-4 mb-5">
-                <div class="w-20 h-20 bg-green-50 rounded-full flex justify-center items-center ring-8 ring-[#00ff66]/50">
-                    <svg class="w-10 h-10 text-[#00ff66]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <div class="w-20 h-20 bg-[#bbdfca]/40 rounded-full flex justify-center items-center ring-8 ring-[#bbdfca]/20">
+                    <svg class="w-10 h-10 text-[#66827a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m5 12 4 4L19 6"/>
                     </svg>
                 </div>
@@ -24,16 +26,17 @@
             <!-- Content -->
             <div class="text-center">
 
-                <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-3">
+                <h3 class="text-xl sm:text-2xl font-bold text-[#4c6b62] mb-3">
                     عملیات موفقیت‌آمیز بود!
                 </h3>
 
-                <p class="text-sm sm:text-base leading-7 text-gray-500 mb-6">
+                <p class="text-sm sm:text-base leading-7 text-[#8c908e] mb-6">
                     محصولات شما با موفقیت ثبت شدند.
                 </p>
 
                 <!-- Button -->
-                <button onclick="closeMessage()" class="w-full cursor-pointer py-3 rounded-xl bg-[#00ff66] hover:bg-green-700 text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-green-600/20 active:scale-[0.98]">
+                <button onclick="closeMessage()"
+                    class="w-full cursor-pointer py-3 rounded-xl bg-[#A2DDCE] hover:brightness-110 text-[#4c6b62] font-bold border border-[#95ADA2]/40 shadow-sm shadow-[#66827a]/10 transition-all duration-300 hover:shadow-md hover:shadow-[#66827a]/15 active:scale-[0.98]">
                     متوجه شدم
                 </button>
 
