@@ -224,7 +224,7 @@
                                     <button type="button" {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
                                         onclick="addToCart(this)" aria-label="افزودن به سبد خرید"
                                         title="افزودن به سبد خرید" data-product-id="{{ $product->id }}"
-                                        class="grid px-3 py-2 w-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#07563D] hover:bg-[#0B3F2F] text-white font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                                        class="grid px-3 py-2 w-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-(--primary-text-clor) font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
                                         افزودن به سبد خرید
                                     </button>
@@ -347,7 +347,7 @@
 
                 <button type="button" {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }} onclick="addToCart(this)"
                     aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید" data-product-id="{{ $product->id }}"
-                    class="grid px-3 py-1.5 w-full h-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#07563D] hover:bg-[#0B3F2F] text-whtie font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                    class="grid px-3 py-1.5 w-full h-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-(--primary-text-color) font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
                     افزودن به سبد خرید
                 </button>
@@ -391,7 +391,7 @@
             const CART_ICON = `افزودن به سبد خرید`;
 
             const ADD_BTN_CLASS =
-                'grid w-full h-full px-3 py-1.5 text-white font-bold text-xs shrink-0 place-items-center rounded-[7px] bg-[#07563D] hover:bg-[#0B3F2F] text-white transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
+                'grid w-full h-full px-3 py-1.5 text-white font-bold text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-(--primary-text-color) transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
 
             const money = value => Number(value || 0).toLocaleString('fa-IR');
             const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];

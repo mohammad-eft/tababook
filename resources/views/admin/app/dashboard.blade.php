@@ -41,13 +41,27 @@
 
 <body>
     <div class="2xl:container mx-auto flex flex-row">
-        <div class="lg:hidden bg-white size-10 border rounded-md flex justify-center items-center cursor-pointer fixed top-2 right-2"
-            onclick="responsive_menu('open')">
-            <div class="w-7 h-6 flex flex-col justify-between items-center">
-                <span class="inline-block w-full h-1/5 bg-black rounded-md"></span>
-                <span class="inline-block w-full h-1/5 bg-black rounded-md"></span>
-                <span class="inline-block w-full h-1/5 bg-black rounded-md"></span>
-            </div>
+        <div class="lg:hidden fixed top-0 right-0 p-3 z-40 w-full bg-white flex justify-between items-center">
+            <button type="button"
+                    onclick="responsive_menu('open')"
+                    aria-label="باز کردن منو"
+                    class="group size-11 flex items-center justify-center
+                rounded-xl border border-gray-200 bg-white/90 backdrop-blur-md shadow-md
+                transition-all duration-300 cursor-pointer
+                hover:shadow-lg hover:border-(--primary-text-color)
+                active:scale-90
+                focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400">
+                <span class="flex flex-col items-start gap-[5px] w-6">
+                    <span class="h-0.5 w-full rounded-full bg-gray-800 transition-all duration-300 group-hover:bg-(--primary-text-color)"></span>
+                    <span class="h-0.5 w-4/5 rounded-full bg-gray-800 transition-all duration-300 group-hover:w-full group-hover:bg-(--primary-text-color)"></span>
+                    <span class="h-0.5 w-3/5 rounded-full bg-gray-800 transition-all duration-300 group-hover:w-full group-hover:bg-(--primary-text-color)"></span>
+                </span>
+            </button>
+            <a href="{{ route('home') }}" class="right-0 mr-[15px]">
+                @if (isset($setting['logo']))
+                    <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-24 h-auto">
+                @endif
+            </a>
         </div>
         <div class="hidden lg:block lg:w-[265px] bg-[#0D0E12] fixed right-0 top-0 h-dvh px-5">
             <div class="flex justify-center pt-5">
@@ -1099,7 +1113,7 @@
             <div class="w-1/3 md:w-7/12" onclick="responsive_menu('close')"></div>
         </div>
         <!-- end responsive menu -->
-        <div class="w-full pt-10 lg:pt-0">
+        <div class="w-full pt-10 lg:pt-0 mt-8">
             <div class="w-full lg:w-[calc(100%-265px)] float-end p-5 overflow-y-auto max-h-[calc(100vh-20px)]" style="scrollbar-width:none;">
                 <div class="fixed right-1/2 translate-x-1/2 text-center lg:text-start text-xs lg:text-sm lg:translate-x-0 top-4 z-50 flex items-center gap-3 rounded-xl border border-[#e8dce1] bg-white px-5 py-4 font-bold text-[#ff005d] shadow-xl lg:right-8 lg:top-8 transition-all duration-300 invisible opacity-0" id="message"></div>
                 @yield('content')

@@ -42,7 +42,7 @@
             <img src="{{ asset('storage/' . $setting['topBanner']) }}" class="w-full max-h-20 object-cover"
                 alt="">
         </a>
-        <div class="w-full bg-white fixed top-0 right-0 z-2 transition-all duration-300" id="headerMenu">
+        <div class="w-full bg-white fixed right-0 z-2 transition-all duration-300" id="headerMenu">
             <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-start items-center bg-white">
                 <div class="w-full flex justify-between gap-1 items-center pt-3 pb-3 lg:pt-5 lg:pb-2">
                     <div class="w-7 h-5 flex flex-col items-start justify-between lg:hidden" id="openHamburgerMenu">
@@ -179,17 +179,18 @@
                                     class="absolute text-xs size-4 -top-2 in-fa right-0 flex items-center justify-center rounded-full bg-(--discount-color) text-white"></span>
                                
                             </button>
-                            <div
-                                class="absolute w-80 -left-3 top-full invisible opacity-0 transition-all duration-300 z-555">
-                                <div
-                                    class="rounded-xl pr-3 pl-0.5 pt-3 pb-1.5 border bg-white border-gray-300 translate-y-2.5">
-                                    <div class="w-full flex flex-col gap-2 parentHeaderCarts max-h-[300px] overflow-y-auto pl-3"
+                            <div class="absolute w-80 -left-3 top-full invisible opacity-0 transition-all duration-300 z-[555]">
+                                <div class="rounded-2xl pr-3 pl-2 pt-3 pb-2 border border-[#D5DFE4] bg-[#fbf6ef] shadow-xl translate-y-2.5">
+                                    <div class="w-full flex flex-col gap-3 parentHeaderCarts max-h-[300px] overflow-y-auto pl-2"
                                         style="scrollbar-width: thin;">
-                                        
+
                                     </div>
-                                    <div class="w-full text-end mt-1.5 hidden" id="cartLink">
+
+                                    <div class="w-full text-end mt-2 hidden" id="cartLink">
                                         <a href="{{ route('cart.list') }}"
-                                            class="text-blue-500 text-sm font-bold pl-2.5">مشاهده سبد خرید</a>
+                                            class="inline-flex items-center justify-center rounded-xl bg-[#95ADA2] hover:bg-[#819f92] transition-colors text-white text-sm font-bold px-4 py-2">
+                                            مشاهده سبد خرید
+                                        </a>
                                     </div>
                                 </div>
                             </div>

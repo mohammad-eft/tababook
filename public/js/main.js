@@ -195,3 +195,51 @@ modals.forEach(modal => {
 //         headerMenu.classList.add(mt)
 //     }
 // })
+
+const headerMenu = document.getElementById('headerMenu')
+const topBanner = document.getElementById('topBanner')
+const main = document.getElementById('main')
+
+function getBannerHeight() {
+    // اگر بنر مخفی باشد (موبایل) ارتفاعش 0 است
+    return topBanner && topBanner.offsetHeight ? topBanner.offsetHeight : 0
+}
+
+// function setLayout() {
+//     const scrolled = window.scrollY > 80
+//     const bannerH = scrolled ? 0 : getBannerHeight()
+
+//     // موقعیت منوی fixed
+//     headerMenu.style.top = bannerH + 'px'
+
+//     // فاصله‌ی محتوای اصلی = بنر + ارتفاع منو
+//     main.style.marginTop = (bannerH + headerMenu.offsetHeight) + 'px'
+
+//     headerMenu.style.boxShadow = scrolled ? '0 4px 12px rgba(0,0,0,0.1)' : 'none'
+// }
+
+function setLayout() {
+    const scrolled = window.scrollY > 80;
+    const bannerH = scrolled ? 0 : getBannerHeight();
+
+    headerMenu.style.top = bannerH + 'px';
+
+    const menuH = headerMenu.getBoundingClientRect().height;
+
+    // main.style.marginTop = (bannerH + menuH) + 'px';
+    main.style.marginTop =  menuH + 'px';
+
+    headerMenu.style.boxShadow = scrolled
+        ? '0 4px 12px rgba(0,0,0,0.1)'
+        : 'none';
+    console.log({
+        banner: bannerH,
+        menu: headerMenu.getBoundingClientRect().height,
+        margin: main.style.marginTop
+    });
+}
+
+window.addEventListener('load', setLayout)
+window.addEventListener('resize', setLayout)
+window.addEventListener('scroll', setLayout)
+

@@ -88,7 +88,7 @@ function renderProductQuantityControl(container, product) {
 
             <button
                 onclick="event.stopPropagation(); setCount(this)"
-                class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold ${reachedStock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
+                class="w-1/3 transition-all duration-300 text-(--primary-text-color) flex justify-center items-center text-lg font-bold ${reachedStock ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
                 ${reachedStock ? 'disabled' : ''}
                 data-state="+">
                 +
@@ -96,13 +96,13 @@ function renderProductQuantityControl(container, product) {
 
             <input
                 type="number"
-                class="w-1/3 transition-all duration-300 text-black text-sm text-center outline-none in-fa"
+                class="w-1/3 transition-all duration-300 text-(--primary-text-color) text-sm text-center outline-none in-fa"
                 readonly
                 value="${quantity}">
 
             <button
                 onclick="event.stopPropagation(); setCount(this)"
-                class="w-1/3 transition-all duration-300 text-black flex justify-center items-center text-lg font-bold cursor-pointer"
+                class="w-1/3 transition-all duration-300 text-(--primary-text-color) flex justify-center items-center text-lg font-bold cursor-pointer"
                 data-state="-">
                 -
             </button>
@@ -554,9 +554,9 @@ if (orderBasket) {
     </div>
 ` : ''}
                                 <div class="w-full  bg-[#A2DDCE] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
-                                    <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 group-hover:text-white flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
-                                    <input type="number" class="w-1/3 text-sm text-center outline-none text-(--primary-text-color) transition-all duration-300 group-hover:text-white in-fa" readonly value="${prod.quantity}">
-                                    <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 group-hover:text-white flex justify-center items-center cursor-pointer" data-state="-">-</button>
+                                    <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 group-hover:text-(--primary-text-color) flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
+                                    <input type="number" class="w-1/3 text-sm text-center outline-none text-(--primary-text-color) transition-all duration-300 group-hover:text-(--primary-text-color) in-fa" readonly value="${prod.quantity}">
+                                    <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 group-hover:text-(--primary-text-color) flex justify-center items-center cursor-pointer" data-state="-">-</button>
                                 </div>
                             </div>
                             <div class="text-left shrink-0">
@@ -574,56 +574,56 @@ if (orderBasket) {
                         let element = document.createElement('div')
                         element.classList = 'bg-[#00000] rounded-2xl p-4 flex gap-4 items-center shadow-sm border border-(--border-color) parentItem'
                         element.innerHTML = `
-    <div class="w-16 h-20 sm:w-20 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-[#111]">
-        <img src="${imgPath + prod.mainImg}" class="size-full object-cover" alt="${prod.title}">
-    </div>
+                            <div class="w-16 h-20 sm:w-20 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-[#111]">
+                                <img src="${imgPath + prod.mainImg}" class="size-full object-cover" alt="${prod.title}">
+                            </div>
 
-    <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
+                            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
 
-        <div class="flex flex-col gap-1 min-w-0">
-            <h3 class="font-bold text-gray-200 text-sm leading-6 whitespace-normal break-words">
-                ${prod.title}
-            </h3>
+                                <div class="flex flex-col gap-1 min-w-0">
+                                    <h3 class="font-bold text-gray-200 text-sm leading-6 whitespace-normal break-words">
+                                        ${prod.title}
+                                    </h3>
 
-            <p class="text-xs text-gray-500 leading-5 max-h-10 overflow-hidden ellipsis-2">
-                ${prod.summary ? prod.summary : prod.description || ''}
-            </p>
+                                    <p class="text-xs text-gray-500 leading-5 max-h-10 overflow-hidden ellipsis-2">
+                                        ${prod.summary ? prod.summary : prod.description || ''}
+                                    </p>
 
-            ${Array.isArray(prod.selected_features) && prod.selected_features.length
-                                ? `<p class="text-[11px] text-gray-400 leading-5 break-words">
-                    ${prod.selected_features.map(item => `${item.feature}: ${item.value}`).join('، ')}
-                </p>`
-                                : ''}
-        </div>
+                                    ${Array.isArray(prod.selected_features) && prod.selected_features.length
+                                                        ? `<p class="text-[11px] text-gray-400 leading-5 break-words">
+                                            ${prod.selected_features.map(item => `${item.feature}: ${item.value}`).join('، ')}
+                                        </p>`
+                                                        : ''}
+                                </div>
 
-        <div class="w-full bg-[#A2DDCE] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns"
-            data-product-id="${prod.id}"
-            data-cart-key="${getProductCartKey(prod)}"
-            data-feature-value-id="${prod.feature_value_id || ''}"
-            data-count="${prod.count || 0}">
+                                <div class="w-full bg-[#A2DDCE] transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns"
+                                    data-product-id="${prod.id}"
+                                    data-cart-key="${getProductCartKey(prod)}"
+                                    data-feature-value-id="${prod.feature_value_id || ''}"
+                                    data-count="${prod.count || 0}">
 
-            <button onclick="event.stopPropagation(); setCount(this)"
-                class="w-1/3 text-lg font-bold text-black transition-all duration-300 flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
-                ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''}
-                data-state="+">+</button>
+                                    <button onclick="event.stopPropagation(); setCount(this)"
+                                        class="w-1/3 text-lg font-bold text-(--primary-text-color) transition-all duration-300 flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}"
+                                        ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''}
+                                        data-state="+">+</button>
 
-            <input type="number"
-                class="w-1/3 text-sm text-center outline-none text-black in-fa"
-                readonly value="${prod.quantity}">
+                                    <input type="number"
+                                        class="w-1/3 text-sm text-center outline-none text-(--primary-text-color) in-fa"
+                                        readonly value="${prod.quantity}">
 
-            <button onclick="event.stopPropagation(); setCount(this)"
-                class="w-1/3 text-lg font-bold text-black flex justify-center items-center cursor-pointer"
-                data-state="-">-</button>
-        </div>
-    </div>
+                                    <button onclick="event.stopPropagation(); setCount(this)"
+                                        class="w-1/3 text-lg font-bold text-(--primary-text-color) flex justify-center items-center cursor-pointer"
+                                        data-state="-">-</button>
+                                </div>
+                            </div>
 
-    <div class="shrink-0 self-start text-left min-w-[65px]">
-        <p class="font-bold text-gray-200 text-sm in-fa price whitespace-nowrap">
-            ${prod.secondary_price ? prod.secondary_price : prod.primary_price}
-        </p>
-        <p class="text-xs text-gray-400">تومان</p>
-    </div>
-`
+                            <div class="shrink-0 self-start text-left min-w-[65px]">
+                                <p class="font-bold text-gray-200 text-sm in-fa price whitespace-nowrap">
+                                    ${prod.secondary_price ? prod.secondary_price : prod.primary_price}
+                                </p>
+                                <p class="text-xs text-gray-400">تومان</p>
+                            </div>
+                        `
                         if (parentCart) parentCart.append(element)
                     })
                 }

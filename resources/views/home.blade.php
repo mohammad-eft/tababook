@@ -155,67 +155,98 @@
                 <a href="#" class="text-sm text-(--secondary-text-color)">مشاهده همه</a>
             </div>
             <div class="max-w-full w-full py-2 px-1 grid grid-cols-2 lg:grid-cols-5 gap-4 justify-start overflow-x-auto lg:overflow-x-visible">
+                
                 @foreach ($products as $product)
-                 @php
-                            $defaultValueIds = $product->default_value_ids ?? [];
-                            $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : '';
-                        @endphp
+                    @php
+                        $defaultValueIds = $product->default_value_ids ?? [];
+                        $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : '';
+
+                        // قیمت‌های ترکیب پیش‌فرض
+                        $displayPrimaryPrice = $product->primary_price;
+                        $displaySpecialPrice = $product->secondary_price;
+
+                        // قیمت نهایی قابل پرداخت
+                        $displayFinalPrice = $displaySpecialPrice ?: $displayPrimaryPrice;
+                    @endphp
+
                     <div
-                            class="w-full bg-white flex flex-col gap-2 justify-start items-center rounded-xl cart_shdow p-2 products" data-product-id="{{ $product->id }}">
+                        class="w-full bg-white flex flex-col gap-2 justify-start items-center rounded-xl cart_shdow p-2 products"
+                        data-product-id="{{ $product->id }}">
+
                         <div class="w-full flex justify-center items-center relative py-7">
                             <a href={{ route('product.show', [$product->id]) }} class="block">
                                 <img src="{{ asset('storage/' . $product->image) }}" alt=""
-                                     class="max-w-full max-h-24 lg:max-h-42">
+                                    class="max-w-full max-h-24 lg:max-h-42">
                             </a>
+
                             @if ($product->percent)
                                 <span
-                                        class="lg:px-2 px-1 lg:py-1 py-0.5 bg-(--discount-color) rounded-md text-xs max-lg:text-[9px] text-white absolute top-0 right-0">{{ $product->percent }}%</span>
+                                    class="lg:px-2 px-1 lg:py-1 py-0.5 bg-(--discount-color) rounded-md text-xs max-lg:text-[9px] text-white absolute top-0 right-0">
+                                    {{ $product->percent }}%
+                                </span>
                             @endif
-
                         </div>
+
                         <div class="w-full flex flex-col gap-1.5 lg:gap-2.5 justify-start items-start">
                             <a href={{ route('product.show', [$product->id]) }}
-                                class="lg:text-lg text-sm font-bold max-w-full truncate text-(--primary-text-color) in-fa">{{ $product->title }}</a>
-                            <span class="text-[#ADB4B2] text-sm h-10 max-h-10 ellipsis-2 text-(--secondary-text) in-fa">{{ $product->summary }}</span>
+                                class="lg:text-lg text-sm font-bold max-w-full truncate text-(--primary-text-color) in-fa">
+                                {{ $product->title }}
+                            </a>
 
-                            <div class="flex items-center gap-3">
-                            @if ($product->secondary_price)
-                                    <div class="line-through text-[#a1a1aa] text-[10px] in-fa">
-                                        {{ number_format($product->primary_price) }} تومان
-                                    </div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <strong class="text-[15px] in-fa">{{ number_format($product->secondary_price) }}</strong>
-                                    <span class="text-[10px] text-[#71717a]">تومان
-                                    </span>
-                                </div>
+                            <span class="text-[#ADB4B2] text-sm h-10 max-h-10 ellipsis-2 text-(--secondary-text) in-fa">
+                                {{ $product->summary }}
+                            </span>
 
-                            @else
-                                <div class="flex items-center justify-between gap-2">
-                                    <strong class="text-[15px] in-fa">{{ number_format($product->primary_price) }}</strong>
-                                    <span class="text-[10px] text-[#71717a]">تومان
+                            {{-- Price --}}
+                            <div class="flex flex-wrap justify-center items-center gap-2 mt-4 min-h-8 w-full">
+
+                                @if ($displaySpecialPrice && $displaySpecialPrice > 0)
+                                    <span class="font-black text-[#14563C] text-sm in-fa">
+                                        {{ number_format($displaySpecialPrice) }}
+                                        <span class="text-xs">تومان</span>
                                     </span>
-                                </div>
-                            @endif
+
+                                    <del class="text-xs text-gray-400 in-fa">
+                                        {{ number_format($displayPrimaryPrice) }}
+                                    </del>
+                                @else
+                                    <span class="font-black text-[#14563C] text-sm in-fa">
+                                        {{ number_format($displayPrimaryPrice) }}
+                                        <span class="text-xs">تومان</span>
+                                    </span>
+                                @endif
+
                             </div>
-                            <div class="addToCartBtns w-full"
-                                         data-product-id="{{ $product->id }}"
-                                         data-count="{{ $product->count }}"
-                                         data-value-ids='@json($defaultValueIds)'
-                                         data-feature-value-id="{{ $defaultFeatureValueId }}"
-                                         data-original-price="{{ $product->primary_price }}"
-                                         data-special-price="{{ $product->secondary_price }}">
-                                        @if ($product->count > 0)
-                                            <button type="button" onclick="addToCart(this)" aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید"
-                                                    class="grid px-3 py-1.5 text-xs w-full font-bold text-white shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
-                                                افزودن به سبد خرید
-                                            </button>
-                                        @else
-                                            <button type="button" disabled aria-label="ناموجود" class="grid h-[30px] w-[30px] place-items-center rounded-[7px] bg-neutral-700 md:h-8 md:w-8">×</button>
-                                        @endif
-                                    </div>
+
+                            {{-- Add To Cart --}}
+                            <div class="addToCartBtns mt-auto h-11 shrink-0 w-full"
+                                data-product-id="{{ $product->id }}"
+                                data-count="{{ $product->count }}"
+                                data-value-ids='@json($defaultValueIds)'
+                                data-feature-value-id="{{ $defaultFeatureValueId }}"
+                                data-original-price="{{ $product->primary_price }}"
+                                data-special-price="{{ $product->secondary_price }}">
+
+                                @if ($product->count > 0)
+                                    <button type="button" onclick="addToCart(this)"
+                                        class="w-full h-full flex items-center justify-center gap-2 bg-[#A2DDCE] hover:brightness-110 text-(--primary-text-color) text-xs rounded-xl transition cursor-pointer">
+
+                                        <span class="font-bold">افزودن به سبد خرید</span>
+
+                                    </button>
+                                @else
+                                    <button type="button"
+                                        class="flex w-full h-full items-center justify-center rounded-full bg-red-50 text-xs font-bold text-red-600 cursor-not-allowed"
+                                        disabled>
+                                        عدم موجودی
+                                    </button>
+                                @endif
+
+                            </div>
                         </div>
                     </div>
                 @endforeach
+
             </div>
         </section>
         @endif
@@ -257,63 +288,92 @@
             <div class="max-w-full w-full py-2 px-1 grid grid-cols-2 lg:grid-cols-5 gap-4 justify-start overflow-x-auto lg:overflow-x-visible">
 
                 @foreach ($newProducts as $product)
-                @php
-                            $defaultValueIds = $product->default_value_ids ?? [];
-                            $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : '';
-                        @endphp
+                    @php
+                        $defaultValueIds = $product->default_value_ids ?? [];
+                        $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : '';
+
+                        // قیمت‌های ترکیب پیش‌فرض
+                        $displayPrimaryPrice = $product->primary_price;
+                        $displaySpecialPrice = $product->secondary_price;
+
+                        // قیمت نهایی قابل پرداخت
+                        $displayFinalPrice = $displaySpecialPrice ?: $displayPrimaryPrice;
+                    @endphp
+
                     <div
-                            class="w-full bg-white flex flex-col gap-2 justify-start items-center rounded-xl cart_shdow p-2 pb-5 products" data-product-id="{{ $product->id }}">
+                        class="w-full bg-white flex flex-col gap-2 justify-start items-center rounded-xl cart_shdow p-2 products"
+                        data-product-id="{{ $product->id }}">
+
                         <div class="w-full flex justify-center items-center relative py-7">
                             <a href={{ route('product.show', [$product->id]) }} class="block">
                                 <img src="{{ asset('storage/' . $product->image) }}" alt=""
-                                     class="max-w-full max-h-24 lg:max-h-42">
+                                    class="max-w-full max-h-24 lg:max-h-42">
                             </a>
+
                             @if ($product->percent)
                                 <span
-                                        class="lg:px-2 px-1 lg:py-1 py-0.5 bg-(--discount-color) rounded-md text-xs max-lg:text-[9px] text-white absolute top-0 right-0">{{ $product->percent }}%</span>
+                                    class="lg:px-2 px-1 lg:py-1 py-0.5 bg-(--discount-color) rounded-md text-xs max-lg:text-[9px] text-white absolute top-0 right-0">
+                                    {{ $product->percent }}%
+                                </span>
                             @endif
-
                         </div>
+
                         <div class="w-full flex flex-col gap-1.5 lg:gap-2.5 justify-start items-start">
                             <a href={{ route('product.show', [$product->id]) }}
-                                class="lg:text-lg text-sm font-bold max-w-full truncate text-(--primary-text-color)">{{ $product->title }}</a>
-                            <span class="text-[#ADB4B2] text-sm h-10 max-h-10 ellipsis-2 text-(--secondary-text-color)">{{ $product->summary }}</span>
+                                class="lg:text-lg text-sm font-bold max-w-full truncate text-(--primary-text-color) in-fa">
+                                {{ $product->title }}
+                            </a>
 
-                            <div class="flex items-center gap-3">
-                                @if ($product->secondary_price)
-                                    <div class="line-through text-[#a1a1aa] text-[10px] in-fa">
-                                        {{ number_format($product->primary_price) }} تومان
-                                    </div>
-                                    <div class="flex items-center justify-between gap-2">
-                                        <strong class="text-[15px] in-fa">{{ number_format($product->secondary_price) }}</strong>
-                                        <span class="text-[10px] text-[#71717a]">تومان
-                                        </span>
-                                    </div>
+                            <span class="text-[#ADB4B2] text-sm h-10 max-h-10 ellipsis-2 text-(--secondary-text) in-fa">
+                                {{ $product->summary }}
+                            </span>
 
+                            {{-- Price --}}
+                            <div class="flex flex-wrap justify-center items-center gap-2 mt-4 min-h-8 w-full">
+
+                                @if ($displaySpecialPrice && $displaySpecialPrice > 0)
+                                    <span class="font-black text-[#14563C] text-sm in-fa">
+                                        {{ number_format($displaySpecialPrice) }}
+                                        <span class="text-xs">تومان</span>
+                                    </span>
+
+                                    <del class="text-xs text-gray-400 in-fa">
+                                        {{ number_format($displayPrimaryPrice) }}
+                                    </del>
                                 @else
-                                    <div class="flex items-center justify-between gap-2">
-                                        <strong class="text-[15px] in-fa">{{ number_format($product->primary_price) }}</strong>
-                                        <span class="text-[10px] text-[#71717a]">تومان
-                                        </span>
-                                    </div>
+                                    <span class="font-black text-[#14563C] text-sm in-fa">
+                                        {{ number_format($displayPrimaryPrice) }}
+                                        <span class="text-xs">تومان</span>
+                                    </span>
                                 @endif
+
                             </div>
-                            <div class="addToCartBtns w-full"
-                                         data-product-id="{{ $product->id }}"
-                                         data-count="{{ $product->count }}"
-                                         data-value-ids='@json($defaultValueIds)'
-                                         data-feature-value-id="{{ $defaultFeatureValueId }}"
-                                         data-original-price="{{ $product->primary_price }}"
-                                         data-special-price="{{ $product->secondary_price }}">
-                                        @if ($product->count > 0)
-                                            <button type="button" onclick="addToCart(this)" aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید"
-                                                    class="grid px-3 py-1.5 text-xs w-full font-bold text-white shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-wait disabled:opacity-70 sm:p-2.5 p-1.5">
-                                                    افزودن به سبد خرید
-                                            </button>
-                                        @else
-                                            <button type="button" disabled aria-label="ناموجود" class="grid h-[30px] w-[30px] place-items-center rounded-[7px] bg-neutral-700 md:h-8 md:w-8">×</button>
-                                        @endif
-                                    </div>
+
+                            {{-- Add To Cart --}}
+                            <div class="addToCartBtns mt-auto h-11 shrink-0 w-full"
+                                data-product-id="{{ $product->id }}"
+                                data-count="{{ $product->count }}"
+                                data-value-ids='@json($defaultValueIds)'
+                                data-feature-value-id="{{ $defaultFeatureValueId }}"
+                                data-original-price="{{ $product->primary_price }}"
+                                data-special-price="{{ $product->secondary_price }}">
+
+                                @if ($product->count > 0)
+                                    <button type="button" onclick="addToCart(this)"
+                                        class="w-full h-full flex items-center justify-center gap-2 bg-[#A2DDCE] hover:brightness-110 text-(--primary-text-color) text-xs rounded-xl transition cursor-pointer">
+
+                                        <span class="font-bold">افزودن به سبد خرید</span>
+
+                                    </button>
+                                @else
+                                    <button type="button"
+                                        class="flex w-full h-full items-center justify-center rounded-full bg-red-50 text-xs font-bold text-red-600 cursor-not-allowed"
+                                        disabled>
+                                        عدم موجودی
+                                    </button>
+                                @endif
+
+                            </div>
                         </div>
                     </div>
                 @endforeach
