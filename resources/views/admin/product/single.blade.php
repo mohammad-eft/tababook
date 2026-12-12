@@ -7,11 +7,11 @@
 @section('content')
     <!-- breadcrumb -->
     <section
-        class="w-11/12 mx-auto lg:mb-5 py-5 flex flex-row justify-between items-center text-[#beb1d6] text-xs lg:text-sm mt-5">
+        class="w-11/12 mx-auto lg:mb-5 py-5 flex flex-row justify-between items-center text-[#B4A0D4] text-xs lg:text-sm mt-5">
         <nav class="flex flex-row items-center text-xs lg:text-base">
             <div>
                 <a href="{{ route('home') }}" class="leading-[2.17]">
-                    <span class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple)">طبابوک</span>
+                    <span class="border-b border-[#B4A0D4] lg:border-none text-[#66827a]">طبابوک</span>
                     <span class="mx-3 text-(--primary-text-color)">/</span>
                 </a>
             </div>
@@ -22,13 +22,13 @@
                         @csrf
                         <input type="hidden" name="categoryId" value="{{ $category->id }}">
                         <button type="submit"
-                            class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple) cursor-pointer">
+                            class="border-b border-[#95ADA2] lg:border-none text-[#4c6b62] hover:text-[#66827a] transition-colors cursor-pointer">
                             {{ $category->title }}
                         </button>
                         <span class="mx-3 text-(--primary-text-color)">/</span>
                     </form>
                 @else
-                    <span class="leading-[2.17] text-(--pastel-purple)">
+                    <span class="leading-[2.17] text-[#66827a]">
                         بدون دسته بندی
                         <span class="mx-3 text-(--primary-text-color)">/</span>
                     </span>
@@ -37,7 +37,7 @@
 
             <div>
                 <a href="{{ route('product.show', $product->id) }}" class="leading-[2.17]">
-                    <span class="border-b border-[#beb1d6] lg:border-none text-(--pastel-purple)">
+                    <span class="border-b border-[#B4A0D4] lg:border-none text-[#66827a]">
                         {{ $product->title }}
                     </span>
                 </a>
@@ -62,7 +62,7 @@
                         <div class="w-full overflow-x-auto touch-pan-x" style="scrollbar-width:none;">
                             <div class="flex flex-row items-center mt-5 mb-3">
                                 @foreach ($galleryMedia as $media)
-                                    <div class="cursor-pointer rounded borderborder-gray-800 p-1 ml-2 gallery">
+                                    <div class="cursor-pointer rounded borderborder-[#D5DFE4] p-1 ml-2 gallery">
                                         <div class="w-[72px] h-[72px] gallery_pack_single">
                                             <img class="size-full object-cover" loading="lazy"
                                                 src="{{ asset('storage/' . $media->media_path) }}"
@@ -92,21 +92,21 @@
                         <div class="mt-5 space-y-4" id="productFeatureSelector">
                             <div>
                                 <h3 class="font-bold text-sm">انتخاب ویژگی‌های محصول</h3>
-                                <p class="text-xs text-[#9B91A9] mt-1">
+                                <p class="text-xs text-[#8c908e] mt-1">
                                     برای مشاهده گزینه‌های بعدی، ابتدا یک مورد را انتخاب کنید.
                                 </p>
                             </div>
 
                             <div id="productFeatureLevels" class="space-y-4"></div>
 
-                            <p id="featureSelectionHint" class="text-xs text-[#9B91A9]">
+                            <p id="featureSelectionHint" class="text-xs text-[#8c908e]">
                                 لطفاً ویژگی‌های محصول را انتخاب کنید.
                             </p>
                         </div>
                     @endif
 
                     @if (count($product->attributes) > 0)
-                        <div class="w-full pb-3 lg:pb-0 border-bborder-gray-800 lg:border-none px-2 lg:px-0">
+                        <div class="w-full pb-3 lg:pb-0 border-bborder-[#D5DFE4] lg:border-none px-2 lg:px-0">
                             <h3 class="text-lg font-bold py-3 hidden lg:block">ویژگی ها</h3>
 
                             <h3 class="text-base font-bold py-3 lg:hidden flex flex-row justify-between items-center">
@@ -125,7 +125,7 @@
                                 @foreach ($product->attributes as $attr)
                                     {{-- @if ($product->attributes[0] !== $attr) --}}
                                     {{-- @if ($product->attributes[0] !== $attr) --}}
-                                        <li class="w-24 lg:w-full bg-(--cream-color) p-2 rounded-md h-full">
+                                        <li class="w-24 lg:w-full bg-(--cream-color) border border-[#D5DFE4] p-2 rounded-xl h-full shadow-[0_2px_7px_rgba(76,107,98,0.06)]">
                                             <div class="flex flex-row items-center">
                                                 <p class="text-sm text-[var(--primary-text-color-secondary)]">
                                                     {{ $attr['key'] }}
@@ -150,10 +150,10 @@
                         </div>
 
                         <div class="hidden lg:flex flex-row gap-4 justify-center items-center mt-4">
-                            <hr class="border-tborder-gray-800 w-1/6 xl:w-full">
+                            <hr class="border-tborder-[#D5DFE4] w-1/6 xl:w-full">
 
                             <a href="#attrDesktop"
-                                class="px-4 py-2 rounded-md flex flex-row gap-2 items-center justify-center borderborder-gray-800 cursor-pointer w-4/6 xl:w-full">
+                                class="px-4 py-2 rounded-md flex flex-row gap-2 items-center justify-center borderborder-[#D5DFE4] cursor-pointer w-4/6 xl:w-full">
                                 <span class="text-(--primary-text-color) text-sm font-bold w-[120px]">مشاهده ویژگی ها</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 320 512">
                                     <path fill="var(--color-fill)"
@@ -161,7 +161,7 @@
                                 </svg>
                             </a>
 
-                            <hr class="border-tborder-gray-800 w-1/6 xl:w-full">
+                            <hr class="border-tborder-[#D5DFE4] w-1/6 xl:w-full">
                         </div>
                     @endif
 
@@ -175,7 +175,7 @@
                                         d="M64 64a32 32 0 1 1 128 0A32 32 0 1 1 64 64zM16 176c-8.8 0-16 7.2-16 16V448h64V192H32c-8.8 0-16-7.2-16-16z" />
                                 </svg>
                             </span>
-                            <p class="text-sm leading-[2.15] text-[#beb1d6] text-justify">
+                            <p class="text-sm leading-[2.15] text-[#B4A0D4] text-justify">
                                 {{ $product->summary }}
                             </p>
                         </div>
@@ -186,7 +186,7 @@
                 <!-- buy box (desktop) -->
                 <div class="hidden lg:block lg:w-1/2 xl:w-5/12">
                     <div class="sticky top-10">
-                        <div class="bg-[#FBF6EF] rounded-md p-5 text-(--primary-text-color) shadow-md shadow-gray-300">
+                        <div class="bg-[#FBF6EF] rounded-2xl p-5 text-(--primary-text-color) border border-[#D5DFE4] shadow-[0_8px_24px_rgba(76,107,98,0.10)]">
                             <h3 class="pb-2 font-medium">فروشنده</h3>
 
                             <div class="flex flex-row items-start gap-4 py-4 border-b border-(--border-color)">
@@ -199,7 +199,7 @@
                                     <div class="text-left">
                                         <div class="hidden flex-row items-end gap-3 secondary-price"
                                             id="featureOldPriceWrap">
-                                            <span class="text-xs text-[#beb1d6] line-through in-fa abolished"
+                                            <span class="text-xs text-[#B4A0D4] line-through in-fa abolished"
                                                 id="featureOldPrice"></span>
                                             <span
                                                 class="hidden px-2 leading-[1.9] bg-[var(--color-discount-bg)] text-(--discount-color-text) text-xs font-medium rounded-full percent in-fa"
@@ -224,13 +224,13 @@
                                     <button type="button" {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }}
                                         onclick="addToCart(this)" aria-label="افزودن به سبد خرید"
                                         title="افزودن به سبد خرید" data-product-id="{{ $product->id }}"
-                                        class="grid px-3 py-2 w-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-(--primary-text-clor) font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                                        class="grid px-3 py-2 w-full text-xs shrink-0 place-items-center rounded-xl border border-[#95ADA2] bg-[#A2DDCE] text-(--primary-text-color) font-bold shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#95ADA2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
                                         افزودن به سبد خرید
                                     </button>
                                 </div>
 
-                                <p class="text-xs text-rose-500 mt-2 hidden" data-feature-stock-message></p>
+                                <p class="text-xs text-[#ed8a9c] mt-2 hidden" data-feature-stock-message></p>
                             </div>
                         </div>
                     </div>
@@ -250,7 +250,7 @@
 
                 @foreach ($product->attributes as $attribute)
                     {{-- @if ($attribute['key'] !== 'رنگ') --}}
-                        <div class="flex flex-row border-b border-gray-200">
+                        <div class="flex flex-row border-b border-[#D5DFE4]">
                             <div class="w-1/4 p-1 text-[10px] bg-(--cream-color) leading-[180%] py-1.5">
                                 {{ $attribute['key'] }}
                             </div>
@@ -314,12 +314,12 @@
                         @foreach ($product->attributes as $attribute)
                             {{-- @if ($attribute['key'] !== 'رنگ') --}}
                                 <div class="flex flex-row items-start">
-                                    <div class="w-1/4 text-[#beb1d6] text-sm py-3 leading-[2.17]">
+                                    <div class="w-1/4 text-[#B4A0D4] text-sm py-3 leading-[2.17]">
                                         {{ $attribute['key'] }}
                                     </div>
                                     @if ($attribute['key'] !== 'رنگ')
                                     <div
-                                        class="w-3/4 text-sm py-3 leading-[2.17] {{ $loop->last ? '' : 'border-bborder-gray-800' }}">
+                                        class="w-3/4 text-sm py-3 leading-[2.17] {{ $loop->last ? '' : 'border-bborder-[#D5DFE4]' }}">
                                         {{ $attribute['value'] }}
                                     </div>
                                     @else
@@ -338,7 +338,7 @@
 
     <!-- buy bar (mobile) -->
     <div
-        class="w-full px-2 py-3 bg-[#FBF6EF] fixed bottom-0 right-0 lg:hidden border-tborder-gray-800 text-(--primary-text-color) z-40">
+        class="w-full px-2 py-3 bg-[#FBF6EF] fixed bottom-0 right-0 lg:hidden border-t border-[#D5DFE4] text-(--primary-text-color) shadow-[0_-6px_20px_rgba(76,107,98,0.08)] z-40">
         <div class="flex flex-row justify-between items-center py-2 gap-3">
             <div class="w-1/2 h-12 addToCartBtns pr-5" data-product-id="{{ $product->id }}"
                 data-count="{{ $product->count ?? 0 }}" data-value-ids="[]" data-feature-value-id=""
@@ -347,14 +347,14 @@
 
                 <button type="button" {{ ($product->count ?? 0) < 1 ? 'disabled' : '' }} onclick="addToCart(this)"
                     aria-label="افزودن به سبد خرید" title="افزودن به سبد خرید" data-product-id="{{ $product->id }}"
-                    class="grid px-3 py-1.5 w-full h-full text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-(--primary-text-color) font-bold transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
+                    class="grid px-3 py-1.5 w-full h-full text-xs shrink-0 place-items-center rounded-xl border border-[#95ADA2] bg-[#A2DDCE] text-(--primary-text-color) font-bold shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#95ADA2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
 
                     افزودن به سبد خرید
                 </button>
             </div>
 
             <div class="flex flex-row items-center gap-2 text-sm" id="footer-price">
-                <span class="hidden font-bold text-xs text-gray-400 in-fa line-through abolished"
+                <span class="hidden font-bold text-xs text-[#8c908e] in-fa line-through abolished"
                     id="mobileOldPrice"></span>
                 <span class="font-bold in-fa mainPrice"
                     id="mobileMainPrice">{{ number_format($product->secondary_price ?: $product->primary_price) }}</span>
@@ -391,7 +391,7 @@
             const CART_ICON = `افزودن به سبد خرید`;
 
             const ADD_BTN_CLASS =
-                'grid w-full h-full px-3 py-1.5 text-white font-bold text-xs shrink-0 place-items-center rounded-[7px] bg-[#A2DDCE] text-(--primary-text-color) transition-all duration-200 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
+                'grid w-full h-full px-3 py-1.5 text-(--primary-text-color) font-bold text-xs shrink-0 place-items-center rounded-xl border border-[#95ADA2] bg-[#A2DDCE] shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#95ADA2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
 
             const money = value => Number(value || 0).toLocaleString('fa-IR');
             const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];
@@ -483,12 +483,12 @@
                 const siblings = option.parentElement?.children || [];
 
                 [...siblings].forEach(element => {
-                    element.classList.remove('ring-3', 'ring-blue-500');
-                    element.classList.add('ring-1', 'ring-gray-400');
+                    element.classList.remove('ring-3', 'ring-[#66827a]');
+                    element.classList.add('ring-1', 'ring-[#D5DFE4]');
                 });
 
-                option.classList.remove('ring-1', 'ring-gray-400');
-                option.classList.add('ring-3', 'ring-blue-500');
+                option.classList.remove('ring-1', 'ring-[#D5DFE4]');
+                option.classList.add('ring-3', 'ring-[#66827a]');
             }
 
             function updatePrice(value) {
@@ -665,10 +665,10 @@
 
                     if (feature.name == 'رنگ') {
                         option.className =
-                            `rounded-full border border-gray-800 size-7 bg-[${value.name}] text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons`;
+                            `rounded-full border-2 border-white size-7 bg-[${value.name}] text-xs shadow-[0_2px_7px_rgba(76,107,98,0.18)] transition hover:shadow-[0_3px_10px_rgba(76,107,98,0.24)] ring-1 ring-offset-2 ring-[#95ADA2] featureButtons`;
                     } else {
                         option.className =
-                            'rounded-lg border border-gray-800 px-3 py-2 text-xs transition hover:border-(--pastel-purple) ring-1 ring-offset-2 ring-gray-400 featureButtons';
+                            'rounded-xl border border-[#95ADA2] bg-[#A2DDCE] text-[#4c6b62] px-4 py-2 text-xs font-semibold shadow-[0_2px_8px_rgba(76,107,98,0.10)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_4px_12px_rgba(76,107,98,0.18)] ring-1 ring-offset-2 ring-[#D5DFE4] featureButtons';
 
                         option.textContent = value.name || value.title || '—';
                     }
