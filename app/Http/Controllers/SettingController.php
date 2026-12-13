@@ -567,4 +567,9 @@ class SettingController extends Controller
         }
         return redirect()->back();
     }
+
+    public function pageNotFound(){
+        $setting = homeSetting::document();
+        return view('404', ['setting' => $setting]);
+    }
 }

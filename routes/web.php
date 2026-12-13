@@ -290,7 +290,7 @@ route::group([
     Route::get('/delete/{discuntCode}','delete')->name('delete');
     Route::post('/checkCode','checkCode')->name('checkCode')->withoutMiddleware([AuthMiddleware::class]);
 });
-
+Route::fallback([SettingController::class, 'pageNotFound']);
 // ->middleware(AdminMiddleware::class . ':create_discuntCode')
 // ->middleware(AdminMiddleware::class . ':create_discuntCode')
 // ->middleware(AdminMiddleware::class . ':list_discuntCode')
