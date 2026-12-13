@@ -50,7 +50,6 @@
 
 
 <main>
-
     
 <!-- Hero -->
 <section id="about" class="bg-cream overflow-hidden py-12 sm:py-16 lg:py-20">

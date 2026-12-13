@@ -1,141 +1,302 @@
 
- @extends('app.document')
- @section('title', 'ارتباط با ما')
- @section('content')
-    <div class="w-full flex flex-col pb-4">
-        <div class="bg-white rounded-lg">
+@extends('app.document')
 
-            <h2 class="text-lg font-bold text-[red] p-4 text-center">لیست ارتباط با ما</h2>
-            <a href="{{ route('contactUs.create') }}" class="text-sky-700">برگشت</a>
+@section('title', 'ارتباط با ما')
 
-            <form class="flex flex-col gap-5" action="{{ route('contactUs.deleteAll') }}" method="post">
-                @csrf
-               
-                <div class="w-11/12 mx-auto flex flex-row justify-between items-center">
-                    <div class="flex flex-row items-center gap-3">
-                        <input type="checkbox" id="all" onchange="checkAll()">
-                        <label for="all" class="text-gray-700 text-xs">انتخاب همه</label>
-                    </div>
-                    <div class="flex justify-center">
-                        <button
-                            class="w-fit flex flex-row items-center justify-center bg-red-500 hover:bg-red-600 p-1 rounded-sm cursor-pointer"
-                            title="حذف">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                <path fill="white"
-                                    d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
-                            </svg>
-                        </button>
-                    </div>
+@section('content')
+    @php
+        $contacts = Auth::user()->contactUs;
+    @endphp
+
+    <div class="w-full min-h-screen bg-[#fbf6ef] py-6 lg:py-10" dir="rtl">
+
+        <div class="w-11/12 max-w-7xl mx-auto">
+
+            {{-- Header --}}
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8">
+
+                <div>
+                  
+
+                    <h1 class="text-xl sm:text-2xl font-black text-[#354e46]">
+                        پیام‌های ارتباط با ما
+                    </h1>
+
+                   
                 </div>
-                <div
-                    class="w-11/12 mx-auto shadow-md rounded mb-5 overflow-x-auto [&::-webkit-scrollbar]:hidden lg:overflow-visible">
-                    <div
-                        class="w-full flex flex-row lg:grid lg:grid-cols-12 items-center divide-x divide-[#f1f1f4] sticky -top-5">
-                        <div class="text-center text-xs font-medium text-gray-600 bg-gray-100 h-full">
-                            <div class="w-10 lg:w-full h-10 text-gray-100"></div>
-                        </div>
-                        <div class="px-1 w-full lg:px-6 py-3 text-center text-xs font-medium text-gray-600 bg-gray-100">
-                            <span class="block w-10 lg:w-full text-center">ردیف</span>
-                        </div>
-                        <div class="px-1 w-full lg:px-6 py-3 text-center text-xs font-medium text-gray-600 bg-gray-100 col-span-2">
-                            <span class="block w-20 lg:w-full">عنوان</span>
-                        </div>
-                        <div class="px-1 w-full lg:px-6 py-3 text-center text-xs font-medium text-gray-600 bg-gray-100 col-span-2">
-                            <span class="block w-[120px] lg:w-full">توضیحات</span>
-                        </div>
-                        <div class="px-1 w-full lg:px-6 py-3 text-center text-xs font-medium text-gray-600 bg-gray-100 col-span-2">
-                            <span class="block w-24 lg:w-full">شماره تماس</span>
-                        </div>
-                        <div class="px-1 w-full lg:px-6 py-3 text-center text-xs font-medium text-gray-600 bg-gray-100 col-span-4">
-                            <span class="block w-[220px] lg:w-full">عملیات</span>
+
+                <a href="{{ route('contactUs.create') }}"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#4c6b62] hover:bg-[#3c594f] text-white text-sm font-bold transition-all shadow-sm">
+
+                    <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 19l-7-7 7-7" />
+                    </svg>
+
+                    بازگشت
+                </a>
+
+            </div>
+
+            {{-- Main Content --}}
+            <div class="bg-white rounded-2xl border border-[#eee8df] shadow-sm overflow-hidden">
+
+                {{-- Toolbar --}}
+                <form action="{{ route('contactUs.deleteAll') }}" method="POST"
+                    id="contactForm" class="w-full">
+
+                    @csrf
+
+                    <div class="p-4 sm:p-5 border-b border-[#f0ece6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                        <div>
+                            <h2 class="font-bold text-[#354e46] text-sm sm:text-base">
+                                فهرست پیام‌ها
+                            </h2>
+                            
                         </div>
 
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+
+                            <label class="flex items-center gap-2 cursor-pointer text-xs sm:text-sm text-gray-600">
+                                <input type="checkbox" id="all" onchange="checkAll()"
+                                    class="size-4 accent-[#4c6b62] cursor-pointer rounded">
+                                انتخاب همه
+                            </label>
+
+                            <button type="submit"
+                                onclick="return confirm('آیا از حذف پیام‌های انتخاب‌شده اطمینان دارید؟')"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-bold transition-all">
+
+                                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16" />
+                                </svg>
+
+                                حذف انتخاب‌شده‌ها
+                            </button>
+
+                        </div>
                     </div>
-                    <div class="bg-white divide-y divide-[#f1f1f4]">
-                        @php
-                            $i = 1;
-                         @endphp
-                        @foreach (Auth::user()->contactUs as $contactUs)
-                                    <div
-                                        class="w-full flex flex-row lg:grid lg:grid-cols-12 items-center divide-x divide-[#f1f1f4]">
-                                         <div
-                                            class="p-1 lg:p-3 text-xs lg:text-sm h-full flex items-center justify-center text-gray-900 text-center">
-                                            <div class="w-10 lg:w-full">
-                                                <input type="checkbox" class="check" name="allContactUs[]" value="{{ $contactUs->id }}">
+
+                    {{-- Desktop Table --}}
+                    <div class="hidden lg:block overflow-x-auto">
+
+                        <table class="w-full text-sm text-center">
+
+                            <thead class="bg-[#f8f5ef] text-[#4c6b62]">
+                                <tr>
+                                    <th class="px-4 py-4 w-12">انتخاب</th>
+                                    <th class="px-4 py-4 w-16">ردیف</th>
+                                    <th class="px-4 py-4">عنوان</th>
+                                    <th class="px-4 py-4">توضیحات</th>
+                                    <th class="px-4 py-4">شماره تماس</th>
+                                    <th class="px-4 py-4 w-40">عملیات</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="divide-y divide-[#f1ede7]">
+
+                                @forelse($contacts as $i => $contactUs)
+
+                                    <tr class="hover:bg-[#fcfaf6] transition-colors">
+
+                                        <td class="px-4 py-5">
+                                            <input type="checkbox" name="allContactUs[]"
+                                                value="{{ $contactUs->id }}"
+                                                class="check size-4 accent-[#4c6b62] cursor-pointer">
+                                        </td>
+
+                                        <td class="px-4 py-5 text-gray-400 font-medium">
+                                            {{ $i + 1 }}
+                                        </td>
+
+                                        <td class="px-4 py-5">
+                                            <span class="font-bold text-[#354e46]">
+                                                {{ $contactUs->title }}
+                                            </span>
+                                        </td>
+
+                                        <td class="px-4 py-5 max-w-xs">
+                                            <p class="text-gray-500 text-xs leading-7 line-clamp-2">
+                                                {{ $contactUs->description }}
+                                            </p>
+                                        </td>
+
+                                        <td class="px-4 py-5">
+                                            <span class="text-gray-600 font-medium" dir="ltr">
+                                                {{ $contactUs->phoneNumber }}
+                                            </span>
+                                        </td>
+
+                                        <td class="px-4 py-5">
+                                            <div class="flex items-center justify-center gap-2">
+
+                                                <a href="{{ route('contactUs.show', [$contactUs]) }}"
+                                                    title="مشاهده"
+                                                    class="size-9 rounded-lg bg-[#eaf1ed] text-[#4c6b62] hover:bg-[#4c6b62] hover:text-white flex items-center justify-center transition-all">
+                                                    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                            d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7z" />
+                                                        <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+                                                    </svg>
+                                                </a>
+
+                                                <a href="{{ route('contactUs.edit', [$contactUs]) }}"
+                                                    title="ویرایش"
+                                                    class="size-9 rounded-lg bg-[#f2edf9] text-[#9479bd] hover:bg-[#9479bd] hover:text-white flex items-center justify-center transition-all">
+                                                    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                            d="M16.862 4.487l1.687-1.688a2.12 2.12 0 013 3l-12.75 12.75a4.5 4.5 0 01-1.897 1.13L4 20.25l.57-2.902a4.5 4.5 0 011.13-1.897L16.862 4.487z" />
+                                                    </svg>
+                                                </a>
+
+                                                <a href="{{ route('contactUs.delete', [$contactUs]) }}"
+                                                    onclick="return confirm('از حذف این پیام اطمینان دارید؟')"
+                                                    title="حذف"
+                                                    class="size-9 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all">
+                                                    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                            d="M6 7h12m-11 0l.8 13h8.4L17 7M9 7V4h6v3m-5 4v5m4-5v5" />
+                                                    </svg>
+                                                </a>
+
                                             </div>
-                                        </div>
-                                        <div
-                                            class="p-1 lg:p-3 text-xs lg:text-sm h-full flex items-center justify-center text-gray-900 text-center">
-                                            <span class="block w-10 lg:w-full">{{ $i }}</span>
-                                        </div>
-                                       
-                                        <div
-                                            class="p-1 lg:p-3 text-xs lg:text-sm h-full flex items-center justify-center text-gray-900 text-center col-span-2">
-                                            <span class="block w-20 lg:w-full">{{ $contactUs->title }}</span>
-                                        </div>
-                                        <div
-                                            class="p-1 lg:p-3 text-xs lg:text-sm h-full flex items-center justify-center text-gray-900 lg:w-full text-center col-span-2 overflow-y-auto break-words scrolling-auto">
-                                            <span
-                                                class="block w-[120px] lg:w-full">{{ $contactUs->description }}</span>
-                                        </div>
-                                        <div
-                                            class="p-1 lg:p-3 text-xs lg:text-sm h-full flex items-center justify-center text-gray-900 w-[500px] lg:w-full text-center col-span-2">
-                                            <span class="block w-24 lg:w-full">{{ $contactUs->phoneNumber }}</span>
+                                        </td>
+
+                                    </tr>
+
+                                @empty
+
+                                    <tr>
+                                        <td colspan="6" class="py-16">
+                                            <div class="flex flex-col items-center justify-center">
+
+                                                <div class="size-20 rounded-full bg-[#f8f5ef] flex items-center justify-center mb-4">
+                                                    <svg class="size-9 text-[#95ADA2]" fill="none" stroke="currentColor"
+                                                        viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1.5"
+                                                            d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                                                    </svg>
+                                                </div>
+
+                                                <h3 class="font-bold text-[#354e46]">
+                                                    هنوز پیامی ثبت نشده!
+                                                </h3>
+
+                                        
+
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                @endforelse
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    {{-- Mobile Cards --}}
+                    <div class="lg:hidden divide-y divide-[#f1ede7]">
+
+                        @forelse($contacts as $i => $contactUs)
+
+                            <div class="p-4 sm:p-5 hover:bg-[#fcfaf6] transition-colors">
+
+                                <div class="flex items-start gap-3">
+
+                                    <input type="checkbox" name="allContactUs[]"
+                                        value="{{ $contactUs->id }}"
+                                        class="check size-4 mt-1 accent-[#4c6b62] cursor-pointer">
+
+                                    <div class="flex-1 min-w-0">
+
+                                        <div class="flex items-start justify-between gap-2">
+
+                                            <div class="min-w-0">
+                                                <span class="text-[10px] text-gray-400">
+                                                    پیام شماره {{ $i + 1 }}
+                                                </span>
+
+                                                <h3 class="font-bold text-[#354e46] text-sm mt-1 break-words">
+                                                    {{ $contactUs->title }}
+                                                </h3>
+                                            </div>
+
+                                            <span class="shrink-0 text-[10px] bg-[#eaf1ed] text-[#4c6b62] rounded-full px-2.5 py-1">
+                                                پیام
+                                            </span>
+
                                         </div>
 
-                                      
-                                            <div class="lg:w-full w-[220px] lg:col-span-3 grid grid-cols-3 divide-x divide-[#f1f1f4] items-center w-[300px]">
+                                        <p class="text-xs text-gray-500 leading-7 mt-3 break-words">
+                                            {{ $contactUs->description }}
+                                        </p>
 
-                                                <ul class="text-sm mt-1 rounded-sm p-1 grid grid-cols-3 justify-center">
-                                                    <li class="flex justify-center">
-                                                        <a href="{{ route('contactUs.show', [$contactUs]) }}"
-                                                            class="w-fit flex flex-row items-center justify-center bg-sky-500 hover:bg-sky-600 p-1 rounded-sm"
-                                                            title="مشاهده">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
-                                                                viewBox="0 0 576 512">
-                                                                <path fill="white"
-                                                                    d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z" />
-                                                            </svg>
-                                                        </a>
-                                                    </li>
-                                                    <li class="flex justify-center">
-                                                        <a href="{{ route('contactUs.edit', [$contactUs]) }}"
-                                                            class="w-fit flex flex-row items-center justify-center bg-green-500 hover:bg-green-600 p-1 rounded-sm"
-                                                            title="ویرایش">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
-                                                                viewBox="0 0 512 512">
-                                                                <path fill="white"
-                                                                    d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
-                                                            </svg>
-                                                        </a>
-                                                    </li>
-                                                    <li class="flex justify-center">
-                                                        <a href="{{ route('contactUs.delete', [$contactUs]) }}"
-                                                            class="w-fit flex flex-row items-center justify-center bg-red-500 hover:bg-red-600 p-1 rounded-sm"
-                                                            title="حذف">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
-                                                                viewBox="0 0 448 512">
-                                                                <path fill="white"
-                                                                    d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
-                                                            </svg>
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                               
-                                @php
-                                    $i++;
-                                @endphp
-                            @endforeach
+                                        <div class="flex items-center gap-2 text-xs text-gray-500 mt-3">
+                                            <svg class="size-4 text-[#95ADA2]" fill="none"
+                                                stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke-width="1.8"
+                                                    d="M3 5a2 2 0 012-2h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3a2 2 0 01-2 2A16 16 0 013 5z" />
+                                            </svg>
 
+                                            <span dir="ltr">{{ $contactUs->phoneNumber }}</span>
+                                        </div>
 
-                        {{-- <div class="p-1 lg:p-3 text-xs text-center lg:text-sm h-full flex items-center justify-center font-medium">
-                                        <a href="{{ route('cpm.create', [$career])}}" class="text-sky-700">ایجاد منوی شخصی سازی شده </a>
-                                    </div> --}}
-                    
-                </div>
-            </form>
+                                        <div class="flex items-center gap-2 mt-4 pt-3 border-t border-[#f1ede7]">
+
+                                            <a href="{{ route('contactUs.show', [$contactUs]) }}"
+                                                class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#eaf1ed] text-[#4c6b62] text-xs font-bold">
+                                                مشاهده
+                                            </a>
+
+                                            <a href="{{ route('contactUs.edit', [$contactUs]) }}"
+                                                class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#f2edf9] text-[#9479bd] text-xs font-bold">
+                                                ویرایش
+                                            </a>
+
+                                            <a href="{{ route('contactUs.delete', [$contactUs]) }}"
+                                                onclick="return confirm('از حذف این پیام اطمینان دارید؟')"
+                                                class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-red-50 text-red-500 text-xs font-bold">
+                                                حذف
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        @empty
+
+                            <div class="py-14 text-center">
+                                <p class="text-sm font-bold text-[#354e46]">
+                                    هنوز پیامی ثبت نشده است.
+                                </p>
+                               
+                            </div>
+
+                        @endforelse
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <p class="text-center text-[11px] text-gray-400 mt-5">
+                مدیریت پیام‌های کاربران طبابوک
+            </p>
+
         </div>
+
     </div>
-</div>
+
     <script src="{{ asset('assets/js/checkAll.js') }}"></script>
 @endsection

@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Http\Controllers;
 
 use App\classes\homeSetting;
@@ -17,6 +16,148 @@ use Log;
 
 class CategoryController extends Controller
 {
+    private function applyDefaultFeature($product): void
+    {
+        $tree = $this->buildProductFeatureTree((int) $product->id);
+
+        if (empty($tree)) {
+            // محصول ساده
+            $product->has_stock = (int) $product->count > 0;
+            return;
+        }
+
+        // محصول متغیر: اگر حتی یکی از گزینه‌ها موجود باشد، «موجود» حساب می‌شود
+        $product->has_stock = collect($this->collectLeaves($tree))
+            ->contains(fn($leaf) => ($leaf['count'] ?? 0) > 0);
+
+        $leaf = $this->resolveDefaultLeaf($tree) ?? $this->cheapestAvailableLeaf($tree);
+
+        if (!$leaf) {
+            return;
+        }
+
+        $product->primary_price = $leaf['original_price'];
+        $product->secondary_price = $leaf['special_price'];
+        $product->count = $leaf['count'];
+    }
+
+    private function resolveDefaultLeaf(array $features): ?array
+    {
+        foreach ($features as $feature) {
+            $default = collect($feature['values'] ?? [])
+                ->first(fn($value) => !empty($value['is_default']));
+
+            if (!$default) {
+                continue;
+            }
+
+            $children = $default['children'] ?? [];
+
+            if (empty($children)) {
+                return $default;
+            }
+
+            $leaf = $this->resolveDefaultLeaf($children);
+
+            if ($leaf) {
+                return $leaf;
+            }
+        }
+
+        return null;
+    }
+
+    private function collectLeaves(array $features): array
+    {
+        $leaves = [];
+
+        foreach ($features as $feature) {
+            foreach (collect($feature['values'] ?? []) as $value) {
+                $children = $value['children'] ?? [];
+
+                if (empty($children)) {
+                    $leaves[] = $value;
+                } else {
+                    $leaves = array_merge($leaves, $this->collectLeaves($children));
+                }
+            }
+        }
+
+        return $leaves;
+    }
+
+    private function cheapestAvailableLeaf(array $features): ?array
+    {
+        $leaves = collect($this->collectLeaves($features))
+            ->filter(fn($leaf) => ($leaf['count'] ?? 0) > 0);
+
+        return $leaves
+            ->sortBy(fn($leaf) => $leaf['special_price'] ?: $leaf['original_price'])
+            ->first();
+    }
+
+    private function buildProductFeatureTree(int $productId): array
+    {
+        $features = DB::table('product_features')
+            ->where('product_id', $productId)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $values = DB::table('product_feature_values')
+            ->whereIn(
+                'product_feature_id',
+                $features->pluck('id')
+            )
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return $this->buildFeatureNodes(
+            $features,
+            $values,
+            null
+        );
+    }
+
+    private function buildFeatureNodes(
+        $features,
+        $values,
+        ?int $parentValueId
+    ): array {
+        return $features
+            ->where('parent_value_id', $parentValueId)
+            ->values()
+            ->map(function ($feature) use ($features, $values) {
+                $featureValues = $values
+                    ->where('product_feature_id', $feature->id)
+                    ->values()
+                    ->map(function ($value) use ($features, $values) {
+                        return [
+                            'id' => (int) $value->id,
+                            'name' => $value->name,
+                            'original_price' => $value->original_price,
+                            'special_price' => $value->special_price,
+                            'count' => (int) ($value->count ?? 0),
+                            'is_default' => (bool) ($value->is_default ?? false),
+                            'children' => $this->buildFeatureNodes(
+                                $features,
+                                $values,
+                                (int) $value->id
+                            ),
+                        ];
+                    });
+
+                return [
+                    'attribute_id' => (int) $feature->attribute_id,
+                    'name' => $feature->name,
+                    'type' => $feature->type,
+                    'values' => $featureValues,
+                ];
+            })
+            ->all();
+    }
+
     public function create()
     {
         $categories = category::all();
@@ -155,7 +296,7 @@ class CategoryController extends Controller
         // اگه کاربر خودش «رنگ» فرستاده، تکراری نشه
         $attributes = array_values(array_filter(
             $attributes,
-            fn($a) => trim((string)($a['key'] ?? '')) !== 'رنگ'
+            fn($a) => trim((string) ($a['key'] ?? '')) !== 'رنگ'
         ));
 
         array_unshift($attributes, ['id' => $colorId, 'key' => 'رنگ']);
@@ -182,26 +323,33 @@ class CategoryController extends Controller
 
     public function relatedProducts(category $category)
     {
-        // return $category;
-        // $logo = logo::first();
-        // $services = service::all();
         $categories = category::with('products')->has('products')->get();
-        $products = $category->products;
+
+        // with('media') برای جلوگیری از کوئری جداگانه به‌ازای هر محصول
+        $products = $category->products()->with('media')->get();
+
         foreach ($products as $product) {
-            if ($product->media->isNotEmpty()) {
-                foreach ($product->media as $media) {
-                    if ($media['is_main']) {
-                        $product['image'] = $media['media_path'];
-                        break;
-                    } else {
-                        $product['image'] = 'default.jpg';
-                    }
+            $product['image'] = 'default.jpg';
+
+            foreach ($product->media as $media) {
+                if ($media['is_main']) {
+                    $product['image'] = $media['media_path'];
+                    break;
                 }
-            } else {
-                $product['image'] = 'default.jpg';
+            }
+
+            // محصول متغیر: قیمت و موجودی از ویژگی پیش‌فرض
+            $this->applyDefaultFeature($product);
+
+            if ($product->secondary_price && $product->primary_price > 0) {
+                $product->percent = intval(
+                    ($product->primary_price - $product->secondary_price) / $product->primary_price * 100
+                );
             }
         }
+
         $setting = homeSetting::document();
+
         return view('user.product.index', [
             'currentCat' => $category,
             'categories' => $categories,
@@ -215,7 +363,14 @@ class CategoryController extends Controller
         $products = product::all();
 
         $user = Auth::user();
-        $cats = category::all();
+        $cats = category::whereNot('title', 'بدون دسته بندی')->get();
+        foreach ($cats as $cat) {
+            if (!$cat->image) {
+                $cat['image'] = 'default.jpg';
+            } else {
+                $cat['image'] = $cat->image;
+            }
+        }
         $setting = homeSetting::document();
         return view('user.category.index', [
             'products' => $products,
@@ -248,7 +403,7 @@ class CategoryController extends Controller
                 continue;
             }
 
-            $key = trim((string)($item['key'] ?? ''));
+            $key = trim((string) ($item['key'] ?? ''));
             if ($key === '') {
                 continue;
             }
@@ -300,7 +455,7 @@ class CategoryController extends Controller
         $rows = collect($items)
             ->map(fn($i) => [
                 'id' => $i['id'] ?? null,
-                'key' => trim((string)($i['key'] ?? '')),
+                'key' => trim((string) ($i['key'] ?? '')),
             ])
             ->filter(fn($i) => $i['key'] !== '')
             ->unique('key')

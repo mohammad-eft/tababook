@@ -4,9 +4,49 @@
 
 @section('content')
 
-<div id="message" class="fixed top-[-100px] left-1/2 -translate-x-1/2 z-[200] transition-all duration-500">
-    <div class="bg-white rounded-xl shadow-lg px-5 py-3"></div>
-</div>
+<div class="w-full h-dvh fixed inset-0 bg-[#4c6b62]/50 backdrop-blur-sm z-[999] flex justify-center items-center invisible opacity-0 transition-all duration-300"
+        id="successMessage">
+
+        <div class="w-11/12 sm:w-8/12 lg:w-1/3 p-6 rounded-2xl bg-[#FBF6EF] relative shadow-2xl shadow-[#66827a]/15 border border-[#D5DFE4] transition-all duration-300 whiteBlock scale-80">
+
+            <!-- Close Button -->
+            <button onclick="closeMessage()"
+                class="absolute cursor-pointer top-4 left-4 text-[#8c908e] hover:text-[#4c6b62] hover:bg-[#f7f2e8] p-2 rounded-full transition">
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
+                </svg>
+            </button>
+
+            <!-- Success Icon -->
+            <div class="flex justify-center mt-4 mb-5">
+                <div class="w-20 h-20 bg-[#bbdfca]/40 rounded-full flex justify-center items-center ring-8 ring-[#bbdfca]/20">
+                    <svg class="w-10 h-10 text-[#66827a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m5 12 4 4L19 6"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="text-center">
+
+                <h3 class="text-xl sm:text-2xl font-bold text-[#4c6b62] mb-3">
+                    عملیات موفقیت‌آمیز بود!
+                </h3>
+
+                <p class="text-sm sm:text-base leading-7 text-[#8c908e] mb-6">
+                   اطلاعات درباره ما ذخیره شد
+                </p>
+
+                <!-- Button -->
+                <button onclick="closeMessage()"
+                    class="w-full cursor-pointer py-3 rounded-xl bg-[#A2DDCE] hover:brightness-110 text-[#4c6b62] font-bold border border-[#95ADA2]/40 shadow-sm shadow-[#66827a]/10 transition-all duration-300 hover:shadow-md hover:shadow-[#66827a]/15 active:scale-[0.98]">
+                    متوجه شدم
+                </button>
+
+            </div>
+
+        </div>
+    </div>
 
 <div class="w-full px-3 lg:px-6 py-6">
 
@@ -211,64 +251,35 @@
             {{-- Submit --}}
             <div class="flex justify-end mt-7">
                 <button
-                    type="button"
-                    onclick="showText(this)"
                     class="flex items-center justify-center gap-2 rounded-xl bg-[#294A38] hover:bg-[#1E3F34] text-white font-bold text-sm px-9 py-3.5 shadow-md shadow-[#294A38]/20 transition duration-200 cursor-pointer"
                 >
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M5 13l4 4L19 7"/>
                     </svg>
-                    ذخیره اطلاعات
+                    ذخیره 
                 </button>
             </div>
 
         </form>
     </div>
 </div>
-
+@session('success')
 <script>
-    let message = document.getElementById('message');
-    let messageContent = message.children[0];
-
-    function showText(el) {
-        let title = document.getElementById('title');
-
-        if (title.value.trim() === '') {
-            messageContent.innerHTML = `
-                <div class="text-sm font-bold text-red-500">
-                    لطفاً یک عنوان وارد کنید.
-                </div>
-            `;
-
-            showMessage('open');
-            setTimeout(() => showMessage('close'), 2000);
-            title.focus();
-        } else {
-            messageContent.innerHTML = `
-                <div class="text-sm font-bold text-[#42634F]">
-                    در حال ذخیره اطلاعات...
-                </div>
-            `;
-
-            showMessage('open');
-
-            el.disabled = true;
-            el.classList.add('opacity-60', 'cursor-not-allowed');
-
-            document.getElementById('form').submit();
+    function openMessage(){
+            document.getElementById('successMessage').classList.remove('invisible', 'opacity-0')
+            document.getElementById('successMessage').querySelector('.whiteBlock').classList.remove('scale-80')
         }
-    }
 
-    function showMessage(state) {
-        if (state === 'open') {
-            message.classList.remove('top-[-100px]');
-            message.classList.add('top-5');
-        } else {
-            message.classList.remove('top-5');
-            message.classList.add('top-[-100px]');
+        function closeMessage(){
+            document.getElementById('successMessage').classList.add('invisible', 'opacity-0')
+            document.getElementById('successMessage').querySelector('.whiteBlock').classList.add('scale-80')
         }
-    }
+        openMessage()
+        setTimeout(()=>{
+            closeMessage()
+        }, 3000)
 </script>
+@endsession
 
 @endsection

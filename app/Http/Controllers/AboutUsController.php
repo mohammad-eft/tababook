@@ -11,20 +11,30 @@ class AboutUsController extends Controller
 {
     public function create_edit(aboutUs $aboutUs = null)
     {
+        $aboutUs = aboutUs::first();
         $setting = homeSetting::document();
         return view('admin.aboutUs.create', ['aboutUs' => $aboutUs, 'setting'=>$setting]);
     }
 
     public function updateOrcreate(Request $request)
     {
+        $path = null;
+        if($request->hasFile('image')){
+            $name = $request->image->getClientOriginalName();
+            $path = $request->image->storeAs('abouUs', $name, 'public');
+        }
         aboutUs::upsert([
             'id' => isset($request->id) ? $request->id : 1,
             'title' => $request->title,
-            'description' => $request->description],
-            ['id'], // unique
-            ['title', 'description']);
+            'description' => $request->description,
+            'image_title' => $request->image_title,
+            'image_subtitle' => $request->image_subtitle,
+            'image' => $path,
+        ],
+        ['id'], // unique
+        ['title', 'description', 'image_title', 'image_subtitle', 'image']);
 
-        return to_route('aboutUs.list');
+        return redirect()->back()->with('success', 'اطلاعات درباره ما ثبت شد');
     }
 
     public function index()
