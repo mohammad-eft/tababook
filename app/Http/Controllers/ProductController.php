@@ -920,7 +920,7 @@ class ProductController extends Controller
             $mainMedia = $product->media->first();
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.jpg';
+                : 'default.png';
         }
 
         $setting = homeSetting::document();
@@ -1421,7 +1421,7 @@ class ProductController extends Controller
 
             $product->image = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.jpg';
+                : 'default.png';
 
             // بررسی ویژگی‌های متغیر محصول
             $features = DB::table('product_features')
@@ -1519,7 +1519,7 @@ class ProductController extends Controller
 
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.jpg';
+                : 'default.png';
         }
 
         return view('user.product.index', [
@@ -1574,7 +1574,7 @@ class ProductController extends Controller
 
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.jpg';
+                : 'default.png';
         }
 
         return view('user.product.index', [
@@ -1594,7 +1594,7 @@ class ProductController extends Controller
 
         $product->mainImg = $mainMedia
             ? $mainMedia->media_path
-            : 'default.jpg';
+            : 'default.png';
 
         // findProduct برای سبد خرید نیز باید اطلاعات درخت و ترکیب‌های محصول را برگرداند.
         $product->setAttribute(

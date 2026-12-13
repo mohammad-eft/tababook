@@ -24,8 +24,8 @@
                 <div class="w-full h-32 sm:h-40 flex items-center justify-center rounded-xl bg-[#F7F4ED] overflow-hidden">
 
                     <img
-                        src="{{ $category->image ? asset('storage/'.$category->image) : asset('storage/default.jpg') }}"
-                        onerror="this.onerror=null;this.src='{{ asset('storage/default.jpg') }}';"
+                        src="{{ $category->image ? asset('storage/'.$category->image) : asset('storage/default.png') }}"
+                        onerror="this.onerror=null;this.src='{{ asset('storage/default.png') }}';"
                         alt="{{ $category->title }}"
                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     >

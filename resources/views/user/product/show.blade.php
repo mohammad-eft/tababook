@@ -434,13 +434,13 @@
 
                                             @else
                                                 @php
-                                                    $imgSrc = asset('storage/default.jpg');
+                                                    $imgSrc = asset('storage/default.png');
                                                 @endphp
                                             @endif
                                         @endforeach
                                     @else
                                         @php
-                                            $imgSrc = asset('storage/default.jpg');
+                                            $imgSrc = asset('storage/default.png');
                                         @endphp
                                     @endif
                                     <img src="{{ $imgSrc }}" alt=""

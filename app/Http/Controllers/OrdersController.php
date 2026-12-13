@@ -637,12 +637,12 @@ class OrdersController extends Controller
                         $product['mainImg'] = $media['media_path'];
                         break;
                     } else {
-                        $product['mainImg'] = 'default.jpg';
+                        $product['mainImg'] = 'default.png';
                     }
                 }
 
             } else {
-                $product['mainImg'] = 'default.jpg';
+                $product['mainImg'] = 'default.png';
             }
         }
 
@@ -688,12 +688,12 @@ class OrdersController extends Controller
                         $product['mainImg'] = $media['media_path'];
                         break;
                     } else {
-                        $product['mainImg'] = 'default.jpg';
+                        $product['mainImg'] = 'default.png';
                     }
                 }
 
             } else {
-                $product['mainImg'] = 'default.jpg';
+                $product['mainImg'] = 'default.png';
             }
         }
 

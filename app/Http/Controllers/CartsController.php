@@ -358,7 +358,7 @@ class CartsController extends Controller
                     ? (int) $cart->unit_price
                     : $this->resolveProductPrice($product, $cart->featureValue);
 
-                $mainImage = 'default.jpg';
+                $mainImage = 'default.png';
                 foreach ($product->media as $media) {
                     if ($media->is_main) {
                         $mainImage = $media->media_path;
@@ -411,7 +411,7 @@ class CartsController extends Controller
                     'quantity' => (int) $cart->quantity,
                     'price' => $unitPrice,
                     'total' => $lineTotal,
-                    'img' => $pack->image ?: 'default.jpg',
+                    'img' => $pack->image ?: 'default.png',
                 ];
             }
         }

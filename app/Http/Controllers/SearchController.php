@@ -60,11 +60,11 @@ class SearchController extends Controller
                         $product->image = $media->media_path;
                         break;
                     } else {
-                        $product->image = 'default.jpg';
+                        $product->image = 'default.png';
                     }
                 }
             } else {
-                $product->image = 'default.jpg';
+                $product->image = 'default.png';
             }
 
             $this->applyDefaultFeature($product);
@@ -144,11 +144,11 @@ class SearchController extends Controller
                         $product->image = $media->media_path;
                         break;
                     } else {
-                        $product->image = 'default.jpg';
+                        $product->image = 'default.png';
                     }
                 }
             } else {
-                $product->image = 'default.jpg';
+                $product->image = 'default.png';
             }
             // محصول متغیر: قیمت و موجودی از ویژگی پیش‌فرض
             $this->applyDefaultFeature($product);

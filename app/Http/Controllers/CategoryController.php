@@ -329,7 +329,7 @@ class CategoryController extends Controller
         $products = $category->products()->with('media')->get();
 
         foreach ($products as $product) {
-            $product['image'] = 'default.jpg';
+            $product['image'] = 'default.png';
 
             foreach ($product->media as $media) {
                 if ($media['is_main']) {
@@ -366,7 +366,7 @@ class CategoryController extends Controller
         $cats = category::whereNot('title', 'بدون دسته بندی')->get();
         foreach ($cats as $cat) {
             if (!$cat->image) {
-                $cat['image'] = 'default.jpg';
+                $cat['image'] = 'default.png';
             } else {
                 $cat['image'] = $cat->image;
             }

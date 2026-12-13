@@ -89,7 +89,7 @@
                                 <td class="px-4 py-4">
                                     <a href="{{ route('product.show', $product->id) }}">
                                         <div class="flex justify-center">
-                                            <img src="{{ asset('storage/' . ($product['mainImg'] ?? 'default.jpg')) }}"
+                                            <img src="{{ asset('storage/' . ($product['mainImg'] ?? 'default.png')) }}"
                                                 alt="{{ $product->title }}" loading="lazy"
                                                 class="size-14 rounded-xl border border-slate-200 bg-slate-50 object-cover">
                                         </div>
