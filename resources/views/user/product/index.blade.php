@@ -19,11 +19,65 @@
 
                 <section class="p-[18px] border-b border-[#e4e4e7]">
                     <div class="font-bold text-sm mb-[15px]">دسته‌بندی</div>
-                    <div class="w-full max-h-[200px] overflow-y-auto">
-                        @foreach ($categories as $category)
-                            <label class="flex items-center gap-2 my-3 text-[13px] text-[#52525b]"><input
-                                        class="accent-[#ef394e] w-[17px] h-[17px] categories" type="checkbox"
-                                        data-filter="{{ $category->id }}">{{ $category->title }}</label>
+                    @php
+                        $parents = $categories->filter(fn ($c) => empty($c->parent_id));
+
+                        $childrenByParent = $categories
+                            ->filter(fn ($c) => !empty($c->parent_id))
+                            ->groupBy('parent_id');
+
+                        $orphans = $categories->filter(fn ($c) =>
+                            !empty($c->parent_id) && !$categories->contains('id', $c->parent_id)
+                        );
+                    @endphp
+
+                    <div class="w-full max-h-[300px] overflow-y-auto" id="categoryTree">
+                        @foreach ($parents as $parent)
+                            @php $kids = $childrenByParent->get($parent->id, collect()); @endphp
+
+                            <div class="category-group my-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="flex items-center gap-2 grow text-[13px] font-bold text-[#3f3f46]">
+                                        <input class="accent-[#ef394e] w-[17px] h-[17px] categories" type="checkbox"
+                                               data-filter="{{ $parent->id }}">
+                                        {{ $parent->title }}
+                                    </label>
+
+                                    @if ($kids->isNotEmpty())
+                                        <button type="button"
+                                                class="category-toggle flex items-center gap-1 p-1 rounded-md text-[#71717a] hover:bg-[#f4f4f5] cursor-pointer"
+                                                aria-expanded="false"
+                                                aria-label="نمایش زیردسته‌های {{ $parent->title }}">
+                                            <span class="category-badge hidden min-w-4 h-4 px-1 rounded-full bg-[#ef394e] text-white text-[10px] leading-4 text-center"></span>
+                                            <svg class="category-chevron w-4 h-4 transition-transform duration-200"
+                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                 stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m6 9 6 6 6-6" />
+                                            </svg>
+                                        </button>
+                                    @endif
+                                </div>
+
+                                @if ($kids->isNotEmpty())
+                                    <div class="category-children hidden mt-2 mr-2 pr-3 border-r border-[#e4e4e7]">
+                                        @foreach ($kids as $child)
+                                            <label class="flex items-center gap-2 my-2 text-[12px] text-[#71717a]">
+                                                <input class="accent-[#ef394e] w-[15px] h-[15px] categories" type="checkbox"
+                                                       data-filter="{{ $child->id }}">
+                                                {{ $child->title }}
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+
+                        @foreach ($orphans as $child)
+                            <label class="flex items-center gap-2 my-2 text-[12px] text-[#71717a]">
+                                <input class="accent-[#ef394e] w-[15px] h-[15px] categories" type="checkbox"
+                                       data-filter="{{ $child->id }}">
+                                {{ $child->title }}
+                            </label>
                         @endforeach
                     </div>
                 </section>
@@ -168,4 +222,44 @@
     </main>
 
     <script src="{{ asset('js/filterStore.js') }}"></script>
+    <script>
+        (() => {
+            const tree = document.getElementById('categoryTree');
+            if (!tree) return;
+
+            // نمایش تعداد زیردسته‌های تیک‌خورده روی دکمه، وقتی لیست بسته است
+            const refreshBadge = group => {
+                const badge = group.querySelector('.category-badge');
+                if (!badge) return;
+
+                const count = group.querySelectorAll('.category-children input:checked').length;
+
+                badge.textContent = count.toLocaleString('fa-IR');
+                badge.classList.toggle('hidden', count === 0);
+            };
+
+            // باز و بسته کردن زیردسته‌ها
+            tree.addEventListener('click', event => {
+                const button = event.target.closest('.category-toggle');
+                if (!button) return;
+
+                const group = button.closest('.category-group');
+                const children = group.querySelector('.category-children');
+                const isOpen = !children.classList.toggle('hidden');
+
+                button.setAttribute('aria-expanded', String(isOpen));
+                button.querySelector('.category-chevron').classList.toggle('rotate-180', isOpen);
+            });
+
+            tree.addEventListener('change', event => {
+                const group = event.target.closest('.category-group');
+                if (group) refreshBadge(group);
+            });
+
+            // «حذف فیلترها» چک‌باکس‌ها را بدون رویداد change خالی می‌کند
+            document.getElementById('resetFilters')?.addEventListener('click', () => {
+                setTimeout(() => tree.querySelectorAll('.category-group').forEach(refreshBadge));
+            });
+        })();
+    </script>
 @endsection

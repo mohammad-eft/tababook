@@ -23,10 +23,65 @@
 
                 <section class="p-[18px] border-b border-[#e4e4e7]">
                     <div class="font-bold text-sm mb-[15px]">دسته‌بندی</div>
-                    <div class="w-full max-h-[200px] overflow-y-auto">
-                        @foreach ($categories as $category)
-                            <label class="flex items-center gap-2 my-3 text-[13px] text-[#52525b]"><input
-                                class="accent-[#ef394e] w-[17px] h-[17px] categories" type="checkbox" data-filter="{{ $category->id }}">{{ $category->title }}</label>
+                    @php
+                        $parents = $categories->filter(fn ($c) => empty($c->parent_id));
+
+                        $childrenByParent = $categories
+                            ->filter(fn ($c) => !empty($c->parent_id))
+                            ->groupBy('parent_id');
+
+                        $orphans = $categories->filter(fn ($c) =>
+                            !empty($c->parent_id) && !$categories->contains('id', $c->parent_id)
+                        );
+                    @endphp
+
+                    <div class="w-full max-h-[300px] overflow-y-auto" id="categoryTree">
+                        @foreach ($parents as $parent)
+                            @php $kids = $childrenByParent->get($parent->id, collect()); @endphp
+
+                            <div class="category-group my-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="flex items-center gap-2 grow text-[13px] font-bold text-[#3f3f46]">
+                                        <input class="accent-[#ef394e] w-[17px] h-[17px] categories" type="checkbox"
+                                               data-filter="{{ $parent->id }}">
+                                        {{ $parent->title }}
+                                    </label>
+
+                                    @if ($kids->isNotEmpty())
+                                        <button type="button"
+                                                class="category-toggle flex items-center gap-1 p-1 rounded-md text-[#71717a] hover:bg-[#f4f4f5] cursor-pointer"
+                                                aria-expanded="false"
+                                                aria-label="نمایش زیردسته‌های {{ $parent->title }}">
+                                            <span class="category-badge hidden min-w-4 h-4 px-1 rounded-full bg-[#ef394e] text-white text-[10px] leading-4 text-center"></span>
+                                            <svg class="category-chevron w-4 h-4 transition-transform duration-200"
+                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                 stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m6 9 6 6 6-6" />
+                                            </svg>
+                                        </button>
+                                    @endif
+                                </div>
+
+                                @if ($kids->isNotEmpty())
+                                    <div class="category-children hidden mt-2 mr-2 pr-3 border-r border-[#e4e4e7]">
+                                        @foreach ($kids as $child)
+                                            <label class="flex items-center gap-2 my-2 text-[12px] text-[#71717a]">
+                                                <input class="accent-[#ef394e] w-[15px] h-[15px] categories" type="checkbox"
+                                                       data-filter="{{ $child->id }}">
+                                                {{ $child->title }}
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+
+                        @foreach ($orphans as $child)
+                            <label class="flex items-center gap-2 my-2 text-[12px] text-[#71717a]">
+                                <input class="accent-[#ef394e] w-[15px] h-[15px] categories" type="checkbox"
+                                       data-filter="{{ $child->id }}">
+                                {{ $child->title }}
+                            </label>
                         @endforeach
                     </div>
                 </section>
@@ -81,7 +136,9 @@
 
                 <div id="chips" class="block lg:hidden mb-3.5">
                     <button class="flex items-center gap-2 px-2 py-1 cursor-pointer rounded-full border border-gray-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-800" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M0 416c0 8.8 7.2 16 16 16l65.6 0c7.4 36.5 39.7 64 78.4 64s71-27.5 78.4-64L496 432c8.8 0 16-7.2 16-16s-7.2-16-16-16l-257.6 0c-7.4-36.5-39.7-64-78.4-64s-71 27.5-78.4 64L16 400c-8.8 0-16 7.2-16 16zm112 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM304 256a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm48-80c-38.7 0-71 27.5-78.4 64L16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l257.6 0c7.4 36.5 39.7 64 78.4 64s71-27.5 78.4-64l65.6 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-65.6 0c-7.4-36.5-39.7-64-78.4-64zM192 144a48 48 0 1 1 0-96 48 48 0 1 1 0 96zm78.4-64C263 43.5 230.7 16 192 16s-71 27.5-78.4 64L16 80C7.2 80 0 87.2 0 96s7.2 16 16 16l97.6 0c7.4 36.5 39.7 64 78.4 64s71-27.5 78.4-64L496 112c8.8 0 16-7.2 16-16s-7.2-16-16-16L270.4 80z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-800" viewBox="0 0 512 512">
+                            <!--! Font Awesome Pro 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+                            <path d="M0 416c0 8.8 7.2 16 16 16l65.6 0c7.4 36.5 39.7 64 78.4 64s71-27.5 78.4-64L496 432c8.8 0 16-7.2 16-16s-7.2-16-16-16l-257.6 0c-7.4-36.5-39.7-64-78.4-64s-71 27.5-78.4 64L16 400c-8.8 0-16 7.2-16 16zm112 0a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM304 256a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm48-80c-38.7 0-71 27.5-78.4 64L16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l257.6 0c7.4 36.5 39.7 64 78.4 64s71-27.5 78.4-64l65.6 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-65.6 0c-7.4-36.5-39.7-64-78.4-64zM192 144a48 48 0 1 1 0-96 48 48 0 1 1 0 96zm78.4-64C263 43.5 230.7 16 192 16s-71 27.5-78.4 64L16 80C7.2 80 0 87.2 0 96s7.2 16 16 16l97.6 0c7.4 36.5 39.7 64 78.4 64s71-27.5 78.4-64L496 112c8.8 0 16-7.2 16-16s-7.2-16-16-16L270.4 80z"/></svg>
                         <span class="text-sm text-gray-800">فیلتر </span>
                     </button>
                 </div>
@@ -139,4 +196,44 @@
     </main>
 
     <script src="{{ asset('js/filterStore.js') }}"></script>
+    <script>
+        (() => {
+            const tree = document.getElementById('categoryTree');
+            if (!tree) return;
+
+            // نمایش تعداد زیردسته‌های تیک‌خورده روی دکمه، وقتی لیست بسته است
+            const refreshBadge = group => {
+                const badge = group.querySelector('.category-badge');
+                if (!badge) return;
+
+                const count = group.querySelectorAll('.category-children input:checked').length;
+
+                badge.textContent = count.toLocaleString('fa-IR');
+                badge.classList.toggle('hidden', count === 0);
+            };
+
+            // باز و بسته کردن زیردسته‌ها
+            tree.addEventListener('click', event => {
+                const button = event.target.closest('.category-toggle');
+                if (!button) return;
+
+                const group = button.closest('.category-group');
+                const children = group.querySelector('.category-children');
+                const isOpen = !children.classList.toggle('hidden');
+
+                button.setAttribute('aria-expanded', String(isOpen));
+                button.querySelector('.category-chevron').classList.toggle('rotate-180', isOpen);
+            });
+
+            tree.addEventListener('change', event => {
+                const group = event.target.closest('.category-group');
+                if (group) refreshBadge(group);
+            });
+
+            // «حذف فیلترها» چک‌باکس‌ها را بدون رویداد change خالی می‌کند
+            document.getElementById('resetFilters')?.addEventListener('click', () => {
+                setTimeout(() => tree.querySelectorAll('.category-group').forEach(refreshBadge));
+            });
+        })();
+    </script>
 @endsection
