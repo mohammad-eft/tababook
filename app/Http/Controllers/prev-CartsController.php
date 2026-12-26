@@ -76,11 +76,11 @@ class CartsController extends Controller
                         $product['mainImg'] = $media['media_path'];
                         break;
                     } else {
-                        $product['mainImg'] = 'default.png';
+                        $product['mainImg'] = 'default.jpg';
                     }
                 }
             } else {
-                $product['mainImg'] = 'default.png';
+                $product['mainImg'] = 'default.jpg';
             }
 
             $cartData[] = [
@@ -130,11 +130,11 @@ class CartsController extends Controller
     //                         $cart->product->image = $media->media_path;
     //                         break;
     //                     } else {
-    //                         $cart->product->image = 'default.png';
+    //                         $cart->product->image = 'default.jpg';
     //                     }
     //                 }
     //             } else {
-    //                 $cart->product->image = 'default.png';
+    //                 $cart->product->image = 'default.jpg';
     //             }
     //         } elseif($cart->pack_id){
     //             if ($cart->pack->secondary_price) {
@@ -144,7 +144,7 @@ class CartsController extends Controller
     //                 $totalPrice += $cart->pack->primary_price * $cart->quantity;
     //             }
     //             if (!$cart->pack->image) {
-    //                 $cart->pack->image = 'default.png';
+    //                 $cart->pack->image = 'default.jpg';
     //             }
                     
     //         }

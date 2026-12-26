@@ -7,9 +7,12 @@ use App\Models\category;
 use App\Models\pack;
 use App\Models\product;
 use App\Models\setting;
+use App\Models\main_story;
+use App\Models\favorite_product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use DB;
+use Log;
 class SettingController extends Controller
 {
     private function resolveDefaultVariant(array $nodes): array
@@ -171,7 +174,7 @@ class SettingController extends Controller
             }
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-        return redirect()->back();
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
     public function bannerSettings()
@@ -223,7 +226,7 @@ class SettingController extends Controller
             }
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-        return redirect()->back();
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
     public function cardSettings()
@@ -272,7 +275,7 @@ class SettingController extends Controller
             }
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-        return redirect()->back();
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
     public function serviceSettings()
@@ -326,7 +329,7 @@ class SettingController extends Controller
             }
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-        return redirect()->back();
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
     public function footerSettings()
@@ -350,6 +353,7 @@ class SettingController extends Controller
         $footerDesignerUrl = setting::where('meta_key', 'footerDesignerUrl')->first();
         $footerServices = setting::where('meta_key', 'footerServices')->first();
         $footerCategories = setting::where('meta_key', 'footerCategories')->first();
+        $categories = category::all();
 
         $setting = homeSetting::document();
         return view('admin.setting.footer', [
@@ -370,6 +374,7 @@ class SettingController extends Controller
             'footerCopyright' => $footerCopyright,
             'footerDesignerText' => $footerDesignerText,
             'footerDesignerPhone' => $footerDesignerPhone,
+            'categories' => $categories,
             'footerDesignerUrl' => $footerDesignerUrl,
             'footerServices' => json_decode($footerServices),
             'footerCategories' => json_decode($footerCategories),
@@ -378,17 +383,56 @@ class SettingController extends Controller
 
     public function footerStore(Request $request)
     {
-        $settings = $request->all();
+        // dd($request->all());
+        $settings = $request->except('_token', '_method');
+
+        // پیشوند شبکه‌های اجتماعی
+        $socialPrefixes = [
+            'footerInstagram' => 'https://instagram.com/',
+            'footerTelegram'  => 'https://t.me/',
+            'footerRubika'    => 'https://rubika.ir/',
+            'footerBale'      => 'https://ble.ir/',
+            'footerEitaa'     => 'https://eitaa.com/',
+        ];
+
         foreach ($settings as $key => $value) {
-            $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
+
+            // تبدیل مقادیر به رشته
+            $value = is_string($value) ? trim($value) : $value;
+
+            // ساخت لینک شبکه اجتماعی
+            if (isset($socialPrefixes[$key]) && !empty($value)) {
+
+                // اگر لینک کامل بود، تغییرش نده
+                if (!preg_match('/^https?:\/\//i', $value)) {
+
+                    // حذف @ از ابتدای آیدی
+                    $username = ltrim($value, '@');
+
+                    // ساخت لینک نهایی
+                    $value = $socialPrefixes[$key] . $username;
+                }
+            }
+            if($value){
+                setting::updateOrCreate(
+                    ['meta_key' => $key],
+                    ['meta_value' => $value]
+                );
+
+            }
         }
-        return redirect()->back();
+
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
+
 
     public function home()
     {
         $setting = homeSetting::all();
-        $categories = category::all();
+        // $main_stories = main_story::all();
+        $staticUsers = homeSetting::staticUsers();
+        $categories = category::where('show_in_home', 1)->get();
+        $packs = pack::where('show_in_home', 1)->with('gallery')->get();
         $products = product::where('show_in_home', 1)->get();
         $newProducts = product::where('show_in_home', 1)->orderBy('created_at', 'desc')->limit(6)->get();
 
@@ -420,11 +464,11 @@ class SettingController extends Controller
                         $product->image = $media->media_path;
                         break;
                     } else {
-                        $product->image = 'default.png';
+                        $product->image = 'default.jpg';
                     }
                 }
             } else {
-                $product->image = 'default.png';
+                $product->image = 'default.jpg';
             }
             if ($product->secondary_price) {
                 $campare = $product->primary_price - $product->secondary_price;
@@ -531,15 +575,25 @@ class SettingController extends Controller
                     $q->where('user_id', Auth::id())->whereNull('order_id')->first();
                 }]);
             }
-        }
-        $packs = pack::all();
+            }
+            $favoriteProductIds = [];
+
+            if (Auth::check()) {
+                $favoriteProductIds = favorite_product::where('user_id', Auth::id())
+                    ->pluck('product_id')
+                    ->toArray();
+            }
+        $packs = pack::where('show_in_home', 1)->get();
         return view('home', [
             'setting' => $setting,
             'categories' => $categories,
+            'packs' => $packs,
             'products' => $products,
             'newProducts' => $newProducts,
+            'favoriteProductIds' => $favoriteProductIds,
+            // 'main_stories' => $main_stories,
             'cartProIds' => $cartProIds,
-            'packs' => $packs
+            'staticUsers' => $staticUsers,
         ]);
     }
 
@@ -565,11 +619,165 @@ class SettingController extends Controller
         foreach ($settings as $key => $value) {
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-        return redirect()->back();
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
-    public function pageNotFound(){
+    public function shippingSetting(){
         $setting = homeSetting::document();
-        return view('404', ['setting' => $setting]);
+        $initialPrice = setting::where('meta_key', 'initialPrice')->first();
+        $pricePerWeight = setting::where('meta_key', 'pricePerWeight')->first();
+        return view('admin.setting.shipping', [
+            'setting'=>$setting, 
+            'initialPrice'=>$initialPrice,
+            'pricePerWeight'=>$pricePerWeight
+        ]);
     }
+
+    public function storeInitialPrice(Request $request){
+        foreach($request->setting as $key => $value){
+            setting::upsert([
+                'meta_key'=>$key,
+                'meta_value'=>$value
+            ],['meta_key'], ['meta_value']);
+        }
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+    }
+    public function login_singupPageSetting(){
+        $setting = homeSetting::document();
+        $loginTitle=setting::where('meta_key','loginTitle')->first();
+        $loginSubTitle=setting::where('meta_key','loginSubTitle')->first();
+        $loginImage=setting::where('meta_key','loginImage')->first();
+        $loginPhoneNumber=setting::where('meta_key','loginPhoneNumber')->first();
+        $signUpTitle=setting::where('meta_key','signUpTitle')->first();
+        $SignUpSubTitle=setting::where('meta_key','SignUpSubTitle')->first();
+        $signUpImage=setting::where('meta_key','signUpImage')->first();
+        $rulesAndRegulations=setting::where('meta_key','rulesAndRegulations')->first();
+        $SignUpPhoneNumber=setting::where('meta_key','SignUpPhoneNumber')->first();
+        return view('admin.setting.login_signupPage', [
+            'setting'=>$setting,
+            'loginTitle'=>$loginTitle,
+            'loginSubTitle'=>$loginSubTitle,
+            'loginImage'=>$loginImage,
+            'loginPhoneNumber'=>$loginPhoneNumber,
+            'signUpTitle'=>$signUpTitle,
+            'SignUpSubTitle'=>$SignUpSubTitle,
+            'signUpImage'=>$signUpImage,
+            'SignUpPhoneNumber'=>$SignUpPhoneNumber,
+            'rulesAndRegulations'=>$rulesAndRegulations,
+        ]);
+    }
+
+    public function storeLogin_singupPageSetting(Request $request)
+    {
+        $request->validate([
+            'setting.loginTitle' => 'nullable|string|max:255',
+            'setting.loginSubTitle' => 'nullable|string',
+            'setting.loginPhoneNumber' => 'nullable|string|max:11',
+            
+            'setting.signUpTitle' => 'nullable|string|max:255',
+            'setting.SignUpSubTitle' => 'nullable|string',
+            'setting.SignUpPhoneNumber' => 'nullable|string|max:11',
+
+            'setting.loginImage' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'setting.signUpImage' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'setting.rulesAndRegulations' => 'nullable|string',
+        ]);
+
+        $settings = $request->input('setting', []);
+
+        // ذخیره تنظیمات متنی
+        $textSettings = [
+            'loginTitle',
+            'loginSubTitle',
+            'loginPhoneNumber',
+            'signUpTitle',
+            'SignUpSubTitle',
+            'SignUpPhoneNumber',
+            'rulesAndRegulations',
+        ];
+
+        foreach ($textSettings as $key) {
+
+            setting::upsert([
+                'meta_key' => $key,
+                'meta_value' => $settings[$key] ?? '',
+            ], ['meta_key'], ['meta_value']);
+
+        }
+
+
+        // ذخیره تصاویر ورود و ثبت نام
+        $imageSettings = [
+            'loginImage',
+            'signUpImage',
+        ];
+
+        foreach ($imageSettings as $key) {
+
+            if ($request->hasFile("setting.$key")) {
+
+                $file = $request->file("setting.$key");
+
+                $name = $file->getClientOriginalName();
+
+                $fullName = time() . '_' . $key . '_' . $name;
+
+                $path = $file->storeAs('settings', $fullName, 'public');
+
+                setting::upsert([
+                    'meta_key' => $key,
+                    'meta_value' => $path,
+                ], ['meta_key'], ['meta_value']);
+
+            }
+
+        }
+
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+    }
+    public function contactUsSetting(){
+        $setting = homeSetting::document();
+        $contactUsTitle=setting::where('meta_key','contactUsTitle')->first();
+        $contactUsSubTitle=setting::where('meta_key','contactUsSubTitle')->first();
+        $contactUsPhoneNumber=setting::where('meta_key','contactUsPhoneNumber')->first();
+        $contactUsEmail=setting::where('meta_key','contactUsEmail')->first();
+        return view('admin.setting.contactUs', [
+            'setting'=>$setting,
+            'contactUsTitle'=>$contactUsTitle,
+            'contactUsSubTitle'=>$contactUsSubTitle,
+            'contactUsPhoneNumber'=>$contactUsPhoneNumber,
+            'contactUsEmail'=>$contactUsEmail,
+        ]);
+    }
+    public function storeContactUsSetting(Request $request){
+        $request->validate([
+            'setting.contactUsTitle' => 'nullable|string|max:255',
+            'setting.contactUsSubTitle' => 'nullable|string',
+            'setting.contactUsPhoneNumber' => 'nullable|string|max:11',
+            'setting.contactUsEmail' => 'nullable|string|max:255',
+        ]);
+
+        $settings = $request->input('setting', []);
+
+        // ذخیره تنظیمات متنی
+        $textSettings = [
+            'contactUsTitle',
+            'contactUsSubTitle',
+            'contactUsPhoneNumber',
+            'contactUsEmail',
+
+        ];
+
+        foreach ($textSettings as $key) {
+
+            setting::upsert([
+                'meta_key' => $key,
+                'meta_value' => $settings[$key] ?? '',
+            ], ['meta_key'], ['meta_value']);
+
+        }
+
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+    }
+
 }

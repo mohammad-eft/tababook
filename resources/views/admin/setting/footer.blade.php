@@ -1,6 +1,42 @@
 @extends('admin.app.dashboard')
 @section('title', 'طبابوک | تنظیمات فوتر')
 @section('content')
+
+<div id="successMessage"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           @if (!session('success')) invisible opacity-0 -translate-y-4 @endif">
+
+        <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800">
+                {{ session('success') }}
+            </p>
+           
+        </div>
+
+        <button type="button"
+            onclick="this.closest('#successMessage').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
 <div class="max-w-6xl mx-auto pb-24">
 
     <!-- ==================== عنوان صفحه ==================== -->
@@ -113,7 +149,7 @@
                     </div>
                 </div>
 
-                @php
+                <!-- @php
                 $servicesItems = json_decode($footerServices->meta_value ?? '[]', true) ?: [
                 ['title' => 'فوتوکپی و پرینت', 'url' => '#'],
                 ['title' => 'اجاره بیلبورد', 'url' => '#'],
@@ -122,12 +158,12 @@
                 ['title' => 'سفارش تابلو خطاطی', 'url' => '#'],
                 ['title' => 'چاپ طرح روی ماگ', 'url' => '#'],
                 ];
-                @endphp
+                @endphp -->
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">آیتم‌های لیست</label>
                     <div id="services-items" class="space-y-2">
-                        @foreach ($servicesItems as $index => $item)
+                        <!-- @foreach ($servicesItems as $index => $item)
                         <div class="flex gap-2 items-center item-row">
                             <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,7 +183,7 @@
                                 </svg>
                             </button>
                         </div>
-                        @endforeach
+                        @endforeach -->
                     </div>
                     <input type="hidden" name="footerServices" id="footerServicesInput">
                 </div>
@@ -185,7 +221,7 @@
                     </div>
                 </div>
 
-                @php
+                <!-- @php
                 $categoriesItems = json_decode($footerCategories->meta_value ?? '[]', true) ?: [
                 ['title' => 'چاپ روی پارچه', 'url' => '#'],
                 ['title' => 'تابلو', 'url' => '#'],
@@ -196,12 +232,12 @@
                 ['title' => 'چاپ', 'url' => '#'],
                 ['title' => 'تجهیزات تبلیغاتی', 'url' => '#'],
                 ];
-                @endphp
+                @endphp -->
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">آیتم‌های لیست</label>
                     <div id="categories-items" class="space-y-2">
-                        @foreach ($categoriesItems as $index => $item)
+                        <!-- @foreach ($categoriesItems as $index => $item)
                         <div class="flex gap-2 items-center item-row">
                             <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -221,7 +257,7 @@
                                 </svg>
                             </button>
                         </div>
-                        @endforeach
+                        @endforeach -->
                     </div>
                     <input type="hidden" name="footerCategories" id="footerCategoriesInput">
                 </div>
@@ -309,86 +345,6 @@
             </div>
         </div>
 
-        {{-- <!-- ==================== شبکه‌های اجتماعی ==================== -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="border-b border-gray-100 bg-gradient-to-l from-sky-50/60 to-transparent px-6 py-4">
-                <h2 class="text-base md:text-lg font-semibold text-gray-800 flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                        </svg>
-                    </span>
-                    شبکه‌های اجتماعی
-                </h2>
-            </div>
-
-            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-
-                <div>
-                    <label for="footerInstagram" class="block text-sm font-medium text-gray-700 mb-2">اینستاگرام</label>
-                    <div class="relative">
-                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-pink-500">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                            </svg>
-                        </span>
-                        <input type="text" id="footerInstagram" name="footerInstagram"
-                            value="{{ old('footerInstagram', $footerInstagram->meta_value ?? '') }}"
-                            placeholder="https://instagram.com/..." dir="ltr"
-                            class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none transition">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="footerTelegram" class="block text-sm font-medium text-gray-700 mb-2">تلگرام</label>
-                    <div class="relative">
-                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sky-500">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-                            </svg>
-                        </span>
-                        <input type="text" id="footerTelegram" name="footerTelegram"
-                            value="{{ old('footerTelegram', $footerTelegram->meta_value ?? '') }}"
-                            placeholder="https://t.me/..." dir="ltr"
-                            class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none transition">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="footerWhatsapp" class="block text-sm font-medium text-gray-700 mb-2">واتساپ</label>
-                    <div class="relative">
-                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-500">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
-                            </svg>
-                        </span>
-                        <input type="text" id="footerWhatsapp" name="footerWhatsapp"
-                            value="{{ old('footerWhatsapp', $footerWhatsapp->meta_value ?? '') }}"
-                            placeholder="https://wa.me/..." dir="ltr"
-                            class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none transition">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="footerEmailSocial" class="block text-sm font-medium text-gray-700 mb-2">لینک ایمیل</label>
-                    <div class="relative">
-                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-rose-500">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                        </span>
-                        <input type="text" id="footerEmailSocial" name="footerEmailSocial"
-                            value="{{ old('footerEmailSocial', $footerEmailSocial->meta_value ?? '') }}"
-                            placeholder="mailto:info@example.com" dir="ltr"
-                            class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none transition">
-                    </div>
-                </div>
-
-            </div>
-        </div> --}}
-
         <!-- ==================== شبکه‌های اجتماعی ==================== -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="border-b border-gray-100 bg-gradient-to-l from-sky-50/60 to-transparent px-6 py-4">
@@ -418,7 +374,7 @@
                         </span>
                         <input type="text" id="footerInstagram" name="footerInstagram"
                             value="{{ old('footerInstagram', $footerInstagram->meta_value ?? '') }}"
-                            placeholder="https://instagram.com/..." dir="ltr"
+                            placeholder="@username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-pink-500 focus:ring-4 focus:ring-pink-100 outline-none transition">
                     </div>
                 </div>
@@ -434,7 +390,7 @@
                         </span>
                         <input type="text" id="footerTelegram" name="footerTelegram"
                             value="{{ old('footerTelegram', $footerTelegram->meta_value ?? '') }}"
-                            placeholder="https://t.me/..." dir="ltr"
+                            placeholder="@username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none transition">
                     </div>
                 </div>
@@ -474,7 +430,7 @@
                         </span>
                         <input type="text" id="footerRubika" name="footerRubika"
                             value="{{ old('footerRubika', $footerRubika->meta_value ?? '') }}"
-                            placeholder="https://rubika.ir/..." dir="ltr"
+                            placeholder="@username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-100 outline-none transition">
                     </div>
                 </div>
@@ -495,7 +451,7 @@
                         </span>
                         <input type="text" id="footerBale" name="footerBale"
                             value="{{ old('footerBale', $footerBale->meta_value ?? '') }}"
-                            placeholder="https://ble.ir/..." dir="ltr"
+                            placeholder="@username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition">
                     </div>
                 </div>
@@ -514,7 +470,7 @@
                         </span>
                         <input type="text" id="footerEitaa" name="footerEitaa"
                             value="{{ old('footerEitaa', $footerEitaa->meta_value ?? '') }}"
-                            placeholder="https://eitaa.com/..." dir="ltr"
+                            placeholder="@username" dir="ltr"
                             class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition">
                     </div>
                 </div>
@@ -523,7 +479,7 @@
 
 
         <!-- ==================== پایین فوتر ==================== -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <!-- <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="border-b border-gray-100 bg-gradient-to-l from-gray-50 to-transparent px-6 py-4">
                 <h2 class="text-base md:text-lg font-semibold text-gray-800 flex items-center gap-2">
                     <span class="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center">
@@ -577,7 +533,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <!-- ==================== دکمه‌های عملیات ==================== -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sticky bottom-4 z-20 backdrop-blur">
@@ -599,32 +555,103 @@
 
 <script>
     /* ---------- افزودن آیتم جدید ---------- */
+    // function addItem(type) {
+    //     const container = document.getElementById(type + '-items');
+    //     const color = type === 'services' ? 'emerald' : 'amber';
+
+    //     const row = document.createElement('div');
+    //     row.className = 'flex gap-2 items-center item-row';
+    //     row.innerHTML = `
+    //         <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
+    //             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    //                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
+    //             </svg>
+    //         </span>
+    //         <input type="text" placeholder="عنوان" data-field="title"
+    //             class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+    //         <input type="text" placeholder="لینک" value="#" dir="ltr" data-field="url"
+    //             class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+    //         <button type="button" onclick="removeItem(this)"
+    //             class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center justify-center shrink-0">
+    //             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    //                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+    //             </svg>
+    //         </button>
+    //     `;
+    //     container.appendChild(row);
+    // }
     function addItem(type) {
         const container = document.getElementById(type + '-items');
         const color = type === 'services' ? 'emerald' : 'amber';
 
         const row = document.createElement('div');
         row.className = 'flex gap-2 items-center item-row';
+
         row.innerHTML = `
             <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
                 </svg>
             </span>
-            <input type="text" placeholder="عنوان" data-field="title"
-                class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
-            <input type="text" placeholder="لینک" value="#" dir="ltr" data-field="url"
-                class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+
+            ${
+                type === 'categories'
+                    ? `
+                        <select data-field="title"
+                            class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+                            @foreach ($categories as $category)
+                                @if($category->id != 1)
+                                    <option value="{{ $category->title }}"
+                                        data-id="{{ $category->id }}">
+                                        {{ $category->title }}
+                                    </option>
+                                @endif
+                            @endforeach
+                        </select>
+
+                        <input type="text"
+                            placeholder="لینک"
+                            dir="ltr"
+                            data-field="url"
+                            class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+                    `
+                    : `
+                        <input type="text" placeholder="عنوان" data-field="title"
+                            class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+
+                        <input type="text" placeholder="لینک" value="#" dir="ltr" data-field="url"
+                            class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-${color}-500 focus:ring-2 focus:ring-${color}-100 outline-none transition text-sm">
+                    `
+            }
+
             <button type="button" onclick="removeItem(this)"
                 class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 01-1 1v3M4 7h16"/>
                 </svg>
             </button>
         `;
+
+        if (type === 'categories') {
+            const select = row.querySelector('select');
+            const urlInput = row.querySelector('[data-field="url"]');
+
+            function updateCategoryUrl() {
+                const categoryId = select.options[select.selectedIndex].dataset.id;
+
+                urlInput.value = categoryId
+                    ? `/category/relatedProducts/${categoryId}`
+                    : '#';
+            }
+
+            select.addEventListener('change', updateCategoryUrl);
+
+            // تنظیم خودکار لینک دسته‌بندی اولیه
+            updateCategoryUrl();
+        }
+
         container.appendChild(row);
     }
-
     /* ---------- حذف آیتم ---------- */
     function removeItem(btn) {
         btn.closest('.item-row').remove();
@@ -667,5 +694,14 @@
             `;
         }
     });
+
+    const successMessage = document.getElementById('successMessage')
+    let timeout
+
+    if (successMessage && !successMessage.classList.contains('invisible')) {
+        setTimeout(() => {
+            successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
+        }, 3000)
+    }
 </script>
 @endsection

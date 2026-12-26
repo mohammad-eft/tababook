@@ -1,10 +1,22 @@
-let localProducts = JSON.parse(localStorage.getItem('products') || '[]');
+function escapeSingleHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[char]));
+}
+
+// برای قیمت «رایگان» یا «استعلام قیمت» کلمه‌ی «تومان» کنار قیمت نمایش داده نمی‌شود
+function toggleCurrencyUnit(priceEl, hide) {
+    const unit = priceEl?.nextElementSibling;
+    if (unit && unit.textContent.trim() === 'تومان') {
+        unit.classList.toggle('hidden', hide);
+    }
+}
+
+let localProducts = JSON.parse(localStorage.getItem('shahrpashProducts') || '[]');
 let addToCartBtns = document.querySelectorAll('.addToCartBtns');
 
 const hasFeatureSelector = !!document.getElementById('productFeatureSelector');
 
-// بازیابی سبد خرید برای محصولات ساده
-// صفحه محصولات متغیر توسط اسکریپت اختصاصی خودش مدیریت می‌شود
 // بازیابی سبد خرید برای محصولات ساده
 // محصولات متغیر توسط اسکریپت اختصاصی خودشان مدیریت می‌شوند
 if (!hasFeatureSelector) {
@@ -31,12 +43,36 @@ if (!hasFeatureSelector) {
             !item.feature_value_id
         );
 
-        if (!cartItem && Number(btn.dataset.count) === 0) {
-            btn.innerHTML = `
-                <button class="w-full px-4 h-full bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl relative after:absolute after:w-full after:h-full after:content-[''] after:top-0 after:right-0 after:bg-white/30 after:rounded-xl transition-all duration-300 hover:bg-(--discount-color) cursor-no-drop group">
-                    <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">عدم موجودی</span>
-                </button>
-            `;
+        if (!cartItem) {
+            const stock = Number(btn.dataset.count || 0);
+            const originalPrice = Number(btn.dataset.originalPrice || 0);
+            const specialPrice = Number(btn.dataset.specialPrice || 0);
+            const hasThirdPrice = btn.dataset.thirdPrice !== undefined && btn.dataset.thirdPrice !== '';
+            const thirdPrice = Number(btn.dataset.thirdPrice || 0);
+            const finalPrice = hasThirdPrice ? thirdPrice : (specialPrice > 0 ? specialPrice : originalPrice);
+
+            // قیمت سوم = ۰ یعنی رایگان و خرید مجاز است؛ بدون قیمت سوم و با قیمت ۰ یعنی استعلام قیمت
+            const noPrice = finalPrice <= 0 && !hasThirdPrice;
+            if (noPrice) {
+                const label = 'استعلام قیمت';
+                const safeLabel = escapeSingleHtml(label);
+                const phone = String(window.footerPhone || window.settingFooterPhone || '').trim();
+                btn.innerHTML = `
+                    <a href="tel:${phone}"
+                       aria-label="${safeLabel}" title="${safeLabel}"
+                       class="w-full h-full px-4 bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl transition-all duration-300 cursor-pointer">
+                        <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">${safeLabel}</span>
+                    </a>
+                `;
+            } else if (stock < 1) {
+                const label = 'ناموجود';
+                btn.innerHTML = `
+                    <button type="button" disabled aria-label="${label}" title="${label}"
+                        class="w-full px-4 h-full bg-(--pastel-pink) flex gap-2 justify-center items-center rounded-xl relative after:absolute after:w-full after:h-full after:content-[''] after:top-0 after:right-0 after:bg-white/30 after:rounded-xl transition-all duration-300 cursor-not-allowed opacity-50">
+                        <span class="lg:text-sm text-[10px] text-white font-bold transition-all duration-300">${label}</span>
+                    </button>
+                `;
+            }
         }
     });
 }
@@ -62,13 +98,13 @@ allVariants.forEach(variant => {
     variant.addEventListener('click', () => {
 
         allVariants.forEach(vari => {
-            vari.classList.remove('ring-4', 'ring-offset-2', 'ring-blue-500');
+            vari.classList.remove('ring-4', 'ring-offset-2', 'ring-blue-500', 'ring-(--primary-text-color)');
             vari.classList.add('ring-1', 'ring-offset-5', 'ring-gray-300');
             vari.innerHTML = '';
         });
 
         variant.classList.remove('ring-1', 'ring-offset-5', 'ring-gray-300');
-        variant.classList.add('ring-4', 'ring-offset-2', 'ring-blue-500');
+        variant.classList.add('ring-4', 'ring-offset-2', 'ring-(--primary-text-color)');
 
         variant.innerHTML = `
             <svg class="size-5 text-white" aria-hidden="true"
@@ -85,78 +121,80 @@ allVariants.forEach(variant => {
 
         if (!priceBox || !footerPrice) return;
 
-        const primaryPrice = Number(variant.dataset.primaryPrice || 0);
-        const specialPrice = Number(variant.dataset.secondaryPrice || 0);
+        const primaryRaw = variant.dataset.primaryPrice ?? variant.dataset.originalPrice;
+        const secondaryRaw = variant.dataset.secondaryPrice ?? variant.dataset.specialPrice;
+        const thirdRaw = variant.dataset.thirdPrice;
 
-        if (specialPrice > 0 && primaryPrice > specialPrice) {
+        const primaryPrice = primaryRaw !== undefined && primaryRaw !== '' ? Number(primaryRaw) : 0;
+        const specialPrice = secondaryRaw !== undefined && secondaryRaw !== '' ? Number(secondaryRaw) : 0;
+        // فقط null/رشته خالی یعنی قیمت ویژه وجود ندارد؛ صفر یعنی رایگان.
+        const hasThirdPrice = thirdRaw !== undefined && thirdRaw !== '';
+        const thirdPrice = hasThirdPrice ? Number(thirdRaw) : null;
+        const finalPrice = hasThirdPrice ? thirdPrice : (specialPrice > 0 ? specialPrice : primaryPrice);
 
-            const discountPercent = Math.round(
-                (1 - specialPrice / primaryPrice) * 100
-            );
+        const hasSecondary = specialPrice > 0;
+        const hasThird = hasThirdPrice;
 
-            priceBox.classList.remove('hidden');
-            priceBox.classList.add('flex');
-
-            const abolishedPrice = priceBox.querySelector('.abolished');
-            const mainPrice = priceBox.querySelector('.mainPrice');
-            const percent = priceBox.querySelector('.percent');
-
-            if (abolishedPrice) {
-                abolishedPrice.innerText = primaryPrice.toLocaleString('fa-IR');
+        // قیمت انتخاب‌شده باید دقیقاً با همان ترکیب به addToCart برسد.
+        // همه‌ی دکمه‌ها (دسکتاپ + نوار موبایل) باید همین قیمت‌ها را داشته باشند.
+        document.querySelectorAll('.addToCartBtns').forEach(selectedCartButton => {
+            selectedCartButton.dataset.originalPrice = String(primaryPrice);
+            selectedCartButton.dataset.specialPrice = String(specialPrice);
+            if (hasThirdPrice) {
+                selectedCartButton.dataset.thirdPrice = String(thirdPrice);
+            } else {
+                delete selectedCartButton.dataset.thirdPrice;
             }
+        });
+        const isFree = hasThird && finalPrice === 0;          // قیمت سوم صفر = رایگان
+        const isInquiry = !hasThird && finalPrice <= 0;       // قیمت صفر و بدون قیمت سوم = استعلام قیمت
+        const showOldPrice = primaryPrice > 0 && (hasSecondary || hasThird) && finalPrice < primaryPrice && !isInquiry;
+        const priceLabel = isFree
+            ? 'رایگان'
+            : (isInquiry ? 'استعلام قیمت' : finalPrice.toLocaleString('fa-IR'));
 
-            if (mainPrice) {
-                mainPrice.innerText = specialPrice.toLocaleString('fa-IR');
-            }
+        priceBox.classList.remove('hidden');
+        priceBox.classList.add('flex');
 
-            if (percent) {
-                percent.innerText = discountPercent.toLocaleString('fa-IR') + '٪';
-            }
+        const abolishedPrice = priceBox.querySelector('.abolished');
+        const mainPrice = priceBox.querySelector('.mainPrice');
+        const percent = priceBox.querySelector('.percent');
+        const footerOldPrice = footerPrice.querySelector('.abolished');
+        const footerMainPrice = footerPrice.querySelector('.mainPrice');
+        const oldPriceWrap = priceBox.querySelector('.secondary-price');
 
-            const footerOldPrice = footerPrice.querySelector('.abolished');
-            const footerMainPrice = footerPrice.querySelector('.mainPrice');
+        if (abolishedPrice) {
+            abolishedPrice.innerText = showOldPrice ? primaryPrice.toLocaleString('fa-IR') : '';
+            abolishedPrice.classList.toggle('hidden', !showOldPrice);
+        }
 
-            if (footerOldPrice) {
-                footerOldPrice.classList.remove('hidden');
-                footerOldPrice.classList.add('flex');
-                footerOldPrice.innerText = primaryPrice.toLocaleString('fa-IR');
-            }
+        if (mainPrice) {
+            mainPrice.innerText = priceLabel;
+            toggleCurrencyUnit(mainPrice, isFree || isInquiry);
+        }
 
-            if (footerMainPrice) {
-                footerMainPrice.innerText = specialPrice.toLocaleString('fa-IR');
-            }
+        if (footerOldPrice) {
+            footerOldPrice.innerText = showOldPrice ? primaryPrice.toLocaleString('fa-IR') : '';
+            footerOldPrice.classList.toggle('hidden', !showOldPrice);
+            footerOldPrice.classList.toggle('flex', showOldPrice);
+        }
 
-        } else {
+        if (footerMainPrice) {
+            footerMainPrice.innerText = priceLabel;
+            toggleCurrencyUnit(footerMainPrice, isFree || isInquiry);
+        }
 
-            const finalPrice = primaryPrice;
+        if (oldPriceWrap) {
+            oldPriceWrap.classList.toggle('hidden', !showOldPrice);
+            oldPriceWrap.classList.toggle('flex', showOldPrice);
+        }
 
-            const mainPrice = priceBox.querySelector('.mainPrice');
-            const footerMainPrice = footerPrice.querySelector('.mainPrice');
-            const footerOldPrice = footerPrice.querySelector('.abolished');
-
-            if (mainPrice) {
-                mainPrice.innerText = finalPrice.toLocaleString('fa-IR');
-            }
-
-            if (footerMainPrice) {
-                footerMainPrice.innerText = finalPrice.toLocaleString('fa-IR');
-            }
-
-            if (footerOldPrice) {
-                footerOldPrice.classList.add('hidden');
-                footerOldPrice.classList.remove('flex');
-            }
-
-            const priceOldWrap = priceBox.querySelector('.secondary-price');
-
-            if (priceOldWrap) {
-                priceOldWrap.classList.add('hidden');
-                priceOldWrap.classList.remove('flex');
-            }
-
-            const percent = priceBox.querySelector('.percent');
-
-            if (percent) {
+        if (percent) {
+            if (showOldPrice && !isInquiry && finalPrice < primaryPrice) {
+                percent.innerText = Math.round((1 - finalPrice / primaryPrice) * 100).toLocaleString('fa-IR') + '٪';
+                percent.classList.remove('hidden');
+            } else {
+                percent.innerText = '';
                 percent.classList.add('hidden');
             }
         }

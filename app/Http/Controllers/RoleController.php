@@ -9,20 +9,19 @@ use App\Models\role_user;
 use App\Models\permision;
 use App\Models\role_permision;
 use App\classes\homeSetting;
-use App\Models\partnerRequests;
 
 class RoleController extends Controller
 {
 
     public function create( ){
         $permisions=Permision::all();
-        $setting = homeSetting::document(); 
-        return view('admin.roles.create',['permisions'=>$permisions,'setting'=>$setting]);
+        $setting=homeSetting::document();
+        return view('admin.users.roles.create',['permisions'=>$permisions ,'setting'=>$setting]);
         dd('create');
     }
     public function store( Request $request){
         // dd($request->all());
-        $createdRole=role::create([
+        $createdRole=Role::create([
             "fa_title" => $request->fa_title,
             "en_title" => $request->en_title,
         ]);
@@ -38,21 +37,20 @@ class RoleController extends Controller
         dd('list');
     }
     public function list(){
-        $roles=role::all();
+        $roles=Role::all();
         $permisions=Permision::all();
-        $setting = homeSetting::document(); 
-        return view('admin.roles.list',['roles'=>$roles , 'permisions'=>$permisions,'setting'=>$setting]);
+        $setting=homeSetting::document();
+        return view('admin.users.roles.list',['roles'=>$roles , 'permisions'=>$permisions ,'setting'=>$setting]);
         dd('list');
     }
     public function update( Request $request ){
-        // dd($request->all());
-        $role=role::find($request->role_id);
+        $role=Role::find($request->role_id);
         $role->fa_title=$request->fa_title;
         $role->en_title=$request->en_title;
         $role->save();
-        Role_permision::where('role_id',$request->role_id)->delete();
-        if(isset($request->permisions_selected)){
-            foreach ($request->permisions_selected as $permision_id) {
+        if(isset($request->permisions)){
+            Role_permision::where('role_id',$role->id)->delete();
+            foreach ($request->permisions as $permision_id) {
                 Role_permision::create([
                     'role_id'=>$role->id,
                     'permision_id'=>$permision_id,
@@ -62,28 +60,23 @@ class RoleController extends Controller
         return to_route('role.list');
         dd('update');
     }
-    public function delete( role $role ){
+    public function delete( Role $role ){
         
         foreach ($role->permisions as $permision) {
             $permision->pivot->delete();
-        }
-        $roles=role_user::where('role_id',$role->id)->get();
-        foreach ($roles as $roleUser) {
-            $roleUser->role_id=2;
-            $roleUser->save();
         }
         $role->delete();
         return to_route('role.list');
         dd('delete');
     }
-    public function getRole(role $role){
-        $role->permisions;
+    public function getRole(Role $role){
         return response()->json($role);
     }
-    public function getUsers(role $role){        
+    public function getUsers(Role $role){
+        
         return response()->json($role->users);
     }
-    public function getpermisions(role $role){
+    public function getpermisions(Role $role){
         
         return response()->json($role->permisions);
     }

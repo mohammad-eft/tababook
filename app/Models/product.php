@@ -12,12 +12,10 @@ class product extends Model
         'summary',
         'primary_price',
         'secondary_price',
+        'third_price',
         'count',
         'show_in_home',
-        'publication_id',
-        'writer',
-        'user_id',
-        'brand_id',
+        'weight',
     ];
 
     public function media()
@@ -34,6 +32,7 @@ class product extends Model
     {
         return $this->hasMany(product_attributes::class);
     }
+
     public function carts()
     {
         return $this->hasMany(carts::class);
@@ -59,14 +58,6 @@ class product extends Model
         return $this->hasMany(package_attribute::class);
     }
 
-    public function brand(){
-        return $this->belongsTo(brand::class);
-    }
-
-    public function publication(){
-        return $this->belongsTo(publication::class);
-    }
-
     public function productFeatures()
     {
         return $this
@@ -74,7 +65,14 @@ class product extends Model
             ->whereNull('parent_value_id')
             ->orderBy('sort_order');
     }
-    public function discunt_code(){
-        return $this->belongsToMany(discunt_code::class,'product_discunt_codes','product_id','discunt_code_id');
+
+    public function discunt_code()
+    {
+        return $this->belongsToMany(discunt_code::class, 'product_discunt_codes', 'product_id', 'discunt_code_id');
+    }
+
+    public function brand()
+    {
+        return $this->belongsTo(brand::class);
     }
 }

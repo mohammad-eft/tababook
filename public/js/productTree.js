@@ -78,6 +78,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         value.stock ??
                         '',
 
+                    // weight:
+                    //     value.weight ??
+                    //     '',
+
                     open: value.open !== false,
 
                     children: normalizeFeatures(value.children ?? [], true)
@@ -500,10 +504,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const originalName = `${valuePath}[original_price]`;
         const specialName = `${valuePath}[special_price]`;
         const countName = `${valuePath}[count]`;
+        // const weightName = `${valuePath}[weight]`;
 
         const originalValue = escapeHTML(value.originalPrice);
         const specialValue = escapeHTML(value.specialPrice);
         const countValue = escapeHTML(value.count);
+        // const weightValue = escapeHTML(value.weight);
 
         if (value.children.length) {
             return `
@@ -524,6 +530,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     name="${countName}"
                     value="${countValue}"
                 >
+
+                <!-- <input
+                    type="hidden"
+                    name="$ {weightName}"
+                    value="$ {weightValue}"
+                > -->
             `;
         }
 
@@ -572,6 +584,21 @@ document.addEventListener('DOMContentLoaded', function () {
                         placeholder="تعداد "
                     >
                 </div>
+                <!--<div>
+                    <label>وزن (کیلوگرم)</label>
+                    <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        name="$ {weightName}"
+                        value="$ {weightValue}"
+                        data-weight-field
+                        data-value-id="$ {value.id}"
+                        value="1"
+                        class="in-fa"
+                        placeholder="1"
+                    >
+                </div> -->
 
             </div>
         `;
@@ -663,8 +690,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-id="${feature.id}"
                         >
                             <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-7 7V5"/>
-</svg>
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-7 7V5"/>
+                            </svg>
 
                         </button>
 
@@ -967,7 +994,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         if ((type === 'root' || type === 'feature') && !hasAvailableAttributes(type === 'feature' ? targetId : null)) {
-            showMessage('تمام ویژگی‌های قابل استفاده در این مسیر اضافه شده‌اند.');
+            showMessage('ویژگی جدیدی برای افزودن وجود ندارد.');
             return;
         }
 
@@ -1037,6 +1064,7 @@ document.addEventListener('DOMContentLoaded', function () {
             originalPrice: '',
             specialPrice: '',
             count: '0',
+            // weight: '',
 
             open: true,
             children: []
@@ -1224,6 +1252,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             return;
         }
+
+        // const weightInput = target.closest('[data-weight-field]');
+
+        // if (weightInput) {
+        //     const value = findValue(weightInput.dataset.valueId);
+
+        //     if (value) {
+        //         value.weight = weightInput.value;
+        //     }
+
+        //     return;
+        // }
 
         const priceInput = target.closest('[data-price-field]');
 

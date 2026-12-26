@@ -227,7 +227,7 @@ function setLayout() {
     const menuH = headerMenu.getBoundingClientRect().height;
 
     // main.style.marginTop = (bannerH + menuH) + 'px';
-    main.style.marginTop =  menuH + 'px';
+    main.style.marginTop = menuH + 'px';
 
     headerMenu.style.boxShadow = scrolled
         ? '0 4px 12px rgba(0,0,0,0.1)'

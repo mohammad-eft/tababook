@@ -17,12 +17,13 @@ return new class extends Migration
             $table->string('name');
 
             // قیمت اصلی این مقدار یا ترکیب
-            $table->integer('original_price')->nullable();
+            $table->bigInteger('original_price')->nullable();
 
             // قیمت ویژه این مقدار یا ترکیب
-            $table->integer('special_price')->nullable();
+            $table->bigInteger('special_price')->nullable();
 
             $table->unsignedInteger('sort_order')->default(0);
+            $table->string('weight')->nullable();
 
             $table->timestamps();
 

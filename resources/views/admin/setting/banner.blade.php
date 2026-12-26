@@ -3,8 +3,44 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
 
+    <div id="successMessage"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           @if (!session('success')) invisible opacity-0 -translate-y-4 @endif">
+
+        <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800">
+                {{ session('success') }}
+            </p>
+           
+        </div>
+
+        <button type="button"
+            onclick="this.closest('#successMessage').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
     <!-- عنوان صفحه -->
-    <div class="mb-8">
+    <div class="mb-8 mt-14 lg:mt-10">
         <h1 class="text-2xl md:text-3xl font-bold text-gray-800">تنظیمات تبلیغات و بنرها</h1>
         <p class="text-gray-500 mt-2 text-sm md:text-base">مدیریت تبلیغات بالا، بنر دوم و بنرهای کناری سایت.</p>
     </div>
@@ -13,7 +49,7 @@
         @csrf
 
         <!-- ==================== تبلیغ بالا (Top Ads) ==================== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        {{-- <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
             <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
                 <h2 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
                     <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -29,7 +65,7 @@
                     <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر تبلیغ</label>
                     <div class="md:col-span-2">
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview" src="{{ $topBanner ? asset('storage/'.$topBanner->meta_value) : '' }}" alt=""
+                            <img id="topBannerPreview" src="{{ $topBanner ? asset('storage/'.($topBanner->meta_value ?? 'default.png')) : '' }}" alt=""
                                 class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($topBanner) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -54,7 +90,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <!-- ==================== بنر دوم (Second Ads) ==================== -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -283,6 +319,15 @@
             }
             reader.readAsDataURL(file)
         }
+    }
+
+    const successMessage = document.getElementById('successMessage')
+    let timeout
+
+    if (successMessage && !successMessage.classList.contains('invisible')) {
+        setTimeout(() => {
+            successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
+        }, 3000)
     }
 </script>
 @endsection

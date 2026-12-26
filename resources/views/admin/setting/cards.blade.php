@@ -1,6 +1,42 @@
 @extends('admin.app.dashboard')
 @section('title', 'طبابوک | ایجاد محصول')
 @section('content')
+
+<div id="successMessage"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           @if (!session('success')) invisible opacity-0 -translate-y-4 @endif">
+
+        <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800">
+                {{ session('success') }}
+            </p>
+           
+        </div>
+
+        <button type="button"
+            onclick="this.closest('#successMessage').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
 <div class="max-w-4xl mx-auto">
 
     <!-- عنوان صفحه -->
@@ -88,7 +124,7 @@
                     <div class="md:col-span-2">
                         <div
                             class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="twoCardsRightImagePreview" src="{{ $twoCardsRightImage->meta_value ?? '' }}"
+                            <img id="twoCardsRightImagePreview" src="{{ $twoCardsRightImage->meta_value ?? asset('storage/default.png') }}"
                                 alt=""
                                 class="w-full h-40 object-contain rounded-lg mb-3 {{ isset($twoCardsRightImage) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -178,7 +214,7 @@
                     <div class="md:col-span-2">
                         <div
                             class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="twoCardsLeftImagePreview" src="{{ $twoCardsLeftImage->meta_value ?? '' }}"
+                            <img id="twoCardsLeftImagePreview" src="{{ $twoCardsLeftImage->meta_value ?? asset('storage/default.png') }}"
                                 alt=""
                                 class="w-full h-40 object-contain rounded-lg mb-3 {{ isset($twoCardsLeftImage) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -274,6 +310,15 @@
             };
             reader.readAsDataURL(file);
         }
+    }
+
+        const successMessage = document.getElementById('successMessage')
+    let timeout
+
+    if (successMessage && !successMessage.classList.contains('invisible')) {
+        setTimeout(() => {
+            successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
+        }, 3000)
     }
 </script>
 @endsection

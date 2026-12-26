@@ -13,17 +13,21 @@ class ProductFeatureValue extends Model
         'name',
         'original_price',
         'special_price',
+        'third_price',
         'count',
         'is_default',
         'sort_order',
+        'weight',
     ];
 
     protected $casts = [
         'original_price' => 'integer',
         'special_price' => 'integer',
+        'third_price' => 'integer',
         'count' => 'integer',
         'is_default' => 'boolean',
         'sort_order' => 'integer',
+        'weight' => 'integer',
     ];
 
     public function feature(): BelongsTo
