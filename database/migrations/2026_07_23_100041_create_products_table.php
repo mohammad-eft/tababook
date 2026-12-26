@@ -21,6 +21,8 @@ return new class extends Migration
             $table->bigInteger('secondary_price')->nullable();
             $table->integer('count');
             $table->string('weight')->nullable();
+            $table->integer('publication_id')->nullable();
+            $table->integer('brand_id')->nullable();
             $table->boolean('show_in_home')->default(false);
             $table->timestamps();
         });
