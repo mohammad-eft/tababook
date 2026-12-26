@@ -18,7 +18,7 @@
                                 d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
                         </svg>
                     </span>
-                    <h1 class="text-xl font-extrabold text-gray-800 sm:text-2xl">
+                    <h1 class="text-xl font-bold text-gray-800 sm:text-2xl">
                         محصولات پسندیده من
                     </h1>
                 </div>
@@ -37,7 +37,7 @@
                         تعداد محصولات
                     </span>
 
-                    <span id="favorite-count" class="text-sm font-extrabold text-rose-600">
+                    <span id="favorite-count" class="text-sm font-bold text-rose-600">
                         {{ $favorites->total() }}
                     </span>
 
@@ -126,7 +126,7 @@
                                         {{-- Show Product --}}
                                         <a
                                             href="{{ route('product.show', $favorite->id) }}"
-                                            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white transition duration-300 hover:bg-rose-600 sm:px-5">
+                                            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-xs font-bold text-white transition duration-300 hover:bg-rose-600 sm:px-5">
 
                                             مشاهده محصول
 
@@ -180,7 +180,7 @@
 
             </div>
 
-            <h2 class="text-base font-extrabold text-gray-800 sm:text-lg">
+            <h2 class="text-base font-bold text-gray-800 sm:text-lg">
                 لیست پسندیده‌های شما خالی است!
             </h2>
 
@@ -191,7 +191,7 @@
 
             <a
                 href="{{ route('product.index') }}"
-                class="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 hover:bg-rose-600">
+                class="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-300 hover:bg-rose-600">
 
                 مشاهده محصولات
 

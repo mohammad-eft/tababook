@@ -97,7 +97,7 @@
     .contact-single-header h1 {
         color: var(--ecommerce-text);
         font-size: 18px;
-        font-weight: 800;
+        font-weight: bold;
         margin: 0;
     }
 
@@ -164,7 +164,7 @@
     .contact-info-label {
         color: var(--ecommerce-text-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         margin: 0 0 6px;
         text-transform: uppercase;
         letter-spacing: 0.3px;
@@ -173,7 +173,7 @@
     .contact-info-value {
         color: var(--ecommerce-text);
         font-size: 14px;
-        font-weight: 600;
+        font-weight: bold;
         margin: 0;
         word-break: break-word;
         line-height: 1.8;

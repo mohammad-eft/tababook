@@ -70,7 +70,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
 
             <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
-                <h2 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
 
                     <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -208,7 +208,7 @@
 
             <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
 
-                <h2 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
+                <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
 
                     <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

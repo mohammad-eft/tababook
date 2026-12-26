@@ -54,7 +54,7 @@
 
             <!-- عنوان -->
             <div>
-                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="title"> عنوان</label>
+                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-bold text-[#465F56]" for="title"> عنوان</label>
                 <input type="text" id="title" value="{{$brand->title}}" placeholder="عنوان برند را وارد کنید" name='title'
                     class="vafadar-input w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-4 py-3 text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3.5 max-[480px]:py-2.5 max-[480px]:text-xs">
                 @error('title') <span class="vafadar-error mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -62,7 +62,7 @@
 
             <!-- لوگو -->
             <div>
-                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="logo_path"> لوگو</label>
+                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-bold text-[#465F56]" for="logo_path"> لوگو</label>
                 <input type="file" id="logo_path" placeholder="=لوگو را وارد کنید" name='logo_path'
                     class="vafadar-input w-full rounded-[11px] border border-dashed border-[#D8D0C5] bg-[#FBF6EF] p-3 text-xs text-[#65766E] outline-none transition-all duration-300 hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12">
                 @error('logo_path') <span class="vafadar-error mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -70,7 +70,7 @@
 
             <!-- اسلاگ -->
             <div>
-                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="slug"> اسلاگ</label>
+                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-bold text-[#465F56]" for="slug"> اسلاگ</label>
                 <input type="text" id="slug" value="{{$brand->slug}}" placeholder="اسلاگ برند را وارد کنید" name='slug'
                     class="vafadar-input w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-4 py-3 text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3.5 max-[480px]:py-2.5 max-[480px]:text-xs">
                 @error('slug') <span class="vafadar-error mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -78,7 +78,7 @@
 
             <!-- توضیحات -->
             <div class='col-span-2'>
-                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]"> توضیحات</label>
+                <label class="vafadar-label mb-2 block pr-1 text-[13px] font-bold text-[#465F56]"> توضیحات</label>
                 <textarea id="editor" placeholder="توضیحات محصول" rows='4' name='description'
                     class="vafadar-input w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-4 py-3 text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3.5 max-[480px]:py-2.5 max-[480px]:text-xs">{{$brand->description}}</textarea>
                 @error('description') <span class="vafadar-error mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -99,7 +99,7 @@
 
                     <!-- نمایش در خانه -->
                     <div class="vafadar-toggle-wrapper relative flex items-center gap-3">
-                        <span class="vafadar-label text-[13px] font-semibold text-[#465F56]"> نمایش در خانه</span>
+                        <span class="vafadar-label text-[13px] font-bold text-[#465F56]"> نمایش در خانه</span>
                         <div class="vafadar-toggle-track flex h-[30px] w-[52px] flex-shrink-0 cursor-pointer items-center rounded-full border border-[#E9E2D9] bg-[#f8f9fb] p-0.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.04)] transition-all duration-300 [&.active]:border-[#4C6B62] [&.active]:bg-[#4C6B62] max-[480px]:h-[26px] max-[480px]:w-[46px] {{$brand->show_in_home == 1 ? 'active' : ''}}" onclick="toggleState(this)">
                             <div class="vafadar-toggle-dot h-6 w-6 rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-300 [.active_&]:-translate-x-[22px] max-[480px]:h-5 max-[480px]:w-5 max-[480px]:[.active_&]:-translate-x-5"></div>
                         </div>
@@ -108,7 +108,7 @@
 
                     <!-- فعال -->
                     <div class="vafadar-toggle-wrapper relative flex items-center gap-3">
-                        <span class="vafadar-label text-[13px] font-semibold text-[#465F56]"> فعال</span>
+                        <span class="vafadar-label text-[13px] font-bold text-[#465F56]"> فعال</span>
                         <div class="vafadar-toggle-track flex h-[30px] w-[52px] flex-shrink-0 cursor-pointer items-center rounded-full border border-[#E9E2D9] bg-[#f8f9fb] p-0.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.04)] transition-all duration-300 [&.active]:border-[#4C6B62] [&.active]:bg-[#4C6B62] max-[480px]:h-[26px] max-[480px]:w-[46px] {{$brand->is_active == 1 ? 'active' : ''}}" onclick="toggleState(this)">
                             <div class="vafadar-toggle-dot h-6 w-6 rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-300 [.active_&]:-translate-x-[22px] max-[480px]:h-5 max-[480px]:w-5 max-[480px]:[.active_&]:-translate-x-5"></div>
                         </div>

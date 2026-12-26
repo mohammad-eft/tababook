@@ -60,7 +60,7 @@
                 </div>
 
                 <div>
-                    <h1 class="text-xl lg:text-2xl font-black text-[#294A38]">
+                    <h1 class="text-xl lg:text-2xl font-bold text-[#294A38]">
                         مدیریت صفحه درباره ما
                     </h1>
                     <p class="text-sm text-[#718574] mt-1">

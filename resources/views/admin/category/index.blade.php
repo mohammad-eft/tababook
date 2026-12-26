@@ -161,7 +161,7 @@
             color: #fff;
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: bold;
             padding: 8px 16px;
             transition: background .2s, transform .2s;
             box-shadow: var(--ecommerce-shadow-sm);
@@ -177,7 +177,7 @@
             color: #fff;
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: bold;
             padding: 8px 16px;
             transition: background .2s;
             cursor: pointer;
@@ -199,7 +199,7 @@
             color: var(--ecommerce-text-secondary);
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: bold;
             padding: 8px 16px;
             transition: background .2s, border-color .2s;
             cursor: pointer;
@@ -243,7 +243,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -255,7 +255,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -267,7 +267,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -338,7 +338,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             color: var(--ecommerce-primary);
             background: var(--ecommerce-primary-soft);
             border: none;
@@ -569,7 +569,7 @@
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             background: var(--ecommerce-primary-soft);
             color: var(--ecommerce-primary-dark);
             border: 1px solid var(--ecommerce-primary-muted);
@@ -647,7 +647,7 @@
             border: 2px dashed var(--ecommerce-primary-muted);
             background: transparent;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             color: var(--ecommerce-primary);
             cursor: pointer;
             transition: all .2s;
@@ -681,7 +681,7 @@
             background: var(--ecommerce-primary-soft);
             color: var(--ecommerce-primary-dark);
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             cursor: pointer;
             transition: background .15s;
         }
@@ -703,7 +703,7 @@
 
         .pf-switch-row .label {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: bold;
             color: var(--ecommerce-text-secondary);
         }
 

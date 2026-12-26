@@ -148,7 +148,7 @@
 @font-face {
 	font-family: "IRANSansXFaNum";
 	font-style: normal;
-	font-weight: 600;
+	font-weight: bold;
 	src: url('../fonts/woff/IRANSansXFaNum-Demibold.woff') format('woff'),
 		url('../fonts/woff2/IRANSansXFaNum-Demibold.woff2') format('woff2');
 }

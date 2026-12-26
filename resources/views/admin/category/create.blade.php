@@ -100,7 +100,7 @@
             color: #fff;
             border-radius: 12px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: bold;
             padding: 12px 40px;
             transition: background .2s, transform .2s;
             box-shadow: var(--ecommerce-shadow-btn);
@@ -115,7 +115,7 @@
         .pf-label {
             display: block;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: bold;
             color: var(--ecommerce-text-secondary);
             margin-bottom: 8px;
         }
@@ -142,7 +142,7 @@
 
         .pf-title {
             color: var(--ecommerce-text);
-            font-weight: 800;
+            font-weight: bold;
         }
 
         .pf-error-box {
@@ -249,7 +249,7 @@
             padding: 8px 12px;
             border-radius: 8px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: bold;
             color: var(--ecommerce-danger);
             background: var(--ecommerce-danger-soft);
             border: none;
@@ -316,7 +316,7 @@
 
         .add-attribute-btn .label {
             font-size: 13px;
-            font-weight: 700;
+            font-weight: bold;
             color: var(--ecommerce-primary);
         }
     </style>
@@ -372,7 +372,7 @@
                     </div>
                 </div>
                 <div class="lg:w-3/12 flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3 mt-3">
-                    <span class="text-sm font-semibold text-[#465F56]">نمایش در صفحه اصلی</span>
+                    <span class="text-sm font-bold text-[#465F56]">نمایش در صفحه اصلی</span>
                     <label for="show_in_home" class="pf-switch mb-0">
                         <input type="checkbox" name="show_in_home" value="1" id="show_in_home" @if (old('show_in_home')) checked @endif>
                         <span></span><span></span>

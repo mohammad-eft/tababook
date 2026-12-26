@@ -57,7 +57,7 @@
                     <span class="text-slate-600">وزن و قیمت</span>
                 </div>
 
-                <h1 class="text-xl sm:text-2xl font-black text-slate-800">
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-800">
                    تنظیمات هزینه ارسال
                 </h1>
 
@@ -151,7 +151,7 @@
                 </p>
 
                 <button type="submit"
-                    class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black transition shadow-lg shadow-emerald-600/20">
+                    class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-lg shadow-emerald-600/20">
                     <i class="fa-solid fa-check"></i>
                     ثبت وزن و قیمت
                 </button>

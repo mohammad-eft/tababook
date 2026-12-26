@@ -84,7 +84,7 @@
     .brand-item .label {
         color: var(--ecommerce-text-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         display: block;
@@ -94,17 +94,17 @@
     .brand-item .value {
         color: var(--ecommerce-text);
         font-size: 15px;
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .brand-item .status-active {
         color: var(--ecommerce-primary);
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .brand-item .status-inactive {
         color: var(--ecommerce-text-muted);
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .brand-action-btn {
@@ -114,7 +114,7 @@
         padding: 10px 20px;
         border-radius: 12px;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: bold;
         text-decoration: none;
         transition: all 0.3s ease;
         border: none;
@@ -197,7 +197,7 @@
         gap: 8px;
         color: var(--ecommerce-text-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: 8px;

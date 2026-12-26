@@ -419,7 +419,7 @@
                                 </svg>
                             </div>
 
-                            <span class="text-sm font-semibold text-gray-700">
+                            <span class="text-sm font-bold text-gray-700">
                                 انتخاب تصویر رسید پرداخت
                             </span>
 

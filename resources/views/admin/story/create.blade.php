@@ -91,7 +91,7 @@
     .vafadar-form-header h2 {
         color: #fff;
         font-size: 20px;
-        font-weight: 700;
+        font-weight: bold;
         display: flex;
         align-items: center;
         gap: 14px;
@@ -130,7 +130,7 @@
     .vafadar-label {
         color: var(--ecommerce-text);
         font-size: 13px;
-        font-weight: 600;
+        font-weight: bold;
         display: block;
         margin-bottom: 6px;
         padding-right: 4px;
@@ -207,7 +207,7 @@
         border-radius: 14px;
         color: #fff;
         font-size: 16px;
-        font-weight: 800;
+        font-weight: bold;
         cursor: pointer;
         transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         display: flex;
@@ -349,7 +349,7 @@
         display: block;
         color: var(--ecommerce-text, #344B43);
         font-size: 14px;
-        font-weight: 800;
+        font-weight: bold;
         margin-bottom: 5px;
     }
     .story-upload-subtitle {
@@ -369,7 +369,7 @@
         background: var(--ecommerce-primary, #4C6B62);
         color: #fff;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: bold;
     }
     .story-upload-filename {
         display: none;

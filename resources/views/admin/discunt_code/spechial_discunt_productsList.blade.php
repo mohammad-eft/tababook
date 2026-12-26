@@ -112,7 +112,7 @@
             color: #fff;
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: bold;
             padding: 8px 16px;
             transition: background .2s;
             cursor: pointer;
@@ -133,7 +133,7 @@
             color: var(--ecommerce-text-secondary);
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: bold;
             padding: 8px 16px;
             transition: background .2s, border-color .2s;
             cursor: pointer;
@@ -150,7 +150,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -162,7 +162,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -174,7 +174,7 @@
             padding: 4px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -296,7 +296,7 @@
             border-radius: 8px;
             padding: 6px 12px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: bold;
         }
 
         .pf-select-all-label {
@@ -321,7 +321,7 @@
             border-radius: 8px;
             padding: 6px 12px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: bold;
             display: inline-flex;
             align-items: center;
             font-variant-numeric: tabular-nums;

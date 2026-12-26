@@ -9,7 +9,7 @@
 
     <div class="flex items-center gap-3 mb-8 sm:mb-10">
         <span class="w-9 h-1 rounded-full bg-[#C6A77D]"></span>
-        <h1 class="text-xl sm:text-2xl font-black text-[#1E3F34]">
+        <h1 class="text-xl sm:text-2xl font-bold text-[#1E3F34]">
             دسته‌بندی محصولات
         </h1>
     </div>

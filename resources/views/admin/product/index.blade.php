@@ -363,7 +363,7 @@
 
         .product-form-shell .pf-card-title {
             font-size: 15px;
-            font-weight: 800;
+            font-weight: bold;
             color: #344B43;
         }
 
@@ -379,7 +379,7 @@
             margin-bottom: 8px;
             color: #465F56;
             font-size: 13px;
-            font-weight: 650;
+            font-weight: bold;
         }
 
         /* چیدمان اختصاصی گزینه‌های دسته‌بندی؛ جلوگیری از override شدن flex توسط استایل عمومی label */
@@ -461,7 +461,7 @@
             border-radius: 11px;
             padding: 10px 15px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -491,7 +491,7 @@
             border-radius: 9px;
             padding: 8px 11px;
             font-size: 12px;
-            font-weight: 650;
+            font-weight: bold;
         }
 
         .product-form-shell .pf-danger:hover {
@@ -563,7 +563,7 @@
             padding: 6px 9px;
             color: #4C6B62;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: bold;
         }
 
         .product-form-shell .category-chip button {
@@ -736,7 +736,7 @@
             margin-bottom: 8px;
             color: #465F56;
             font-size: 12px;
-            font-weight: 750;
+            font-weight: bold;
         }
 
         /* ورودی‌های داخل ویژگی و پکیج */
@@ -814,7 +814,7 @@
             background: #EDF3EF;
             color: #4C6B62;
             font-size: 11px;
-            font-weight: 750;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -834,7 +834,7 @@
             background: #FBEAEC;
             color: #C65D6D;
             font-size: 11px;
-            font-weight: 750;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -855,7 +855,7 @@
         .product-form-shell .package-heading {
             color: #344B43;
             font-size: 13px;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         /* موبایل */
@@ -897,7 +897,7 @@
         .product-form-shell .tree-product-intro strong {
             color: #344B43;
             font-size: 13px;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-product-intro p {
@@ -913,7 +913,7 @@
             background: #E8F0EA;
             color: #4C6B62;
             font-size: 10px;
-            font-weight: 800;
+            font-weight: bold;
         }
 
         .product-form-shell .product-tree {
@@ -948,7 +948,7 @@
             min-width: 0;
             color: #344B43;
             font-size: 12px;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-toggle {
@@ -981,7 +981,7 @@
             background: #EDF3EF;
             color: #4C6B62;
             font-size: 10px;
-            font-weight: 750;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -1020,7 +1020,7 @@
             min-width: 0;
             color: #465F56;
             font-size: 12px;
-            font-weight: 750;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-default-option {
@@ -1030,7 +1030,7 @@
             margin: 0;
             color: #4C6B62;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: bold;
             white-space: nowrap;
         }
 
@@ -1116,7 +1116,7 @@
             padding: 8px 13px;
             border-radius: 9px;
             font-size: 11px;
-            font-weight: 750;
+            font-weight: bold;
         }
 
         .product-form-shell .tree-add-confirm {
@@ -1176,7 +1176,7 @@
 
         .product-form-shell .product-tree-summary strong {
             color: #4C6B62;
-            font-weight: 850;
+            font-weight: bold;
         }
 
         @media(max-width:640px) {
@@ -1436,7 +1436,7 @@
                         <span
                             class="mb-2 inline-flex rounded-full bg-[#F5E8E6] px-3 py-1 text-[11px] font-bold text-[#4C6B62]">مدیریت
                             فروشگاه / محصولات</span>
-                        <h2 class="text-2xl font-extrabold tracking-tight text-[#344B43] sm:text-3xl">ویرایش محصول</h2>
+                        <h2 class="text-2xl font-bold tracking-tight text-[#344B43] sm:text-3xl">ویرایش محصول</h2>
                         <p class="mt-2 text-xs leading-6 text-[#718078]">اطلاعات محصول را بررسی و اصلاح کنید.
                         </p>
                     </div>
@@ -1691,14 +1691,14 @@
                                             id="show_in_home"><span></span><span></span></label>
                                 </div>
                                 <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3 mt-3">
-                                    <span class="text-sm font-semibold text-[#465F56]">فعال بودن محصول</span>
+                                    <span class="text-sm font-bold text-[#465F56]">فعال بودن محصول</span>
                                     <label for="is_active" class="pf-switch mb-0">
                                         <input type="checkbox" name="is_active" value="1" id="is_active" @checked(old('is_active'))>
                                         <span></span><span></span>
                                     </label>
                                 </div>
                                 <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3 mt-3">
-                                    <span class="text-sm font-semibold text-[#465F56]">محصول ویژه</span>
+                                    <span class="text-sm font-bold text-[#465F56]">محصول ویژه</span>
                                     <label for="featured" class="pf-switch mb-0">
                                         <input type="checkbox" name="featured" value="1" id="featured" @checked(old('featured'))>
                                         <span></span><span></span>
@@ -1825,7 +1825,7 @@
     <template id="package-template">
         <div class="package-item space-y-5">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h3 class="package-heading text-sm font-extrabold text-[#344B43]">محصول متغیر جدید</h3><button
+                <h3 class="package-heading text-sm font-bold text-[#344B43]">محصول متغیر جدید</h3><button
                     type="button" class="remove-package pf-danger">حذف محصول متغیر</button>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1838,7 +1838,7 @@
             </div>
             <div class="package-attributes-section border-t border-[#E8E3DA] pt-4">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <h4 class="text-xs font-extrabold text-[#344B43]">ویژگی‌های این محصول متغیر</h4><button type="button"
+                    <h4 class="text-xs font-bold text-[#344B43]">ویژگی‌های این محصول متغیر</h4><button type="button"
                         class="add-package-attribute pf-btn pf-btn-soft">＋ افزودن ویژگی</button>
                 </div>
                 <div class="package-attributes-list space-y-3"></div>

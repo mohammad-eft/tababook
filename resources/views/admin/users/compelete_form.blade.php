@@ -42,7 +42,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
 
                 <div class="flex flex-col gap-3">
-                    <label class="text-sm font-semibold text-gray-700">نام</label>
+                    <label class="text-sm font-bold text-gray-700">نام</label>
                     <input type="text"
                         value="{{ Auth::user()->name }}"
                         name="name"
@@ -51,7 +51,7 @@
                 </div>
 
                 <div class="flex flex-col gap-3">
-                    <label class="text-sm font-semibold text-gray-700">نام خانوادگی</label>
+                    <label class="text-sm font-bold text-gray-700">نام خانوادگی</label>
                     <input type="text"
                         value="{{ Auth::user()->family }}"
                         name="family"
@@ -60,7 +60,7 @@
                 </div>
 
                 <div class="flex flex-col gap-3 md:col-span-2">
-                    <label class="text-sm font-semibold text-gray-700">ایمیل</label>
+                    <label class="text-sm font-bold text-gray-700">ایمیل</label>
                     <input type="email"
                         value="{{ Auth::user()->email }}"
                         name="email"
@@ -72,7 +72,7 @@
 
             <div class="flex justify-end mt-8 pt-6 border-t border-gray-100">
                 <button type="submit"
-                    class="w-full md:w-auto md:min-w-48 bg-[#1E3F34] hover:bg-[#2B5948] text-white font-semibold px-10 py-3.5 rounded-xl cursor-pointer transition duration-200 shadow-sm">
+                    class="w-full md:w-auto md:min-w-48 bg-[#1E3F34] hover:bg-[#2B5948] text-white font-bold px-10 py-3.5 rounded-xl cursor-pointer transition duration-200 shadow-sm">
                     ذخیره تغییرات
                 </button>
             </div>

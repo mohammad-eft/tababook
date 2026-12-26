@@ -895,7 +895,7 @@
                             `rounded-full border-2 border-white size-7 bg-[${value.name}] text-xs shadow-[0_2px_7px_rgba(76,107,98,0.18)] transition hover:shadow-[0_3px_10px_rgba(76,107,98,0.24)] ring-1 ring-offset-2 ring-[#95ADA2] featureButtons`;
                     } else {
                         option.className =
-                            'rounded-xl border border-[#95ADA2] bg-[#07563D] text-white in-fa px-4 py-2 text-xs font-semibold shadow-[0_2px_8px_rgba(76,107,98,0.10)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_4px_12px_rgba(76,107,98,0.18)] ring-1 ring-offset-2 ring-[#D5DFE4] featureButtons';
+                            'rounded-xl border border-[#95ADA2] bg-[#07563D] text-white in-fa px-4 py-2 text-xs font-bold shadow-[0_2px_8px_rgba(76,107,98,0.10)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_4px_12px_rgba(76,107,98,0.18)] ring-1 ring-offset-2 ring-[#D5DFE4] featureButtons';
 
                         option.textContent = value.name || value.title || '—';
                     }

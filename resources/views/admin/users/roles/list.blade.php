@@ -83,13 +83,13 @@
                         data-ea="{{ $role->en_title }}">
 
                         <td class="px-5 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[480px]:px-2">
-                            <span class="inline-flex items-center rounded-full border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-1 text-xs font-semibold text-[#87978F]">
+                            <span class="inline-flex items-center rounded-full border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-1 text-xs font-bold text-[#87978F]">
                                 {{ $role->id }}
                             </span>
                         </td>
 
                         <td class="px-5 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[480px]:px-2">
-                            <span class="font-semibold text-[#344B43]">
+                            <span class="font-bold text-[#344B43]">
                                 {{ $role->fa_title }}
                             </span>
                         </td>
@@ -109,7 +109,7 @@
                                 <button type="button"
                                     onclick="showUsers({{ $role->id }})"
                                     title="مشاهده کاربران"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-[7px] text-xs font-semibold text-[#87978F] transition-all hover:-translate-y-0.5 hover:border-[#4C6B62] hover:bg-[#4C6B62] hover:text-white max-[768px]:px-2.5 max-[480px]:px-2">
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-[7px] text-xs font-bold text-[#87978F] transition-all hover:-translate-y-0.5 hover:border-[#4C6B62] hover:bg-[#4C6B62] hover:text-white max-[768px]:px-2.5 max-[480px]:px-2">
 
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -129,7 +129,7 @@
                                 <button type="button"
                                     onclick="showPermisions({{ $role->id }})"
                                     title="مشاهده دسترسی‌ها"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-[7px] text-xs font-semibold text-[#87978F] transition-all hover:-translate-y-0.5 hover:border-[#4C6B62] hover:bg-[#4C6B62] hover:text-white max-[768px]:px-2.5 max-[480px]:px-2">
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-[7px] text-xs font-bold text-[#87978F] transition-all hover:-translate-y-0.5 hover:border-[#4C6B62] hover:bg-[#4C6B62] hover:text-white max-[768px]:px-2.5 max-[480px]:px-2">
 
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
@@ -146,7 +146,7 @@
                                 <button type="button"
                                     onclick="editForm({{ $role->id }}, @js($permisions))"
                                     title="ویرایش نقش"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#4C6B62] bg-[#4C6B62] px-3.5 py-[7px] text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#3B554D] max-[768px]:px-2.5 max-[480px]:px-2">
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#4C6B62] bg-[#4C6B62] px-3.5 py-[7px] text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#3B554D] max-[768px]:px-2.5 max-[480px]:px-2">
 
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -164,7 +164,7 @@
                                 <a href="{{ route('role.delete', ['role' => $role->id]) }}"
                                     title="حذف نقش"
                                     onclick="return confirm('آیا از حذف نقش «{{ $role->fa_title }}» مطمئن هستید؟')"
-                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#F2DCDD] bg-[#FBEAEC] px-3.5 py-[7px] text-xs font-semibold text-[#C65D6D] transition-all hover:-translate-y-0.5 hover:bg-[#F6DADD] max-[768px]:px-2.5 max-[480px]:px-2">
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#F2DCDD] bg-[#FBEAEC] px-3.5 py-[7px] text-xs font-bold text-[#C65D6D] transition-all hover:-translate-y-0.5 hover:bg-[#F6DADD] max-[768px]:px-2.5 max-[480px]:px-2">
 
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M3 6h18"/>
@@ -191,7 +191,7 @@
                                     <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                                 </svg>
 
-                                <h3 class="text-lg font-semibold text-[#344B43]">
+                                <h3 class="text-lg font-bold text-[#344B43]">
                                     هیچ نقشی یافت نشد
                                 </h3>
 
@@ -563,7 +563,7 @@ function editForm(id, permisions) {
 
             container.innerHTML = `
                 <div class="col-span-full rounded-xl border border-dashed border-[#E9E2D9] bg-[#F8F9F7] px-3 py-8 text-center">
-                    <p class="text-sm font-semibold text-[#87978F]">
+                    <p class="text-sm font-bold text-[#87978F]">
                         دسترسی‌ای برای انتخاب وجود ندارد.
                     </p>
                 </div>
@@ -592,7 +592,7 @@ function editForm(id, permisions) {
                         ${checked ? 'checked' : ''}
                         class="h-4 w-4 shrink-0 cursor-pointer accent-[#4C6B62]">
 
-                    <span class="text-xs font-semibold text-[#465F56]">
+                    <span class="text-xs font-bold text-[#465F56]">
                         ${escapeHtml(permision.fa_title || permision.en_title || '')}
                     </span>
                 `;
@@ -710,7 +710,7 @@ function editForm(id, permisions) {
 
                                 </div>
 
-                                <p class="text-sm font-semibold text-[#87978F]">
+                                <p class="text-sm font-bold text-[#87978F]">
                                     کاربری برای این نقش ثبت نشده است.
                                 </p>
 
@@ -730,11 +730,11 @@ function editForm(id, permisions) {
 
                         row.innerHTML = `
 
-                            <td class="px-4 py-3 text-sm font-semibold text-[#344B43]">
+                            <td class="px-4 py-3 text-sm font-bold text-[#344B43]">
                                 ${escapeHtml(user.name || '-')}
                             </td>
 
-                            <td class="px-4 py-3 text-sm font-semibold text-[#344B43]">
+                            <td class="px-4 py-3 text-sm font-bold text-[#344B43]">
                                 ${escapeHtml(user.family || '-')}
                             </td>
 
@@ -816,7 +816,7 @@ function editForm(id, permisions) {
                                     border-[#E9E2D9] bg-[#F8F9F7]
                                     px-3 py-10 text-center">
 
-                            <p class="text-sm font-semibold text-[#87978F]">
+                            <p class="text-sm font-bold text-[#87978F]">
                                 هیچ دسترسی‌ای برای این نقش ثبت نشده است.
                             </p>
 
@@ -852,7 +852,7 @@ function editForm(id, permisions) {
 
                             </span>
 
-                            <span class="text-xs font-semibold text-[#465F56]">
+                            <span class="text-xs font-bold text-[#465F56]">
                                 ${escapeHtml(permision.fa_title || permision.en_title || '')}
                             </span>
 

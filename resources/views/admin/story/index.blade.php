@@ -64,7 +64,7 @@
     .project-table-header th {
         color: var(--ecommerce-text-muted);
         font-size: 11px;
-        font-weight: 700;
+        font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         padding: 14px 16px;
@@ -97,7 +97,7 @@
         padding: 4px 14px;
         border-radius: 50px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         background: var(--ecommerce-primary-soft);
         color: var(--ecommerce-primary-dark);
         border: 1px solid var(--ecommerce-primary-muted);
@@ -111,7 +111,7 @@
         padding: 4px 14px;
         border-radius: 50px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
     }
     .project-status.active {
         background: var(--ecommerce-primary);
@@ -153,7 +153,7 @@
         padding: 6px 12px;
         border-radius: 10px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         transition: all 0.3s ease;
         text-decoration: none;
         border: 1px solid transparent;
@@ -206,7 +206,7 @@
         background: var(--ecommerce-bg);
         color: var(--ecommerce-text);
         font-size: 13px;
-        font-weight: 700;
+        font-weight: bold;
         padding: 6px 16px;
         border-radius: 50px;
         border: 1px solid var(--ecommerce-border-input);
@@ -275,7 +275,7 @@
     .project-empty h3 {
         color: var(--ecommerce-text);
         font-size: 18px;
-        font-weight: 600;
+        font-weight: bold;
     }
     .project-empty p {
         color: var(--ecommerce-text-muted);
@@ -292,7 +292,7 @@
         background: var(--ecommerce-primary);
         color: #fff;
         border-radius: 14px;
-        font-weight: 700;
+        font-weight: bold;
         font-size: 14px;
         transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         text-decoration: none;
@@ -326,7 +326,7 @@
         padding: 2px 10px;
         border-radius: 50px;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         background: var(--ecommerce-bg);
         color: var(--ecommerce-text-muted);
         border: 1px solid var(--ecommerce-border-input);
@@ -342,7 +342,7 @@
     /* ===== عناوین صفحه ===== */
     .story-page-title {
         color: var(--ecommerce-text);
-        font-weight: 700;
+        font-weight: bold;
     }
 
     .story-page-subtitle {
@@ -420,7 +420,7 @@
                             <span class="project-category-badge">#{{$story->id}}</span>
                         </td>
                         <td>
-                            <div class="font-semibold" style="color: var(--ecommerce-text);">{{$story->title}}</div>
+                            <div class="font-bold" style="color: var(--ecommerce-text);">{{$story->title}}</div>
                         </td>
                         <td class="hidden md:table-cell">
                             @if($story->summry)

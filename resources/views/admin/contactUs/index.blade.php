@@ -69,7 +69,7 @@
 
     .pf-toast-text {
         font-size: 14px;
-        font-weight: 700;
+        font-weight: bold;
         color: var(--ecommerce-text);
         margin: 0;
     }
@@ -149,7 +149,7 @@
     .contact-header h1 {
         color: var(--ecommerce-text);
         font-size: 18px;
-        font-weight: 800;
+        font-weight: bold;
         margin: 0;
     }
 
@@ -179,7 +179,7 @@
         background: var(--ecommerce-danger-soft);
         color: var(--ecommerce-danger);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         border: 1px solid var(--ecommerce-danger-soft);
         cursor: pointer;
         transition: all .2s ease;
@@ -240,7 +240,7 @@
     .contact-table thead th {
         padding: 14px 16px;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         white-space: nowrap;
@@ -272,13 +272,13 @@
 
     .contact-index {
         color: var(--ecommerce-text-muted);
-        font-weight: 700;
+        font-weight: bold;
         font-size: 12px;
     }
 
     .contact-title-link {
         color: var(--ecommerce-text);
-        font-weight: 600;
+        font-weight: bold;
         text-decoration: none;
         transition: color .2s;
     }
@@ -370,7 +370,7 @@
     .contact-empty p {
         color: var(--ecommerce-text-muted);
         font-size: 13px;
-        font-weight: 500;
+        font-weight: bold;
     }
 
     /* ===== ریسپانسیو ===== */

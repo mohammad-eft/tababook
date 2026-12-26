@@ -96,7 +96,7 @@
                     <tr class="vafadar-table-row border-b border-[#E9E2D9] transition-all duration-300 last:border-b-0 hover:bg-[#f8f9fb] hover:-translate-x-1"
                         data-id="{{$brand->id}}" data-title="{{$brand->title}}" data-slug="{{$brand->slug}}">
                         <td class="px-4 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
-                            <span class="vafadar-brand-badge inline-flex items-center gap-1.5 rounded-full border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-1 text-xs font-semibold text-[#87978F]">{{$brand->id}}</span>
+                            <span class="vafadar-brand-badge inline-flex items-center gap-1.5 rounded-full border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-1 text-xs font-bold text-[#87978F]">{{$brand->id}}</span>
                         </td>
                         <td class="hidden px-4 py-3.5 align-middle text-sm text-[#344B43] md:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
                             @if($brand->logo_path)
@@ -108,7 +108,7 @@
                             @endif
                         </td>
                         <td class="px-4 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
-                            <span class="font-semibold text-[#344B43]">{{$brand->title}}</span>
+                            <span class="font-bold text-[#344B43]">{{$brand->title}}</span>
                             <div class="text-xs text-[#87978F] lg:hidden">{{$brand->slug}}</div>
                         </td>
                         <td class="hidden px-4 py-3.5 align-middle text-sm text-[#344B43] lg:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
@@ -119,13 +119,13 @@
                             @endif
                         </td>
                         <td class="hidden px-4 py-3.5 text-center align-middle text-sm text-[#344B43] sm:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
-                            <span class="vafadar-status inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold {{ $brand->show_in_home != 0 ? 'active bg-[#4C6B62] text-white' : 'inactive bg-[#f8f9fb] text-[#87978F]' }}">
+                            <span class="vafadar-status inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold {{ $brand->show_in_home != 0 ? 'active bg-[#4C6B62] text-white' : 'inactive bg-[#f8f9fb] text-[#87978F]' }}">
                                 <span class="dot inline-block h-1.5 w-1.5 rounded-full {{ $brand->show_in_home != 0 ? 'bg-white animate-pulse' : 'bg-[#87978F]' }}"></span>
                                 {{ $brand->show_in_home != 0 ? 'فعال' : 'غیرفعال' }}
                             </span>
                         </td>
                         <td class="hidden px-4 py-3.5 align-middle text-sm text-[#344B43] sm:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
-                            <span class="vafadar-status inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold {{ $brand->is_active != 0 ? 'active bg-[#4C6B62] text-white' : 'inactive bg-[#f8f9fb] text-[#87978F]' }}">
+                            <span class="vafadar-status inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold {{ $brand->is_active != 0 ? 'active bg-[#4C6B62] text-white' : 'inactive bg-[#f8f9fb] text-[#87978F]' }}">
                                 <span class="dot inline-block h-1.5 w-1.5 rounded-full {{ $brand->is_active != 0 ? 'bg-white animate-pulse' : 'bg-[#87978F]' }}"></span>
                                 {{ $brand->is_active != 0 ? 'فعال' : 'غیرفعال' }}
                             </span>
@@ -134,7 +134,7 @@
                             <div class="vafadar-action-group flex flex-wrap items-center justify-center gap-1.5">
                                 @can('access',['edit_brand'])
                                     <a href="{{route('brand.edit',['brand'=>$brand->id])}}" title="ویرایش برند"
-                                        class="vafadar-action-btn edit inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#4C6B62] bg-[#4C6B62] px-3.5 py-[7px] text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(76,107,98,0.25)] active:translate-y-0 active:scale-95 max-[768px]:px-2.5 max-[768px]:py-1.5 max-[768px]:text-[11px] max-[480px]:px-2 max-[480px]:py-1 max-[480px]:text-[10px]">
+                                        class="vafadar-action-btn edit inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#4C6B62] bg-[#4C6B62] px-3.5 py-[7px] text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(76,107,98,0.25)] active:translate-y-0 active:scale-95 max-[768px]:px-2.5 max-[768px]:py-1.5 max-[768px]:text-[11px] max-[480px]:px-2 max-[480px]:py-1 max-[480px]:text-[10px]">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
@@ -145,7 +145,7 @@
                                 @can('access',['delete_brand'])
                                     <a href="{{route('brand.delete',['brand'=>$brand->id])}}" title="حذف برند"
                                         onclick="return confirm('آیا از حذف برند «{{$brand->title}}» مطمئن هستید؟')"
-                                        class="vafadar-action-btn delete inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#F2DCDD] bg-[#FBEAEC] px-3.5 py-[7px] text-xs font-semibold text-[#C65D6D] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F6DADD] hover:shadow-[0_4px_16px_rgba(198,93,109,0.2)] active:translate-y-0 active:scale-95 max-[768px]:px-2.5 max-[768px]:py-1.5 max-[768px]:text-[11px] max-[480px]:px-2 max-[480px]:py-1 max-[480px]:text-[10px]">
+                                        class="vafadar-action-btn delete inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#F2DCDD] bg-[#FBEAEC] px-3.5 py-[7px] text-xs font-bold text-[#C65D6D] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F6DADD] hover:shadow-[0_4px_16px_rgba(198,93,109,0.2)] active:translate-y-0 active:scale-95 max-[768px]:px-2.5 max-[768px]:py-1.5 max-[768px]:text-[11px] max-[480px]:px-2 max-[480px]:py-1 max-[480px]:text-[10px]">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M3 6h18"/>
                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -164,7 +164,7 @@
                                     <path d="M4 7h16M4 12h16M4 17h10"/>
                                     <rect x="2" y="3" width="20" height="18" rx="2"/>
                                 </svg>
-                                <h3 class="text-lg font-semibold text-[#344B43]">هیچ برندی یافت نشد</h3>
+                                <h3 class="text-lg font-bold text-[#344B43]">هیچ برندی یافت نشد</h3>
                                 <p class="mt-1 text-sm text-[#87978F]">برای شروع، روی دکمه «برند جدید» کلیک کنید</p>
                             </div>
                         </td>

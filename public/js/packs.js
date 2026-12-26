@@ -341,7 +341,7 @@ function renderSelectedItems() {
                                 +
                             </button>
 
-                            <span class="w-8 text-center font-semibold text-slate-700">
+                            <span class="w-8 text-center font-bold text-slate-700">
                                 ${item.quantity}
                             </span>
 

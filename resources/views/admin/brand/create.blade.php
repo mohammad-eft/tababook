@@ -44,7 +44,7 @@
 
         <!-- ===== هدر ===== -->
         <div class="rounded-t-[20px] border-b border-[#F0EAE2] bg-gradient-to-br from-[#EDF3EF] to-[#F6F9F5] px-7 py-[18px] max-[480px]:px-4 max-[480px]:py-3.5">
-            <h2 class="flex items-center gap-2.5 text-xl font-extrabold text-[#344B43] max-[768px]:text-[17px] max-[480px]:text-[15px]">
+            <h2 class="flex items-center gap-2.5 text-xl font-bold text-[#344B43] max-[768px]:text-[17px] max-[480px]:text-[15px]">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#4C6B62] to-[#3B554D] text-white shadow-[0_4px_12px_rgba(76,107,98,0.25)]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M4 7h16M4 12h16M4 17h10"/>
@@ -65,7 +65,7 @@
 
                 <!-- عنوان -->
                 <div>
-                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="title">عنوان</label>
+                    <label class="mb-2 block pr-1 text-[13px] font-bold text-[#465F56]" for="title">عنوان</label>
                     <input type="text" id="title" required placeholder="عنوان برند را وارد کنید" name='title' value="{{old('title')}}"
                         class="w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-[13px] py-[11px] text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:text-xs">
                     @error('title') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -73,7 +73,7 @@
 
                 <!-- لوگو -->
                 <div>
-                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="logo_path">لوگو</label>
+                    <label class="mb-2 block pr-1 text-[13px] font-bold text-[#465F56]" for="logo_path">لوگو</label>
                     <input type="file" id="logo_path" placeholder="لوگو را وارد کنید" name='logo_path'
                         class="w-full rounded-[11px] border border-dashed border-[#D8D0C5] bg-[#FBF6EF] p-3 text-xs text-[#65766E] outline-none transition-all duration-300 hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12">
                     @error('logo_path') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -81,7 +81,7 @@
 
                 <!-- اسلاگ -->
                 <div>
-                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="slug">اسلاگ</label>
+                    <label class="mb-2 block pr-1 text-[13px] font-bold text-[#465F56]" for="slug">اسلاگ</label>
                     <input type="text" id="slug" placeholder="اسلاگ برند را وارد کنید" name='slug' value="{{old('slug')}}"
                         class="w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-[13px] py-[11px] text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:text-xs">
                     @error('slug') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -89,7 +89,7 @@
 
                 <!-- توضیحات -->
                 <div class="col-span-2">
-                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]">توضیحات</label>
+                    <label class="mb-2 block pr-1 text-[13px] font-bold text-[#465F56]">توضیحات</label>
                     <textarea id="editor" placeholder="توضیحات محصول" rows='4' name='description'
                         class="w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-[13px] py-[11px] text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:text-xs"></textarea>
                     @error('description') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
@@ -100,7 +100,7 @@
 
                     <!-- نمایش در خانه -->
                     <div class="flex items-center gap-2.5">
-                        <span class="text-[13px] font-semibold text-[#465F56]">نمایش در خانه</span>
+                        <span class="text-[13px] font-bold text-[#465F56]">نمایش در خانه</span>
                         <div class="pf-toggle flex h-[27px] w-12 cursor-pointer items-center rounded-full bg-[#D8D0C5] p-1 transition-all duration-200 [&.active]:bg-[#4C6B62] max-[480px]:h-[25px] max-[480px]:w-11"
                             onclick="toggleState(this)">
                             <div class="h-[19px] w-[19px] rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.15)] transition-all duration-200 [.active_&]:-translate-x-[21px] max-[480px]:h-[17px] max-[480px]:w-[17px] max-[480px]:[.active_&]:-translate-x-[19px]"></div>
@@ -110,7 +110,7 @@
 
                     <!-- فعال -->
                     <div class="flex items-center gap-2.5">
-                        <span class="text-[13px] font-semibold text-[#465F56]">فعال</span>
+                        <span class="text-[13px] font-bold text-[#465F56]">فعال</span>
                         <div class="pf-toggle flex h-[27px] w-12 cursor-pointer items-center rounded-full bg-[#D8D0C5] p-1 transition-all duration-200 [&.active]:bg-[#4C6B62] max-[480px]:h-[25px] max-[480px]:w-11"
                             onclick="toggleState(this)">
                             <div class="h-[19px] w-[19px] rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.15)] transition-all duration-200 [.active_&]:-translate-x-[21px] max-[480px]:h-[17px] max-[480px]:w-[17px] max-[480px]:[.active_&]:-translate-x-[19px]"></div>

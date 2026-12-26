@@ -32,7 +32,7 @@
         <div class="container-x grid lg:grid-cols-2 items-center gap-8 py-10 sm:py-14">
             <div class="order-2 lg:order-1">
                 <div class="flex items-center gap-3 mb-4"><span class="w-12 h-[3px] rounded bg-brand"></span><span class="text-brand font-bold">ارتباط با کتاب‌یار</span></div>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.5]">تماس با ما</h1>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.5]">تماس با ما</h1>
                 <p class="text-base sm:text-lg font-medium mt-4 leading-8">ما همیشه آماده پاسخگویی به سوالات و نظرات شما هستیم.</p>
                 <p class="text-sm sm:text-base text-slate-600 leading-8 mt-3 max-w-xl">برای ارتباط با ما می‌توانید از طریق فرم زیر اطلاعات خود را ارسال کنید یا با یکی از راه‌های ارتباطی دیگر در تماس باشید.</p>
             </div>
@@ -45,7 +45,7 @@
         <div class="container-x grid lg:grid-cols-5 gap-6">
 
             <aside class="lg:col-span-2 rounded-3xl bg-mint border border-green-100 p-7 sm:p-9">
-                <h2 class="text-2xl font-extrabold text-green-800">راه‌های ارتباطی ما</h2>
+                <h2 class="text-2xl font-bold text-green-800">راه‌های ارتباطی ما</h2>
                 <p class="text-sm text-slate-500 leading-7 mt-3">شما می‌توانید از راه‌های زیر با ما در ارتباط باشید.</p>
 
                 <div class="mt-8 grid gap-7">
@@ -72,7 +72,7 @@
             <section class="lg:col-span-3 rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-soft bg-white">
                 <div class="flex items-center gap-3">
                     <div class="w-12 h-12 rounded-full bg-mint grid place-items-center text-xl">➤</div>
-                    <div><h2 class="text-2xl font-extrabold">ارسال پیام</h2><p class="text-sm text-slate-500 mt-1">پیام خود را برای ما ارسال کنید؛ در اسرع وقت پاسخ خواهیم داد.</p></div>
+                    <div><h2 class="text-2xl font-bold">ارسال پیام</h2><p class="text-sm text-slate-500 mt-1">پیام خود را برای ما ارسال کنید؛ در اسرع وقت پاسخ خواهیم داد.</p></div>
                 </div>
 
                 <form class="mt-8 grid sm:grid-cols-2 gap-4" onsubmit="event.preventDefault(); document.getElementById('success').classList.remove('hidden');">
@@ -107,7 +107,7 @@
             <div class="lg:col-span-3 min-h-[300px]"><img src="{{asset('img/contact-map.svg')}}" class="w-full h-full object-cover" alt="نقشه موقعیت کتاب‌یار"></div>
             <div class="lg:col-span-2 bg-mint p-8 sm:p-12 flex flex-col justify-center">
                 <div class="w-14 h-14 rounded-full bg-white grid place-items-center text-2xl">⌖</div>
-                <h2 class="text-2xl font-extrabold text-green-800 mt-5">همیشه در دسترس شما هستیم</h2>
+                <h2 class="text-2xl font-bold text-green-800 mt-5">همیشه در دسترس شما هستیم</h2>
                 <p class="text-sm text-slate-600 leading-8 mt-4">چه سوالی داشته باشید، چه پیشنهادی، با کمال میل منتظر پیام شما هستیم.</p>
                 <a href="#" class="mt-6 self-start px-6 py-3 rounded-xl border border-brand text-brand font-bold hover:bg-white transition">مشاهده روی نقشه</a>
             </div>
@@ -118,7 +118,7 @@
     <section class="pb-16">
         <div class="container-x">
             <div class="text-center mb-9">
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand">سوالات متداول</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold text-brand">سوالات متداول</h2>
                 <p class="text-sm text-slate-500 mt-3">شاید پاسخ سوال شما در این بخش باشد.</p>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

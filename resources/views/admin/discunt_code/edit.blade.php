@@ -58,7 +58,7 @@
     .vafadar-form-header h2 {
         color: var(--ecommerce-text);
         font-size: 20px;
-        font-weight: 700;
+        font-weight: bold;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -78,7 +78,7 @@
     .vafadar-label {
         color: var(--ecommerce-text-secondary);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         display: block;
         margin-bottom: 5px;
         padding-right: 4px;
@@ -129,7 +129,7 @@
         background: var(--ecommerce-bg);
         color: var(--ecommerce-text-muted);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: bold;
         cursor: pointer;
         transition: .25s;
     }
@@ -302,14 +302,14 @@
     .picker-option span {
         color: var(--ecommerce-text-secondary);
         font-size: 12px;
-        font-weight: 500;
+        font-weight: bold;
         line-height: 1.8;
         flex: 1;
     }
 
     .picker-option.selected span {
         color: var(--ecommerce-primary-dark);
-        font-weight: 700;
+        font-weight: bold;
     }
 
     .picker-extra-info {
@@ -319,7 +319,7 @@
         border-radius: 7px;
         padding: 5px 9px;
         font-size: 10px;
-        font-weight: 700;
+        font-weight: bold;
         white-space: nowrap;
         direction: ltr;
         margin-right: auto;
@@ -334,7 +334,7 @@
         border-top: 1px solid var(--ecommerce-border-light);
         color: var(--ecommerce-text-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .picker-no-result {
@@ -361,7 +361,7 @@
         color: var(--ecommerce-primary-dark);
         border-radius: 8px;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         max-width: 100%;
     }
 
@@ -395,7 +395,7 @@
         border-radius: 12px;
         color: #fff;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: bold;
         cursor: pointer;
         transition: .3s;
         display: inline-flex;

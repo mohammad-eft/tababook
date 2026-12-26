@@ -97,7 +97,7 @@
     .account-header h1 {
         color: var(--ecommerce-text);
         font-size: 18px;
-        font-weight: 800;
+        font-weight: bold;
         margin: 0;
     }
 
@@ -183,7 +183,7 @@
     .account-info-label {
         color: var(--ecommerce-text-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         margin: 0 0 4px;
         text-transform: uppercase;
         letter-spacing: 0.3px;
@@ -192,7 +192,7 @@
     .account-info-value {
         color: var(--ecommerce-text);
         font-size: 14px;
-        font-weight: 600;
+        font-weight: bold;
         margin: 0;
         word-break: break-word;
     }
@@ -213,7 +213,7 @@
         color: var(--ecommerce-lavender);
         border: 1px solid rgba(180, 160, 212, 0.30);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: bold;
         white-space: nowrap;
     }
 

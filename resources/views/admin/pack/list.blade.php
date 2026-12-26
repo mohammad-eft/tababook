@@ -102,7 +102,7 @@
         color: #fff;
         border-radius: 12px;
         font-size: 14px;
-        font-weight: 500;
+        font-weight: bold;
         padding: 10px 20px;
         transition: background .2s, transform .2s;
         box-shadow: var(--ecommerce-shadow-btn);
@@ -119,7 +119,7 @@
         color: var(--ecommerce-text-secondary);
         border-radius: 12px;
         font-size: 13px;
-        font-weight: 500;
+        font-weight: bold;
         padding: 10px 18px;
         transition: background .2s;
     }
@@ -133,7 +133,7 @@
         color: #fff;
         border-radius: 12px;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: bold;
         padding: 8px 16px;
         transition: background .2s;
     }
@@ -148,7 +148,7 @@
         border: 1px solid var(--ecommerce-danger-soft);
         border-radius: 12px;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: bold;
         padding: 8px 16px;
         transition: background .2s;
     }
@@ -163,7 +163,7 @@
         border: 1px solid var(--ecommerce-primary-muted);
         border-radius: 12px;
         font-size: 12px;
-        font-weight: 500;
+        font-weight: bold;
         padding: 8px 16px;
         transition: background .2s;
     }
@@ -253,7 +253,7 @@
         padding: 4px 10px;
         border-radius: 999px;
         font-size: 11px;
-        font-weight: 500;
+        font-weight: bold;
     }
 
     .pf-badge-success {
@@ -262,7 +262,7 @@
         padding: 4px 10px;
         border-radius: 999px;
         font-size: 11px;
-        font-weight: 500;
+        font-weight: bold;
     }
 
     .pf-badge-danger {
@@ -271,7 +271,7 @@
         padding: 4px 10px;
         border-radius: 999px;
         font-size: 11px;
-        font-weight: 500;
+        font-weight: bold;
     }
 
     .pf-badge-accent {
@@ -280,7 +280,7 @@
         padding: 4px 10px;
         border-radius: 999px;
         font-size: 11px;
-        font-weight: 500;
+        font-weight: bold;
     }
 
     .pf-table-head {

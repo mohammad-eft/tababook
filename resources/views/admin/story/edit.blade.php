@@ -53,7 +53,7 @@
         color: #fff;
         border-radius: 12px;
         font-size: 14px;
-        font-weight: 700;
+        font-weight: bold;
         padding: 12px 24px;
         transition: background .2s, transform .2s;
         box-shadow: var(--ecommerce-shadow-btn);
@@ -72,7 +72,7 @@
         color: var(--ecommerce-text-secondary);
         border-radius: 12px;
         font-size: 14px;
-        font-weight: 700;
+        font-weight: bold;
         padding: 12px 24px;
         transition: background .2s;
         cursor: pointer;
@@ -95,7 +95,7 @@
         background: linear-gradient(135deg, var(--ecommerce-primary) 0%, var(--ecommerce-primary-dark) 100%);
         color: #fff;
         font-size: 14px;
-        font-weight: 800;
+        font-weight: bold;
         letter-spacing: -0.2px;
         cursor: pointer;
         overflow: hidden;
@@ -199,7 +199,7 @@
     .story-label {
         display: block;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: bold;
         color: var(--ecommerce-text);
         margin-bottom: 8px;
     }
@@ -270,12 +270,12 @@
         color: var(--ecommerce-primary); background: var(--ecommerce-focus-ring);
     }
     .story-upload-content { min-width: 0; flex: 1; }
-    .story-upload-title { color: var(--ecommerce-text); font-size: 14px; font-weight: 700; }
+    .story-upload-title { color: var(--ecommerce-text); font-size: 14px; font-weight: bold; }
     .story-upload-description { margin-top: 5px; color: var(--ecommerce-text-muted); font-size: 12px; line-height: 1.8; }
     .story-upload-action {
         display: inline-flex; align-items: center; justify-content: center;
         margin-top: 12px; padding: 8px 14px; border-radius: 9px;
-        color: #fff; background: var(--ecommerce-primary); font-size: 12px; font-weight: 700;
+        color: #fff; background: var(--ecommerce-primary); font-size: 12px; font-weight: bold;
     }
     .story-upload-input {
         position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
@@ -334,7 +334,7 @@
 
     .story-page-title {
         color: var(--ecommerce-text);
-        font-weight: 700;
+        font-weight: bold;
     }
 
     .story-page-subtitle {

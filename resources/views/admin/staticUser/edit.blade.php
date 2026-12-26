@@ -26,7 +26,7 @@
 
             <!-- اسم -->
             <div class="form-group flex flex-col gap-1.5">
-                <label class="flex items-center gap-1.5 text-sm font-semibold text-[#465F56]">
+                <label class="flex items-center gap-1.5 text-sm font-bold text-[#465F56]">
                     <span> اسم</span>
                     <span class="required text-[#C65D6D]">*</span>
                 </label>
@@ -36,7 +36,7 @@
             </div>
             <!-- پیام -->
             <div class="form-group flex flex-col gap-1.5">
-                <label class="flex items-center gap-1.5 text-sm font-semibold text-[#465F56]">
+                <label class="flex items-center gap-1.5 text-sm font-bold text-[#465F56]">
                     <span> پیام</span>
                 </label>
                 <input required type="text" value="{{$user->message}}" name="message"

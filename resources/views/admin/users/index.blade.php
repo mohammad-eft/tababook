@@ -99,7 +99,7 @@
     .users-header h2 {
         color: var(--ecommerce-text);
         font-size: 18px;
-        font-weight: 700;
+        font-weight: bold;
         margin: 0;
     }
 
@@ -118,7 +118,7 @@
         background: var(--ecommerce-primary-soft);
         color: var(--ecommerce-primary-dark);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: bold;
         border: 1px solid var(--ecommerce-primary-muted);
     }
 
@@ -207,7 +207,7 @@
         padding: 14px 16px;
         text-align: center;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: bold;
         color: var(--ecommerce-text-muted);
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -239,7 +239,7 @@
     /* ===== ردیف ===== */
     .user-index {
         font-size: 12px;
-        font-weight: 700;
+        font-weight: bold;
         color: var(--ecommerce-text-muted);
     }
 
@@ -261,13 +261,13 @@
         align-items: center;
         justify-content: center;
         font-size: 13px;
-        font-weight: 800;
+        font-weight: bold;
         flex-shrink: 0;
         border: 1px solid var(--ecommerce-primary-muted);
     }
 
     .user-name {
-        font-weight: 600;
+        font-weight: bold;
         color: var(--ecommerce-text);
     }
 
@@ -287,7 +287,7 @@
         color: var(--ecommerce-primary-dark);
         border: 1px solid var(--ecommerce-primary-muted);
         font-size: 11px;
-        font-weight: 600;
+        font-weight: bold;
         white-space: nowrap;
     }
 
@@ -308,7 +308,7 @@
         padding: 7px 12px;
         border-radius: 10px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: bold;
         text-decoration: none;
         border: 1px solid transparent;
         cursor: pointer;
@@ -385,7 +385,7 @@
     .users-empty h3 {
         color: var(--ecommerce-text);
         font-size: 16px;
-        font-weight: 600;
+        font-weight: bold;
     }
 
     .users-empty p {
