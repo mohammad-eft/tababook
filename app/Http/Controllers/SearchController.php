@@ -17,12 +17,6 @@ class SearchController extends Controller
     /**
      * دریافت تمام محصولات فیلترشده؛ برای سازگاری با درخواست‌های فعلی حفظ شده است.
      */
-    // public function getFilters(Request $request)
-    // {
-    //     $products = $this->getFilteredProducts((array) $request->input('filters', []));
-
-    //     return response()->json($products->values());
-    // }
     public function getFilters(Request $request)
     {
         $items = $this->getFilteredItems(
@@ -36,30 +30,6 @@ class SearchController extends Controller
      * دریافت محصولات فیلترشده به‌صورت صفحه‌بندی‌شده.
      * صفحه‌بندی بعد از محاسبه ویژگی پیش‌فرض و فیلتر قیمت/موجودی/تخفیف انجام می‌شود.
      */
-    // public function getPaginatedFilters(Request $request)
-    // {
-    //     $filters = (array) $request->input('filters', []);
-    //     $perPage = 12;
-    //     $currentPage = max(1, (int) ($filters['page'] ?? $request->input('page', 1)));
-
-    //     $products = $this->getFilteredProducts($filters);
-    //     $total = $products->count();
-    //     $items = $products->forPage($currentPage, $perPage)->values();
-
-    //     $paginator = new LengthAwarePaginator(
-    //         $items,
-    //         $total,
-    //         $perPage,
-    //         $currentPage,
-    //         [
-    //             'path' => LengthAwarePaginator::resolveCurrentPath(),
-    //             'pageName' => 'page',
-    //             'query' => $request->query(),
-    //         ]
-    //     );
-
-    //     return response()->json($paginator);
-    // }
     public function getPaginatedFilters(Request $request)
     {
         $filters = (array) $request->input('filters', []);
@@ -87,7 +57,6 @@ class SearchController extends Controller
         return response()->json($paginator);
     }
 
-    
     private function getFilteredItems(array $filters): Collection
     {
         // 1. دریافت محصولات فیلترشده
@@ -96,7 +65,6 @@ class SearchController extends Controller
         foreach ($products as $product) {
             $product->type = 'product';
         }
-
 
         // 2. دریافت مقادیر فیلترها
         $exists = (int) ($filters['exists'] ?? 0);
@@ -110,28 +78,23 @@ class SearchController extends Controller
         $sortBy = $filters['sortBy'] ?? 'created_at';
         $sortType = $filters['sortType'] ?? 'desc';
 
-
         // 3. دریافت پک‌ها
         $packQuery = Pack::with('gallery');
 
-
         // 4. جستجوی پک بر اساس عنوان و توضیحات
         if (!empty($keyword)) {
-
-            $packQuery->where('title', 'like', '%' . $keyword . '%')
+            $packQuery
+                ->where('title', 'like', '%' . $keyword . '%')
                 ->orWhere('summary', 'like', '%' . $keyword . '%')
                 ->orWhere('description', 'like', '%' . $keyword . '%');
-
         }
 
         $packs = $packQuery->get();
-
 
         // 5. فیلتر کردن پک‌ها
         $filteredPacks = collect();
 
         foreach ($packs as $pack) {
-
             // قیمت نهایی پک
             if ($pack->third_price !== null && $pack->third_price !== '') {
                 $price = $pack->third_price;
@@ -141,24 +104,20 @@ class SearchController extends Controller
                 $price = $pack->primary_price;
             }
 
-
             // بررسی حداقل قیمت
             if ($fromPrice !== null && $fromPrice !== '' && $price < $fromPrice) {
                 continue;
             }
-
 
             // بررسی حداکثر قیمت
             if ($toPrice !== null && $toPrice !== '' && $price > $toPrice) {
                 continue;
             }
 
-
             // بررسی موجودی پک
             if ($exists == 1 && $pack->quantity <= 0) {
                 continue;
             }
-
 
             // بررسی تخفیف پک
             $hasDiscount = false;
@@ -174,14 +133,12 @@ class SearchController extends Controller
                 continue;
             }
 
-
             // نوع آیتم
             $pack->type = 'pack';
 
             // اضافه کردن پک به لیست نهایی
             $filteredPacks->push($pack);
         }
-
 
         // 6. مرتب‌سازی پک‌ها
         // if (!in_array($sortBy, ['created_at', 'updated_at', 'primary_price', 'title'])) {
@@ -235,14 +192,12 @@ class SearchController extends Controller
 
         return $allItems;
 
-
         // 7. ترکیب محصولات و پک‌ها
         // ابتدا محصولات و سپس پک‌ها
         // $allItems = $products->concat($filteredPacks)->values();
 
         // return $allItems;
     }
-
 
     /**
      * ساخت کالکشن نهایی محصولات با تمام فیلترها و مرتب‌سازی.
@@ -268,7 +223,7 @@ class SearchController extends Controller
 
         if (!empty($categoryIds)) {
             $categoryIds = is_array($categoryIds) ? $categoryIds : [$categoryIds];
-            $categoryIds = array_values(array_filter($categoryIds, fn ($id) => filter_var($id, FILTER_VALIDATE_INT) !== false));
+            $categoryIds = array_values(array_filter($categoryIds, fn($id) => filter_var($id, FILTER_VALIDATE_INT) !== false));
 
             if (!empty($categoryIds)) {
                 $query->whereHas('categories', function ($q) use ($categoryIds) {
@@ -282,7 +237,7 @@ class SearchController extends Controller
             $brandIds = is_array($brand) ? $brand : [$brand];
             $brandIds = array_values(array_unique(array_filter(
                 $brandIds,
-                fn ($id) => filter_var($id, FILTER_VALIDATE_INT) !== false && (int) $id > 0
+                fn($id) => filter_var($id, FILTER_VALIDATE_INT) !== false && (int) $id > 0
             )));
 
             if (!empty($brandIds)) {
@@ -292,7 +247,8 @@ class SearchController extends Controller
 
         if ($keyword !== '') {
             $query->where(function ($q) use ($keyword) {
-                $q->where('products.title', 'like', '%' . $keyword . '%')
+                $q
+                    ->where('products.title', 'like', '%' . $keyword . '%')
                     ->orWhere('products.summary', 'like', '%' . $keyword . '%')
                     ->orWhere('products.description', 'like', '%' . $keyword . '%');
             });
@@ -327,10 +283,12 @@ class SearchController extends Controller
         })->sortBy($sortBy, SORT_REGULAR, $sortType === 'desc')->values();
     }
 
-    /** آماده‌سازی تصویر، قیمت و موجودی برای نمایش در کارت محصول. */
+    /**
+     * آماده‌سازی تصویر، قیمت و موجودی برای نمایش در کارت محصول.
+     */
     private function prepareProductForSearch($product): void
     {
-        $mainMedia = $product->media->first(fn ($media) => (bool) $media->is_main);
+        $mainMedia = $product->media->first(fn($media) => (bool) $media->is_main);
         $product->image = $mainMedia?->media_path ?? 'default.jpg';
 
         $this->applyDefaultFeature($product);
@@ -342,7 +300,6 @@ class SearchController extends Controller
             $product->percent = (int) ($discount * 100);
         }
     }
-
 
     /**
      * اگر محصول ویژگی متغیر دارد، قیمت و موجودی را از ویژگی پیش‌فرض (برگِ مسیر پیش‌فرض) می‌گیرد.
@@ -360,7 +317,7 @@ class SearchController extends Controller
 
         // محصول متغیر: اگر حتی یکی از گزینه‌ها موجود باشد، «موجود» حساب می‌شود
         $product->has_stock = collect($this->collectLeaves($tree))
-            ->contains(fn ($leaf) => ($leaf['count'] ?? 0) > 0);
+            ->contains(fn($leaf) => ($leaf['count'] ?? 0) > 0);
 
         $leaf = $this->resolveDefaultLeaf($tree) ?? $this->cheapestAvailableLeaf($tree);
 
@@ -381,7 +338,7 @@ class SearchController extends Controller
     {
         foreach ($features as $feature) {
             $default = collect($feature['values'] ?? [])
-                ->first(fn ($value) => !empty($value['is_default']));
+                ->first(fn($value) => !empty($value['is_default']));
 
             if (!$default) {
                 continue;
@@ -425,10 +382,10 @@ class SearchController extends Controller
     private function cheapestAvailableLeaf(array $features): ?array
     {
         $leaves = collect($this->collectLeaves($features))
-            ->filter(fn ($leaf) => ($leaf['count'] ?? 0) > 0);
+            ->filter(fn($leaf) => ($leaf['count'] ?? 0) > 0);
 
         return $leaves
-            ->sortBy(fn ($leaf) => $leaf['special_price'] ?: $leaf['original_price'])
+            ->sortBy(fn($leaf) => $leaf['special_price'] ?: $leaf['original_price'])
             ->first();
     }
 
@@ -587,44 +544,44 @@ class SearchController extends Controller
     //     ]);
     // }
     public function page(Request $request)
-{
-    $title = $request->input('title');
-    $categoryId = $request->input('categoryId');
+    {
+        $title = $request->input('title');
+        $categoryId = $request->input('categoryId');
 
-    $filters = [
-        'keyword'  => $title,
-        'category' => !empty($categoryId) ? [$categoryId] : [],
-        'exists'   => 0,
-        'sortBy'   => 'created_at',
-        'sortType' => 'desc',
-    ];
+        $filters = [
+            'keyword' => $title,
+            'category' => !empty($categoryId) ? [$categoryId] : [],
+            'exists' => 0,
+            'sortBy' => 'created_at',
+            'sortType' => 'desc',
+        ];
 
-    if (!empty($categoryId)) {
-        $cat = category::find($categoryId);
-        $title = $cat?->title ?? $title;
+        if (!empty($categoryId)) {
+            $cat = category::find($categoryId);
+            $title = $cat?->title ?? $title;
+        }
+
+        $allItems = $this->getFilteredItems($filters);
+
+        $perPage = 12;
+        $currentPage = max(1, (int) $request->input('page', 1));
+
+        $products = new LengthAwarePaginator(
+            $allItems->forPage($currentPage, $perPage)->values(),
+            $allItems->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => LengthAwarePaginator::resolveCurrentPath(),
+                'pageName' => 'page',
+                'query' => $request->query(),
+            ]
+        );
+
+        $categories = category::whereNot('title', 'بدون دسته بندی')->get();
+        $brands = DB::table('brands')->select('id', 'title')->orderBy('title')->get();
+        $setting = homeSetting::document();
+
+        return view('search', compact('products', 'categories', 'brands', 'title', 'setting'));
     }
-
-    $allItems = $this->getFilteredItems($filters);
-
-    $perPage = 12;
-    $currentPage = max(1, (int) $request->input('page', 1));
-
-    $products = new LengthAwarePaginator(
-        $allItems->forPage($currentPage, $perPage)->values(),
-        $allItems->count(),
-        $perPage,
-        $currentPage,
-        [
-            'path' => LengthAwarePaginator::resolveCurrentPath(),
-            'pageName' => 'page',
-            'query' => $request->query(),
-        ]
-    );
-
-    $categories = category::whereNot('title', 'بدون دسته بندی')->get();
-    $brands = DB::table('brands')->select('id', 'title')->orderBy('title')->get();
-    $setting = homeSetting::document();
-
-    return view('search', compact('products', 'categories', 'brands', 'title', 'setting'));
-}
 }
