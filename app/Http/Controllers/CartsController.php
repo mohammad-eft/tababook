@@ -358,7 +358,7 @@ class CartsController extends Controller
                     ? (int) $cart->unit_price
                     : $this->resolveProductPrice($product, $cart->featureValue);
 
-                $mainImage = 'default.png';
+                $mainImage = 'default.jpg';
                 foreach ($product->media as $media) {
                     if ($media->is_main) {
                         $mainImage = $media->media_path;
@@ -411,7 +411,7 @@ class CartsController extends Controller
                     'quantity' => (int) $cart->quantity,
                     'price' => $unitPrice,
                     'total' => $lineTotal,
-                    'img' => $pack->image ?: 'default.png',
+                    'img' => $pack->image ?: 'default.jpg',
                 ];
             }
         }
@@ -563,7 +563,6 @@ class CartsController extends Controller
         $setting = homeSetting::document();
         $provinces = province_cities::where('parent', 0)->get();
         $cities = province_cities::where('parent', 1)->get();
-
         return view('user.cart.checkout', [
             'categories' => $categories,
             'setting' => $setting,

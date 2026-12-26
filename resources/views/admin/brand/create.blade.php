@@ -1,371 +1,167 @@
-
 @extends('admin.app.dashboard')
-@section('title', 'طبابوک | ایجاد برند')
+
 @section('content')
-    <style>
-        /* ===== پالت رنگی طبابوک ===== */
-        :root {
-            --metronic-primary: #4C6B62;
-            --metronic-primary-dark: #3A554D;
-            --metronic-primary-light: #95ADA2;
 
-            --metronic-sidebar: #4C6B62;
-            --metronic-bg-content: #FBF6EF;
-            --metronic-bg-form: #FFFFFF;
-            --metronic-shadow-form: #F8F5EF;
+<style>
+    /* ===== پالت رنگی Ecommerce (برای مرجع) ===== */
+    :root {
+        --ecommerce-primary: #4C6B62;
+        --ecommerce-primary-dark: #3B554D;
+        --ecommerce-sage: #95ADA2;
+        --ecommerce-primary-soft: #EDF3EF;
+        --ecommerce-primary-muted: #DCE8DF;
 
-            --metronic-border: #E8E2D9;
-            --metronic-text: #7B8495;
-            --metronic-text-hover: #4C6B62;
+        --ecommerce-accent: #EA9CA1;
+        --ecommerce-accent-soft: #F5E8E6;
+        --ecommerce-danger: #C65D6D;
+        --ecommerce-danger-soft: #FBEAEC;
+        --ecommerce-danger-hover: #F6DADD;
 
-            --metronic-success: #4C6B62;
-            --metronic-danger: #dc2626;
-            --metronic-warning: #d97706;
+        --ecommerce-bg: #f8f9fb;
+        --ecommerce-surface: #FFFFFF;
+        --ecommerce-surface-warm: #FBF6EF;
+        --ecommerce-border: #E9E2D9;
+        --ecommerce-border-light: #F0EAE2;
+        --ecommerce-border-input: #E8E3DA;
+        --ecommerce-border-dashed: #D8D0C5;
 
-            --shadow-sm: 0 2px 8px rgba(76, 107, 98, 0.06);
-            --shadow-md: 0 4px 20px rgba(76, 107, 98, 0.10);
-            --shadow-lg: 0 8px 40px rgba(76, 107, 98, 0.14);
-        }
+        --ecommerce-text: #344B43;
+        --ecommerce-text-secondary: #465F56;
+        --ecommerce-text-muted: #87978F;
+        --ecommerce-text-placeholder: #A6ADA6;
 
-        /* ===== کارت اصلی ===== */
-        .vafadar-form-card {
-            background: var(--metronic-bg-form);
-            border: 1px solid var(--metronic-border);
-            border-radius: 20px;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
+        --ecommerce-error: #D96F7D;
+        --ecommerce-shadow-sm: 0 4px 14px rgba(76, 107, 98, .05);
+        --ecommerce-shadow-md: 0 5px 22px rgba(76, 107, 98, .07);
+        --ecommerce-shadow-lg: 0 12px 28px rgba(76, 107, 98, .16);
+        --ecommerce-shadow-btn: 0 5px 12px rgba(76, 107, 98, .18);
+        --ecommerce-focus-ring: rgba(76, 107, 98, .12);
+    }
+</style>
 
-        .vafadar-form-card:hover {
-            box-shadow: var(--shadow-md);
-        }
+<div class="w-full flex justify-center py-6">
+    <div class="w-full max-w-4xl overflow-hidden rounded-[20px] border border-[#E9E2D9] bg-white text-[#344B43] shadow-[0_5px_22px_rgba(76,107,98,0.07)] transition-all duration-300 hover:shadow-[0_8px_28px_rgba(76,107,98,0.12)]">
 
-        /* ===== هدر فرم ===== */
-        .vafadar-form-header {
-            background: linear-gradient(135deg, #FBF6EF, #F1EAE0);
-            border-bottom: 2px solid var(--metronic-border);
-            padding: 18px 28px;
-            border-radius: 20px 20px 0 0;
-        }
-
-        .vafadar-form-header h2 {
-            color: #4C6B62;
-            font-size: 20px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .vafadar-form-header .header-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #4C6B62, #3A554D);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(76, 107, 98, 0.22);
-        }
-
-        /* ===== فیلدها ===== */
-        .vafadar-label {
-            color: #4C6B62;
-            font-size: 12px;
-            font-weight: bold;
-            display: block;
-            margin-bottom: 5px;
-            padding-right: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .vafadar-input {
-            width: 100%;
-            padding: 12px 16px;
-            background: #FBF6EF;
-            border: 1.5px solid var(--metronic-border);
-            border-radius: 12px;
-            color: #29251F;
-            font-size: 13px;
-            transition: all 0.3s ease;
-            outline: none;
-        }
-
-        .vafadar-input::placeholder {
-            color: #9A9CAE;
-            font-size: 12px;
-        }
-
-        .vafadar-input:hover {
-            border-color: #95ADA2;
-        }
-
-        .vafadar-input:focus {
-            border-color: #4C6B62;
-            box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.09);
-            background: var(--metronic-bg-form);
-        }
-
-        /* ===== توگل ===== */
-        .vafadar-toggle {
-            width: 52px;
-            height: 30px;
-            padding: 2px;
-            border-radius: 50px;
-            background: #F1EAE0;
-            display: flex;
-            align-items: center;
-            transition: all 0.3s ease;
-            border: 1px solid var(--metronic-border);
-            cursor: pointer;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.04);
-        }
-
-        .vafadar-toggle.active {
-            background: #4C6B62;
-            border-color: #4C6B62;
-        }
-
-        .vafadar-toggle-dot {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #ffffff;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .vafadar-toggle.active .vafadar-toggle-dot {
-            transform: translateX(-22px);
-            background: #ffffff;
-        }
-
-        .vafadar-toggle-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .vafadar-toggle-label span {
-            color: #4C6B62;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        /* ===== دکمه ثبت ===== */
-        .vafadar-btn {
-            padding: 12px 32px;
-            background: linear-gradient(135deg, #4C6B62, #3A554D);
-            border: none;
-            border-radius: 12px;
-            color: #fff;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 16px rgba(76, 107, 98, 0.17);
-        }
-
-        .vafadar-btn:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, #3A554D, #30483F);
-            box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
-        }
-
-        .vafadar-btn:active {
-            transform: translateY(0) scale(0.97);
-        }
-
-        /* ===== خطا ===== */
-        .vafadar-error {
-            color: var(--metronic-danger);
-            font-size: 12px;
-            margin-top: 4px;
-            display: block;
-            padding-right: 4px;
-        }
-
-        /* ===== ریسپانسیو ===== */
-        @media (max-width: 768px) {
-            .vafadar-form-grid {
-                grid-template-columns: 1fr !important;
-                gap: 16px !important;
-            }
-
-            .vafadar-toggle-group {
-                flex-direction: column;
-                align-items: flex-start !important;
-                gap: 12px !important;
-            }
-
-            .vafadar-form-header h2 {
-                font-size: 17px;
-            }
-
-            .vafadar-btn {
-                padding: 10px 24px;
-                font-size: 13px;
-                width: 100%;
-                justify-content: center;
-            }
-
-            .vafadar-form-footer {
-                flex-direction: column;
-                align-items: stretch !important;
-                gap: 12px !important;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .vafadar-form-header {
-                padding: 14px 16px;
-            }
-
-            .vafadar-form-header h2 {
-                font-size: 15px;
-            }
-
-            .vafadar-form-body {
-                padding: 16px !important;
-            }
-
-            .vafadar-input {
-                padding: 10px 14px;
-                font-size: 12px;
-            }
-
-            .vafadar-toggle {
-                width: 46px;
-                height: 26px;
-            }
-
-            .vafadar-toggle-dot {
-                width: 20px;
-                height: 20px;
-            }
-
-            .vafadar-toggle.active .vafadar-toggle-dot {
-                transform: translateX(20px);
-            }
-        }
-    </style>
-
-    <div class="w-full flex justify-center py-6">
-        <div class="w-full max-w-4xl vafadar-form-card">
-
-            <!-- ===== هدر ===== -->
-            <div class="vafadar-form-header">
-                <h2>
-                <span class="header-icon">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <!-- ===== هدر ===== -->
+        <div class="rounded-t-[20px] border-b border-[#F0EAE2] bg-gradient-to-br from-[#EDF3EF] to-[#F6F9F5] px-7 py-[18px] max-[480px]:px-4 max-[480px]:py-3.5">
+            <h2 class="flex items-center gap-2.5 text-xl font-extrabold text-[#344B43] max-[768px]:text-[17px] max-[480px]:text-[15px]">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#4C6B62] to-[#3B554D] text-white shadow-[0_4px_12px_rgba(76,107,98,0.25)]">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M4 7h16M4 12h16M4 17h10"/>
                         <rect x="2" y="3" width="20" height="18" rx="2"/>
                     </svg>
                 </span>
-                    ایجاد برند جدید
-                </h2>
-                <p class="text-sm text-[#7B8495] mt-1 mr-12">اطلاعات برند را وارد کنید</p>
+                ایجاد برند جدید
+            </h2>
+            <p class="mr-12 mt-1 text-sm text-[#87978F]">اطلاعات برند را وارد کنید</p>
+        </div>
+
+        <!-- ===== فرم ===== -->
+        <form action="{{route('brand.store')}}" method="POST" id='form' enctype='multipart/form-data' class="p-6 max-[480px]:p-4">
+            @csrf
+
+            <!-- ===== گرید فیلدها ===== -->
+            <div class="grid grid-cols-2 gap-6 max-[768px]:grid-cols-1 max-[768px]:gap-4 max-[420px]:flex max-[420px]:flex-col">
+
+                <!-- عنوان -->
+                <div>
+                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="title">عنوان</label>
+                    <input type="text" id="title" required placeholder="عنوان برند را وارد کنید" name='title' value="{{old('title')}}"
+                        class="w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-[13px] py-[11px] text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:text-xs">
+                    @error('title') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
+                </div>
+
+                <!-- لوگو -->
+                <div>
+                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="logo_path">لوگو</label>
+                    <input type="file" id="logo_path" placeholder="لوگو را وارد کنید" name='logo_path'
+                        class="w-full rounded-[11px] border border-dashed border-[#D8D0C5] bg-[#FBF6EF] p-3 text-xs text-[#65766E] outline-none transition-all duration-300 hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12">
+                    @error('logo_path') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
+                </div>
+
+                <!-- اسلاگ -->
+                <div>
+                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]" for="slug">اسلاگ</label>
+                    <input type="text" id="slug" placeholder="اسلاگ برند را وارد کنید" name='slug' value="{{old('slug')}}"
+                        class="w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-[13px] py-[11px] text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:text-xs">
+                    @error('slug') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
+                </div>
+
+                <!-- توضیحات -->
+                <div class="col-span-2">
+                    <label class="mb-2 block pr-1 text-[13px] font-semibold text-[#465F56]">توضیحات</label>
+                    <textarea id="editor" placeholder="توضیحات محصول" rows='4' name='description'
+                        class="w-full rounded-[11px] border border-[#E9E2D9] bg-[#FBF6EF] px-[13px] py-[11px] text-[13px] text-[#465F56] outline-none transition-all duration-300 placeholder:text-xs placeholder:text-[#A6ADA6] hover:border-[#95ADA2] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:text-xs"></textarea>
+                    @error('description') <span class="mt-1.5 block pr-1 text-[11px] text-[#C65D6D]">{{$message}}</span> @enderror
+                </div>
+
+                <!-- ===== توگل‌ها ===== -->
+                <div class="col-span-2 flex items-center justify-start gap-8 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-3">
+
+                    <!-- نمایش در خانه -->
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-[13px] font-semibold text-[#465F56]">نمایش در خانه</span>
+                        <div class="pf-toggle flex h-[27px] w-12 cursor-pointer items-center rounded-full bg-[#D8D0C5] p-1 transition-all duration-200 [&.active]:bg-[#4C6B62] max-[480px]:h-[25px] max-[480px]:w-11"
+                            onclick="toggleState(this)">
+                            <div class="h-[19px] w-[19px] rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.15)] transition-all duration-200 [.active_&]:-translate-x-[21px] max-[480px]:h-[17px] max-[480px]:w-[17px] max-[480px]:[.active_&]:-translate-x-[19px]"></div>
+                        </div>
+                        <input type="number" name='show_in_home' value="0" class="invisible absolute">
+                    </div>
+
+                    <!-- فعال -->
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-[13px] font-semibold text-[#465F56]">فعال</span>
+                        <div class="pf-toggle flex h-[27px] w-12 cursor-pointer items-center rounded-full bg-[#D8D0C5] p-1 transition-all duration-200 [&.active]:bg-[#4C6B62] max-[480px]:h-[25px] max-[480px]:w-11"
+                            onclick="toggleState(this)">
+                            <div class="h-[19px] w-[19px] rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.15)] transition-all duration-200 [.active_&]:-translate-x-[21px] max-[480px]:h-[17px] max-[480px]:w-[17px] max-[480px]:[.active_&]:-translate-x-[19px]"></div>
+                        </div>
+                        <input type="number" name='is_active' value="0" class="invisible absolute">
+                    </div>
+
+                </div>
+
             </div>
 
-            <!-- ===== فرم ===== -->
-            <form action="{{route('brand.store')}}" method="POST" id='form' class="vafadar-form-body p-6" enctype='multipart/form-data'>
-                @csrf
+            <!-- ===== فوتر ===== -->
+            <div class="mt-6 flex items-center justify-between border-t border-[#F0EAE2] pt-6 max-[768px]:flex-col max-[768px]:items-stretch max-[768px]:gap-3">
+                <button type="submit"
+                    class="inline-flex items-center gap-[7px] rounded-[11px] bg-[#4C6B62] px-[22px] py-2.5 text-[13px] font-bold text-white shadow-[0_5px_12px_rgba(76,107,98,0.18)] transition-all duration-200 hover:-translate-y-px hover:bg-[#3B554D] hover:shadow-[0_8px_18px_rgba(76,107,98,0.25)] active:translate-y-0 active:scale-[0.97] max-[768px]:w-full max-[768px]:justify-center max-[768px]:px-5 max-[768px]:text-xs">
+                    <span>ثبت برند</span>
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                </button>
+                <span class="text-xs text-[#87978F]">* تمامی فیلدها ضروری هستند</span>
+            </div>
 
-                <!-- ===== گرید فیلدها ===== -->
-                <div class="vafadar-form-grid grid grid-cols-2 max-[420px]:flex max-[420px]:flex-col gap-6">
+        </form>
 
-                    <!-- عنوان -->
-                    <div>
-                        <label class="vafadar-label" for="title"> عنوان</label>
-                        <input type="text" id="title" required placeholder="عنوان برند را وارد کنید" name='title' value="{{old('title')}}" class="vafadar-input">
-                        @error('title') <span class="vafadar-error">{{$message}}</span> @enderror
-                    </div>
-
-                    <!-- لوگو -->
-                    <div>
-                        <label class="vafadar-label" for="logo_path"> لوگو</label>
-                        <input type="file" id="logo_path" placeholder="=لوگو را وارد کنید" name='logo_path' class="vafadar-input">
-                    </div>
-
-                    <!-- توضیحات -->
-                    <div>
-                        <label class="vafadar-label" for="description"> توضیحات</label>
-                        <input type="text" id="description" placeholder="توضیحات برند را وارد کنید" name='description' class="vafadar-input">
-                    </div>
-
-                    <!-- ===== توگل‌ها ===== -->
-                    <div class="vafadar-toggle-group col-span-2 flex gap-8 justify-start items-center">
-
-                        <!-- نمایش در خانه -->
-{{--                        <div class="vafadar-toggle-label">--}}
-{{--                            <span> نمایش در خانه</span>--}}
-{{--                            <div class="vafadar-toggle" onclick="toggleState(this)">--}}
-{{--                                <div class="vafadar-toggle-dot"></div>--}}
-{{--                            </div>--}}
-{{--                            <input type="number" name='show_in_home' value="0" class="absolute invisible">--}}
-{{--                        </div>--}}
-
-                        <!-- فعال -->
-                        <div class="vafadar-toggle-label">
-                            <span> فعال</span>
-                            <div class="vafadar-toggle" onclick="toggleState(this)">
-                                <div class="vafadar-toggle-dot"></div>
-                            </div>
-                            <input type="number" name='is_active' value="0" class="absolute invisible">
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- ===== فوتر ===== -->
-                <div class="vafadar-form-footer flex items-center justify-between mt-6 pt-6 border-t border-[#E8E2D9]">
-                    <button type="submit" class="vafadar-btn">
-                        <span>ثبت برند</span>
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M5 13l4 4L19 7"/>
-                        </svg>
-                    </button>
-                    <span class="text-xs text-[#7B8495]">* تمامی فیلدها ضروری هستند</span>
-                </div>
-
-            </form>
-
-        </div>
     </div>
+</div>
 
-    <script>
-        function toggleState(el) {
-            // پیدا کردن input مخفی
-            let input = el.parentElement.querySelector('input[type="number"]');
+<script>
+    function toggleState(el) {
+        let input = el.parentElement.querySelector('input[type="number"]');
 
-            if (el.classList.contains('active')) {
-                // غیرفعال
-                el.classList.remove('active');
-                if (input) input.value = 0;
-            } else {
-                // فعال
-                el.classList.add('active');
-                if (input) input.value = 1;
-            }
+        if (el.classList.contains('active')) {
+            el.classList.remove('active');
+            if (input) input.value = 0;
+        } else {
+            el.classList.add('active');
+            if (input) input.value = 1;
         }
+    }
 
-        // ===== تنظیم اولیه توگل‌ها (اگر مقدار اولیه 1 باشد) =====
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.vafadar-toggle-label').forEach(function(label) {
-                let input = label.querySelector('input[type="number"]');
-                let toggle = label.querySelector('.vafadar-toggle');
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.pf-toggle').forEach(function(toggle) {
+            let input = toggle.parentElement.querySelector('input[type="number"]');
 
-                if (input && input.value == 1 && toggle) {
-                    toggle.classList.add('active');
-                }
-            });
+            if (input && input.value == 1) {
+                toggle.classList.add('active');
+            }
         });
-    </script>
+    });
+</script>
+    <script src="{{asset('assets/js/jaditAJAX.js')}}"></script>
 
 @endsection

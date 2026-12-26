@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Log;
-
+use App\Models\favorite_product;
 class ProductController extends Controller
 {
     /*
@@ -48,13 +48,37 @@ class ProductController extends Controller
         return [$category->id];
     }
 
+    /**
+     * بررسی می‌کند آیا درخت ویژگی محصول حداقل یک مقدار واقعی دارد یا خیر.
+     * اگر هیچ مقداری در هیچ سطحی وجود نداشته باشد، محصول ساده محسوب می‌شود.
+     */
+    private function hasProductFeatureValues(array $features): bool
+    {
+        foreach ($features as $feature) {
+            if (!is_array($feature)) {
+                continue;
+            }
+
+            $values = $feature['values'] ?? [];
+
+            if (!is_array($values)) {
+                continue;
+            }
+
+            if (!empty($values)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private function buildCategoriesData($categories)
     {
         return $categories->mapWithKeys(function ($category) {
             return [
                 $category->id => [
                     'name' => $category->title,
-                    'parent_id' => $category->parent_id,
                     'attributes' => $category->attributes->map(function ($attribute) {
                         return [
                             'id' => $attribute->id,
@@ -76,7 +100,7 @@ class ProductController extends Controller
                 : ['prohibited'],
             // اطلاعات عمومی
             'title' => ['required', 'string', 'max:255'],
-            'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
+            // 'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
             'publication_id' => ['nullable', 'integer', 'exists:publications,id'],
             'writer' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -138,8 +162,8 @@ class ProductController extends Controller
             'title.required' => 'وارد کردن نام محصول الزامی است.',
             'title.string' => 'نام محصول باید متن باشد.',
             'title.max' => 'نام محصول نباید بیشتر از ۲۵۵ کاراکتر باشد.',
-            'brand_id.integer' => 'شناسه برند باید عدد باشد.',
-            'brand_id.exists' => 'برند انتخاب‌شده معتبر نیست.',
+            // 'brand_id.integer' => 'شناسه برند باید عدد باشد.',
+            // 'brand_id.exists' => 'برند انتخاب‌شده معتبر نیست.',
             //            'publication_id.integer' => 'شناسه انتشارات باید عدد باشد.',
             //            'publication.exists' => 'انتشارات انتخاب‌شده معتبر نیست.',
             'product_id.required' => 'شناسه محصول برای ویرایش ارسال نشده است.',
@@ -632,6 +656,7 @@ class ProductController extends Controller
         array $features,
         ?int $parentValueId = null
     ): void {
+        Log::info($features);
         foreach ($features as $featureIndex => $featureData) {
             $featureId = DB::table('product_features')->insertGetId([
                 'product_id' => $productId,
@@ -647,6 +672,7 @@ class ProductController extends Controller
             foreach ($featureData['values'] ?? [] as $valueIndex => $valueData) {
                 $originalPrice = $valueData['original_price'] ?? null;
                 $specialPrice = $valueData['special_price'] ?? null;
+                $weight = $valueData['weight'] ?? null;
 
                 $valueId = DB::table('product_feature_values')->insertGetId([
                     'product_feature_id' => $featureId,
@@ -658,6 +684,7 @@ class ProductController extends Controller
                         $specialPrice !== '' && $specialPrice !== null
                     ) ? $specialPrice : null,
                     'count' => (int) ($valueData['count'] ?? 0),
+                    'weight' => ($weight !== '' && $weight !== null) ? $weight : null,
                     'is_default' => filter_var(
                         $valueData['is_default'] ?? false,
                         FILTER_VALIDATE_BOOLEAN
@@ -728,7 +755,9 @@ class ProductController extends Controller
                             'name' => $value->name,
                             'original_price' => $value->original_price,
                             'special_price' => $value->special_price,
+                            'third_price' => $value->third_price,
                             'count' => (int) ($value->count ?? 0),
+                            'weight' => $value->weight,                      // ← اضافه شد
                             'is_default' => (bool) ($value->is_default ?? false),
                             'children' => $this->buildFeatureNodes(
                                 $features,
@@ -804,38 +833,45 @@ class ProductController extends Controller
     public function create()
     {
         $categories = category::with('attributes')->get();
-        $publications=publication::all();
-        $brands=brand::all();
+        $brands = brand::all();
         return view('admin.product.create', [
             'categories' => $categories,
             'categoriesData' => $this->buildCategoriesData($categories),
             'setting' => homeSetting::document(),
-            'publications' => $publications,
             'brands' => $brands,
         ]);
     }
 
     public function store(Request $request)
     {
+        // اگر درخت ویژگی هیچ مقداری نداشته باشد، محصول به‌صورت ساده ذخیره می‌شود.
+        $productFeatures = $request->input('product_features', []);
+        $isVariableProduct = is_array($productFeatures)
+            && $this->hasProductFeatureValues($productFeatures);
         // return $request->all();
         // $validated = $this->validateProductRequest($request, false);
         // return $validated;
         // dd($validated);
 
         $uploadedFiles = [];
-
+        // $weight = $request->weight ?? null;
+        // if(isset($request->product_features)){
+        //     $weight = null;
+        // }
+        $weight = $request->filled('weight') ? $request->weight : null;
         // ایجاد محصول
         $productId = product::insertGetId([
             'title' => $request->title,
+            'brand_id' => $request->brand_id ?? null,
             'description' => $request->description ?? null,
             'summary' => $request->summary ?? null,
             'count' => $request->count ?? 0,
+            'weight' => $weight,
             'primary_price' => $request->primary_price ?? null,
             'secondary_price' => $request->secondary_price ?? null,
-            'writer' => $request->writer ?? null,
-            'publication_id' => $request->publication_id ?? null,
-            'brand_id' => $request->brand_id ?? null,
             'show_in_home' => $request->boolean('show_in_home'),
+            'is_active' => $request->is_active ?? 0,
+            'featured' => $request->featured ?? 0,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -888,11 +924,13 @@ class ProductController extends Controller
             $request->packages ?? []
         );
 
-        // درخت ویژگی‌ها
-        $this->saveProductFeatures(
-            $productId,
-            $request->product_features ?? []
-        );
+        // فقط در صورت وجود حداقل یک مقدار، درخت ویژگی محصول ذخیره می‌شود.
+        if ($isVariableProduct) {
+            $this->saveProductFeatures(
+                $productId,
+                $productFeatures
+            );
+        }
 
         return to_route('product.adminIndex')
             ->with(
@@ -920,19 +958,17 @@ class ProductController extends Controller
             $mainMedia = $product->media->first();
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.png';
+                : 'default.jpg';
         }
 
         $setting = homeSetting::document();
         $categories = category::all();
         $brands = brand::all();
-        $publications = publication::all();
         return view('admin.product.index', [
             'products' => $products,
             'categories' => $categories,
             'setting' => $setting,
             'brands' => $brands,
-            'publications' => $publications,
         ]);
     }
 
@@ -947,8 +983,6 @@ class ProductController extends Controller
         $product = product::with([
             'media',
             'categories',
-            'brand',
-            'publication',
         ])->findOrFail($product->id);
 
         $product->media->each(function ($media) {
@@ -991,8 +1025,7 @@ class ProductController extends Controller
         $productData['product_features'] = $productFeatures;
 
         $categories = category::with('attributes')->get();
-        $brands = brand::all();
-        $publications = publication::all();
+
         return response()->json([
             'product' => $productData,
             'cats' => $categories->map(fn($category) => [
@@ -1001,8 +1034,6 @@ class ProductController extends Controller
             ])->values(),
             'catIds' => $product->categories->pluck('id'),
             'categoriesData' => $this->buildCategoriesData($categories),
-            'brands'=>$brands,
-            'publications'=>$publications
         ]);
     }
 
@@ -1016,7 +1047,19 @@ class ProductController extends Controller
     {
         //        $validated = $this->validateProductRequest($request, true);
 
+        // اگر درخت ویژگی هیچ مقداری نداشته باشد، محصول پس از ویرایش ساده محسوب می‌شود.
+        $productFeatures = $request->input('product_features', []);
+        $isVariableProduct = is_array($productFeatures)
+            && $this->hasProductFeatureValues($productFeatures);
+
         $product = product::findOrFail($request->product_id);
+
+        // وزن: برای محصول با ویژگی (قیمت متغیر) وزن روی هر ترکیب است، نه خود محصول
+        // $product->weight = !empty($request->product_features)
+        //     ? null
+        //     : ($request->filled('weight') ? $request->weight : null);
+
+        $product->weight = $request->filled('weight') ? $request->weight : null;
 
         $oldTitle = $product->title;
 
@@ -1031,8 +1074,6 @@ class ProductController extends Controller
             'description',
             'summary',
             'writer',
-            'publication_id',
-            'brand_id',
             'count',
             'primary_price',
             'secondary_price',
@@ -1044,7 +1085,8 @@ class ProductController extends Controller
 
         // اگر count ارسال نشده باشد، مقدار قبلی حفظ می‌شود.
         $product->show_in_home = $request->boolean('show_in_home');
-
+            $product['is_active'] = $request->is_active ?? 0;
+            $product['featured'] = $request->featured ?? 0;
         $product->save();
 
         // جایگزینی دسته‌بندی‌ها
@@ -1160,13 +1202,17 @@ class ProductController extends Controller
             $request->packages ?? []
         );
 
-        // جایگزینی کامل درخت ویژگی‌ها
+        // ابتدا درخت قبلی حذف می‌شود تا در صورت تبدیل محصول متغیر به ساده،
+        // هیچ ویژگی یا مقدار قدیمی باقی نماند.
         $this->deleteProductFeatureTree($product->id);
 
-        $this->saveProductFeatures(
-            $product->id,
-            $request->product_features ?? []
-        );
+        // فقط اگر حداقل یک مقدار واقعی وجود داشته باشد، درخت جدید ذخیره می‌شود.
+        if ($isVariableProduct) {
+            $this->saveProductFeatures(
+                $product->id,
+                $productFeatures
+            );
+        }
 
         // حذف فایل‌های قدیمی بعد از موفقیت تراکنش
         foreach (array_unique($filesToDelete) as $path) {
@@ -1258,6 +1304,8 @@ class ProductController extends Controller
 
     public function deleteAll(Request $request)
     {
+        if(!isset($request->products))
+            return redirect()->back()->with('deleteAllMessage', 'هیچ آیتمی برای حذف وجود ندارد');
         $validated = $request->validate([
             'products' => ['required', 'array', 'min:1'],
             'products.*' => [
@@ -1293,7 +1341,7 @@ class ProductController extends Controller
 
         return redirect()
             ->back()
-            ->with('message', 'محصولات انتخاب‌شده با موفقیت حذف شدند.');
+            ->with('deleteAllSuccess', 'محصولات انتخاب‌شده با موفقیت حذف شدند.');
     }
 
     /*
@@ -1321,20 +1369,74 @@ class ProductController extends Controller
 
         $mainImage = $mainMedia
             ? asset('storage/' . $mainMedia->media_path)
-            : asset('storage/images/noImage.png');
+            : asset('storage/default.png');
 
         $galleryMedia = $product->media->where('is_main', false);
 
-        $hasSecondary = (bool) $product->secondary_price;
+        /*
+         * قیمت نمایشی صفحه سینگل:
+         * - محصول ساده از primary_price و secondary_price استفاده می‌کند.
+         * - محصول متغیر از original_price و special_price ترکیب انتخاب‌شده استفاده می‌کند.
+         * - مقدار special_price برابر صفر نیز قیمت ویژه معتبر و رایگان است.
+         */
+        $displayPrimaryPrice = $product->primary_price;
+        $displaySpecialPrice = $product->secondary_price;
+
+        // پیدا کردن مسیر پیش‌فرض درخت ویژگی‌ها تا رسیدن به ترکیب نهایی
+        $findDefaultLeaf = function (array $features) use (&$findDefaultLeaf) {
+            foreach ($features as $feature) {
+                $values = $feature['values'] ?? [];
+
+                if (empty($values)) {
+                    continue;
+                }
+
+                $selectedValue = collect($values)->first(
+                    fn ($value) => !empty($value['is_default'])
+                ) ?? $values[0];
+
+                $children = $selectedValue['children'] ?? [];
+
+                if (!empty($children)) {
+                    $nestedLeaf = $findDefaultLeaf($children);
+
+                    if ($nestedLeaf) {
+                        return $nestedLeaf;
+                    }
+
+                    continue;
+                }
+
+                return $selectedValue;
+            }
+
+            return null;
+        };
+
+        $defaultVariant = $findDefaultLeaf($productFeatures);
+
+        if ($defaultVariant) {
+            $displayPrimaryPrice = $defaultVariant['original_price'] ?? null;
+            $displaySpecialPrice = $defaultVariant['special_price'] ?? null;
+        }
+
+        $hasSecondary = $displaySpecialPrice !== null && $displaySpecialPrice !== '';
 
         $discountPercent = (
             $hasSecondary &&
-            $product->primary_price > 0
+            is_numeric($displayPrimaryPrice) &&
+            (float) $displayPrimaryPrice > 0 &&
+            (float) $displaySpecialPrice < (float) $displayPrimaryPrice
         )
             ? (int) round(
-                (1 - $product->secondary_price / $product->primary_price) * 100
+                (1 - ((float) $displaySpecialPrice / (float) $displayPrimaryPrice)) * 100
             )
             : 0;
+
+        // مقادیر قابل استفاده در بخش قیمت صفحه single
+        $product->setAttribute('display_primary_price', $displayPrimaryPrice);
+        $product->setAttribute('display_secondary_price', $displaySpecialPrice);
+        $product->setAttribute('has_special_price', $hasSecondary);
 
         $cart = Auth::check()
             ? $product
@@ -1383,7 +1485,13 @@ class ProductController extends Controller
                 ];
             }
         }
+        $favoriteProductIds = [];
 
+        if (Auth::check()) {
+            $favoriteProductIds = favorite_product::where('user_id', Auth::id())
+                ->pluck('product_id')
+                ->toArray();
+        }
         $product->setAttribute('attributes', $attributes);
         $product->setAttribute('variants', $variants);
         $product->setAttribute('product_features', $productFeatures);
@@ -1393,6 +1501,7 @@ class ProductController extends Controller
             'product' => $product,
             'setting' => homeSetting::document(),
             'category' => $category,
+            'favoriteProductIds' => $favoriteProductIds,
             'mainImage' => $mainImage,
             'galleryMedia' => $galleryMedia,
             'discountPercent' => $discountPercent,
@@ -1421,7 +1530,7 @@ class ProductController extends Controller
 
             $product->image = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.png';
+                : 'default.jpg';
 
             // بررسی ویژگی‌های متغیر محصول
             $features = DB::table('product_features')
@@ -1519,7 +1628,7 @@ class ProductController extends Controller
 
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.png';
+                : 'default.jpg';
         }
 
         return view('user.product.index', [
@@ -1574,7 +1683,7 @@ class ProductController extends Controller
 
             $product->mainImg = $mainMedia
                 ? $mainMedia->media_path
-                : 'default.png';
+                : 'default.jpg';
         }
 
         return view('user.product.index', [
@@ -1594,7 +1703,7 @@ class ProductController extends Controller
 
         $product->mainImg = $mainMedia
             ? $mainMedia->media_path
-            : 'default.png';
+            : 'default.jpg';
 
         // findProduct برای سبد خرید نیز باید اطلاعات درخت و ترکیب‌های محصول را برگرداند.
         $product->setAttribute(

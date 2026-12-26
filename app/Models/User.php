@@ -4,7 +4,6 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use App\Models\permision;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -21,12 +20,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'phoneNumber',
         'password',
         'nationalCode',
-        'invitation_code',
-        'ref_code',
-        'main_image',
     ];
 
     /**
@@ -56,7 +51,6 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(role::class, 'role_users');
     }
-
     public function hasAccess($permission){
         foreach ($this->roles as $role) {
             if ($role->permisions()->whereIn('en_title', (array) $permission)->exists()) {
@@ -65,7 +59,6 @@ class User extends Authenticatable
         }
         return false;
     }
-
     public function hasRoles($role)
     {
         return $this->roles()->whereIn('en_title', $role)->exists();
@@ -89,7 +82,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(address::class);
     }
-    public function discunt_code(){
-        return $this->belongsToMany(discunt_code::class,'user_discunt_codes','user_id','discunt_code_id');
+    public function favoriteProducts(){
+        return $this->belongsToMany(product::class,'favorite_products','user_id','product_id');
     }
 }

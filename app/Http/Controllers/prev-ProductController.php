@@ -120,11 +120,11 @@ class ProductController extends Controller
                         $product['mainImg']  = $media['media_path'];
                         break;
                     } else {
-                        $product['mainImg'] = 'default.png';
+                        $product['mainImg'] = 'default.jpg';
                     }
                 }
             } else {
-                $product['mainImg'] = 'default.png';
+                $product['mainImg'] = 'default.jpg';
             }
         }
         $setting = homeSetting::document();
@@ -301,11 +301,11 @@ class ProductController extends Controller
                     $product['mainImg']  = $media['media_path'];
                     break;
                 } else {
-                    $product['mainImg'] = 'default.png';
+                    $product['mainImg'] = 'default.jpg';
                 }
             }
         } else {
-            $product['mainImg'] = 'default.png';
+            $product['mainImg'] = 'default.jpg';
         }
         $allCartCount = 0;
         $proIds = [];
@@ -348,11 +348,11 @@ class ProductController extends Controller
                         $product->image  = $media->media_path;
                         break;
                     } else {
-                        $product->image = 'default.png';
+                        $product->image = 'default.jpg';
                     }
                 }
             } else {
-                $product->image = 'default.png';
+                $product->image = 'default.jpg';
             }
         }
         $cartCount = 0;
@@ -394,11 +394,11 @@ class ProductController extends Controller
                         $product['mainImg']  = $media['media_path'];
                         break;
                     } else {
-                        $product['mainImg'] = 'default.png';
+                        $product['mainImg'] = 'default.jpg';
                     }
                 }
             } else {
-                $product['mainImg'] = 'default.png';
+                $product['mainImg'] = 'default.jpg';
             }
         }
         $setting = homeSetting::document();
@@ -425,11 +425,11 @@ class ProductController extends Controller
                         $product['mainImg']  = $media['media_path'];
                         break;
                     } else {
-                        $product['mainImg'] = 'default.png';
+                        $product['mainImg'] = 'default.jpg';
                     }
                 }
             } else {
-                $product['mainImg'] = 'default.png';
+                $product['mainImg'] = 'default.jpg';
             }
         }
         $setting = homeSetting::document();
@@ -447,11 +447,11 @@ class ProductController extends Controller
                     $product['mainImg']  = $media['media_path'];
                     break;
                 } else {
-                    $product['mainImg'] = 'default.png';
+                    $product['mainImg'] = 'default.jpg';
                 }
             }
         } else {
-            $product['mainImg'] = 'default.png';
+            $product['mainImg'] = 'default.jpg';
         }
         return response()->json($product);
     }

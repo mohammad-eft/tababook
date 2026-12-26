@@ -1,45 +1,67 @@
 @extends('admin.app.dashboard')
 
-
 @section('title','لیست کد تخفیف ها')
 @section('content')
 
 <style>
-    /* ===== پالت رنگی طبابوک ===== */
+    /* ===== پالت رنگی Ecommerce ===== */
     :root {
-        --tababook-primary: #4C6B62;
-        --tababook-primary-dark: #3B554D;
-        --tababook-primary-light: #95ADA2;
-        --tababook-content-bg: #FBF6EF;
-        --tababook-form-bg: #FFFFFF;
-        --tababook-soft: #F5EFE6;
-        --tababook-border: #E9E2D9;
-        --tababook-border-soft: #F0EAE2;
-        --tababook-text-dark: #344B43;
-        --tababook-text-muted: #87978F;
-        --tababook-accent: #EA9CA1;
-        --tababook-accent-soft: #F5E8E6;
-        --tababook-danger: #D96F7D;
-        --tababook-danger-soft: #FBEAEC;
-        --tababook-sage-soft: #EDF3EF;
-        --tababook-sage-border: #D5E2D9;
+        --ecommerce-primary: #4C6B62;
+        --ecommerce-primary-dark: #3B554D;
+        --ecommerce-sage: #95ADA2;
+        --ecommerce-primary-soft: #EDF3EF;
+        --ecommerce-primary-muted: #DCE8DF;
+
+        --ecommerce-accent: #EA9CA1;
+        --ecommerce-accent-soft: #F5E8E6;
+        --ecommerce-danger: #C65D6D;
+        --ecommerce-danger-soft: #FBEAEC;
+        --ecommerce-danger-hover: #F6DADD;
+
+        --ecommerce-bg: #f8f9fb;
+        --ecommerce-surface: #FFFFFF;
+        --ecommerce-border: #E9E2D9;
+        --ecommerce-border-light: #F0EAE2;
+        --ecommerce-border-input: #E8E3DA;
+        --ecommerce-border-dashed: #D8D0C5;
+
+        --ecommerce-text: #344B43;
+        --ecommerce-text-secondary: #465F56;
+        --ecommerce-text-muted: #87978F;
+        --ecommerce-text-placeholder: #A6ADA6;
+
+        --ecommerce-error: #D96F7D;
+        --ecommerce-shadow-sm: 0 4px 14px rgba(76, 107, 98, .05);
+        --ecommerce-shadow-md: 0 5px 22px rgba(76, 107, 98, .07);
+        --ecommerce-shadow-btn: 0 5px 12px rgba(76, 107, 98, .18);
+        --ecommerce-focus-ring: rgba(76, 107, 98, .12);
+
+        /* سازگاری با HTML فعلی */
+        --metronic-dark: var(--ecommerce-text);
+        --metronic-content-bg: var(--ecommerce-surface);
+        --metronic-form-bg: var(--ecommerce-surface);
+        --metronic-shadow: var(--ecommerce-bg);
+        --metronic-border: var(--ecommerce-border);
+        --metronic-text-dark: var(--ecommerce-text-muted);
+        --metronic-text-hover: var(--ecommerce-bg);
+        --metronic-blue: var(--ecommerce-primary);
     }
 
     /* ===== کارت اصلی ===== */
     .vafadar-table-card {
-        background: var(--tababook-form-bg);
-        border: 1px solid var(--tababook-border);
+        background: var(--ecommerce-surface);
+        border: 1px solid var(--ecommerce-border);
         border-radius: 20px;
-        box-shadow: 0 5px 22px rgba(76,107,98,0.07);
+        box-shadow: var(--ecommerce-shadow-sm);
         transition: all 0.3s ease;
         overflow: hidden;
     }
     .vafadar-table-card:hover {
-        box-shadow: 0 8px 30px rgba(76,107,98,0.10);
+        box-shadow: var(--ecommerce-shadow-md);
     }
     .dark .vafadar-table-card {
-        background: #2A3B34;
-        border-color: var(--tababook-border);
+        background: var(--ecommerce-text);
+        border-color: var(--ecommerce-border);
         box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
     .dark .vafadar-table-card:hover {
@@ -48,16 +70,16 @@
 
     /* ===== هدر جدول ===== */
     .vafadar-table-header {
-        background: var(--tababook-soft);
-        border-bottom: 2px solid var(--tababook-border);
+        background: var(--ecommerce-bg);
+        border-bottom: 2px solid var(--ecommerce-border-light);
     }
     .dark .vafadar-table-header {
-        background: rgba(255,255,255,0.04);
-        border-bottom-color: var(--tababook-border);
+        background: var(--ecommerce-bg);
+        border-bottom-color: var(--ecommerce-border);
     }
 
     .vafadar-table-header th {
-        color: var(--tababook-text-muted);
+        color: var(--ecommerce-text-muted);
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
@@ -67,36 +89,36 @@
         white-space: nowrap;
     }
     .dark .vafadar-table-header th {
-        color: var(--tababook-primary-light);
+        color: var(--ecommerce-text-muted);
     }
 
     /* ===== ردیف‌ها ===== */
     .vafadar-table-row {
-        border-bottom: 1px solid var(--tababook-border-soft);
+        border-bottom: 1px solid var(--ecommerce-border-light);
         transition: all 0.3s ease;
     }
     .vafadar-table-row:hover {
-        background: var(--tababook-content-bg);
+        background: var(--ecommerce-primary-soft);
         transform: translateX(-4px);
     }
     .vafadar-table-row:last-child {
         border-bottom: none;
     }
     .dark .vafadar-table-row {
-        border-bottom-color: rgba(255,255,255,0.06);
+        border-bottom-color: var(--ecommerce-border);
     }
     .dark .vafadar-table-row:hover {
-        background: rgba(255,255,255,0.04);
+        background: var(--ecommerce-bg);
     }
 
     .vafadar-table-row td {
         padding: 14px 16px;
-        color: var(--tababook-text-dark);
+        color: var(--ecommerce-text);
         font-size: 14px;
         vertical-align: middle;
     }
     .dark .vafadar-table-row td {
-        color: #E3EDE8;
+        color: var(--ecommerce-surface);
     }
 
     /* ===== بج کد تخفیف ===== */
@@ -108,14 +130,14 @@
         border-radius: 50px;
         font-size: 12px;
         font-weight: 600;
-        background: var(--tababook-soft);
-        color: var(--tababook-text-dark);
-        border: 1px solid var(--tababook-border);
+        background: var(--ecommerce-primary-soft);
+        color: var(--ecommerce-primary-dark);
+        border: 1px solid var(--ecommerce-primary-muted);
     }
     .dark .vafadar-code-badge {
-        background: rgba(255,255,255,0.06);
-        color: var(--tababook-primary-light);
-        border-color: rgba(255,255,255,0.08);
+        background: var(--ecommerce-bg);
+        color: var(--ecommerce-text-muted);
+        border-color: var(--ecommerce-border);
     }
 
     /* ===== وضعیت ===== */
@@ -130,24 +152,20 @@
         white-space: nowrap;
     }
     .vafadar-status.active {
-        background: var(--tababook-sage-soft);
-        color: var(--tababook-primary);
-        border: 1px solid var(--tababook-sage-border);
+        background: var(--ecommerce-primary);
+        color: #fff;
     }
     .vafadar-status.inactive {
-        background: var(--tababook-soft);
-        color: var(--tababook-text-muted);
-        border: 1px solid var(--tababook-border);
+        background: var(--ecommerce-bg);
+        color: var(--ecommerce-text-muted);
     }
     .dark .vafadar-status.active {
-        background: rgba(76, 107, 98, 0.25);
-        color: #C8DBD1;
-        border-color: rgba(149, 173, 162, 0.3);
+        background: var(--ecommerce-primary);
+        color: #fff;
     }
     .dark .vafadar-status.inactive {
-        background: rgba(255,255,255,0.06);
-        color: var(--tababook-primary-light);
-        border-color: rgba(255,255,255,0.08);
+        background: var(--ecommerce-bg);
+        color: var(--ecommerce-text-muted);
     }
 
     .vafadar-status .dot {
@@ -157,17 +175,11 @@
         display: inline-block;
     }
     .vafadar-status.active .dot {
-        background: var(--tababook-primary);
+        background: #fff;
         animation: pulse-dot 2s infinite;
     }
     .vafadar-status.inactive .dot {
-        background: var(--tababook-text-muted);
-    }
-    .dark .vafadar-status.active .dot {
-        background: #C8DBD1;
-    }
-    .dark .vafadar-status.inactive .dot {
-        background: var(--tababook-primary-light);
+        background: var(--ecommerce-text-muted);
     }
 
     @keyframes pulse-dot {
@@ -205,69 +217,65 @@
     }
 
     .vafadar-action-btn.view {
-        color: var(--tababook-primary);
-        background: var(--tababook-sage-soft);
-        border-color: var(--tababook-sage-border);
+        color: var(--ecommerce-primary-dark);
+        background: var(--ecommerce-primary-soft);
+        border-color: var(--ecommerce-primary-muted);
     }
     .vafadar-action-btn.view:hover {
-        background: var(--tababook-primary);
+        background: var(--ecommerce-primary);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
+        box-shadow: var(--ecommerce-shadow-btn);
     }
 
     .vafadar-action-btn.edit {
         color: #fff;
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
+        background: var(--ecommerce-primary);
+        border-color: var(--ecommerce-primary);
     }
     .vafadar-action-btn.edit:hover {
-        background: var(--tababook-primary-dark);
-        border-color: var(--tababook-primary-dark);
+        background: var(--ecommerce-primary-dark);
         color: #fff;
         box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
     }
 
     .vafadar-action-btn.delete {
-        color: var(--tababook-danger);
-        background: var(--tababook-danger-soft);
-        border-color: #F2DCDD;
+        color: var(--ecommerce-danger);
+        background: var(--ecommerce-danger-soft);
+        border-color: var(--ecommerce-danger-soft);
     }
     .vafadar-action-btn.delete:hover {
-        background: var(--tababook-danger);
-        border-color: var(--tababook-danger);
+        background: var(--ecommerce-danger);
         color: #fff;
-        box-shadow: 0 4px 16px rgba(217, 111, 125, 0.25);
+        box-shadow: 0 4px 16px rgba(198, 93, 109, 0.25);
     }
 
     .dark .vafadar-action-btn.view {
-        color: #C8DBD1;
-        background: rgba(76, 107, 98, 0.25);
-        border-color: rgba(149, 173, 162, 0.3);
+        color: var(--ecommerce-text-muted);
+        background: var(--ecommerce-bg);
+        border-color: var(--ecommerce-border);
     }
     .dark .vafadar-action-btn.view:hover {
-        background: var(--tababook-primary);
+        background: var(--ecommerce-primary);
         color: #fff;
     }
 
     .dark .vafadar-action-btn.edit {
         color: #fff;
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
+        background: var(--ecommerce-primary);
+        border-color: var(--ecommerce-primary);
     }
     .dark .vafadar-action-btn.edit:hover {
-        background: var(--tababook-primary-light);
-        border-color: var(--tababook-primary-light);
+        background: var(--ecommerce-primary-dark);
         color: #fff;
     }
 
     .dark .vafadar-action-btn.delete {
-        color: #F5B8BF;
-        background: rgba(217, 111, 125, 0.15);
-        border-color: rgba(217, 111, 125, 0.25);
+        color: var(--ecommerce-danger);
+        background: var(--ecommerce-danger-soft);
+        border-color: var(--ecommerce-danger-soft);
     }
     .dark .vafadar-action-btn.delete:hover {
-        background: var(--tababook-danger);
-        border-color: var(--tababook-danger);
+        background: var(--ecommerce-danger);
         color: #fff;
     }
 
@@ -276,27 +284,27 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: var(--tababook-soft);
-        color: var(--tababook-text-muted);
+        background: var(--ecommerce-primary-soft);
+        color: var(--ecommerce-primary-dark);
         font-size: 13px;
         font-weight: 700;
         padding: 6px 16px;
         border-radius: 50px;
-        border: 1px solid var(--tababook-border);
+        border: 1px solid var(--ecommerce-primary-muted);
     }
     .dark .vafadar-counter {
-        background: rgba(255,255,255,0.06);
-        color: var(--tababook-primary-light);
-        border-color: rgba(255,255,255,0.08);
+        background: var(--ecommerce-bg);
+        color: var(--ecommerce-text-muted);
+        border-color: var(--ecommerce-border);
     }
 
     /* ===== سرچ ===== */
     .vafadar-search {
-        background: var(--tababook-content-bg);
-        border: 1px solid var(--tababook-border);
+        background: var(--ecommerce-bg);
+        border: 1px solid var(--ecommerce-border-input);
         border-radius: 12px;
         padding: 10px 16px 10px 44px;
-        color: var(--tababook-text-dark);
+        color: var(--ecommerce-text);
         font-size: 14px;
         transition: all 0.3s ease;
         width: 100%;
@@ -304,25 +312,25 @@
         outline: none;
     }
     .vafadar-search::placeholder {
-        color: var(--tababook-text-muted);
+        color: var(--ecommerce-text-placeholder);
     }
     .vafadar-search:focus {
-        border-color: var(--tababook-primary-light);
-        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.10);
-        background: var(--tababook-form-bg);
+        border-color: var(--ecommerce-primary);
+        box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
+        background: var(--ecommerce-surface);
     }
     .dark .vafadar-search {
-        background: rgba(255,255,255,0.06);
-        border-color: rgba(255,255,255,0.08);
-        color: #E3EDE8;
+        background: var(--ecommerce-bg);
+        border-color: var(--ecommerce-border);
+        color: var(--ecommerce-surface);
     }
     .dark .vafadar-search::placeholder {
-        color: var(--tababook-primary-light);
+        color: var(--ecommerce-text-muted);
     }
     .dark .vafadar-search:focus {
-        border-color: var(--tababook-primary-light);
-        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.20);
-        background: rgba(255,255,255,0.08);
+        border-color: var(--ecommerce-primary);
+        box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
+        background: var(--ecommerce-bg);
     }
 
     .vafadar-search-wrap {
@@ -333,10 +341,10 @@
         left: 14px;
         top: 50%;
         transform: translateY(-50%);
-        color: var(--tababook-text-muted);
+        color: var(--ecommerce-text-muted);
     }
     .dark .vafadar-search-wrap .search-icon {
-        color: var(--tababook-primary-light);
+        color: var(--ecommerce-text-muted);
     }
 
     /* ===== اسکرول ===== */
@@ -350,11 +358,11 @@
         background: transparent;
     }
     .vafadar-table-wrap::-webkit-scrollbar-thumb {
-        background: var(--tababook-primary-light);
+        background: var(--ecommerce-primary);
         border-radius: 10px;
     }
     .dark .vafadar-table-wrap::-webkit-scrollbar-thumb {
-        background: var(--tababook-primary);
+        background: var(--ecommerce-text-muted);
     }
 
     /* ===== خالی ===== */
@@ -365,24 +373,22 @@
     .vafadar-empty svg {
         width: 64px;
         height: 64px;
-        fill: var(--tababook-border);
-        stroke: var(--tababook-primary-light);
+        fill: var(--ecommerce-border-dashed);
         margin: 0 auto 16px;
     }
     .dark .vafadar-empty svg {
-        fill: rgba(255,255,255,0.04);
-        stroke: var(--tababook-primary-light);
+        fill: var(--ecommerce-border);
     }
     .vafadar-empty h3 {
-        color: var(--tababook-text-dark);
+        color: var(--ecommerce-text);
         font-size: 18px;
         font-weight: 600;
     }
     .dark .vafadar-empty h3 {
-        color: #E3EDE8;
+        color: var(--ecommerce-surface);
     }
     .vafadar-empty p {
-        color: var(--tababook-text-muted);
+        color: var(--ecommerce-text-muted);
         font-size: 14px;
         margin-top: 4px;
     }
@@ -393,7 +399,7 @@
         align-items: center;
         gap: 8px;
         padding: 10px 20px;
-        background: var(--tababook-primary);
+        background: var(--ecommerce-primary);
         color: #fff;
         border-radius: 12px;
         font-weight: 600;
@@ -401,23 +407,22 @@
         transition: all 0.3s ease;
         text-decoration: none;
         border: none;
-        box-shadow: 0 5px 12px rgba(76, 107, 98, 0.18);
+        box-shadow: var(--ecommerce-shadow-btn);
     }
     .vafadar-add-btn:hover {
         transform: translateY(-2px);
-        background: var(--tababook-primary-dark);
         box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
         color: #fff;
+        background: var(--ecommerce-primary-dark);
     }
     .vafadar-add-btn:active {
         transform: translateY(0) scale(0.97);
     }
     .dark .vafadar-add-btn {
-        background: var(--tababook-primary);
+        background: var(--ecommerce-primary);
     }
     .dark .vafadar-add-btn:hover {
-        background: var(--tababook-primary-light);
-        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.35);
+        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
     }
 
     /* ===== متفرقه ===== */
@@ -426,14 +431,14 @@
         flex-direction: column;
         gap: 4px;
         font-size: 12px;
-        color: var(--tababook-text-dark);
+        color: var(--ecommerce-text-secondary);
         line-height: 1.6;
     }
     .dark .vafadar-date-cell {
-        color: #E3EDE8;
+        color: var(--ecommerce-surface);
     }
     .vafadar-date-cell strong {
-        color: var(--tababook-text-muted);
+        color: var(--ecommerce-text-muted);
         font-weight: 700;
     }
     .vafadar-type-badge {
@@ -444,14 +449,14 @@
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
-        background: var(--tababook-sage-soft);
-        color: var(--tababook-primary);
-        border: 1px solid var(--tababook-sage-border);
+        background: var(--ecommerce-primary-soft);
+        color: var(--ecommerce-primary-dark);
+        border: 1px solid var(--ecommerce-primary-muted);
     }
     .dark .vafadar-type-badge {
-        background: rgba(76, 107, 98, 0.25);
-        color: #C8DBD1;
-        border-color: rgba(149, 173, 162, 0.3);
+        background: rgba(76, 107, 98, .15);
+        color: var(--ecommerce-sage);
+        border-color: rgba(76, 107, 98, .3);
     }
 
     /* ===== ریسپانسیو ===== */
@@ -502,8 +507,8 @@
     <!-- ===== هدر لیست ===== -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold" style="color: var(--tababook-text-dark);"> لیست کد تخفیف ها</h2>
-            <p class="text-sm mt-1" style="color: var(--tababook-text-muted);">مدیریت کد تخفیف ها </p>
+            <h2 class="text-xl font-bold" style="color: var(--ecommerce-text);">لیست کد تخفیف ها</h2>
+            <p class="text-sm mt-1" style="color: var(--ecommerce-text-muted);">مدیریت کد تخفیف ها</p>
         </div>
         <div class="flex items-center gap-3 flex-wrap">
             <span class="vafadar-counter">
@@ -528,7 +533,7 @@
     <div class="vafadar-table-card">
 
         <!-- ===== نوار جستجو ===== -->
-        <div class="p-4 border-b" style="border-color: var(--tababook-border-soft);">
+        <div class="p-4 border-b" style="border-color: var(--ecommerce-border-light);">
             <div class="vafadar-search-wrap">
                 <svg class="search-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"/>
@@ -569,7 +574,7 @@
 
                         {{-- عنوان --}}
                         <td>
-                            <span class="font-semibold" style="color: var(--tababook-text-dark);">
+                            <span class="font-semibold" style="color: var(--ecommerce-text);">
                                 {{ $code->title }}
                             </span>
                         </td>
@@ -593,11 +598,11 @@
                         {{-- مقدار تخفیف --}}
                         <td>
                             @if($code->discunt_type === 'percent')
-                                <span class="font-semibold" style="color: var(--tababook-text-dark);">
+                                <span class="font-semibold" style="color: var(--ecommerce-text);">
                                     {{ $code->percent ?? $code->discunt_value }} %
                                 </span>
                             @else
-                                <span class="font-semibold" style="color: var(--tababook-text-dark);">
+                                <span class="font-semibold" style="color: var(--ecommerce-text);">
                                     {{ number_format((float) ($code->number ?? $code->discunt_value)) }} تومان
                                 </span>
                             @endif
@@ -689,10 +694,10 @@
         </div>
 
         <!-- ===== فوتر جدول ===== -->
-        <div class="vafadar-table-header px-4 py-3 border-t" style="border-color: var(--tababook-border-soft);">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--tababook-text-muted);">
-                <span>تعداد کل: <strong style="color: var(--tababook-text-dark);">{{ count($codes) }}</strong> کد تخفیف</span>
-                <span>آخرین بروزرسانی: <strong style="color: var(--tababook-text-dark);">{{ now()->format('Y/m/d H:i') }}</strong></span>
+        <div class="vafadar-table-header px-4 py-3 border-t" style="border-color: var(--ecommerce-border-light);">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--ecommerce-text-muted);">
+                <span>تعداد کل: <strong style="color: var(--ecommerce-text);">{{ count($codes) }}</strong> کد تخفیف</span>
+                <span>آخرین بروزرسانی: <strong style="color: var(--ecommerce-text);">{{ now()->format('Y/m/d H:i') }}</strong></span>
             </div>
         </div>
 

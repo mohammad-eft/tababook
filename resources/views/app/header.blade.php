@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="{{ asset('js/tailwind.js') }}"></script>
+	<meta name="enamad" content="39542919" />
     <script src="{{ asset('js/jquery.js') }}"></script>
+    <meta name="enamad" content="39542919" />
     <link rel="shortcut icon" href="{{ asset('img/faveicon.png') }}" type="image/x-icon">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}" type="text/css">
     <style>
@@ -37,12 +39,14 @@
 
 <body>
     <header class="w-full flex flex-col justify-start items-center">
-        <a href="{{ $setting['topBannerLink'] }}" class="w-full justify-center items-center hidden lg:flex"
-            id="topBanner">
-            <img src="{{ asset('storage/' . $setting['topBanner']) }}" class="w-full max-h-20 object-cover"
-                alt="">
-        </a>
-        <div class="w-full bg-white fixed right-0 z-2 transition-all duration-300" id="headerMenu">
+        @if (!empty($setting['topBanner']))
+            <a href="{{ $setting['topBannerLink'] ?? '#' }}" class="w-full justify-center items-center hidden lg:flex"
+                id="topBanner">
+                <img src="{{ asset('storage/' . $setting['topBanner']) }}" class="w-full max-h-20 object-cover"
+                    alt="">
+            </a>
+        @endif
+        <div class="w-full bg-white fixed top-0 right-0 z-2 transition-all duration-300" id="headerMenu">
             <section class="max-w-[1800px] w-11/12 mx-auto flex flex-col gap-4 justify-start items-center bg-white">
                 <div class="w-full flex justify-between gap-1 items-center pt-3 pb-3 lg:pt-5 lg:pb-2">
                     <div class="w-7 h-5 flex flex-col items-start justify-between lg:hidden" id="openHamburgerMenu">
@@ -52,22 +56,9 @@
                     </div>
                     <a href="{{ route('home') }}"
                         class="hidden xl:w-1/6 lg:w-1/4 max-lg:w-1/3 h-full lg:flex lg:justify-start justify-center items-center">
-                        <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-10/12">
+                        <img src="{{ asset('storage/' . ($setting['logo'] ?? 'default.png')) }}" alt="" class="w-16">
                     </a>
-                    {{--                <form action="{{ route('search.page') }}" method="POST" class="xl:w-1/3 lg:w-2/4 max-lg:w-1/3 h-full flex justify-center items-center max-lg:hidden"> --}}
-                    {{--                    @csrf --}}
-                    {{--                    <div --}}
-                    {{--                        class="w-full py-2 flex justify-between items-center px-4 cart_shdow bg-[#F3ECE2] border border-[#e9d2b1] rounded-lg"> --}}
-                    {{--                        <input type="text" name="title" class="outline-none w-full h-full" --}}
-                    {{--                            placeholder="کتاب یا نویسنده یا محصول خود را جستجو کنید"> --}}
-                    {{--                        <button class="cursor-pointer"> --}}
-                    {{--                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-[#929391]"> --}}
-                    {{--                               <path --}}
-                    {{--                                   d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z" /> --}}
-                    {{--                           </svg> --}}
-                    {{--                        </button> --}}
-                    {{--                    </div> --}}
-                    {{--                </form> --}}
+    
                     <ul class="h-full flex gap-4 lg:gap-6 xl:gap-10 justify-center items-center max-lg:hidden">
                         <li>
                             <a href="{{ route('home') }}"
@@ -83,7 +74,7 @@
                                 class="flex justify-center flex-col items-center group cursor-pointer py-1 transition-all duration-300">
                                 <span class="text-(--primary-text-color)">محصولات</span>
                                 <div
-                                    class="rounded-md group-hover:w-full @if (Route::is('product.index')) w-full @else w-0 @endif bg-(--pastel-pink) h-[2px] transition-all duration-300">
+                                    class="rounded-md group-hover:w-full @if (Route::is('product.*')) w-full @else w-0 @endif bg-(--pastel-pink) h-[2px] transition-all duration-300">
                                 </div>
                             </a>
                         </li>
@@ -92,7 +83,7 @@
                                 class="flex justify-center flex-col items-center group cursor-pointer py-1 transition-all duration-300">
                                 <span class="text-(--primary-text-color)">دسته بندی ها</span>
                                 <div
-                                    class="rounded-md group-hover:w-full @if (Route::is('category.index')) w-full @else w-0 @endif bg-(--pastel-pink) h-[2px] transition-all duration-300">
+                                    class="rounded-md group-hover:w-full @if (Route::is('category.*')) w-full @else w-0 @endif bg-(--pastel-pink) h-[2px] transition-all duration-300">
                                 </div>
                             </a>
                         </li>
@@ -164,8 +155,8 @@
 
                             </div>
                         </div>
-                        
-                        <div class="relative">
+                        {{-- @if (Auth::check()) --}}
+                        <div class="relative @if (Route::is('checkout')) hidden @endif">
                             <button class="block relative cursor-pointer" id="orderBasket">
                                 <svg class="w-[29px] h-[29px] text-gray-800" aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
@@ -174,31 +165,28 @@
                                         stroke-width="1.5"
                                         d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
                                 </svg>
-                                
                                 <span
-                                    class="absolute text-xs size-4 -top-2 in-fa right-0 flex items-center justify-center rounded-full bg-(--discount-color) text-white"></span>
-                               
+                                    class="absolute text-xs size-4 -top-2 in-fa right-0 flex items-center justify-center rounded-full bg-(--discount-color) text-white">@auth{{ Auth::user()->carts()->whereNull('order_id')->sum('quantity') }}@endauth</span>
                             </button>
-                            <div class="absolute w-80 -left-3 top-full invisible opacity-0 transition-all duration-300 z-[555]">
-                                <div class="rounded-2xl pr-3 pl-2 pt-3 pb-2 border border-[#D5DFE4] bg-[#fbf6ef] shadow-xl translate-y-2.5">
-                                    <div class="w-full flex flex-col gap-3 parentHeaderCarts max-h-[300px] overflow-y-auto pl-2"
+                            <div
+                                class="absolute w-80 -left-3 top-full invisible opacity-0 transition-all duration-300 z-555">
+                                <div
+                                    class="rounded-xl pr-3 pl-0.5 pt-3 pb-1.5 border bg-white border-gray-300 translate-y-2.5">
+                                    <div class="w-full flex flex-col gap-2 parentHeaderCarts max-h-[300px] overflow-y-auto pl-3"
                                         style="scrollbar-width: thin;">
-
+                                        
                                     </div>
-
-                                    <div class="w-full text-end mt-2 hidden" id="cartLink">
+                                    <div class="w-full text-end mt-1.5 hidden" id="cartLink">
                                         <a href="{{ route('cart.list') }}"
-                                            class="inline-flex items-center justify-center rounded-xl bg-[#95ADA2] hover:bg-[#819f92] transition-colors text-white text-sm font-bold px-4 py-2">
-                                            مشاهده سبد خرید
-                                        </a>
+                                            class="text-blue-500 text-sm font-bold pl-2.5">مشاهده سبد خرید</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        
+                    
                     </div>
                 </div>
-                
+           
             </section>
         </div>
 
@@ -211,7 +199,7 @@
                     <div class="w-full h-20 flex gap-3 justify-center items-center">
                         <a href="{{ route('home') }}" class="w-2/3 h-full">
 
-                            <img src="{{ asset('storage/' . $setting['logo']) }}" alt=""
+                            <img src="{{ asset('storage/' . ($setting['logo'] ?? 'default.png')) }}" alt=""
                                 class="w-full h-full">
                         </a>
                     </div>
@@ -269,6 +257,7 @@
                 </div>
                 <form action="{{ route('search.page') }}" method="GET"
                     class="w-10/12 max-sm:w-full flex justify-center items-center">
+                    @csrf
                     <div
                         class="w-full py-2 flex justify-between items-center px-4 max-sm:px-2 cart_shdow bg-white rounded-lg">
                         <input type="text" name="title" class="outline-none w-full h-full max-sm:text-[15px]"

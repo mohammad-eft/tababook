@@ -1,46 +1,62 @@
 @extends('admin.app.dashboard')
 
 @section('content')
+@section('title', 'طبابوک |  ویرایش کد تخفیف')
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
 <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
 
 <style>
+    /* ===== پالت رنگی Ecommerce ===== */
     :root {
-        --tababook-primary: #4C6B62;
-        --tababook-primary-dark: #3B554D;
-        --tababook-primary-light: #95ADA2;
-        --tababook-bg-soft: #F5EFE6;
-        --tababook-border: #E9E2D9;
-        --tababook-text: #87978F;
-        --tababook-text-dark: #465F56;
-        --tababook-text-strong: #344B43;
-        --tababook-danger: #D96F7D;
-        --tababook-danger-soft: #FBEAEC;
+        --ecommerce-primary: #4C6B62;
+        --ecommerce-primary-dark: #3B554D;
+        --ecommerce-sage: #95ADA2;
+        --ecommerce-primary-soft: #EDF3EF;
+        --ecommerce-primary-muted: #DCE8DF;
 
-        /* سه سطح سبز برای تمایز انتخاب‌شده/نشده */
-        --tababook-sage-soft: #EDF3EF;   /* جدید */
-        --tababook-sage-mid: #DCE8DF;    /* قدیمی */
-        --tababook-sage-border: #D5E2D9;
+        --ecommerce-accent: #EA9CA1;
+        --ecommerce-accent-soft: #F5E8E6;
+        --ecommerce-danger: #C65D6D;
+        --ecommerce-danger-soft: #FBEAEC;
+        --ecommerce-danger-hover: #F6DADD;
+
+        --ecommerce-bg: #f8f9fb;
+        --ecommerce-surface: #FFFFFF;
+        --ecommerce-border: #E9E2D9;
+        --ecommerce-border-light: #F0EAE2;
+        --ecommerce-border-input: #E8E3DA;
+        --ecommerce-border-dashed: #D8D0C5;
+
+        --ecommerce-text: #344B43;
+        --ecommerce-text-secondary: #465F56;
+        --ecommerce-text-muted: #87978F;
+        --ecommerce-text-placeholder: #A6ADA6;
+
+        --ecommerce-error: #D96F7D;
+        --ecommerce-shadow-sm: 0 4px 14px rgba(76, 107, 98, .05);
+        --ecommerce-shadow-md: 0 5px 22px rgba(76, 107, 98, .07);
+        --ecommerce-shadow-btn: 0 5px 12px rgba(76, 107, 98, .18);
+        --ecommerce-focus-ring: rgba(76, 107, 98, .12);
     }
 
     .vafadar-form-card {
-        background: #fff;
-        border: 1px solid var(--tababook-border);
+        background: var(--ecommerce-surface);
+        border: 1px solid var(--ecommerce-border);
         border-radius: 20px;
-        box-shadow: 0 5px 22px rgba(76,107,98,.07);
+        box-shadow: var(--ecommerce-shadow-sm);
         overflow: hidden;
     }
 
     .vafadar-form-header {
-        background: var(--tababook-bg-soft);
-        border-bottom: 2px solid var(--tababook-border);
+        background: var(--ecommerce-bg);
+        border-bottom: 2px solid var(--ecommerce-border-light);
         padding: 18px 28px;
     }
 
     .vafadar-form-header h2 {
-        color: var(--tababook-text-strong);
+        color: var(--ecommerce-text);
         font-size: 20px;
         font-weight: 700;
         display: flex;
@@ -51,17 +67,16 @@
     .header-icon {
         width: 40px;
         height: 40px;
-        background: var(--tababook-primary);
+        background: var(--ecommerce-primary);
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        box-shadow: 0 4px 12px rgba(76,107,98,.25);
     }
 
     .vafadar-label {
-        color: var(--tababook-text-dark);
+        color: var(--ecommerce-text-secondary);
         font-size: 12px;
         font-weight: 600;
         display: block;
@@ -73,10 +88,10 @@
     .vafadar-select {
         width: 100%;
         padding: 12px 16px;
-        background: var(--tababook-bg-soft);
-        border: 1.5px solid var(--tababook-border);
+        background: var(--ecommerce-bg);
+        border: 1.5px solid var(--ecommerce-border-input);
         border-radius: 12px;
-        color: var(--tababook-text-strong);
+        color: var(--ecommerce-text-secondary);
         font-size: 13px;
         outline: none;
         transition: .25s;
@@ -84,13 +99,13 @@
 
     .vafadar-input:focus,
     .vafadar-select:focus {
-        border-color: var(--tababook-primary);
-        box-shadow: 0 0 0 4px rgba(76,107,98,.08);
-        background: #fff;
+        border-color: var(--ecommerce-primary);
+        box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
+        background: var(--ecommerce-surface);
     }
 
     .vafadar-input::placeholder {
-        color: var(--tababook-text);
+        color: var(--ecommerce-text-placeholder);
         font-size: 12px;
     }
 
@@ -109,10 +124,10 @@
     .discount-type-btn {
         min-width: 95px;
         padding: 0 14px;
-        border: 1.5px solid var(--tababook-border);
+        border: 1.5px solid var(--ecommerce-border-input);
         border-radius: 12px;
-        background: var(--tababook-bg-soft);
-        color: var(--tababook-text);
+        background: var(--ecommerce-bg);
+        color: var(--ecommerce-text-muted);
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
@@ -120,16 +135,16 @@
     }
 
     .discount-type-btn:hover {
-        border-color: var(--tababook-primary);
-        color: var(--tababook-primary);
-        background: var(--tababook-sage-soft);
+        border-color: var(--ecommerce-primary);
+        color: var(--ecommerce-primary);
+        background: var(--ecommerce-primary-soft);
     }
 
     .discount-type-btn.active {
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
+        background: var(--ecommerce-primary);
+        border-color: var(--ecommerce-primary);
         color: #fff;
-        box-shadow: 0 4px 12px rgba(76,107,98,.18);
+        box-shadow: var(--ecommerce-shadow-btn);
     }
 
     .free-shipping-option {
@@ -137,16 +152,16 @@
         align-items: center;
         gap: 13px;
         padding: 15px;
-        border: 1.5px solid var(--tababook-border);
+        border: 1.5px solid var(--ecommerce-border-input);
         border-radius: 13px;
-        background: var(--tababook-bg-soft);
+        background: var(--ecommerce-bg);
         cursor: pointer;
         transition: .25s;
     }
 
     .free-shipping-option:hover {
-        border-color: var(--tababook-primary);
-        background: #F5EFE6;
+        border-color: var(--ecommerce-primary);
+        background: var(--ecommerce-primary-soft);
     }
 
     .free-shipping-option input {
@@ -154,8 +169,8 @@
     }
 
     .free-shipping-option:has(input:checked) {
-        border-color: var(--tababook-primary);
-        background: var(--tababook-sage-soft);
+        border-color: var(--ecommerce-primary);
+        background: var(--ecommerce-primary-soft);
     }
 
     .free-shipping-icon {
@@ -165,8 +180,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--tababook-sage-soft);
-        color: var(--tababook-primary);
+        background: var(--ecommerce-primary-soft);
+        color: var(--ecommerce-primary);
         border-radius: 11px;
         font-size: 18px;
     }
@@ -180,66 +195,61 @@
 
     .free-shipping-content strong {
         font-size: 13px;
-        color: var(--tababook-text-strong);
+        color: var(--ecommerce-text-secondary);
     }
 
     .free-shipping-check {
         width: 23px;
         height: 23px;
-        border: 1.5px solid var(--tababook-border);
+        border: 1.5px solid var(--ecommerce-border-input);
         border-radius: 7px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: transparent;
         font-size: 11px;
-        transition: .25s;
     }
 
     .free-shipping-option:has(input:checked) .free-shipping-check {
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
+        background: var(--ecommerce-primary);
+        border-color: var(--ecommerce-primary);
         color: white;
     }
 
-    /* =====================================================
-       انتخاب‌گرها
-    ===================================================== */
-
+    /* انتخاب‌گرها */
     .picker-box {
         width: 100%;
-        border: 1.5px solid var(--tababook-border);
+        border: 1.5px solid var(--ecommerce-border-input);
         border-radius: 14px;
-        background: #fff;
+        background: var(--ecommerce-surface);
         padding: 12px;
         transition: .25s;
     }
 
     .picker-box:focus-within {
-        border-color: var(--tababook-primary);
-        box-shadow: 0 0 0 4px rgba(76,107,98,.06);
+        border-color: var(--ecommerce-primary);
+        box-shadow: 0 0 0 4px var(--ecommerce-focus-ring);
     }
 
     .picker-search {
         width: 100%;
         padding: 11px 14px;
-        border: 1px solid var(--tababook-border);
+        border: 1px solid var(--ecommerce-border-input);
         border-radius: 10px;
         outline: none;
-        background: var(--tababook-bg-soft);
-        color: var(--tababook-text-strong);
+        background: var(--ecommerce-bg);
+        color: var(--ecommerce-text-secondary);
         font-size: 12px;
         margin-bottom: 10px;
-        transition: .2s;
     }
 
     .picker-search::placeholder {
-        color: var(--tababook-text);
+        color: var(--ecommerce-text-placeholder);
     }
 
     .picker-search:focus {
-        border-color: var(--tababook-primary);
-        background: #fff;
+        border-color: var(--ecommerce-primary);
+        background: var(--ecommerce-surface);
     }
 
     .picker-list {
@@ -251,21 +261,10 @@
         padding: 3px;
     }
 
-    .picker-list::-webkit-scrollbar {
-        width: 5px;
-    }
+    .picker-list::-webkit-scrollbar { width: 5px; }
+    .picker-list::-webkit-scrollbar-track { background: var(--ecommerce-bg); border-radius: 10px; }
+    .picker-list::-webkit-scrollbar-thumb { background: var(--ecommerce-primary-muted); border-radius: 10px; }
 
-    .picker-list::-webkit-scrollbar-track {
-        background: #F5EFE6;
-        border-radius: 10px;
-    }
-
-    .picker-list::-webkit-scrollbar-thumb {
-        background: var(--tababook-sage-border);
-        border-radius: 10px;
-    }
-
-    /* گزینه‌های داخل لیست */
     .picker-option {
         display: flex;
         align-items: center;
@@ -277,31 +276,31 @@
         border: 1px solid transparent;
         border-radius: 9px;
         cursor: pointer;
-        background: #fff;
+        background: var(--ecommerce-surface);
         transition: .2s;
     }
 
     .picker-option:hover {
-        background: #F5EFE6;
-        border-color: #E9E2D9;
+        background: var(--ecommerce-primary-soft);
+        border-color: var(--ecommerce-primary-muted);
     }
 
     .picker-option.selected {
-        background: var(--tababook-sage-soft);
-        border-color: var(--tababook-sage-border);
+        background: var(--ecommerce-primary-soft);
+        border-color: var(--ecommerce-sage);
     }
 
     .picker-option input[type="checkbox"] {
         width: 16px;
         height: 16px;
         min-width: 16px;
-        accent-color: var(--tababook-primary);
+        accent-color: var(--ecommerce-primary);
         cursor: pointer;
         margin: 0;
     }
 
     .picker-option span {
-        color: var(--tababook-text-strong);
+        color: var(--ecommerce-text-secondary);
         font-size: 12px;
         font-weight: 500;
         line-height: 1.8;
@@ -309,14 +308,14 @@
     }
 
     .picker-option.selected span {
-        color: var(--tababook-primary-dark);
+        color: var(--ecommerce-primary-dark);
         font-weight: 700;
     }
 
     .picker-extra-info {
-        color: var(--tababook-primary);
-        background: var(--tababook-sage-soft);
-        border: 1px solid var(--tababook-sage-border);
+        color: var(--ecommerce-primary);
+        background: var(--ecommerce-primary-soft);
+        border: 1px solid var(--ecommerce-primary-muted);
         border-radius: 7px;
         padding: 5px 9px;
         font-size: 10px;
@@ -332,8 +331,8 @@
         justify-content: space-between;
         padding: 10px 5px 5px;
         margin-top: 8px;
-        border-top: 1px solid var(--tababook-border);
-        color: var(--tababook-text);
+        border-top: 1px solid var(--ecommerce-border-light);
+        color: var(--ecommerce-text-muted);
         font-size: 11px;
         font-weight: 600;
     }
@@ -341,7 +340,7 @@
     .picker-no-result {
         padding: 20px 10px;
         text-align: center;
-        color: var(--tababook-text);
+        color: var(--ecommerce-text-muted);
         font-size: 12px;
     }
 
@@ -352,27 +351,24 @@
         margin-top: 8px;
     }
 
-    /* ===== چیپ جدید (تازه انتخاب شده) ===== */
     .picker-chip {
         display: inline-flex;
         align-items: center;
         gap: 7px;
         padding: 6px 10px;
-        border: 1px solid var(--tababook-sage-border);
-        background: var(--tababook-sage-soft);
-        color: var(--tababook-primary-dark);
+        border: 1px solid var(--ecommerce-primary-muted);
+        background: var(--ecommerce-primary-soft);
+        color: var(--ecommerce-primary-dark);
         border-radius: 8px;
         font-size: 11px;
         font-weight: 600;
         max-width: 100%;
     }
 
-    /* ===== چیپ قدیمی (قبلاً ذخیره شده) — سبز اشباع‌تر ===== */
     .picker-chip.old-chip {
-        background: var(--tababook-sage-mid);
-        border-color: #C5D9CA;
-        color: var(--tababook-primary-dark);
-        font-weight: 700;
+        background: var(--ecommerce-primary-soft);
+        border-color: var(--ecommerce-sage);
+        color: var(--ecommerce-primary-dark);
     }
 
     .picker-chip span {
@@ -385,7 +381,7 @@
     .picker-chip button {
         border: none;
         background: transparent;
-        color: var(--tababook-danger);
+        color: var(--ecommerce-danger);
         font-size: 16px;
         line-height: 1;
         cursor: pointer;
@@ -394,7 +390,7 @@
 
     .vafadar-btn {
         padding: 12px 32px;
-        background: var(--tababook-primary);
+        background: var(--ecommerce-primary);
         border: none;
         border-radius: 12px;
         color: #fff;
@@ -406,21 +402,17 @@
         align-items: center;
         gap: 8px;
         white-space: nowrap;
-        box-shadow: 0 5px 12px rgba(76,107,98,.18);
+        box-shadow: var(--ecommerce-shadow-btn);
     }
 
     .vafadar-btn:hover {
         transform: translateY(-2px);
-        background: var(--tababook-primary-dark);
-        box-shadow: 0 8px 24px rgba(76,107,98,.25);
-    }
-
-    .vafadar-btn:active {
-        transform: translateY(0) scale(.97);
+        box-shadow: 0 8px 24px rgba(76, 107, 98, .25);
+        background: var(--ecommerce-primary-dark);
     }
 
     .vafadar-error {
-        color: var(--tababook-danger);
+        color: var(--ecommerce-error);
         font-size: 12px;
         margin-top: 4px;
         display: block;
@@ -510,12 +502,10 @@
 @endphp
 
 <div class="w-full flex justify-center py-6">
-
     <div class="w-full max-w-4xl vafadar-form-card">
 
         {{-- هدر --}}
         <div class="vafadar-form-header">
-
             <h2>
                 <span class="header-icon">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"
@@ -524,22 +514,18 @@
                         <rect x="2" y="3" width="20" height="18" rx="2"/>
                     </svg>
                 </span>
-
                 ویرایش کد تخفیف
             </h2>
-
-            <p class="text-sm text-[#87978F] mt-1 mr-12">
+            <p class="text-sm mt-1 mr-12" style="color: var(--ecommerce-text-muted);">
                 اطلاعات کد تخفیف را ویرایش کنید
             </p>
-
         </div>
 
         <form
             action="{{ route('discuntCode.update', ['discuntCode' => $discuntCode->id]) }}"
             method="POST"
             id="form"
-            class="vafadar-form-body p-6"
-        >
+            class="vafadar-form-body p-6">
 
             @csrf
 
@@ -554,8 +540,7 @@
                         name="title"
                         placeholder="عنوان کد تخفیف را وارد کنید"
                         value="{{ old('title', $discuntCode->title) }}"
-                        class="vafadar-input"
-                    >
+                        class="vafadar-input">
                     @error('title')
                         <span class="vafadar-error">{{ $message }}</span>
                     @enderror
@@ -564,8 +549,7 @@
                 {{-- تخفیف درصدی --}}
                 <div
                     id="percentBox"
-                    class="{{ old('discunt_type', $discuntCode->discunt_type) == 'percent' ? '' : 'hidden' }}"
-                >
+                    class="{{ old('discunt_type', $discuntCode->discunt_type) == 'percent' ? '' : 'hidden' }}">
                     <label class="vafadar-label" for="number">مقدار تخفیف</label>
                     <div class="discount-value-row">
                         <input
@@ -574,8 +558,7 @@
                             id="number"
                             value="{{ old('number', $discuntCode->discunt_type == 'percent' ? $discuntCode->discunt_value : '') }}"
                             placeholder="مثلا 20 درصد"
-                            class="vafadar-input discount-value-input"
-                        >
+                            class="vafadar-input discount-value-input">
                         <button type="button" class="discount-type-btn" data-discount-type="percent">درصدی</button>
                         <button type="button" class="discount-type-btn" data-discount-type="number">مبلغ ثابت</button>
                     </div>
@@ -587,8 +570,7 @@
                 {{-- تخفیف مبلغ ثابت --}}
                 <div
                     id="fixedBox"
-                    class="{{ old('discunt_type', $discuntCode->discunt_type) == 'number' ? '' : 'hidden' }}"
-                >
+                    class="{{ old('discunt_type', $discuntCode->discunt_type) == 'number' ? '' : 'hidden' }}">
                     <label class="vafadar-label" for="price">مقدار تخفیف</label>
                     <div class="discount-value-row">
                         <input
@@ -597,8 +579,7 @@
                             id="price"
                             value="{{ old('price', $discuntCode->discunt_type == 'number' ? $discuntCode->discunt_value : '') }}"
                             placeholder="مثلا 10000000 تومان"
-                            class="vafadar-input discount-value-input"
-                        >
+                            class="vafadar-input discount-value-input">
                         <button type="button" class="discount-type-btn" data-discount-type="percent">درصدی</button>
                         <button type="button" class="discount-type-btn" data-discount-type="number">مبلغ ثابت</button>
                     </div>
@@ -611,8 +592,7 @@
                     type="hidden"
                     name="discunt_type"
                     id="discunt_type"
-                    value="{{ old('discunt_type', $discuntCode->discunt_type) }}"
-                >
+                    value="{{ old('discunt_type', $discuntCode->discunt_type) }}">
 
                 {{-- تاریخ شروع --}}
                 <div>
@@ -626,9 +606,9 @@
                             placeholder="انتخاب تاریخ شروع"
                             value="{{ old('start_date', $discuntCode->start_date) }}"
                             autocomplete="off"
-                            readonly
-                        >
-                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#4C6B62] pointer-events-none">
+                            readonly>
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                            style="color: var(--ecommerce-primary);">
                             <i class="fa fa-calendar-alt"></i>
                         </span>
                     </div>
@@ -649,9 +629,9 @@
                             placeholder="انتخاب تاریخ پایان"
                             value="{{ old('end_date', $discuntCode->end_date) }}"
                             autocomplete="off"
-                            readonly
-                        >
-                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#4C6B62] pointer-events-none">
+                            readonly>
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                            style="color: var(--ecommerce-primary);">
                             <i class="fa fa-calendar-alt"></i>
                         </span>
                     </div>
@@ -670,8 +650,7 @@
                         class="vafadar-input"
                         placeholder="مثلاً 100"
                         value="{{ old('usage_limit', $discuntCode->usage_limit) }}"
-                        min="1"
-                    >
+                        min="1">
                     @error('usage_limit')
                         <span class="vafadar-error">{{ $message }}</span>
                     @enderror
@@ -689,13 +668,12 @@
                             value="{{ old('code', $discuntCode->code) }}"
                             placeholder="کد تخفیف را وارد کنید"
                             class="vafadar-input w-8/12"
-                            dir="ltr"
-                        >
+                            dir="ltr">
                         <button
                             type="button"
-                            class="w-4/12 text-white rounded-xl bg-[#4C6B62] hover:bg-[#3B554D] transition-colors cursor-pointer"
-                            id="generateCodeBtn"
-                        >
+                            class="w-4/12 text-white rounded-xl cursor-pointer"
+                            style="background: var(--ecommerce-primary);"
+                            id="generateCodeBtn">
                             <i class="fa fa-sync-alt"></i>
                             تولید کد
                         </button>
@@ -709,40 +687,29 @@
                 <div class="col-span-2">
                     <label class="vafadar-label">مزایای اضافی کد تخفیف</label>
                     <div class="grid grid-cols-2 gap-4">
+
                         <label class="free-shipping-option">
                             <input
                                 type="checkbox"
                                 name="free_shipping"
                                 value="1"
-                                {{ old('free_shipping', $discuntCode->free_shipping) == '1' ? 'checked' : '' }}
-                            >
-                            <span class="free-shipping-icon">
-                                <i class="fa fa-truck"></i>
-                            </span>
-                            <span class="free-shipping-content">
-                                <strong>ارسال رایگان</strong>
-                            </span>
-                            <span class="free-shipping-check">
-                                <i class="fa fa-check"></i>
-                            </span>
+                                {{ old('free_shipping', $discuntCode->free_shipping) == '1' ? 'checked' : '' }}>
+                            <span class="free-shipping-icon"><i class="fa fa-truck"></i></span>
+                            <span class="free-shipping-content"><strong>ارسال رایگان</strong></span>
+                            <span class="free-shipping-check"><i class="fa fa-check"></i></span>
                         </label>
+
                         <label class="free-shipping-option">
                             <input
                                 type="checkbox"
                                 name="is_active"
                                 value="1"
-                                {{ old('is_active', $discuntCode->is_active) == '1' ? 'checked' : '' }}
-                            >
-                            <span class="free-shipping-icon">
-                                <i class="fa fa-toggle-on"></i>
-                            </span>
-                            <span class="free-shipping-content">
-                                <strong>فعال / غیرفعال</strong>
-                            </span>
-                            <span class="free-shipping-check">
-                                <i class="fa fa-check"></i>
-                            </span>
+                                {{ old('is_active', $discuntCode->is_active) == '1' ? 'checked' : '' }}>
+                            <span class="free-shipping-icon"><i class="fa fa-toggle-on"></i></span>
+                            <span class="free-shipping-content"><strong>فعال / غیرفعال</strong></span>
+                            <span class="free-shipping-check"><i class="fa fa-check"></i></span>
                         </label>
+
                     </div>
                 </div>
 
@@ -755,17 +722,23 @@
                 <div data-picker="products">
                     <label class="vafadar-label">انتخاب محصولات مشمول تخفیف</label>
                     <div class="picker-box">
-                        <input type="text" class="picker-search" data-search placeholder="جستجو بین محصولات...">
+                        <input
+                            type="text"
+                            class="picker-search"
+                            data-search
+                            placeholder="جستجو بین محصولات...">
                         <div class="picker-list" data-list>
                             @foreach($products as $product)
-                                <label class="picker-option" data-picker-option data-title="{{ $product->title }}">
+                                <label
+                                    class="picker-option"
+                                    data-picker-option
+                                    data-title="{{ $product->title }}">
                                     <input
                                         type="checkbox"
                                         name="products[]"
                                         value="{{ $product->id }}"
                                         data-existing="{{ in_array($product->id, $existingProductIds) ? '1' : '0' }}"
-                                        {{ in_array($product->id, $selectedProducts) ? 'checked' : '' }}
-                                    >
+                                        {{ in_array($product->id, $selectedProducts) ? 'checked' : '' }}>
                                     <span>{{ $product->title }}</span>
                                     <small class="picker-extra-info">
                                         تومان {{ number_format((float) $product->price) }}
@@ -781,9 +754,18 @@
                                     in_array($product->id, $selectedProducts) &&
                                     !in_array($product->id, $removedProducts)
                                 )
-                                    <div class="picker-chip old-chip" data-old-chip data-item-id="{{ $product->id }}">
+                                    <div
+                                        class="picker-chip old-chip"
+                                        data-old-chip
+                                        data-item-id="{{ $product->id }}">
                                         <span>{{ $product->title }}</span>
-                                        <button type="button" data-old-remove data-id="{{ $product->id }}" aria-label="حذف محصول">×</button>
+                                        <button
+                                            type="button"
+                                            data-old-remove
+                                            data-id="{{ $product->id }}"
+                                            aria-label="حذف محصول">
+                                            ×
+                                        </button>
                                     </div>
                                 @endif
                             @endforeach
@@ -798,17 +780,23 @@
                 <div data-picker="users">
                     <label class="vafadar-label">انتخاب کاربران مشمول تخفیف</label>
                     <div class="picker-box">
-                        <input type="text" class="picker-search" data-search placeholder="جستجو بین کاربران...">
+                        <input
+                            type="text"
+                            class="picker-search"
+                            data-search
+                            placeholder="جستجو بین کاربران...">
                         <div class="picker-list" data-list>
                             @foreach($users as $user)
-                                <label class="picker-option" data-picker-option data-title="{{ $user->name }} {{ $user->phoneNumber }}">
+                                <label
+                                    class="picker-option"
+                                    data-picker-option
+                                    data-title="{{ $user->name }} {{ $user->phoneNumber }}">
                                     <input
                                         type="checkbox"
                                         name="users[]"
                                         value="{{ $user->id }}"
                                         data-existing="{{ in_array($user->id, $existingUserIds) ? '1' : '0' }}"
-                                        {{ in_array($user->id, $selectedUsers) ? 'checked' : '' }}
-                                    >
+                                        {{ in_array($user->id, $selectedUsers) ? 'checked' : '' }}>
                                     <span>{{ $user->name }}</span>
                                     <small class="picker-extra-info">
                                         {{ $user->phoneNumber ?: 'شماره تلفن ثبت نشده' }}
@@ -824,9 +812,18 @@
                                     in_array($user->id, $selectedUsers) &&
                                     !in_array($user->id, $removedUsers)
                                 )
-                                    <div class="picker-chip old-chip" data-old-chip data-item-id="{{ $user->id }}">
+                                    <div
+                                        class="picker-chip old-chip"
+                                        data-old-chip
+                                        data-item-id="{{ $user->id }}">
                                         <span>{{ $user->name }}</span>
-                                        <button type="button" data-old-remove data-id="{{ $user->id }}" aria-label="حذف کاربر">×</button>
+                                        <button
+                                            type="button"
+                                            data-old-remove
+                                            data-id="{{ $user->id }}"
+                                            aria-label="حذف کاربر">
+                                            ×
+                                        </button>
                                     </div>
                                 @endif
                             @endforeach
@@ -841,18 +838,24 @@
                 <div data-picker="categories">
                     <label class="vafadar-label">انتخاب دسته‌بندی‌های مشمول تخفیف</label>
                     <div class="picker-box">
-                        <input type="text" class="picker-search" data-search placeholder="جستجو بین دسته‌بندی‌ها...">
+                        <input
+                            type="text"
+                            class="picker-search"
+                            data-search
+                            placeholder="جستجو بین دسته‌بندی‌ها...">
                         <div class="picker-list" data-list>
                             @foreach($categories as $category)
                                 @if($category->id!=1)
-                                    <label class="picker-option" data-picker-option data-title="{{ $category->title }}">
+                                    <label
+                                        class="picker-option"
+                                        data-picker-option
+                                        data-title="{{ $category->title }}">
                                         <input
                                             type="checkbox"
                                             name="categories[]"
                                             value="{{ $category->id }}"
                                             data-existing="{{ in_array($category->id, $existingCategoryIds) ? '1' : '0' }}"
-                                            {{ in_array($category->id, $selectedCategories) ? 'checked' : '' }}
-                                        >
+                                            {{ in_array($category->id, $selectedCategories) ? 'checked' : '' }}>
                                         <span>{{ $category->title }}</span>
                                     </label>
                                 @endif
@@ -866,9 +869,18 @@
                                     in_array($category->id, $selectedCategories) &&
                                     !in_array($category->id, $removedCategories)
                                 )
-                                    <div class="picker-chip old-chip" data-old-chip data-item-id="{{ $category->id }}">
+                                    <div
+                                        class="picker-chip old-chip"
+                                        data-old-chip
+                                        data-item-id="{{ $category->id }}">
                                         <span>{{ $category->title }}</span>
-                                        <button type="button" data-old-remove data-id="{{ $category->id }}" aria-label="حذف دسته‌بندی">×</button>
+                                        <button
+                                            type="button"
+                                            data-old-remove
+                                            data-id="{{ $category->id }}"
+                                            aria-label="حذف دسته‌بندی">
+                                            ×
+                                        </button>
                                     </div>
                                 @endif
                             @endforeach
@@ -895,14 +907,16 @@
             </div>
 
             {{-- فوتر --}}
-            <div class="vafadar-form-footer flex items-center justify-between mt-6 pt-6 border-t border-[#E9E2D9]">
+            <div class="vafadar-form-footer flex items-center justify-between mt-6 pt-6 border-t"
+                style="border-color: var(--ecommerce-border-light);">
                 <button type="submit" class="vafadar-btn">
                     <span>ثبت تغییرات کد تخفیف</span>
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5">
                         <path d="M5 13l4 4L19 7"/>
                     </svg>
                 </button>
-                <span class="text-xs text-[#87978F]">
+                <span class="text-xs" style="color: var(--ecommerce-text-muted);">
                     * اطلاعات کد تخفیف را بررسی کنید
                 </span>
             </div>
@@ -910,37 +924,58 @@
         </form>
 
     </div>
-
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    /* تولید کد تخفیف */
+    /* =====================================================
+       تولید کد تخفیف
+    ===================================================== */
+
     const codeInput = document.getElementById('code');
     const generateBtn = document.getElementById('generateCodeBtn');
     const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
     if (codeInput && generateBtn) {
+
         generateBtn.addEventListener('click', function () {
+
             let randomCode = '';
+
             for (let i = 0; i < 5; i++) {
-                randomCode += CHARS.charAt(Math.floor(Math.random() * CHARS.length));
+                randomCode += CHARS.charAt(
+                    Math.floor(Math.random() * CHARS.length)
+                );
             }
+
             codeInput.value = randomCode;
+
             codeInput.classList.add('ring-2', 'ring-[#4C6B62]');
+
             setTimeout(function () {
                 codeInput.classList.remove('ring-2', 'ring-[#4C6B62]');
             }, 400);
+
             codeInput.focus();
+
         });
 
         codeInput.addEventListener('input', function () {
-            this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+
+            this.value = this.value
+                .toUpperCase()
+                .replace(/[^A-Z0-9]/g, '')
+                .slice(0, 5);
+
         });
+
     }
 
-    /* انتخاب نوع تخفیف */
+    /* =====================================================
+       انتخاب نوع تخفیف
+    ===================================================== */
+
     const percentBox = document.getElementById('percentBox');
     const fixedBox = document.getElementById('fixedBox');
     const discountTypeInput = document.getElementById('discunt_type');
@@ -949,7 +984,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const fixedInput = document.getElementById('price');
 
     function setDiscountType(type) {
-        if (!percentBox || !fixedBox || !discountTypeInput || !percentInput || !fixedInput) return;
+
+        if (
+            !percentBox ||
+            !fixedBox ||
+            !discountTypeInput ||
+            !percentInput ||
+            !fixedInput
+        ) return;
 
         discountTypeInput.value = type;
 
@@ -970,6 +1012,7 @@ document.addEventListener('DOMContentLoaded', function () {
             button.classList.toggle('active', isActive);
             button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
+
     }
 
     discountButtons.forEach(function (button) {
@@ -980,7 +1023,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setDiscountType(discountTypeInput?.value || 'percent');
 
-    /* انتخاب‌گرها */
+    /* =====================================================
+       انتخاب‌گر محصولات، کاربران و دسته‌بندی‌ها
+    ===================================================== */
+
     const pickerCards = document.querySelectorAll('[data-picker]');
     const removedContainer = document.getElementById('removed-items-container');
     const removedFieldNames = {
@@ -994,6 +1040,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     pickerCards.forEach(function (card) {
+
         const pickerType = card.dataset.picker;
         const searchInput = card.querySelector('[data-search]');
         const items = card.querySelectorAll('[data-picker-option]');
@@ -1002,21 +1049,35 @@ document.addEventListener('DOMContentLoaded', function () {
         const selectedContainer = card.querySelector('[data-selected]');
         const removedFieldName = removedFieldNames[pickerType];
 
-        if (!searchInput || !counter || !selectedContainer || !removedContainer || !removedFieldName) return;
+        if (
+            !searchInput ||
+            !counter ||
+            !selectedContainer ||
+            !removedContainer ||
+            !removedFieldName
+        ) return;
 
         function removeFromRemovedList(id) {
-            removedContainer.querySelectorAll('input[name="' + removedFieldName + '"]').forEach(function (input) {
-                if (input.value === String(id)) input.remove();
-            });
+            removedContainer
+                .querySelectorAll('input[name="' + removedFieldName + '"]')
+                .forEach(function (input) {
+                    if (input.value === String(id)) {
+                        input.remove();
+                    }
+                });
         }
 
         function addToRemovedList(id) {
             const alreadyExists = Array.from(
-                removedContainer.querySelectorAll('input[name="' + removedFieldName + '"]')
+                removedContainer.querySelectorAll(
+                    'input[name="' + removedFieldName + '"]'
+                )
             ).some(function (input) {
                 return input.value === String(id);
             });
+
             if (alreadyExists) return;
+
             const input = document.createElement('input');
             input.type = 'hidden';
             input.name = removedFieldName;
@@ -1025,40 +1086,58 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function oldChipExists(id) {
-            return Array.from(selectedContainer.querySelectorAll('[data-old-chip]')).some(function (chip) {
+            return Array.from(
+                selectedContainer.querySelectorAll('[data-old-chip]')
+            ).some(function (chip) {
                 return chip.dataset.itemId === String(id);
             });
         }
 
         function findCheckbox(id) {
             return Array.from(
-                card.querySelectorAll('[data-picker-option] input[type="checkbox"]')
+                card.querySelectorAll(
+                    '[data-picker-option] input[type="checkbox"]'
+                )
             ).find(function (input) {
                 return input.value === String(id);
             });
         }
 
         function updatePicker() {
-            const checkedItems = card.querySelectorAll('[data-picker-option] input[type="checkbox"]:checked');
-            counter.textContent = persianNumber(checkedItems.length) + ' مورد انتخاب شده';
 
-            selectedContainer.querySelectorAll('[data-old-chip]').forEach(function (chip) {
-                const id = chip.dataset.itemId;
-                const checkbox = findCheckbox(id);
-                if (!checkbox || !checkbox.checked) chip.remove();
-            });
+            const checkedItems = card.querySelectorAll(
+                '[data-picker-option] input[type="checkbox"]:checked'
+            );
 
-            selectedContainer.querySelectorAll('[data-dynamic-chip]').forEach(function (chip) {
-                chip.remove();
-            });
+            counter.textContent =
+                persianNumber(checkedItems.length) + ' مورد انتخاب شده';
+
+            selectedContainer
+                .querySelectorAll('[data-old-chip]')
+                .forEach(function (chip) {
+                    const id = chip.dataset.itemId;
+                    const checkbox = findCheckbox(id);
+                    if (!checkbox || !checkbox.checked) {
+                        chip.remove();
+                    }
+                });
+
+            selectedContainer
+                .querySelectorAll('[data-dynamic-chip]')
+                .forEach(function (chip) {
+                    chip.remove();
+                });
 
             checkedItems.forEach(function (checkbox) {
+
                 const option = checkbox.closest('[data-picker-option]');
                 const title = option.dataset.title ||
                     option.querySelector('span')?.textContent.trim() ||
                     checkbox.value;
 
-                if (oldChipExists(checkbox.value)) return;
+                if (oldChipExists(checkbox.value)) {
+                    return;
+                }
 
                 const chip = document.createElement('div');
                 chip.className = 'picker-chip';
@@ -1073,58 +1152,94 @@ document.addEventListener('DOMContentLoaded', function () {
                 removeButton.setAttribute('aria-label', 'حذف انتخاب');
 
                 removeButton.addEventListener('click', function () {
+
                     if (checkbox.dataset.existing === '1') {
                         addToRemovedList(checkbox.value);
                     }
+
                     checkbox.checked = false;
                     updatePicker();
+
                 });
 
                 chip.appendChild(text);
                 chip.appendChild(removeButton);
                 selectedContainer.appendChild(chip);
+
             });
 
             items.forEach(function (item) {
                 const checkbox = item.querySelector('input[type="checkbox"]');
-                item.classList.toggle('selected', checkbox && checkbox.checked);
+                item.classList.toggle(
+                    'selected',
+                    checkbox && checkbox.checked
+                );
             });
+
         }
 
         function filterItems() {
+
             const query = searchInput.value.trim().toLowerCase();
             let visibleCount = 0;
 
             items.forEach(function (item) {
-                const title = (item.dataset.title || item.querySelector('span')?.textContent || '').toLowerCase();
+
+                const title = (
+                    item.dataset.title ||
+                    item.querySelector('span')?.textContent ||
+                    ''
+                ).toLowerCase();
+
                 const matched = title.includes(query);
                 item.style.display = matched ? 'flex' : 'none';
-                if (matched) visibleCount++;
+
+                if (matched) {
+                    visibleCount++;
+                }
+
             });
 
             if (noResult) {
-                noResult.classList.toggle('hidden', visibleCount !== 0);
+                noResult.classList.toggle(
+                    'hidden',
+                    visibleCount !== 0
+                );
             }
+
         }
 
         searchInput.addEventListener('input', filterItems);
 
         items.forEach(function (item) {
+
             const checkbox = item.querySelector('input[type="checkbox"]');
             if (!checkbox) return;
 
             checkbox.addEventListener('change', function () {
-                if (checkbox.dataset.existing === '1' && checkbox.checked) {
+
+                if (
+                    checkbox.dataset.existing === '1' &&
+                    checkbox.checked
+                ) {
                     removeFromRemovedList(checkbox.value);
                 }
-                if (checkbox.dataset.existing === '1' && !checkbox.checked) {
+
+                if (
+                    checkbox.dataset.existing === '1' &&
+                    !checkbox.checked
+                ) {
                     addToRemovedList(checkbox.value);
                 }
+
                 updatePicker();
+
             });
+
         });
 
         selectedContainer.addEventListener('click', function (event) {
+
             const button = event.target.closest('[data-old-remove]');
             if (!button) return;
 
@@ -1132,29 +1247,47 @@ document.addEventListener('DOMContentLoaded', function () {
             const oldChip = button.closest('[data-old-chip]');
             const checkbox = findCheckbox(id);
 
-            if (checkbox) checkbox.checked = false;
+            if (checkbox) {
+                checkbox.checked = false;
+            }
+
             addToRemovedList(id);
-            if (oldChip) oldChip.remove();
+
+            if (oldChip) {
+                oldChip.remove();
+            }
+
             updatePicker();
+
         });
 
         searchInput.addEventListener('keydown', function (event) {
+
             if (event.key === 'Escape') {
                 this.value = '';
                 filterItems();
             }
+
         });
 
         updatePicker();
         filterItems();
+
     });
 
     /* ارسال فرم */
     const form = document.getElementById('form');
+
     if (form) {
+
         form.addEventListener('submit', function () {
-            if (!discountTypeInput || !percentInput || !fixedInput) return;
+
+            if (!discountTypeInput || !percentInput || !fixedInput) {
+                return;
+            }
+
             const type = discountTypeInput.value;
+
             if (type === 'percent') {
                 percentInput.disabled = false;
                 fixedInput.disabled = true;
@@ -1162,22 +1295,38 @@ document.addEventListener('DOMContentLoaded', function () {
                 percentInput.disabled = true;
                 fixedInput.disabled = false;
             }
+
         });
+
     }
 
 });
 
-/* تقویم شمسی */
+/* =====================================================
+   تقویم شمسی
+===================================================== */
+
 $(document).ready(function () {
+
     $('#start_date').pDatepicker({
         format: 'YYYY/MM/DD',
         initialValue: false,
         autoClose: true,
         observer: true,
         calendarType: 'persian',
-        calendar: { persian: { locale: 'fa' } },
-        toolbox: { calendarSwitch: { enabled: false } },
-        navigator: { enabled: true }
+        calendar: {
+            persian: {
+                locale: 'fa'
+            }
+        },
+        toolbox: {
+            calendarSwitch: {
+                enabled: false
+            }
+        },
+        navigator: {
+            enabled: true
+        }
     });
 
     $('#end_date').pDatepicker({
@@ -1186,10 +1335,21 @@ $(document).ready(function () {
         autoClose: true,
         observer: true,
         calendarType: 'persian',
-        calendar: { persian: { locale: 'fa' } },
-        toolbox: { calendarSwitch: { enabled: false } },
-        navigator: { enabled: true }
+        calendar: {
+            persian: {
+                locale: 'fa'
+            }
+        },
+        toolbox: {
+            calendarSwitch: {
+                enabled: false
+            }
+        },
+        navigator: {
+            enabled: true
+        }
     });
+
 });
 </script>
 

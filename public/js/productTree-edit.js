@@ -9,6 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let activeForm = null;
 
+    function notify(message) {
+        alert(message);
+    }
+
     // --------------------------------------------------
     // ابزارهای عمومی
     // --------------------------------------------------
@@ -81,7 +85,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // در هر ویژگی فرزند، اگر مقدار پیش‌فرض از دیتابیس نیامده باشد،
             // اولین مقدار به‌عنوان پیش‌فرض انتخاب می‌شود.
-            if (isChildLevel && values.length) {
+            // حفظ انتخاب پیش‌فرض ذخیره‌شده در دیتابیس
+            // اگر هیچ مقداری پیش‌فرض نبود، اولین مقدار انتخاب شود.
+            if (values.length) {
                 const defaultIndex = values.findIndex(value => value.isDefault);
 
                 values.forEach((value, index) => {
@@ -544,7 +550,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const bodyId = `feature-body-${feature.id}`;
 
         const valuesHTML = feature.values.map((value, index) =>
-            renderValue(value, index, feature, featurePath, isChildFeature)
+            renderValue(value, index, featurePath, feature, isChildFeature)
         ).join('');
 
         const isEditing = activeForm?.type === 'edit-feature' &&
@@ -653,13 +659,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // نمایش مقدار
     // --------------------------------------------------
 
-    function renderValue(value, valueIndex, parentFeature, featurePath, isChildFeature = false) {
+
+    function renderValue(value, valueIndex, featurePath, parentFeature, isChildFeature = false) {
         const valuePath = `${featurePath}[values][${valueIndex}]`;
 
         const hasChildren = value.children.length > 0;
 
-        // ویژگی‌هایی که در این مسیر هنوز قابل انتخاب‌اند.
-        // اگر همه ویژگی‌های دسته‌بندی‌ها مصرف شده باشند، افزودن زیرشاخه مخفی می‌شود.
         const usedAttributeIds = getUsedAttributeIds(value.id);
         const hasAvailableChildAttributes = getAvailableAttributes().some(
             attribute => !usedAttributeIds.has(String(attribute.id))
@@ -683,180 +688,174 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isEditing) {
             valueTitle = isColor
                 ? `
-                    <div class="flex items-center gap-2">
-                        <input
-                            type="color"
-                            data-edit-color
-                            value="${colorValue}"
-                            class="tree-color-input"
-                        >
+                <div class="flex items-center gap-2">
+                    <input
+                        type="color"
+                        data-edit-color
+                        value="${colorValue}"
+                        class="tree-color-input"
+                    >
 
-                        <input
-                            type="text"
-                            data-edit-color-hex
-                            value="${colorValue}"
-                            maxlength="7"
-                            dir="ltr"
-                            class="tree-edit-input"
-                        >
-                    </div>
-                `
-                : `
                     <input
                         type="text"
+                        data-edit-color-hex
+                        value="${colorValue}"
+                        maxlength="7"
+                        dir="ltr"
                         class="tree-edit-input"
-                        data-edit-name
-                        value="${escapeHTML(value.name)}"
                     >
-                `;
+                </div>
+            `
+                : `
+                <input
+                    type="text"
+                    class="tree-edit-input"
+                    data-edit-name
+                    value="${escapeHTML(value.name)}"
+                >
+            `;
         } else if (isColor) {
             valueTitle = `
-                <span
-                    class="tree-color-preview"
-                    style="background-color: ${colorValue}"
-                ></span>
+            <span
+                class="tree-color-preview"
+                style="background-color: ${colorValue}"
+            ></span>
 
-                <span dir="ltr">${escapeHTML(value.name)}</span>
-            `;
+            <span dir="ltr">${escapeHTML(value.name)}</span>
+        `;
         } else {
             valueTitle = `
-                <span>${escapeHTML(value.name)}</span>
-            `;
+            <span>${escapeHTML(value.name)}</span>
+        `;
         }
 
         return `
-            <div
-                class="tree-value"
-                data-value-id="${value.id}"
+        <div
+            class="tree-value"
+            data-value-id="${value.id}"
+        >
+
+            <input
+                type="hidden"
+                name="${valuePath}[name]"
+                value="${escapeHTML(value.name)}"
+                data-value-name="${value.id}"
             >
 
-                <input
-                    type="hidden"
-                    name="${valuePath}[name]"
-                    value="${escapeHTML(value.name)}"
-                    data-value-name="${value.id}"
-                >
+            <input
+                type="radio"
+                name="${valuePath}[is_default]"
+                value="${value.isDefault ? '1' : '0'}"
+            >
 
-                <input
-                    type="hidden"
-                    name="${valuePath}[is_default]"
-                    value="${value.isDefault ? '1' : '0'}"
-                >
+            <div class="tree-value-head">
 
-                <div class="tree-value-head">
+                <div class="tree-value-name">
+                    <button
+                        type="button"
+                        class="tree-toggle"
+                        data-action="toggle-value"
+                        data-id="${value.id}"
+                    >
+                        ${value.open ? '−' : '+'}
+                    </button>
 
-                    <div class="tree-value-name">
-                                <button
-                                    type="button"
-                                    class="tree-toggle"
-                                    data-action="toggle-value"
-                                    data-id="${value.id}"
-                                >
-                                    ${value.open ? '−' : '+'}
-                                </button>
-                        ${valueTitle}
+                    ${valueTitle}
 
-                        ${hasChildren
+                    ${isChildFeature ? `
+                        <label class="tree-default-option inline-flex items-center gap-1.5 text-xs text-slate-600 mr-2 cursor-pointer">
+                            <input
+                                type="radio"
+                                name="tree-default-${parentFeature.id}"
+                                value="${value.id}"
+                                data-default-feature-id="${parentFeature.id}"
+                                data-default-value-id="${value.id}"
+                                ${value.isDefault ? 'checked' : ''}
+                            >
+                            <span>پیش‌فرض</span>
+                        </label>
+                    ` : ''}
+
+                    ${hasChildren
                 ? `<span class="pf-hint">دارای ${value.children.length} زیرشاخه</span>`
-                : ``
+                : ''
             }
+                </div>
 
-                        ${isChildFeature ? `
-                            <label class="inline-flex items-center gap-1.5 mr-2 text-xs text-slate-600 cursor-pointer select-none">
-                                <input
-                                    type="radio"
-                                    class="accent-blue-600"
-                                    name="tree-default-${parentFeature.id}"
-                                    value="${value.id}"
-                                    data-default-value-id="${value.id}"
-                                    data-default-feature-id="${parentFeature.id}"
-                                    ${value.isDefault ? 'checked' : ''}
-                                >
-                                <span>پیش‌فرض</span>
-                            </label>
-                        ` : ''}
+                <div class="tree-actions">
 
-                    </div>
+                    ${isEditing ? `
+                        <button
+                            type="button"
+                            class="tree-action"
+                            data-action="save-edit"
+                            data-id="${value.id}"
+                        >
+                            ذخیره
+                        </button>
 
-                    <div class="tree-actions">
+                        <button
+                            type="button"
+                            class="tree-action tree-action-danger"
+                            data-action="cancel-edit"
+                        >
+                            انصراف
+                        </button>
+                    ` : `
+                        <button
+                            type="button"
+                            class="tree-action"
+                            data-action="edit-value"
+                            data-id="${value.id}"
+                        >
+                            ✎
+                        </button>
 
-                        ${isEditing ? `
+                        ${hasAvailableChildAttributes ? `
                             <button
                                 type="button"
                                 class="tree-action"
-                                data-action="save-edit"
-                                data-id="${value.id}"
-                            >
-                                ذخیره
-                            </button>
-
-                            <button
-                                type="button"
-                                class="tree-action tree-action-danger"
-                                data-action="cancel-edit"
-                            >
-                                انصراف
-                            </button>
-                        ` : `
-                            <button
-                                type="button"
-                                class="tree-action"
-                                data-action="edit-value"
-                                data-id="${value.id}"
-                            >
-                                ✎ 
-                            </button>
-
-                            ${hasAvailableChildAttributes ? `
-                                <button
-                                    type="button"
-                                    class="tree-action"
-                                    data-action="add-child-feature"
-                                    data-id="${value.id}"
-                                >
-                                    <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-7 7V5"/>
-</svg>
-
-                                </button>
-                            ` : ''}
-
-                            
-
-                            <button
-                                type="button"
-                                class="tree-action tree-action-danger"
-                                data-action="delete-value"
+                                data-action="add-child-feature"
                                 data-id="${value.id}"
                             >
                                 <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-7 7V5"/>
                                 </svg>
-
                             </button>
-                        `}
+                        ` : ''}
 
-                    </div>
+                        <button
+                            type="button"
+                            class="tree-action tree-action-danger"
+                            data-action="delete-value"
+                            data-id="${value.id}"
+                        >
+                            <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                            </svg>
+                        </button>
+                    `}
 
                 </div>
 
-               ${value.open ? `
-                    ${renderPriceInputs(value, valuePath)}
-
-                    ${hasChildren ? `
-                        <div class="tree-children">
-                            ${childrenHTML}
-                        </div>
-                    ` : ''}
-
-                    ${renderAddForm('feature', value.id)}` : `<div class="tree-collapsed"></div>`
-            }
-
-                ${renderAddForm('feature', value.id)}
-
             </div>
-        `;
+
+            <div class="tree-value-body" style="${value.open ? '' : 'display: none;'}">
+                ${renderPriceInputs(value, valuePath)}
+
+                ${hasChildren ? `
+                    <div class="tree-children">
+                        ${childrenHTML}
+                    </div>
+                ` : ''}
+            </div>
+
+            ${renderAddForm('feature', value.id)}
+
+        </div>
+    `;
     }
+
 
 
     // --------------------------------------------------
@@ -1089,7 +1088,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const attribute = getAttributeById(attributeId);
 
             if (!attribute) {
-                showMessage('این ویژگی در دسته‌بندی‌های انتخاب‌شده موجود نیست.');
+                notify('این ویژگی در دسته‌بندی‌های انتخاب‌شده موجود نیست.');
                 return;
             }
 
@@ -1100,7 +1099,7 @@ document.addEventListener('DOMContentLoaded', function () {
             );
 
             if (usedIds.has(String(attribute.id))) {
-                showMessage('این ویژگی قبلاً در این مسیر انتخاب شده است.');
+                notify('این ویژگی قبلاً در این مسیر انتخاب شده است.');
                 return;
             }
 
@@ -1128,7 +1127,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 name = root.querySelector('[data-add-color-hex]')?.value.trim();
 
                 if (!isValidHex(name)) {
-                    showMessage('لطفاً یک کد رنگ معتبر وارد کنید.');
+                    notify('لطفاً یک کد رنگ معتبر وارد کنید.');
                     return;
                 }
             } else {
@@ -1189,6 +1188,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (colorInput && isValidHex(target.value)) {
                 colorInput.value = target.value;
+            }
+
+            return;
+        }
+
+        const countInput = target.closest('[data-count-field]');
+
+        if (countInput) {
+            const value = findValue(countInput.dataset.valueId);
+
+            if (value) {
+                value.count = countInput.value;
             }
 
             return;
@@ -1275,7 +1286,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             case 'add-child-feature': {
                 if (!getSelectedCategoryIds().length) {
-                    showMessage('برای افزودن زیرشاخه، ابتدا حداقل یک دسته‌بندی را انتخاب کنید.');
+                    notify('برای افزودن زیرشاخه، ابتدا حداقل یک دسته‌بندی را انتخاب کنید.');
                     return;
                 }
 
@@ -1341,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     newName = root.querySelector('[data-edit-color-hex]')?.value.trim();
 
                     if (!isValidHex(newName)) {
-                        showMessage('لطفاً یک کد رنگ معتبر وارد کنید.');
+                        notify('لطفاً یک کد رنگ معتبر وارد کنید.');
                         return;
                     }
                 } else {
@@ -1436,7 +1447,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelector('#add-root-feature')?.addEventListener('click', function () {
         if (!getSelectedCategoryIds().length) {
-            showMessage('برای افزودن ویژگی، ابتدا حداقل یک دسته‌بندی را انتخاب کنید.');
+            notify('برای افزودن ویژگی، ابتدا حداقل یک دسته‌بندی را انتخاب کنید.');
             return;
         }
 
@@ -1446,7 +1457,7 @@ document.addEventListener('DOMContentLoaded', function () {
         );
 
         if (!hasAvailableAttribute) {
-            showMessage('تمام ویژگی‌های قابل انتخاب برای دسته‌بندی‌های انتخاب‌شده اضافه شده‌اند.');
+            notify('تمام ویژگی‌های قابل انتخاب برای دسته‌بندی‌های انتخاب‌شده اضافه شده‌اند.');
             return;
         }
 
@@ -1491,7 +1502,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!validateFeatures(productFeatures)) {
             event.preventDefault();
 
-            showMessage(
+            notify(
                 'یکی از ویژگی‌های درخت با دسته‌بندی‌های انتخاب‌شده مطابقت ندارد. لطفاً آن ویژگی یا زیرشاخه را حذف کنید.'
             );
         }

@@ -16,9 +16,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('summary')->nullable();
             $table->text('description')->nullable();
-            $table->integer('primary_price')->nullable();
-            $table->integer('secondary_price')->nullable();
-            $table->integer('count')->default(0);
+            $table->bigInteger('primary_price');
+            $table->bigInteger('secondary_price')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();
         });

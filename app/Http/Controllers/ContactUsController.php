@@ -5,6 +5,7 @@ use App\Models\contactUs;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\classes\homeSetting;
+use App\Models\phone_code;
 class ContactUsController extends Controller
 {
     public function create()
@@ -25,10 +26,10 @@ class ContactUsController extends Controller
             'description' => $request->description,
             'phoneNumber' => $request->phoneNumber
         ]);
-        if(Auth::check())
-            return to_route('contactUs.myMessage');
-        if(!Auth::check())
-            return to_route('home');
+        // if(Auth::check())
+        //     return to_route('contactUs.myMessage');
+        // if(!Auth::check())
+        return redirect('/')->with('contactMessage', 'پیام شما با موفقیت به ادمین ارسال شد');
     }
 
     public function index()
@@ -72,13 +73,55 @@ class ContactUsController extends Controller
     public function delete(contactUs $contactUs)
     {
         $contactUs->delete();
-        return to_route('contactUs.myMessage');
-    }
-     public function deleteAll(Request $request)
-    {
-        if($request->allContactUs && count($request->allContactUs) > 0){
-            contactUs::whereIn('id', $request->allContactUs)->delete();
-        }
         return redirect()->back();
+        // return to_route('contactUs.myMessage');
     }
+    public function deleteAll(Request $request)
+    {
+        if(!isset($request->allContactUs)){
+            return redirect()->back()->with('message', 'هیچ موردی برای حذف وجود ندارد');
+        }
+        foreach($request->allContactUs as $contactUs){
+            $contactUs = contactUs::find($contactUs);
+        }
+        $contactUs->delete();
+        return redirect()->back()->with('success', 'همه موارد انتخاب شده حذف شدند');
+    }
+    public function sendCode(Request $request){
+        $phoneNumber = $request->input('phoneNumber');
+        $code = rand(1000, 10000);
+        phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
+        
+         $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Accept: application/json',
+            'Api-Key: M1MIQPQ9s85i6dxdzTeRGx9t87AtRQJlXNiu01e7awuQz94TkI',
+            'Content-Type: application/json'
+        ]);
+        $payload = [
+            'code' => '7fvdx77gveizxqn',
+            'attributes' => [
+                'activation_code' => $code,
+            ],
+            'recipient' => $phoneNumber,
+            'line_number' => '50002178584000',
+            'number_format' => 'english'
+        ];
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+        $response = curl_exec($ch);
+        return response()->json($response);
+    }
+    public function checkCode(Request $request){
+        $phoneNumber = $request->input('phoneNumber');
+        $code = $request->input('code');
+        $response = phone_code::where('phoneNumber', $phoneNumber)->where('code', $code)->first();
+        $flag = false;
+        if($response){
+            $flag = true;
+        }
+        return response()->json($flag);
+    }
+
 }

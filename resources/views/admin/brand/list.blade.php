@@ -1,497 +1,60 @@
 @extends('admin.app.dashboard')
-@section('title', 'طبابوک | لیست برندها')
+
+@section('title','لیست برندها')
 @section('content')
+
 <style>
-    /* ===== پالت رنگی طبابوک ===== */
+    /* ===== پالت رنگی Ecommerce (برای مرجع) ===== */
     :root {
-        --tababook-primary: #4C6B62;
-        --tababook-primary-dark: #3B554D;
-        --tababook-primary-light: #95ADA2;
-        --tababook-content-bg: #FBF6EF;
-        --tababook-form-bg: #FFFFFF;
-        --tababook-soft: #F5EFE6;
-        --tababook-border: #E9E2D9;
-        --tababook-border-soft: #F0EAE2;
-        --tababook-text-dark: #344B43;
-        --tababook-text-muted: #87978F;
-        --tababook-accent: #EA9CA1;
-        --tababook-accent-soft: #F5E8E6;
-        --tababook-danger: #D96F7D;
-        --tababook-danger-soft: #FBEAEC;
-    }
+        --ecommerce-primary: #4C6B62;
+        --ecommerce-primary-dark: #3B554D;
+        --ecommerce-sage: #95ADA2;
+        --ecommerce-primary-soft: #EDF3EF;
+        --ecommerce-primary-muted: #DCE8DF;
 
-    /* ===== کارت اصلی ===== */
-    .vafadar-table-card {
-        background: var(--tababook-form-bg);
-        border: 1px solid var(--tababook-border);
-        border-radius: 20px;
-        box-shadow: 0 5px 22px rgba(76, 107, 98, 0.07);
-        transition: all 0.3s ease;
-        overflow: hidden;
-    }
-    .vafadar-table-card:hover {
-        box-shadow: 0 8px 30px rgba(76, 107, 98, 0.10);
-    }
-    .dark .vafadar-table-card {
-        background: #2A3B34;
-        border-color: var(--tababook-border);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    }
-    .dark .vafadar-table-card:hover {
-        box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-    }
+        --ecommerce-danger: #C65D6D;
+        --ecommerce-danger-soft: #FBEAEC;
+        --ecommerce-danger-hover: #F6DADD;
 
-    /* ===== هدر جدول ===== */
-    .vafadar-table-header {
-        background: var(--tababook-soft);
-        border-bottom: 2px solid var(--tababook-border);
-    }
-    .dark .vafadar-table-header {
-        background: rgba(255,255,255,0.04);
-        border-bottom-color: var(--tababook-border);
-    }
+        --ecommerce-bg: #f8f9fb;
+        --ecommerce-surface: #FFFFFF;
+        --ecommerce-surface-warm: #FBF6EF;
+        --ecommerce-border: #E9E2D9;
+        --ecommerce-border-light: #F0EAE2;
+        --ecommerce-border-input: #E8E3DA;
+        --ecommerce-border-dashed: #D8D0C5;
 
-    .vafadar-table-header th {
-        color: var(--tababook-text-muted);
-        font-size: 11px;
-        font-weight: bold;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        padding: 16px 20px;
-        text-align: right;
-    }
-    .dark .vafadar-table-header th {
-        color: var(--tababook-primary-light);
-    }
+        --ecommerce-text: #344B43;
+        --ecommerce-text-secondary: #465F56;
+        --ecommerce-text-muted: #87978F;
+        --ecommerce-text-placeholder: #A6ADA6;
 
-    /* ===== ردیف‌ها ===== */
-    .vafadar-table-row {
-        border-bottom: 1px solid var(--tababook-border-soft);
-        transition: all 0.3s ease;
-    }
-    .vafadar-table-row:hover {
-        background: var(--tababook-content-bg);
-    }
-    .vafadar-table-row:last-child {
-        border-bottom: none;
-    }
-    .dark .vafadar-table-row {
-        border-bottom-color: rgba(255,255,255,0.06);
-    }
-    .dark .vafadar-table-row:hover {
-        background: rgba(255,255,255,0.04);
-    }
-
-    .vafadar-table-row td {
-        padding: 14px 16px;
-        color: var(--tababook-text-dark);
-        font-size: 14px;
-        vertical-align: middle;
-    }
-    .dark .vafadar-table-row td {
-        color: #E3EDE8;
-    }
-
-    /* ===== بج برند ===== */
-    .vafadar-brand-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 14px;
-        border-radius: 50px;
-        font-size: 12px;
-        font-weight: bold;
-        background: var(--tababook-soft);
-        color: var(--tababook-text-dark);
-        border: 1px solid var(--tababook-border);
-    }
-    .dark .vafadar-brand-badge {
-        background: rgba(255,255,255,0.06);
-        color: var(--tababook-primary-light);
-        border-color: rgba(255,255,255,0.08);
-    }
-
-    .vafadar-thumb {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        object-fit: cover;
-        border: 2px solid var(--tababook-border);
-        transition: all 0.3s ease;
-    }
-    .vafadar-thumb:hover {
-        transform: scale(1.1);
-        border-color: var(--tababook-primary);
-        box-shadow: 0 4px 12px rgba(76, 107, 98, 0.15);
-    }
-
-    .vafadar-thumb-placeholder {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        background: var(--tababook-soft);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        border: 2px solid var(--tababook-border);
-    }
-
-    /* ===== وضعیت ===== */
-    .vafadar-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 14px;
-        border-radius: 50px;
-        font-size: 12px;
-        font-weight: bold;
-    }
-    .vafadar-status.active {
-        background: #EDF3EF;
-        color: var(--tababook-primary);
-        border: 1px solid #DCE8DF;
-    }
-    .vafadar-status.inactive {
-        background: var(--tababook-soft);
-        color: var(--tababook-text-muted);
-        border: 1px solid var(--tababook-border);
-    }
-    .dark .vafadar-status.active {
-        background: rgba(76, 107, 98, 0.25);
-        color: #C8DBD1;
-        border-color: rgba(149, 173, 162, 0.3);
-    }
-    .dark .vafadar-status.inactive {
-        background: rgba(255,255,255,0.06);
-        color: var(--tababook-primary-light);
-        border-color: rgba(255,255,255,0.08);
-    }
-
-    .vafadar-status .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        display: inline-block;
-    }
-    .vafadar-status.active .dot {
-        background: var(--tababook-primary);
-        animation: pulse-dot 2s infinite;
-    }
-    .vafadar-status.inactive .dot {
-        background: var(--tababook-text-muted);
-    }
-    .dark .vafadar-status.active .dot {
-        background: #C8DBD1;
-    }
-    .dark .vafadar-status.inactive .dot {
-        background: var(--tababook-primary-light);
-    }
-
-    @keyframes pulse-dot {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.3; transform: scale(0.8); }
-    }
-
-    /* ===== دکمه‌های اکشن ===== */
-    .vafadar-action-group {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-    }
-
-    .vafadar-action-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        padding: 7px 14px;
-        border-radius: 10px;
-        font-size: 12px;
-        font-weight: bold;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        border: 1px solid transparent;
-        cursor: pointer;
-    }
-    .vafadar-action-btn:hover {
-        transform: translateY(-2px);
-    }
-    .vafadar-action-btn:active {
-        transform: translateY(0) scale(0.95);
-    }
-
-    .vafadar-action-btn.view {
-        color: var(--tababook-primary);
-        background: #EDF3EF;
-        border-color: #DCE8DF;
-    }
-    .vafadar-action-btn.view:hover {
-        background: var(--tababook-primary);
-        color: #fff;
-        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
-    }
-
-    .vafadar-action-btn.edit {
-        color: #fff;
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
-    }
-    .vafadar-action-btn.edit:hover {
-        background: var(--tababook-primary-dark);
-        border-color: var(--tababook-primary-dark);
-        color: #fff;
-        box-shadow: 0 4px 16px rgba(76, 107, 98, 0.25);
-    }
-
-    .vafadar-action-btn.delete {
-        color: var(--tababook-danger);
-        background: var(--tababook-danger-soft);
-        border-color: #F2DCDD;
-    }
-    .vafadar-action-btn.delete:hover {
-        background: var(--tababook-danger);
-        border-color: var(--tababook-danger);
-        color: #fff;
-        box-shadow: 0 4px 16px rgba(217, 111, 125, 0.25);
-    }
-
-    .dark .vafadar-action-btn.view {
-        color: #C8DBD1;
-        background: rgba(76, 107, 98, 0.25);
-        border-color: rgba(149, 173, 162, 0.3);
-    }
-    .dark .vafadar-action-btn.view:hover {
-        background: var(--tababook-primary);
-        color: #fff;
-    }
-
-    .dark .vafadar-action-btn.edit {
-        color: #fff;
-        background: var(--tababook-primary);
-        border-color: var(--tababook-primary);
-    }
-    .dark .vafadar-action-btn.edit:hover {
-        background: var(--tababook-primary-light);
-        border-color: var(--tababook-primary-light);
-        color: #fff;
-    }
-
-    .dark .vafadar-action-btn.delete {
-        color: #F5B8BF;
-        background: rgba(217, 111, 125, 0.15);
-        border-color: rgba(217, 111, 125, 0.25);
-    }
-    .dark .vafadar-action-btn.delete:hover {
-        background: var(--tababook-danger);
-        border-color: var(--tababook-danger);
-        color: #fff;
-    }
-
-    /* ===== شمارنده ===== */
-    .vafadar-counter {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--tababook-soft);
-        color: var(--tababook-text-muted);
-        font-size: 13px;
-        font-weight: bold;
-        padding: 6px 16px;
-        border-radius: 50px;
-        border: 1px solid var(--tababook-border);
-    }
-    .dark .vafadar-counter {
-        background: rgba(255,255,255,0.06);
-        color: var(--tababook-primary-light);
-        border-color: rgba(255,255,255,0.08);
-    }
-
-    /* ===== سرچ ===== */
-    .vafadar-search {
-        background: var(--tababook-content-bg);
-        border: 1px solid var(--tababook-border);
-        border-radius: 12px;
-        padding: 10px 16px 10px 44px;
-        color: var(--tababook-text-dark);
-        font-size: 14px;
-        transition: all 0.3s ease;
-        width: 100%;
-        max-width: 300px;
-        outline: none;
-    }
-    .vafadar-search::placeholder {
-        color: var(--tababook-text-muted);
-    }
-    .vafadar-search:focus {
-        border-color: var(--tababook-primary-light);
-        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.10);
-        background: var(--tababook-form-bg);
-    }
-    .dark .vafadar-search {
-        background: rgba(255,255,255,0.06);
-        border-color: rgba(255,255,255,0.08);
-        color: #E3EDE8;
-    }
-    .dark .vafadar-search::placeholder {
-        color: var(--tababook-primary-light);
-    }
-    .dark .vafadar-search:focus {
-        border-color: var(--tababook-primary-light);
-        box-shadow: 0 0 0 4px rgba(76, 107, 98, 0.20);
-        background: rgba(255,255,255,0.08);
-    }
-
-    .vafadar-search-wrap {
-        position: relative;
-    }
-    .vafadar-search-wrap .search-icon {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--tababook-text-muted);
-    }
-    .dark .vafadar-search-wrap .search-icon {
-        color: var(--tababook-primary-light);
-    }
-
-    /* ===== اسکرول ===== */
-    .vafadar-table-wrap {
-        overflow-x: auto;
-    }
-    .vafadar-table-wrap::-webkit-scrollbar {
-        height: 4px;
-    }
-    .vafadar-table-wrap::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    .vafadar-table-wrap::-webkit-scrollbar-thumb {
-        background: var(--tababook-primary-light);
-        border-radius: 10px;
-    }
-    .dark .vafadar-table-wrap::-webkit-scrollbar-thumb {
-        background: var(--tababook-primary);
-    }
-
-    /* ===== خالی ===== */
-    .vafadar-empty {
-        padding: 60px 20px;
-        text-align: center;
-    }
-    .vafadar-empty svg {
-        width: 64px;
-        height: 64px;
-        fill: var(--tababook-border);
-        stroke: var(--tababook-primary-light);
-        margin: 0 auto 16px;
-    }
-    .dark .vafadar-empty svg {
-        fill: rgba(255,255,255,0.04);
-        stroke: var(--tababook-primary-light);
-    }
-    .vafadar-empty h3 {
-        color: var(--tababook-text-dark);
-        font-size: 18px;
-        font-weight: bold;
-    }
-    .dark .vafadar-empty h3 {
-        color: #E3EDE8;
-    }
-    .vafadar-empty p {
-        color: var(--tababook-text-muted);
-        font-size: 14px;
-        margin-top: 4px;
-    }
-
-    /* ===== دکمه اضافه کردن ===== */
-    .vafadar-add-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 20px;
-        background: var(--tababook-primary);
-        color: #fff;
-        border-radius: 12px;
-        font-weight: bold;
-        font-size: 14px;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        border: none;
-        box-shadow: 0 5px 12px rgba(76, 107, 98, 0.18);
-    }
-    .vafadar-add-btn:hover {
-        transform: translateY(-2px);
-        background: var(--tababook-primary-dark);
-        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.25);
-        color: #fff;
-    }
-    .vafadar-add-btn:active {
-        transform: translateY(0) scale(0.97);
-    }
-    .dark .vafadar-add-btn {
-        background: var(--tababook-primary);
-    }
-    .dark .vafadar-add-btn:hover {
-        background: var(--tababook-primary-light);
-        box-shadow: 0 8px 24px rgba(76, 107, 98, 0.35);
-    }
-
-    /* ===== ریسپانسیو ===== */
-    @media (max-width: 768px) {
-        .vafadar-table-row td {
-            padding: 10px 12px;
-            font-size: 13px;
-        }
-        .vafadar-table-header th {
-            padding: 10px 12px;
-            font-size: 10px;
-        }
-        .vafadar-action-btn {
-            padding: 5px 10px;
-            font-size: 11px;
-        }
-        .vafadar-action-btn span {
-            display: none;
-        }
-        .vafadar-search {
-            max-width: 100%;
-            font-size: 13px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .vafadar-table-row td {
-            padding: 8px 8px;
-            font-size: 12px;
-        }
-        .vafadar-table-header th {
-            padding: 8px 8px;
-            font-size: 9px;
-        }
-        .vafadar-action-btn {
-            padding: 4px 7px;
-            font-size: 10px;
-        }
-        .vafadar-counter {
-            font-size: 11px;
-            padding: 4px 10px;
-        }
+        --ecommerce-error: #D96F7D;
+        --ecommerce-shadow-sm: 0 4px 14px rgba(76, 107, 98, .05);
+        --ecommerce-shadow-md: 0 5px 22px rgba(76, 107, 98, .07);
+        --ecommerce-shadow-btn: 0 5px 12px rgba(76, 107, 98, .18);
+        --ecommerce-focus-ring: rgba(76, 107, 98, .12);
     }
 </style>
 
 <div class="w-full">
 
     <!-- ===== هدر لیست ===== -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+    <div class="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-            <h2 class="text-xl font-bold" style="color: var(--tababook-text-dark);"> لیست برندها</h2>
-            <p class="text-sm mt-1" style="color: var(--tababook-text-muted);">مدیریت برندهای محصولات</p>
+            <h2 class="text-xl font-bold text-[#344B43]">لیست برندها</h2>
+            <p class="mt-1 text-sm text-[#87978F]">مدیریت برندهای محصولات</p>
         </div>
-        <div class="flex items-center gap-3 flex-wrap">
-            <a href="{{route('brand.create')}}" class="vafadar-add-btn">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="vafadar-counter inline-flex items-center gap-2 rounded-full border border-[#E9E2D9] bg-[#f8f9fb] px-4 py-1.5 text-[13px] font-bold text-[#87978F] max-[480px]:px-2.5 max-[480px]:py-1 max-[480px]:text-[11px]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                {{ count($brands) }} برند
+            </span>
+            <a href="{{route('brand.create')}}"
+                class="vafadar-add-btn inline-flex items-center gap-2 rounded-[11px] bg-[#4C6B62] px-5 py-2.5 text-sm font-bold text-white shadow-[0_5px_12px_rgba(76,107,98,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3B554D] hover:shadow-[0_8px_18px_rgba(76,107,98,0.25)] active:translate-y-0 active:scale-[0.97]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M12 5v14M5 12h14"/>
                 </svg>
                 برند جدید
@@ -500,83 +63,79 @@
     </div>
 
     <!-- ===== کارت جدول ===== -->
-    <div class="vafadar-table-card">
+    <div class="vafadar-table-card overflow-hidden rounded-[20px] border border-[#E9E2D9] bg-white shadow-[0_5px_22px_rgba(76,107,98,0.07)] transition-all duration-300 hover:shadow-[0_8px_28px_rgba(76,107,98,0.12)]">
 
         <!-- ===== نوار جستجو ===== -->
-        <div class="p-4 border-b" style="border-color: var(--tababook-border-soft);">
-            <div class="vafadar-search-wrap">
-                <svg class="search-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="border-b border-[#F0EAE2] p-4">
+            <div class="vafadar-search-wrap relative">
+                <svg class="search-icon absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#87978F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"/>
                     <path d="M21 21l-4.35-4.35"/>
                 </svg>
-                <input type="text" id="searchBrand" placeholder="جستجوی برندها..." class="vafadar-search">
+                <input type="text" id="searchBrand" placeholder="جستجوی برندها..."
+                    class="vafadar-search w-full max-w-[300px] rounded-xl border border-[#E9E2D9] bg-[#f8f9fb] py-2.5 pl-11 pr-4 text-sm text-[#344B43] outline-none transition-all duration-300 placeholder:text-[#87978F] focus:border-[#95ADA2] focus:bg-white focus:ring-4 focus:ring-[#4C6B62]/12 max-[768px]:max-w-full max-[768px]:text-[13px]">
             </div>
         </div>
 
         <!-- ===== جدول ===== -->
-        <div class="vafadar-table-wrap">
+        <div class="vafadar-table-wrap overflow-x-auto [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#87978F] [&::-webkit-scrollbar-track]:bg-transparent">
             <table class="w-full" id="brandTable">
-                <thead class="vafadar-table-header">
+                <thead class="vafadar-table-header border-b-2 border-[#E9E2D9] bg-[#f8f9fb]">
                     <tr>
-                        <th style="width: 50px;">ردیف</th>
-                        <th class="hidden md:table-cell">لوگو</th>
-                        <th>عنوان</th>
-                        <th class="hidden lg:table-cell">توضیحات</th>
-{{--                        <th class="hidden sm:table-cell">نمایش در خانه</th>--}}
-                        <th class="hidden sm:table-cell">وضعیت</th>
-                        <th class="!text-center">عملیات</th>
+                        <th class="px-5 py-4 text-right text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]" style="width: 50px;">ردیف</th>
+                        <th class="hidden px-5 py-4 text-right text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] md:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]">لوگو</th>
+                        <th class="px-5 py-4 text-right text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]">عنوان</th>
+                        <th class="hidden px-5 py-4 text-right text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] lg:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]">توضیحات</th>
+                        <th class="hidden px-5 py-4 text-right text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] sm:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]">نمایش در خانه</th>
+                        <th class="hidden px-5 py-4 text-right text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] sm:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]">وضعیت</th>
+                        <th class="px-5 py-4 text-center text-[11px] font-bold uppercase tracking-[0.5px] text-[#87978F] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[10px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-[9px]">عملیات</th>
                     </tr>
                 </thead>
                 <tbody id="brandTableBody">
                     @forelse($brands as $brand)
-                    <tr class="vafadar-table-row" data-id="{{$brand->id}}" data-title="{{$brand->title}}" data-slug="{{$brand->slug}}">
-                        <td>
-                            <span class="vafadar-brand-badge">{{$brand->id}}</span>
+                    <tr class="vafadar-table-row border-b border-[#E9E2D9] transition-all duration-300 last:border-b-0 hover:bg-[#f8f9fb] hover:-translate-x-1"
+                        data-id="{{$brand->id}}" data-title="{{$brand->title}}" data-slug="{{$brand->slug}}">
+                        <td class="px-4 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
+                            <span class="vafadar-brand-badge inline-flex items-center gap-1.5 rounded-full border border-[#E9E2D9] bg-[#f8f9fb] px-3.5 py-1 text-xs font-semibold text-[#87978F]">{{$brand->id}}</span>
                         </td>
-                        <td class="hidden md:table-cell">
+                        <td class="hidden px-4 py-3.5 align-middle text-sm text-[#344B43] md:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
                             @if($brand->logo_path)
-                                <img class="vafadar-thumb sm:min-w-14 min-w-10 sm:min-h-14 min-h-10 sm:max-w-20 max-w-15 sm:max-h-20 max-h-15" src="{{asset('storage/'.$brand->logo_path)}}" alt="{{$brand->title}}">
+                                <img class="vafadar-thumb min-h-10 min-w-10 max-h-15 max-w-15 rounded-[10px] border-2 border-[#E9E2D9] object-cover transition-all duration-300 hover:scale-110 hover:border-[#4C6B62] hover:shadow-[0_4px_12px_rgba(76,107,98,0.15)] sm:min-h-14 sm:min-w-14 sm:max-h-20 sm:max-w-20"
+                                    src="{{asset('storage/'.$brand->logo_path)}}" alt="{{$brand->title}}">
                             @else
-                                <img class="vafadar-thumb sm:min-w-14 min-w-10 sm:min-h-14 min-h-10 sm:max-w-20 max-w-15 sm:max-h-20 max-h-15" src="{{asset('assets/img/defaultPicture.jpg')}}" alt="{{$brand->title}}">
+                                <img class="vafadar-thumb min-h-10 min-w-10 max-h-15 max-w-15 rounded-[10px] border-2 border-[#E9E2D9] object-cover transition-all duration-300 hover:scale-110 hover:border-[#4C6B62] hover:shadow-[0_4px_12px_rgba(76,107,98,0.15)] sm:min-h-14 sm:min-w-14 sm:max-h-20 sm:max-w-20"
+                                    src="{{asset('storage/default.png')}}" alt="{{$brand->title}}">
                             @endif
                         </td>
-                        <td>
-                            <span class="font-bold" style="color: var(--tababook-text-dark);">{{$brand->title}}</span>
-                            <div class="text-xs lg:hidden" style="color: var(--tababook-text-muted);">{{$brand->slug}}</div>
+                        <td class="px-4 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
+                            <span class="font-semibold text-[#344B43]">{{$brand->title}}</span>
+                            <div class="text-xs text-[#87978F] lg:hidden">{{$brand->slug}}</div>
                         </td>
-                        <td class="hidden lg:table-cell">
+                        <td class="hidden px-4 py-3.5 align-middle text-sm text-[#344B43] lg:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
                             @if($brand->description)
-                                <span class="text-sm" style="color: var(--tababook-text-muted);">{{ Str::limit($brand->description, 30) }}</span>
+                                <span class="text-sm text-[#87978F]">{{ Str::limit($brand->description, 30) }}</span>
                             @else
-                                <span class="text-xs" style="color: var(--tababook-text-muted);">—</span>
+                                <span class="text-xs text-[#87978F]">—</span>
                             @endif
                         </td>
-{{--                        <td class="hidden sm:table-cell text-center">--}}
-{{--                            <span class="vafadar-status {{ $brand->show_in_home != 0 ? 'active' : 'inactive' }}">--}}
-{{--                                <span class="dot"></span>--}}
-{{--                                {{ $brand->show_in_home != 0 ? 'فعال' : 'غیرفعال' }}--}}
-{{--                            </span>--}}
-{{--                        </td>--}}
-                        <td class="hidden sm:table-cell">
-                            <span class="vafadar-status {{ $brand->is_active != 0 ? 'active' : 'inactive' }}">
-                                <span class="dot"></span>
+                        <td class="hidden px-4 py-3.5 text-center align-middle text-sm text-[#344B43] sm:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
+                            <span class="vafadar-status inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold {{ $brand->show_in_home != 0 ? 'active bg-[#4C6B62] text-white' : 'inactive bg-[#f8f9fb] text-[#87978F]' }}">
+                                <span class="dot inline-block h-1.5 w-1.5 rounded-full {{ $brand->show_in_home != 0 ? 'bg-white animate-pulse' : 'bg-[#87978F]' }}"></span>
+                                {{ $brand->show_in_home != 0 ? 'فعال' : 'غیرفعال' }}
+                            </span>
+                        </td>
+                        <td class="hidden px-4 py-3.5 align-middle text-sm text-[#344B43] sm:table-cell max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
+                            <span class="vafadar-status inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold {{ $brand->is_active != 0 ? 'active bg-[#4C6B62] text-white' : 'inactive bg-[#f8f9fb] text-[#87978F]' }}">
+                                <span class="dot inline-block h-1.5 w-1.5 rounded-full {{ $brand->is_active != 0 ? 'bg-white animate-pulse' : 'bg-[#87978F]' }}"></span>
                                 {{ $brand->is_active != 0 ? 'فعال' : 'غیرفعال' }}
                             </span>
                         </td>
-                        <td>
-                            <div class="vafadar-action-group justify-center">
-                                @can('access',['show_brand'])
-                                    <a href="{{route('brand.single',['brand'=>$brand->id])}}" class="vafadar-action-btn view" title="مشاهده برند">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                            <circle cx="12" cy="12" r="3"/>
-                                        </svg>
-                                        <span class="hidden sm:inline">مشاهده</span>
-                                    </a>
-                                @endcan
+                        <td class="px-4 py-3.5 align-middle text-sm text-[#344B43] max-[768px]:px-3 max-[768px]:py-2.5 max-[768px]:text-[13px] max-[480px]:px-2 max-[480px]:py-2 max-[480px]:text-xs">
+                            <div class="vafadar-action-group flex flex-wrap items-center justify-center gap-1.5">
                                 @can('access',['edit_brand'])
-                                    <a href="{{route('brand.edit',['brand'=>$brand->id])}}" class="vafadar-action-btn edit" title="ویرایش برند">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <a href="{{route('brand.edit',['brand'=>$brand->id])}}" title="ویرایش برند"
+                                        class="vafadar-action-btn edit inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#4C6B62] bg-[#4C6B62] px-3.5 py-[7px] text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(76,107,98,0.25)] active:translate-y-0 active:scale-95 max-[768px]:px-2.5 max-[768px]:py-1.5 max-[768px]:text-[11px] max-[480px]:px-2 max-[480px]:py-1 max-[480px]:text-[10px]">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                                             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                                         </svg>
@@ -584,28 +143,29 @@
                                     </a>
                                 @endcan
                                 @can('access',['delete_brand'])
-                                    <a href="{{route('brand.delete',['brand'=>$brand->id])}}" class="vafadar-action-btn delete" title="حذف برند" onclick="return confirm('آیا از حذف برند «{{$brand->title}}» مطمئن هستید؟')">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <a href="{{route('brand.delete',['brand'=>$brand->id])}}" title="حذف برند"
+                                        onclick="return confirm('آیا از حذف برند «{{$brand->title}}» مطمئن هستید؟')"
+                                        class="vafadar-action-btn delete inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#F2DCDD] bg-[#FBEAEC] px-3.5 py-[7px] text-xs font-semibold text-[#C65D6D] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F6DADD] hover:shadow-[0_4px_16px_rgba(198,93,109,0.2)] active:translate-y-0 active:scale-95 max-[768px]:px-2.5 max-[768px]:py-1.5 max-[768px]:text-[11px] max-[480px]:px-2 max-[480px]:py-1 max-[480px]:text-[10px]">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M3 6h18"/>
                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                                         </svg>
                                         <span class="hidden sm:inline">حذف</span>
                                     </a>
                                 @endcan
-
                             </div>
                         </td>
                     </tr>
                     @empty
                     <tr>
                         <td colspan="7">
-                            <div class="vafadar-empty">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <div class="vafadar-empty px-5 py-[60px] text-center">
+                                <svg class="mx-auto mb-4 h-16 w-16 fill-[#E9E2D9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
                                     <path d="M4 7h16M4 12h16M4 17h10"/>
                                     <rect x="2" y="3" width="20" height="18" rx="2"/>
                                 </svg>
-                                <h3>هیچ برندی یافت نشد</h3>
-                                <p>برای شروع، روی دکمه «برند جدید» کلیک کنید</p>
+                                <h3 class="text-lg font-semibold text-[#344B43]">هیچ برندی یافت نشد</h3>
+                                <p class="mt-1 text-sm text-[#87978F]">برای شروع، روی دکمه «برند جدید» کلیک کنید</p>
                             </div>
                         </td>
                     </tr>
@@ -615,9 +175,10 @@
         </div>
 
         <!-- ===== فوتر جدول ===== -->
-        <div class="vafadar-table-header px-4 py-3 border-t" style="border-color: var(--tababook-border-soft);">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--tababook-text-muted);">
-                <span>تعداد کل: <strong style="color: var(--tababook-text-dark);">{{ count($brands) }}</strong> برند</span>
+        <div class="vafadar-table-header border-t border-[#E9E2D9] bg-[#f8f9fb] px-4 py-3">
+            <div class="flex flex-col items-center justify-between gap-2 text-xs text-[#87978F] sm:flex-row">
+                <span>تعداد کل: <strong class="text-[#344B43]">{{ count($brands) }}</strong> برند</span>
+                <span>آخرین بروزرسانی: <strong class="text-[#344B43]">{{ now()->format('Y/m/d H:i') }}</strong></span>
             </div>
         </div>
 

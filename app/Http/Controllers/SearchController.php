@@ -4,48 +4,295 @@ namespace App\Http\Controllers;
 
 use App\classes\homeSetting;
 use App\Models\category;
+use App\Models\pack;
 use App\Models\product;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use DB;
 use Log;
 
 class SearchController extends Controller
 {
+    /**
+     * دریافت تمام محصولات فیلترشده؛ برای سازگاری با درخواست‌های فعلی حفظ شده است.
+     */
+    // public function getFilters(Request $request)
+    // {
+    //     $products = $this->getFilteredProducts((array) $request->input('filters', []));
+
+    //     return response()->json($products->values());
+    // }
     public function getFilters(Request $request)
     {
-        $filters = $request->input('filters');
-        $writer = $filters['writer'] ?? null;
-        $category = $filters['category'] ?? null;
-        $exists = $filters['exists'] ?? 1;
+        $items = $this->getFilteredItems(
+            (array) $request->input('filters', [])
+        );
+
+        return response()->json($items->values());
+    }
+
+    /**
+     * دریافت محصولات فیلترشده به‌صورت صفحه‌بندی‌شده.
+     * صفحه‌بندی بعد از محاسبه ویژگی پیش‌فرض و فیلتر قیمت/موجودی/تخفیف انجام می‌شود.
+     */
+    // public function getPaginatedFilters(Request $request)
+    // {
+    //     $filters = (array) $request->input('filters', []);
+    //     $perPage = 12;
+    //     $currentPage = max(1, (int) ($filters['page'] ?? $request->input('page', 1)));
+
+    //     $products = $this->getFilteredProducts($filters);
+    //     $total = $products->count();
+    //     $items = $products->forPage($currentPage, $perPage)->values();
+
+    //     $paginator = new LengthAwarePaginator(
+    //         $items,
+    //         $total,
+    //         $perPage,
+    //         $currentPage,
+    //         [
+    //             'path' => LengthAwarePaginator::resolveCurrentPath(),
+    //             'pageName' => 'page',
+    //             'query' => $request->query(),
+    //         ]
+    //     );
+
+    //     return response()->json($paginator);
+    // }
+    public function getPaginatedFilters(Request $request)
+    {
+        $filters = (array) $request->input('filters', []);
+
+        $perPage = 12;
+        $currentPage = max(
+            1,
+            (int) ($filters['page'] ?? $request->input('page', 1))
+        );
+
+        $items = $this->getFilteredItems($filters);
+
+        $paginator = new LengthAwarePaginator(
+            $items->forPage($currentPage, $perPage)->values(),
+            $items->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => LengthAwarePaginator::resolveCurrentPath(),
+                'pageName' => 'page',
+                'query' => $request->query(),
+            ]
+        );
+
+        return response()->json($paginator);
+    }
+
+    
+    private function getFilteredItems(array $filters): Collection
+    {
+        // 1. دریافت محصولات فیلترشده
+        $products = $this->getFilteredProducts($filters);
+
+        foreach ($products as $product) {
+            $product->type = 'product';
+        }
+
+
+        // 2. دریافت مقادیر فیلترها
+        $exists = (int) ($filters['exists'] ?? 0);
         $hasDescount = $filters['hasDescount'] ?? 0;
+
+        $fromPrice = $filters['fromPrice'] ?? 0;
+        $toPrice = $filters['toPrice'] ?? null;
+
+        $keyword = $filters['keyword'] ?? '';
+
+        $sortBy = $filters['sortBy'] ?? 'created_at';
+        $sortType = $filters['sortType'] ?? 'desc';
+
+
+        // 3. دریافت پک‌ها
+        $packQuery = Pack::with('gallery');
+
+
+        // 4. جستجوی پک بر اساس عنوان و توضیحات
+        if (!empty($keyword)) {
+
+            $packQuery->where('title', 'like', '%' . $keyword . '%')
+                ->orWhere('summary', 'like', '%' . $keyword . '%')
+                ->orWhere('description', 'like', '%' . $keyword . '%');
+
+        }
+
+        $packs = $packQuery->get();
+
+
+        // 5. فیلتر کردن پک‌ها
+        $filteredPacks = collect();
+
+        foreach ($packs as $pack) {
+
+            // قیمت نهایی پک
+            if ($pack->third_price !== null && $pack->third_price !== '') {
+                $price = $pack->third_price;
+            } elseif (!empty($pack->secondary_price)) {
+                $price = $pack->secondary_price;
+            } else {
+                $price = $pack->primary_price;
+            }
+
+
+            // بررسی حداقل قیمت
+            if ($fromPrice !== null && $fromPrice !== '' && $price < $fromPrice) {
+                continue;
+            }
+
+
+            // بررسی حداکثر قیمت
+            if ($toPrice !== null && $toPrice !== '' && $price > $toPrice) {
+                continue;
+            }
+
+
+            // بررسی موجودی پک
+            if ($exists == 1 && $pack->quantity <= 0) {
+                continue;
+            }
+
+
+            // بررسی تخفیف پک
+            $hasDiscount = false;
+
+            if (
+                ($pack->third_price !== null && $pack->third_price !== '') ||
+                !empty($pack->secondary_price)
+            ) {
+                $hasDiscount = true;
+            }
+
+            if ($hasDescount == 1 && !$hasDiscount) {
+                continue;
+            }
+
+
+            // نوع آیتم
+            $pack->type = 'pack';
+
+            // اضافه کردن پک به لیست نهایی
+            $filteredPacks->push($pack);
+        }
+
+
+        // 6. مرتب‌سازی پک‌ها
+        // if (!in_array($sortBy, ['created_at', 'updated_at', 'primary_price', 'title'])) {
+        //     $sortBy = 'created_at';
+        // }
+
+        // if ($sortBy == 'primary_price') {
+
+        //     $filteredPacks = $filteredPacks->sortBy(function ($pack) {
+
+        //         if ($pack->third_price !== null && $pack->third_price !== '') {
+        //             return $pack->third_price;
+        //         }
+
+        //         if (!empty($pack->secondary_price)) {
+        //             return $pack->secondary_price;
+        //         }
+
+        //         return $pack->primary_price;
+
+        //     }, SORT_REGULAR, $sortType == 'desc');
+
+        // } else {
+
+        //     $filteredPacks = $filteredPacks->sortBy(
+        //         $sortBy,
+        //         SORT_REGULAR,
+        //         $sortType == 'desc'
+        //     );
+
+        // }
+        if (!in_array($sortBy, ['created_at', 'updated_at', 'primary_price', 'title'])) {
+            $sortBy = 'created_at';
+        }
+
+        $allItems = $products->concat($filteredPacks);
+
+        $allItems = $allItems->sortBy(function ($item) use ($sortBy) {
+            if ($sortBy == 'primary_price') {
+                if ($item->third_price !== null && $item->third_price !== '') {
+                    return (float) $item->third_price;
+                }
+                if (!empty($item->secondary_price)) {
+                    return (float) $item->secondary_price;
+                }
+                return (float) $item->primary_price;
+            }
+
+            return $item->{$sortBy};
+        }, SORT_REGULAR, $sortType == 'desc')->values();
+
+        return $allItems;
+
+
+        // 7. ترکیب محصولات و پک‌ها
+        // ابتدا محصولات و سپس پک‌ها
+        // $allItems = $products->concat($filteredPacks)->values();
+
+        // return $allItems;
+    }
+
+
+    /**
+     * ساخت کالکشن نهایی محصولات با تمام فیلترها و مرتب‌سازی.
+     * فیلترهای وابسته به قیمت و موجودی پس از اعمال ویژگی پیش‌فرض اجرا می‌شوند.
+     */
+    private function getFilteredProducts(array $filters): Collection
+    {
+        $categoryIds = $filters['category'] ?? [];
+        $brand = $filters['brand'] ?? [];
+        $exists = (int) ($filters['exists'] ?? 0);
+        $hasDescount = (int) ($filters['hasDescount'] ?? 0);
         $fromPrice = $filters['fromPrice'] ?? 0;
         $toPrice = $filters['toPrice'] ?? null;
         $sortType = ($filters['sortType'] ?? 'desc') === 'asc' ? 'asc' : 'desc';
         $sortBy = $filters['sortBy'] ?? 'created_at';
-        $keyword = $filters['keyword'] ?? null;
+        $keyword = trim((string) ($filters['keyword'] ?? ''));
 
         if (!in_array($sortBy, ['created_at', 'updated_at', 'primary_price', 'title'], true)) {
             $sortBy = 'created_at';
         }
 
-        // فقط فیلترهایی که به قیمت و موجودی وابسته نیستند در SQL اعمال می‌شوند؛
-        // قیمت، موجودی و تخفیف محصول متغیر از ویژگی پیش‌فرض می‌آید و بعد از محاسبه، روی کالکشن فیلتر می‌شود.
         $query = Product::with('media');
 
-        if ($writer) {
-            $query->where('products.writer', 'like', '%' . $writer . '%');
+        if (!empty($categoryIds)) {
+            $categoryIds = is_array($categoryIds) ? $categoryIds : [$categoryIds];
+            $categoryIds = array_values(array_filter($categoryIds, fn ($id) => filter_var($id, FILTER_VALIDATE_INT) !== false));
+
+            if (!empty($categoryIds)) {
+                $query->whereHas('categories', function ($q) use ($categoryIds) {
+                    $q->whereIn('categories.id', $categoryIds);
+                });
+            }
         }
 
-        if ($category && is_array($category) && count($category) > 0) {
-            $query->whereHas('categories', function ($q) use ($category) {
-                $q->whereIn('categories.id', $category);
-            });
+        // فیلتر برند؛ هم انتخاب یک برند و هم انتخاب چند برند پشتیبانی می‌شود.
+        if (!empty($brand)) {
+            $brandIds = is_array($brand) ? $brand : [$brand];
+            $brandIds = array_values(array_unique(array_filter(
+                $brandIds,
+                fn ($id) => filter_var($id, FILTER_VALIDATE_INT) !== false && (int) $id > 0
+            )));
+
+            if (!empty($brandIds)) {
+                $query->whereIn('products.brand_id', $brandIds);
+            }
         }
 
-        if ($keyword) {
+        if ($keyword !== '') {
             $query->where(function ($q) use ($keyword) {
-                $q
-                    ->where('products.title', 'like', '%' . $keyword . '%')
+                $q->where('products.title', 'like', '%' . $keyword . '%')
                     ->orWhere('products.summary', 'like', '%' . $keyword . '%')
                     ->orWhere('products.description', 'like', '%' . $keyword . '%');
             });
@@ -54,114 +301,48 @@ class SearchController extends Controller
         $products = $query->get();
 
         foreach ($products as $product) {
-            if ($product->media->isNotEmpty()) {
-                foreach ($product->media as $media) {
-                    if ($media->is_main) {
-                        $product->image = $media->media_path;
-                        break;
-                    } else {
-                        $product->image = 'default.png';
-                    }
-                }
-            } else {
-                $product->image = 'default.png';
-            }
-
-            $this->applyDefaultFeature($product);
-
-            if ($product->secondary_price && $product->primary_price > 0) {
-                $campare = $product->primary_price - $product->secondary_price;
-                $x = $campare / $product->primary_price;
-                $product->percent = intval($x * 100);
-            }
+            $this->prepareProductForSearch($product);
         }
 
-        // فیلتر قیمت، موجودی و تخفیف روی مقادیر نهایی (برای محصول متغیر: ویژگی پیش‌فرض)
-        $products = $products->filter(function ($product) use ($exists, $hasDescount, $fromPrice, $toPrice) {
+        return $products->filter(function ($product) use ($exists, $hasDescount, $fromPrice, $toPrice) {
             $price = (float) ($product->primary_price ?? 0);
 
-            if ($fromPrice && $price < (float) $fromPrice) {
+            if ($fromPrice !== null && $fromPrice !== '' && $price < (float) $fromPrice) {
                 return false;
             }
 
-            if ($toPrice && $price > (float) $toPrice) {
+            if ($toPrice !== null && $toPrice !== '' && $price > (float) $toPrice) {
                 return false;
             }
 
-            if ($exists == 1 && !$product->has_stock) {
+            if ($exists === 1 && !$product->has_stock) {
                 return false;
             }
 
-            if ($hasDescount == 1 && empty($product->secondary_price)) {
+            if ($hasDescount === 1 && empty($product->secondary_price)) {
                 return false;
             }
 
             return true;
-        });
-
-        $products = $products
-            ->sortBy($sortBy, SORT_REGULAR, $sortType === 'desc')
-            ->values();
-
-        return response()->json($products);
+        })->sortBy($sortBy, SORT_REGULAR, $sortType === 'desc')->values();
     }
 
-    public function page(Request $request)
+    /** آماده‌سازی تصویر، قیمت و موجودی برای نمایش در کارت محصول. */
+    private function prepareProductForSearch($product): void
     {
-        $title = $request->input('title');
-        $categoryId = $request->input('categoryId');
+        $mainMedia = $product->media->first(fn ($media) => (bool) $media->is_main);
+        $product->image = $mainMedia?->media_path ?? 'default.jpg';
 
-        // $products = product::with('media')->with('categories')->get();
-        $query = product::with('media')->with('categories');
+        $this->applyDefaultFeature($product);
 
-        if (!empty($categoryId)) {
-            $query->whereHas('categories', function ($q) use ($categoryId) {
-                $q->where('categories.id', $categoryId);
-            });
-            $cat = category::find($categoryId);
-            $title = $cat?->title ?? $title;
+        $product->percent = 0;
+        if (!empty($product->secondary_price) && (float) $product->primary_price > 0) {
+            $discount = ((float) $product->primary_price - (float) $product->secondary_price)
+                / (float) $product->primary_price;
+            $product->percent = (int) ($discount * 100);
         }
-
-        if (!empty($title)) {
-            $query->where(function ($q) use ($title) {
-                $q
-                    ->where('title', 'like', '%' . $title . '%')
-                    ->orWhere('summary', 'like', '%' . $title . '%')
-                    ->orWhere('description', 'like', '%' . $title . '%')
-                    ->orWhere('writer', 'like', '%' . $title . '%')
-                    ->orWhere('publication', 'like', '%' . $title . '%')
-                    ->orderBy('created_at', 'desc');
-            });
-        }
-
-        $products = $query->orderBy('created_at', 'desc')->get();
-
-        $categories = category::whereNot('title', 'بدون دسته بندی')->get();
-        foreach ($products as $product) {
-            if ($product->media->isNotEmpty()) {
-                foreach ($product->media as $media) {
-                    if ($media->is_main) {
-                        $product->image = $media->media_path;
-                        break;
-                    } else {
-                        $product->image = 'default.png';
-                    }
-                }
-            } else {
-                $product->image = 'default.png';
-            }
-            // محصول متغیر: قیمت و موجودی از ویژگی پیش‌فرض
-            $this->applyDefaultFeature($product);
-
-            if ($product->secondary_price && $product->primary_price > 0) {
-                $campare = $product->primary_price - $product->secondary_price;
-                $x = $campare / $product->primary_price;
-                $product->percent = intval($x * 100);
-            }
-        }
-        $setting = homeSetting::document();
-        return view('search', ['products' => $products, 'categories' => $categories, 'title' => $title, 'setting' => $setting]);
     }
+
 
     /**
      * اگر محصول ویژگی متغیر دارد، قیمت و موجودی را از ویژگی پیش‌فرض (برگِ مسیر پیش‌فرض) می‌گیرد.
@@ -312,4 +493,138 @@ class SearchController extends Controller
             })
             ->all();
     }
+
+    // public function page(Request $request)
+    // {
+    //     $title = $request->input('title');
+    //     $categoryId = $request->input('categoryId');
+
+    //     $query = product::with(['media', 'categories']);
+    //     $packQuery = pack::with('gallery');
+
+    //     if (!empty($categoryId)) {
+    //         $query->whereHas('categories', function ($q) use ($categoryId) {
+    //             $q->where('categories.id', $categoryId);
+    //         });
+
+    //         $cat = category::find($categoryId);
+    //         $title = $cat?->title ?? $title;
+    //     }
+
+    //     if (!empty($title)) {
+
+    //         $query->where(function ($q) use ($title) {
+    //             $q->where('title', 'like', '%' . $title . '%')
+    //                 ->orWhere('summary', 'like', '%' . $title . '%')
+    //                 ->orWhere('description', 'like', '%' . $title . '%');
+    //         });
+
+    //         $packQuery->where(function ($q) use ($title) {
+    //             $q->where('title', 'like', '%' . $title . '%')
+    //                 ->orWhere('summary', 'like', '%' . $title . '%')
+    //                 ->orWhere('description', 'like', '%' . $title . '%');
+    //         });
+    //     }
+
+    //     // دریافت محصولات
+    //     $allProducts = $query->orderBy('created_at', 'desc')->get();
+
+    //     foreach ($allProducts as $product) {
+    //         $this->prepareProductForSearch($product);
+    //         $product->type = 'product';
+    //     }
+
+    //     // دریافت پک‌ها
+    //     $allPacks = $packQuery->orderBy('created_at', 'desc')->get();
+
+    //     foreach ($allPacks as $pack) {
+    //         $pack->type = 'pack';
+    //     }
+
+    //     // ترکیب محصولات و پک‌ها در یک آرایه
+    //     // $allItems = $allProducts
+    //     //     ->concat($allPacks)
+    //     //     ->sortByDesc('created_at')
+    //     //     ->values();
+
+    //     // ترکیب محصولات و پک‌ها؛ ابتدا محصولات، سپس پک‌ها
+    //     $allItems = $allProducts
+    //         ->concat($allPacks)
+    //         ->values();
+
+    //     // صفحه‌بندی مشترک
+    //     $perPage = 12;
+
+    //     $currentPage = max(1, (int) $request->input('page', 1));
+
+    //     $products = new LengthAwarePaginator(
+    //         $allItems->forPage($currentPage, $perPage)->values(),
+    //         $allItems->count(),
+    //         $perPage,
+    //         $currentPage,
+    //         [
+    //             'path' => LengthAwarePaginator::resolveCurrentPath(),
+    //             'pageName' => 'page',
+    //             'query' => $request->query(),
+    //         ]
+    //     );
+
+    //     $categories = category::whereNot('title', 'بدون دسته بندی')->get();
+
+    //     $brands = DB::table('brands')
+    //         ->select('id', 'title')
+    //         ->orderBy('title')
+    //         ->get();
+
+    //     $setting = homeSetting::document();
+
+    //     return view('search', [
+    //         'products' => $products,
+    //         'categories' => $categories,
+    //         'brands' => $brands,
+    //         'title' => $title,
+    //         'setting' => $setting,
+    //     ]);
+    // }
+    public function page(Request $request)
+{
+    $title = $request->input('title');
+    $categoryId = $request->input('categoryId');
+
+    $filters = [
+        'keyword'  => $title,
+        'category' => !empty($categoryId) ? [$categoryId] : [],
+        'exists'   => 0,
+        'sortBy'   => 'created_at',
+        'sortType' => 'desc',
+    ];
+
+    if (!empty($categoryId)) {
+        $cat = category::find($categoryId);
+        $title = $cat?->title ?? $title;
+    }
+
+    $allItems = $this->getFilteredItems($filters);
+
+    $perPage = 12;
+    $currentPage = max(1, (int) $request->input('page', 1));
+
+    $products = new LengthAwarePaginator(
+        $allItems->forPage($currentPage, $perPage)->values(),
+        $allItems->count(),
+        $perPage,
+        $currentPage,
+        [
+            'path' => LengthAwarePaginator::resolveCurrentPath(),
+            'pageName' => 'page',
+            'query' => $request->query(),
+        ]
+    );
+
+    $categories = category::whereNot('title', 'بدون دسته بندی')->get();
+    $brands = DB::table('brands')->select('id', 'title')->orderBy('title')->get();
+    $setting = homeSetting::document();
+
+    return view('search', compact('products', 'categories', 'brands', 'title', 'setting'));
+}
 }
