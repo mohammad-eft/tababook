@@ -434,7 +434,7 @@ class UserController extends Controller
             'Content-Type: application/json'
         ]);
         $payload = [
-            'code' => '7fvdx77gveizxqn',
+            'code' => 'xio9Ydcjp3',
             'attributes' => [
                 'activation_code' => $code,
             ],
@@ -508,7 +508,7 @@ class UserController extends Controller
             'Content-Type: application/json'
         ]);
         $payload = [
-            'code' => '7fvdx77gveizxqn',
+            'code' => 'xio9Ydcjp3',
             'attributes' => [
                 'activation_code' => $code,
             ],

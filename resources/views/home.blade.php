@@ -1,5 +1,5 @@
 @extends('app.document')
-@section('title', 'طبابوک | فروشگاه گجت')
+@section('title', 'طبابوک | فروشگاه کتاب و لوازم تحریر')
 @section('content')
     @php
         $setting['heroBanner'] = $setting['heroBanner'] ?? '';
