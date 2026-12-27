@@ -22,6 +22,11 @@ class User extends Authenticatable
         'email',
         'password',
         'nationalCode',
+        'family',
+        'phoneNumber',
+        'main_image',
+        'ref_code',
+        'invitation_code',
     ];
 
     /**
