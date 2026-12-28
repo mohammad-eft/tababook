@@ -221,12 +221,13 @@ class CategoryController extends Controller
             $fullName = time() . '_' . $name;
             $imgPath = $request->file('image')->storeAs('categoryImgs', $fullName, 'public');
         }
-
+        // اگر فرم این مقدار را فرستاده بود، ذخیره کن
         $category = category::create([
             'title' => $data['title'],
             'description' => $data['description'] ?? null,
             'parent_id' => $data['parent_id'] ?? 0,  // ۰ = بدون والد (مثل قبل)
             'image' => $imgPath,
+            'show_in_home' => isset($data['show_in_home']) ? 1 : 0,
         ]);
 
         $this->syncAttributes($category, $data['attributes'] ?? []);

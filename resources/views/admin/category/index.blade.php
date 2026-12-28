@@ -1033,6 +1033,16 @@
                                 </div>
 
                                 <div class="col-span-2 flex items-center justify-center gap-1.5">
+                                    @can('access', ['create_category'])
+                                        <button type="button" data-action="add-sub" data-id="{{ $category->id }}" title="ایجاد زیردسته" data-title="{{ $category->title }}"
+                                            class="pf-action-btn pf-action-view">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current"
+                                                viewBox="0 0 448 512">
+                                                <path
+                                                    d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32v144H48c-17.7 0-32 14.3-32 32s14.3 32 32 32h144v144c0 17.7 14.3 32 32 32s32-14.3 32-32V288h144c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z" />
+                                            </svg>
+                                        </button>
+                                    @endcan
                                     @can('access', ['single_category'])
                                         <button type="button" data-action="show" data-id="{{ $category->id }}" title="مشاهده"
                                             class="pf-action-btn pf-action-view">
@@ -1430,6 +1440,8 @@
             </div>
         </div>
     </div>
+    
+    @include('admin.category.addSubCategory')
 
     {{-- ═══════════════ پاپ‌آپ تأیید حذف ═══════════════ --}}
     <div id="confirmDeletePopup" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300">
@@ -1459,119 +1471,211 @@
     </div>
 
     {{-- ═══════════════ JavaScript ═══════════════ --}}
-    <script>
+
+        <script>
         (function() {
             'use strict';
 
-            const $ = (s, el = document) => el.querySelector(s);
-            const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+            /* ═══ توابع کمکی ═══ */
+
+            // اولین المان مطابق با سلکتور را پیدا می‌کند
+            function $(selector, parent) {
+                if (parent === undefined) {
+                    parent = document;
+                }
+                return parent.querySelector(selector);
+            }
+
+            // همه المان‌های مطابق را به صورت آرایه برمی‌گرداند
+            function $$(selector, parent) {
+                if (parent === undefined) {
+                    parent = document;
+                }
+                return Array.from(parent.querySelectorAll(selector));
+            }
+
+            // اگر مقدار خالی (null یا undefined) بود، مقدار جایگزین را برمی‌گرداند
+            function valueOr(value, fallback) {
+                if (value === null || value === undefined) {
+                    return fallback;
+                }
+                return value;
+            }
+
             const csrfToken = "{{ csrf_token() }}";
             const storageUrl = "{{ asset('storage') }}/";
 
-            /* Helpers */
-            function toFa(n) {
-                return n.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹' [d]);
+            // تبدیل اعداد انگلیسی به فارسی
+            function toFa(number) {
+                const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+                return number.toString().replace(/\d/g, function(digit) {
+                    return persianDigits[digit];
+                });
             }
 
-            function escapeHtml(str) {
+            // متن را امن می‌کند تا کد HTML داخلش اجرا نشود
+            function escapeHtml(text) {
                 const div = document.createElement('div');
-                div.textContent = String(str);
+                div.textContent = String(text);
                 return div.innerHTML;
             }
 
-            /* Flash */
+            /* ═══ پیام موقت (بعد از ۴ ثانیه محو می‌شود) ═══ */
             const flash = $('#flash-message');
-            if (flash) setTimeout(() => {
-                flash.style.opacity = '0';
-                setTimeout(() => flash.remove(), 300);
-            }, 4000);
+            if (flash) {
+                setTimeout(function() {
+                    flash.style.opacity = '0';
+                    setTimeout(function() {
+                        flash.remove();
+                    }, 300);
+                }, 4000);
+            }
 
-            /* Popup helpers */
+            /* ═══ باز و بسته کردن پاپ‌آپ ═══ */
             function openPopup(id) {
-                const el = document.getElementById(id);
-                if (!el) return;
-                el.classList.remove('invisible', 'opacity-0');
+                const popup = document.getElementById(id);
+                if (!popup) {
+                    return;
+                }
+                popup.classList.remove('invisible', 'opacity-0');
             }
 
             function closePopup(id) {
-                const el = document.getElementById(id);
-                if (!el) return;
-                el.classList.add('invisible', 'opacity-0');
+                const popup = document.getElementById(id);
+                if (!popup) {
+                    return;
+                }
+                popup.classList.add('invisible', 'opacity-0');
             }
 
-            $$('[data-close]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const key = btn.dataset.close;
-                    if (key === 'show') closePopup('showSinglePopup');
-                    if (key === 'edit') closePopup('editFormPopup');
-                    if (key === 'delete') closePopup('confirmDeletePopup');
-                });
-            });
+            // دکمه‌های بستن
+            for (const button of $$('[data-close]')) {
+                button.addEventListener('click', function() {
+                    const key = button.dataset.close;
 
-            document.addEventListener('keydown', e => {
-                if (e.key === 'Escape') {
+                    if (key === 'show') {
+                        closePopup('showSinglePopup');
+                    }
+                    if (key === 'edit') {
+                        closePopup('editFormPopup');
+                    }
+                    if (key === 'delete') {
+                        closePopup('confirmDeletePopup');
+                    }
+                });
+            }
+
+            // کلید Escape همه پاپ‌آپ‌ها را می‌بندد
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
                     closePopup('showSinglePopup');
                     closePopup('editFormPopup');
                     closePopup('confirmDeletePopup');
                 }
             });
 
-            /* Selection / bulk */
+            /* ═══ انتخاب و حذف گروهی ═══ */
             const allCheck = $('#all');
             const bulkDeleteBtn = $('#bulk-delete-btn');
             const selectedCount = $('#selected-count');
-            const checks = () => $$('.check');
+
+            // همه چک‌باکس‌ها
+            function getChecks() {
+                return $$('.check');
+            }
+
+            // فقط چک‌باکس‌های انتخاب‌شده
+            function getSelectedChecks() {
+                const selected = [];
+                for (const check of getChecks()) {
+                    if (check.checked) {
+                        selected.push(check);
+                    }
+                }
+                return selected;
+            }
 
             function refreshSelection() {
-                const total = checks().length;
-                const selected = checks().filter(c => c.checked).length;
+                const total = getChecks().length;
+                const selected = getSelectedChecks().length;
+
                 if (selected > 0) {
-                    selectedCount.textContent = `${toFa(selected)} انتخاب شده`;
+                    selectedCount.textContent = toFa(selected) + ' انتخاب شده';
                     selectedCount.classList.remove('hidden');
                     bulkDeleteBtn.disabled = false;
                 } else {
                     selectedCount.classList.add('hidden');
                     bulkDeleteBtn.disabled = true;
                 }
+
+                // تیک «همه»
                 allCheck.checked = selected === total && total > 0;
+                // حالت نیمه‌انتخاب
                 allCheck.indeterminate = selected > 0 && selected < total;
             }
-            allCheck.addEventListener('change', () => {
-                checks().forEach(c => c.checked = allCheck.checked);
+
+            allCheck.addEventListener('change', function() {
+                for (const check of getChecks()) {
+                    check.checked = allCheck.checked;
+                }
                 refreshSelection();
             });
-            document.addEventListener('change', e => {
-                if (e.target.classList.contains('check')) refreshSelection();
+
+            document.addEventListener('change', function(event) {
+                if (event.target.classList.contains('check')) {
+                    refreshSelection();
+                }
             });
-            bulkDeleteBtn.addEventListener('click', () => {
-                const ids = checks().filter(c => c.checked).map(c => c.value);
-                if (!ids.length) return;
+
+            // ساخت فرم مخفی و ارسال آیدی‌ها برای حذف
+            bulkDeleteBtn.addEventListener('click', function() {
+                const checkedItems = getSelectedChecks();
+                if (!checkedItems.length) {
+                    return;
+                }
+
                 const form = document.createElement('form');
                 form.method = 'POST';
                 form.action = "{{ route('category.bulkDelete') }}";
-                form.innerHTML = `
-                    <input type="hidden" name="_token" value="${csrfToken}">
-                    <input type="hidden" name="_method" value="DELETE">
-                    ${ids.map(id => `<input type="hidden" name="ids[]" value="${id}">`).join('')}
-                `;
+
+                let html = '<input type="hidden" name="_token" value="' + csrfToken + '">';
+                html += '<input type="hidden" name="_method" value="DELETE">';
+
+                for (const check of checkedItems) {
+                    html += '<input type="hidden" name="ids[]" value="' + check.value + '">';
+                }
+
+                form.innerHTML = html;
                 document.body.appendChild(form);
                 form.submit();
             });
 
-            /* Sub-cats dropdown */
-            document.addEventListener('click', e => {
-                const btn = e.target.closest('.subCats-btn');
-                if (btn) {
-                    const list = btn.parentElement.querySelector('.subCats-list');
+            /* ═══ لیست کشویی زیردسته‌ها ═══ */
+            function closeAllSubCats() {
+                for (const list of $$('.subCats-list')) {
+                    list.classList.remove('is-open');
+                }
+            }
+
+            document.addEventListener('click', function(event) {
+                const button = event.target.closest('.subCats-btn');
+
+                if (button) {
+                    const list = button.parentElement.querySelector('.subCats-list');
                     const isOpen = list.classList.contains('is-open');
-                    $$('.subCats-list').forEach(l => l.classList.remove('is-open'));
-                    $$('.subCats-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+                    closeAllSubCats();
+                    for (const otherButton of $$('.subCats-btn')) {
+                        otherButton.setAttribute('aria-expanded', 'false');
+                    }
+
+                    // اگر بسته بود، بازش کن
                     if (!isOpen) {
                         list.classList.add('is-open');
-                        btn.setAttribute('aria-expanded', 'true');
+                        button.setAttribute('aria-expanded', 'true');
                     }
-                } else if (!e.target.closest('.subCats-list')) {
-                    $$('.subCats-list').forEach(l => l.classList.remove('is-open'));
+                } else if (!event.target.closest('.subCats-list')) {
+                    closeAllSubCats();
                 }
             });
 
@@ -1582,33 +1686,48 @@
             let editAttrIndex = 0;
 
             function updateEditAttrCount() {
-                const n = editAttrList.querySelectorAll('.edit-attribute-row').length;
-                editAttrCount.textContent = n === 0 ? '۰ مورد' : toFa(n) + ' مورد';
+                const count = editAttrList.querySelectorAll('.edit-attribute-row').length;
+
+                if (count === 0) {
+                    editAttrCount.textContent = '۰ مورد';
+                } else {
+                    editAttrCount.textContent = toFa(count) + ' مورد';
+                }
             }
 
-            function addEditAttributeRow(attr = {}) {
-                const html = editAttrTmpl.innerHTML.replaceAll('__i__', editAttrIndex++);
-                const wrap = document.createElement('div');
-                wrap.innerHTML = html.trim();
-                const row = wrap.firstElementChild;
+            function addEditAttributeRow(attr) {
+                if (attr === undefined) {
+                    attr = {};
+                }
 
-                row.querySelector('.attr-id').value = attr.id ?? '';
+                // ساخت ردیف از روی تمپلیت
+                const html = editAttrTmpl.innerHTML.replaceAll('__i__', editAttrIndex);
+                editAttrIndex = editAttrIndex + 1;
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html.trim();
+                const row = wrapper.firstElementChild;
+
+                row.querySelector('.attr-id').value = valueOr(attr.id, '');
                 const input = row.querySelector('.attr-key');
-                input.value = attr.key ?? '';
+                input.value = valueOr(attr.key, '');
 
-                row.querySelector('.remove-edit-attribute-btn').addEventListener('click', () => {
+                // دکمه حذف ردیف (با انیمیشن)
+                row.querySelector('.remove-edit-attribute-btn').addEventListener('click', function() {
                     row.style.transition = 'opacity .15s, transform .15s';
                     row.style.opacity = '0';
                     row.style.transform = 'translateX(-8px)';
-                    setTimeout(() => {
+
+                    setTimeout(function() {
                         row.remove();
                         updateEditAttrCount();
                     }, 150);
                 });
 
-                input.addEventListener('keydown', e => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
+                // زدن Enter یک ردیف جدید می‌سازد
+                input.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
                         addEditAttributeRow().focus();
                     }
                 });
@@ -1618,22 +1737,33 @@
                 return input;
             }
 
-            $('#edit-add-attribute-btn').addEventListener('click', () => {
+            $('#edit-add-attribute-btn').addEventListener('click', function() {
                 addEditAttributeRow().focus();
             });
 
-            /* ═══ Actions ═══ */
-            document.addEventListener('click', e => {
-                const btn = e.target.closest('[data-action]');
-                if (!btn) return;
-                const {
-                    action,
-                    id,
-                    title
-                } = btn.dataset;
-                if (action === 'show') showCategory(id);
-                if (action === 'edit') editCategory(id);
-                if (action === 'delete') openDeleteConfirm(id, title);
+            /* ═══ دکمه‌های مشاهده، ویرایش و حذف ═══ */
+            document.addEventListener('click', function(event) {
+                const button = event.target.closest('[data-action]');
+                if (!button) {
+                    return;
+                }
+
+                const action = button.dataset.action;
+                const id = button.dataset.id;
+                const title = button.dataset.title;
+
+                if (action === 'show') {
+                    showCategory(id);
+                }
+                if (action === 'edit') {
+                    editCategory(id);
+                }
+                if (action === 'delete') {
+                    openDeleteConfirm(id, title);
+                }
+                if (action === 'addSubCategory') {
+                    addSubCategory(id);
+                }
             });
 
             /* ═══ دسته والد ═══ */
@@ -1642,12 +1772,12 @@
             const parentInput = document.getElementById('edit_parent_id'); // مقداری که ارسال می‌شود
             const parentText = document.getElementById('editSelectedParent'); // متن زیر کادر
             const parentEmpty = document.getElementById('editParentEmpty'); // پیام «پیدا نشد»
+            const rootOption = parentDropdown.querySelector('[data-value="0"]'); // گزینه دسته اصلی
 
             // ۱) ساختن لیست دسته‌ها
             function renderParentOptions(categories) {
                 // گزینه‌های دفعه قبل را پاک کن
-                const oldOptions = parentDropdown.querySelectorAll('.edit-parent-item');
-                for (const oldOption of oldOptions) {
+                for (const oldOption of $$('.edit-parent-item', parentDropdown)) {
                     oldOption.remove();
                 }
 
@@ -1671,14 +1801,12 @@
                         textClass = 'text-[#7B8495]';
                     }
 
-                    // escapeHtml جلوی اجرای کد داخل عنوان را می‌گیرد
                     option.innerHTML =
                         '<div class="flex items-center gap-2">' +
                         '<span class="rounded-full ' + dotClass + '"></span>' +
                         '<span class="' + textClass + '">' + escapeHtml(category.title) + '</span>' +
                         '</div>';
 
-                    // وقتی روی گزینه کلیک شد
                     option.addEventListener('click', function() {
                         selectParent(option);
                     });
@@ -1707,10 +1835,9 @@
             // ۳) جستجو: فقط گزینه‌هایی که متن را دارند نشان بده
             function filterParents(text) {
                 const keyword = text.trim().toLowerCase();
-                const options = parentDropdown.querySelectorAll('.edit-parent-item');
                 let found = 0;
 
-                for (const option of options) {
+                for (const option of $$('.edit-parent-item', parentDropdown)) {
                     const title = option.getAttribute('data-title').toLowerCase();
 
                     if (title.includes(keyword)) {
@@ -1728,8 +1855,6 @@
                 }
             }
 
-            // گزینه «دسته اصلی» همیشه هست، پس یک بار رویدادش را می‌گذاریم
-            const rootOption = parentDropdown.querySelector('[data-value="0"]');
             rootOption.addEventListener('click', function() {
                 selectParent(rootOption);
             });
@@ -1769,94 +1894,10 @@
                 }
             });
 
-            /* ═══ پاپ‌آپ مشاهده ═══ */
-            function showCategory(id) {
-                fetch("{{ route('category.adminShow') }}", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': csrfToken,
-                            'Accept': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            id
-                        })
-                    })
-                    .then(r => r.json())
-                    .then(data => {
-                        document.getElementById('singleTitle').textContent = data.title ?? '—';
-                        document.getElementById('singleDesc').textContent = data.description ?? '—';
-                        document.getElementById('singleParent').textContent = data.parent?.title ?? 'بدون والد';
-
-                        const showHomeBox = document.getElementById('singleShowInHome');
-                        if (data.show_in_home != 0) {
-                            showHomeBox.innerHTML = `
-                                <span class="pf-badge-success">
-                                    <span class="pf-dot-success"></span>
-                                    فعال
-                                </span>
-                            `;
-                        } else {
-                            showHomeBox.innerHTML = `
-                                <span class="pf-badge-danger">
-                                    <span class="pf-dot-danger"></span>
-                                    غیرفعال
-                                </span>
-                            `;
-                        }
-
-                        const childrenBox = document.getElementById('singleChildren');
-                        if (data.subCats && String(data.subCats).trim() !== '') {
-                            childrenBox.innerHTML = data.subCats;
-                        } else {
-                            childrenBox.innerHTML =
-                                '<span class="text-xs pf-text-muted italic">بدون زیردسته</span>';
-                        }
-
-                        const attrBox = document.getElementById('singleAttributes');
-                        const attrCount = document.getElementById('singleAttributesCount');
-                        attrBox.innerHTML = '';
-
-                        const attrs = Array.isArray(data.attributes) ? data.attributes : [];
-
-                        if (attrs.length > 0) {
-                            attrs.forEach(name => {
-                                const chip = document.createElement('span');
-                                chip.className = 'pf-attr-chip';
-                                chip.innerHTML =
-                                    '<span class="dot"></span>' + escapeHtml(name);
-                                attrBox.appendChild(chip);
-                            });
-                            attrCount.textContent = toFa(attrs.length) + ' مورد';
-                        } else {
-                            attrBox.innerHTML = '<span class="text-xs pf-text-muted italic">بدون ویژگی</span>';
-                            attrCount.textContent = '۰ مورد';
-                        }
-
-                        const imgBox = document.getElementById('singleImg');
-                        imgBox.innerHTML = '';
-                        if (data.image) {
-                            const img = document.createElement('img');
-                            img.className = 'max-h-64 max-w-full object-contain rounded-xl';
-                            img.style.border = '1px solid var(--ecommerce-border-input)';
-                            img.src = data.image;
-                            img.alt = data.title ?? '';
-                            imgBox.appendChild(img);
-                        } else {
-                            imgBox.innerHTML = '<span class="text-xs pf-text-muted italic">بدون تصویر</span>';
-                        }
-
-                        openPopup('showSinglePopup');
-                    })
-                    .catch(err => {
-                        console.error(err);
-                        alert('خطا در دریافت اطلاعات');
-                    });
-            }
-
-            /* ═══ پاپ‌آپ ویرایش ═══ */
-            function editCategory(id) {
-                fetch("{{ route('category.edit') }}", {
+            /* ═══ ارسال درخواست به سرور ═══ */
+            // آیدی را می‌فرستد و وقتی جواب آمد تابع onSuccess را اجرا می‌کند
+            function sendRequest(url, id, onSuccess) {
+                fetch(url, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -1864,93 +1905,208 @@
                             'Accept': 'application/json'
                         },
                         body: JSON.stringify({
-                            id
+                            id: id
                         })
                     })
-                    .then(r => r.json())
-                    .then(data => {
-                        const cat = data.cat;
-                        $('#catTitle').value = cat.title ?? '';
-                        $('#cat_desc').value = cat.description ?? '';
-                        $('#cat_id').value = cat.id;
-                        $('#edit_show_in_home').checked = Number(cat.show_in_home) == 1;
-
-                        $$('#editForm input[name="removedImg"]').forEach(i => i.remove());
-
-                        const imgBox = $('#cat_img');
-                        imgBox.innerHTML = '';
-                        if (cat.image) {
-                            imgBox.className = 'relative pf-modal-card';
-
-                            const wrapper = document.createElement('div');
-                            wrapper.className = 'flex items-center gap-4';
-
-                            const img = document.createElement('img');
-                            img.className = 'pf-preview-img';
-                            img.src = storageUrl + cat.image;
-                            wrapper.appendChild(img);
-
-                            const info = document.createElement('div');
-                            info.className = 'flex-1';
-                            info.innerHTML = `
-                                <p class="text-xs font-medium pf-text-secondary">تصویر فعلی</p>
-                                <p class="text-[11px] pf-text-muted mt-1">برای تغییر، فایل جدید انتخاب کنید</p>
-                            `;
-                            wrapper.appendChild(info);
-
-                            const delBtn = document.createElement('button');
-                            delBtn.type = 'button';
-                            delBtn.className = 'pf-img-remove-btn';
-                            delBtn.innerHTML = `
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 448 512">
-                                    <path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/>
-                                </svg>
-                            `;
-                            delBtn.addEventListener('click', () => markImageForRemoval(imgBox, cat.image));
-                            wrapper.appendChild(delBtn);
-
-                            imgBox.appendChild(wrapper);
-                        } else {
-                            imgBox.className = 'relative hidden';
-                        }
-
-                        renderParentOptions(data.cats);
-
-                        // والد فعلی را پیدا و انتخاب کن
-                        let current = parentDropdown.querySelector('[data-value="' + cat.parent_id + '"]');
-                        if (current == null) {
-                            current = rootOption;
-                        }
-                        selectParent(current);
-
-                        editAttrList.innerHTML = '';
-                        editAttrIndex = 0;
-                        const attrs = Array.isArray(data.attributes) ? data.attributes : [];
-                        attrs.forEach(attr => addEditAttributeRow(attr));
-                        updateEditAttrCount();
-
-                        openPopup('editFormPopup');
+                    .then(function(response) {
+                        return response.json();
                     })
-                    .catch(err => {
-                        console.error(err);
+                    .then(onSuccess)
+                    .catch(function(error) {
+                        console.error(error);
                         alert('خطا در دریافت اطلاعات');
                     });
             }
 
+            /* ═══ پاپ‌آپ مشاهده ═══ */
+            function showCategory(id) {
+                sendRequest("{{ route('category.adminShow') }}", id, fillShowPopup);
+            }
+
+            function fillShowPopup(data) {
+                document.getElementById('singleTitle').textContent = valueOr(data.title, '—');
+                document.getElementById('singleDesc').textContent = valueOr(data.description, '—');
+
+                let parentTitle = 'بدون والد';
+                if (data.parent) {
+                    parentTitle = valueOr(data.parent.title, 'بدون والد');
+                }
+                document.getElementById('singleParent').textContent = parentTitle;
+
+                showHomeStatus(data.show_in_home);
+                showChildren(data.subCats);
+                showAttributes(data.attributes);
+                showImage(data.image, data.title);
+
+                openPopup('showSinglePopup');
+            }
+
+            function showHomeStatus(showInHome) {
+                const box = document.getElementById('singleShowInHome');
+
+                if (showInHome != 0) {
+                    box.innerHTML = '<span class="pf-badge-success"><span class="pf-dot-success"></span> فعال </span>';
+                } else {
+                    box.innerHTML = '<span class="pf-badge-danger"><span class="pf-dot-danger"></span> غیرفعال </span>';
+                }
+            }
+
+            function showChildren(subCats) {
+                const box = document.getElementById('singleChildren');
+
+                if (subCats && String(subCats).trim() !== '') {
+                    box.innerHTML = subCats;
+                } else {
+                    box.innerHTML = '<span class="text-xs pf-text-muted italic">بدون زیردسته</span>';
+                }
+            }
+
+            function showAttributes(attributes) {
+                const box = document.getElementById('singleAttributes');
+                const countText = document.getElementById('singleAttributesCount');
+                box.innerHTML = '';
+
+                let attrs = [];
+                if (Array.isArray(attributes)) {
+                    attrs = attributes;
+                }
+
+                if (attrs.length > 0) {
+                    for (const name of attrs) {
+                        const chip = document.createElement('span');
+                        chip.className = 'pf-attr-chip';
+                        chip.innerHTML = '<span class="dot"></span>' + escapeHtml(name);
+                        box.appendChild(chip);
+                    }
+                    countText.textContent = toFa(attrs.length) + ' مورد';
+                } else {
+                    box.innerHTML = '<span class="text-xs pf-text-muted italic">بدون ویژگی</span>';
+                    countText.textContent = '۰ مورد';
+                }
+            }
+
+            function showImage(image, title) {
+                const box = document.getElementById('singleImg');
+                box.innerHTML = '';
+
+                if (image) {
+                    const img = document.createElement('img');
+                    img.className = 'max-h-64 max-w-full object-contain rounded-xl';
+                    img.style.border = '1px solid var(--ecommerce-border-input)';
+                    img.src = image;
+                    img.alt = valueOr(title, '');
+                    box.appendChild(img);
+                } else {
+                    box.innerHTML = '<span class="text-xs pf-text-muted italic">بدون تصویر</span>';
+                }
+            }
+
+            /* ═══ پاپ‌آپ ویرایش ═══ */
+            function editCategory(id) {
+                sendRequest("{{ route('category.edit') }}", id, fillEditPopup);
+            }
+
+            function fillEditPopup(data) {
+                const cat = data.cat;
+
+                $('#catTitle').value = valueOr(cat.title, '');
+                $('#cat_desc').value = valueOr(cat.description, '');
+                $('#cat_id').value = cat.id;
+                $('#edit_show_in_home').checked = Number(cat.show_in_home) == 1;
+
+                // پاک کردن درخواست حذف تصویرِ دفعه قبل
+                for (const oldInput of $$('#editForm input[name="removedImg"]')) {
+                    oldInput.remove();
+                }
+
+                showCurrentImage(cat.image);
+
+                renderParentOptions(data.cats);
+
+                // والد فعلی را پیدا و انتخاب کن
+                let current = parentDropdown.querySelector('[data-value="' + cat.parent_id + '"]');
+                if (current == null) {
+                    current = rootOption;
+                }
+                selectParent(current);
+
+                // ردیف‌های ویژگی
+                editAttrList.innerHTML = '';
+                editAttrIndex = 0;
+
+                if (Array.isArray(data.attributes)) {
+                    for (const attr of data.attributes) {
+                        addEditAttributeRow(attr);
+                    }
+                }
+                updateEditAttrCount();
+
+                openPopup('editFormPopup');
+            }
+
+            // نمایش تصویر فعلی همراه دکمه حذف
+            function showCurrentImage(image) {
+                const box = $('#cat_img');
+                box.innerHTML = '';
+
+                if (!image) {
+                    box.className = 'relative hidden';
+                    return;
+                }
+
+                box.className = 'relative pf-modal-card';
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex items-center gap-4';
+
+                const img = document.createElement('img');
+                img.className = 'pf-preview-img';
+                img.src = storageUrl + image;
+                wrapper.appendChild(img);
+
+                const info = document.createElement('div');
+                info.className = 'flex-1';
+                info.innerHTML =
+                    '<p class="text-xs font-medium pf-text-secondary">تصویر فعلی</p>' +
+                    '<p class="text-[11px] pf-text-muted mt-1">برای تغییر، فایل جدید انتخاب کنید</p>';
+                wrapper.appendChild(info);
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'pf-img-remove-btn';
+                deleteButton.innerHTML =
+                    '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 448 512">' +
+                    '<path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/>' +
+                    '</svg>';
+                deleteButton.addEventListener('click', function() {
+                    markImageForRemoval(box, image);
+                });
+                wrapper.appendChild(deleteButton);
+
+                box.appendChild(wrapper);
+            }
+
+            // به سرور خبر می‌دهد که این تصویر باید حذف شود
             function markImageForRemoval(container, relativePath) {
                 const input = document.createElement('input');
                 input.type = 'hidden';
                 input.name = 'removedImg';
                 input.value = relativePath;
                 $('#editForm').appendChild(input);
+
                 container.innerHTML =
                     '<span class="text-xs pf-text-muted italic px-4 py-3">تصویر حذف شد (پس از ذخیره اعمال می‌شود)</span>';
             }
 
+            /* ═══ تایید حذف ═══ */
             function openDeleteConfirm(id, title) {
-                $('#confirmDeleteCatName').textContent = title ?? '';
-                $('#yes').setAttribute('href', `{{ url('category/delete') }}/${id}`);
+                $('#confirmDeleteCatName').textContent = valueOr(title, '');
+                $('#yes').setAttribute('href', "{{ url('category/delete') }}/" + id);
                 openPopup('confirmDeletePopup');
+            }
+
+            function addSubCategory(id){
+                console.log(id  )
             }
         })();
     </script>
