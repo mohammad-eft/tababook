@@ -927,13 +927,13 @@
             {{-- هدر ستون‌ها + ردیف‌ها --}}
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
                 <div class="min-w-[700px]">
-                    {{-- <div class="grid grid-cols-12 px-4 py-3 pf-table-head text-[11px] font-bold uppercase tracking-wide">
+                    <div class="grid grid-cols-12 px-4 py-3 pf-table-head text-[11px] font-bold uppercase tracking-wide">
                         <div class="col-span-1 text-center">#</div>
-                        <div class="col-span-4">دسته‌بندی</div>
-                        <div class="col-span-3 text-center">زیر دسته‌ها</div>
+                        <div class="col-span-7">دسته‌بندی</div>
+                        {{-- <div class="col-span-3 text-center">زیر دسته‌ها</div> --}}
                         <div class="col-span-2 text-center">نمایش در خانه</div>
                         <div class="col-span-2 text-center">عملیات</div>
-                    </div> --}}
+                    </div>
 
                     <div class="divide-y divide-[#F0EAE2]">
                         @php $i = 1; @endphp
@@ -942,10 +942,10 @@
                                 <div class="col-span-1 flex items-center justify-center gap-2">
                                     <input type="checkbox" class="check pf-checkbox w-4 h-4" name="categories[]"
                                         value="{{ $category->id }}">
-                                    <span class="text-xs pf-text-muted tabular-nums">{{ $i }}</span>
+                                    <span class="text-xs pf-text-muted tabular-nums in-fa">{{ $i }}</span>
                                 </div>
 
-                                <div class="col-span-4 flex items-center gap-3 min-w-0"
+                                <div class="col-span-7 flex items-center gap-3 min-w-0 in-fa"
                                     style="padding-right: {{ ($category->level ?? 0) * 24 }}px;">
 
                                     <div class="pf-thumb w-12 h-12">
@@ -980,14 +980,14 @@
 
                                         </div>
 
-                                        <p class="text-[11px] pf-text-muted mt-1">
+                                        <p class="text-[11px] pf-text-muted mt-1 in-fa">
                                             شناسه: {{ $category->id }}
                                             @if (($category->level ?? 0) > 0)
                                                 <span class="mx-1">•</span>
                                                 سطح {{ $category->level + 1 }}
                                             @else
                                                 <span class="mx-1">•</span>
-                                                دسته اصلی
+                                               سطح 1
                                             @endif
                                         </p>
 

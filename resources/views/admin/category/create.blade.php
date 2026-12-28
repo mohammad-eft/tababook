@@ -195,70 +195,105 @@
     <script src="{{ asset('js/createCategory.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const searchInput = document.getElementById('parentSearch');
-            const dropdown = document.getElementById('parentDropdown');
-            const hiddenInput = document.getElementById('parent_id');
-            const selectedParent = document.getElementById('selectedParent');
-            const emptyMessage = document.getElementById('parentEmpty');
-            const options = [...document.querySelectorAll('.parent-option')];
+            const searchInput = document.getElementById('parentSearch'); // کادر جستجو
+            const dropdown = document.getElementById('parentDropdown'); // لیست دسته‌ها
+            const hiddenInput = document.getElementById('parent_id'); // مقداری که ارسال می‌شود
+            const selectedParent = document.getElementById('selectedParent'); // متن زیر کادر
+            const emptyMessage = document.getElementById('parentEmpty'); // پیام «پیدا نشد»
+            const options = document.querySelectorAll('.parent-option'); // همه گزینه‌ها
 
+            // ۱) انتخاب یک دسته: مقدار جدید جای قبلی می‌نشیند
             function selectParent(option) {
-                const value = option.dataset.value;
-                const title = option.dataset.title;
+                const value = option.getAttribute('data-value');
+                const title = option.getAttribute('data-title');
 
                 hiddenInput.value = value;
                 searchInput.value = title;
 
-                selectedParent.textContent = value == 0 ?
-                    'دسته اصلی انتخاب شده است.' :
-                    'دسته والد انتخاب‌شده: ' + title;
+                if (value == 0) {
+                    selectedParent.textContent = 'دسته اصلی انتخاب شده است.';
+                } else {
+                    selectedParent.textContent = 'دسته والد انتخاب‌شده: ' + title;
+                }
 
                 dropdown.classList.add('hidden');
             }
 
-            searchInput.addEventListener('focus', function() {
-                dropdown.classList.remove('hidden');
-                filterOptions();
-            });
+            // ۲) نمایش گزینه‌هایی که متن جستجو را دارند
+            // اگر متن خالی باشد، همه نمایش داده می‌شوند
+            function filterOptions(text) {
+                const keyword = text.trim().toLowerCase();
+                let found = 0;
 
-            searchInput.addEventListener('input', filterOptions);
+                for (const option of options) {
+                    const title = option.getAttribute('data-title').toLowerCase();
+                    const isRoot = option.getAttribute('data-value') == 0;
 
-            function filterOptions() {
-                const keyword = searchInput.value.trim().toLowerCase();
-                let visibleCount = 0;
+                    // گزینه «دسته اصلی» همیشه نمایش داده می‌شود
+                    if (isRoot || title.includes(keyword)) {
+                        option.classList.remove('hidden');
+                    } else {
+                        option.classList.add('hidden');
+                    }
 
-                options.forEach(option => {
-                    const title = option.dataset.title.toLowerCase();
-                    const matched = title.includes(keyword);
+                    if (!isRoot && title.includes(keyword)) {
+                        found = found + 1;
+                    }
+                }
 
-                    option.classList.toggle('hidden', !matched);
-
-                    if (matched) visibleCount++;
-                });
-
-                emptyMessage.classList.toggle('hidden', visibleCount > 0);
+                if (found == 0 && keyword != '') {
+                    emptyMessage.classList.remove('hidden');
+                } else {
+                    emptyMessage.classList.add('hidden');
+                }
             }
 
-            options.forEach(option => {
-                option.addEventListener('click', function() {
-                    selectParent(this);
-                });
+            // ۳) باز کردن لیست با همه دسته‌ها
+            function openList() {
+                dropdown.classList.remove('hidden');
+                filterOptions(''); // متن خالی می‌فرستیم تا همه دیده شوند
+                searchInput.select(); // متن قبلی انتخاب می‌شود تا با تایپ پاک شود
+            }
+
+            searchInput.addEventListener('focus', openList);
+            searchInput.addEventListener('click', openList);
+
+            // ۴) هنگام تایپ، انتخاب قبلی پاک می‌شود و جستجو انجام می‌شود
+            searchInput.addEventListener('input', function() {
+                hiddenInput.value = 0;
+                selectedParent.textContent = 'دسته اصلی انتخاب شده است.';
+                dropdown.classList.remove('hidden');
+                filterOptions(searchInput.value);
             });
 
-            document.addEventListener('click', function(event) {
-                if (!event.target.closest('#parentSearch') &&
-                    !event.target.closest('#parentDropdown')) {
-                    dropdown.classList.add('hidden');
+            // زدن Enter فرم را ارسال نکند
+            searchInput.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
                 }
             });
 
-            // نمایش دسته انتخاب‌شده قبلی در صورت خطای اعتبارسنجی
-            const oldValue = hiddenInput.value;
-            const selectedOption = options.find(option => option.dataset.value === oldValue);
+            // ۵) کلیک روی هر گزینه
+            for (const option of options) {
+                option.addEventListener('click', function() {
+                    selectParent(option);
+                });
 
-            if (selectedOption) {
-                selectParent(selectedOption);
+                // اگر فرم خطا داشت، دسته انتخاب‌شده قبلی را برگردان
+                if (option.getAttribute('data-value') === hiddenInput.value) {
+                    selectParent(option);
+                }
             }
+
+            // ۶) کلیک بیرون از لیست، آن را می‌بندد
+            document.addEventListener('click', function(event) {
+                const clickedSearch = event.target.closest('#parentSearch');
+                const clickedList = event.target.closest('#parentDropdown');
+
+                if (!clickedSearch && !clickedList) {
+                    dropdown.classList.add('hidden');
+                }
+            });
         });
     </script>
 

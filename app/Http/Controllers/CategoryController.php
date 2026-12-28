@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use DB;
-use Log;
 
 class CategoryController extends Controller
 {
@@ -30,7 +29,12 @@ class CategoryController extends Controller
         $product->has_stock = collect($this->collectLeaves($tree))
             ->contains(fn($leaf) => ($leaf['count'] ?? 0) > 0);
 
-        $leaf = $this->resolveDefaultLeaf($tree) ?? $this->cheapestAvailableLeaf($tree);
+        $leaf = $this->resolveDefaultLeaf($tree);
+
+        // اگر گزینه پیش‌فرض ناموجود بود، ارزان‌ترین گزینه موجود را بردار
+        if (!$leaf || $leaf['count'] <= 0) {
+            $leaf = $this->cheapestAvailableLeaf($tree) ?? $leaf;
+        }
 
         if (!$leaf) {
             return;
@@ -239,7 +243,10 @@ class CategoryController extends Controller
             'ids.*' => 'exists:categories,id',
         ])['ids'];
 
-        category::whereIn('id', $ids)->delete();
+        foreach ($ids as $id) {
+            $this->deleteCategory($id);
+        }
+
         return back()->with('message', 'دسته‌بندی‌های انتخاب‌شده حذف شدند.');
     }
 
@@ -287,7 +294,7 @@ class CategoryController extends Controller
     {
         $text = '<ul class="mr-5">';
         foreach ($param as $child) {
-            $text .= '<li class="list-decimal list-inside"><span class="text-sm text-slate-500">' . $child['title'] . '</span></li>';
+            $text .= '<li class="list-decimal list-inside"><span class="text-sm text-slate-500">' . e($child['title']) . '</span></li>';
             if (count($child['children']) > 0) {
                 $text .= $this->showChildren($child['children']);
             }
@@ -301,6 +308,7 @@ class CategoryController extends Controller
         $category = category::with(['parent', 'children', 'attributes'])->findOrFail($request->id);
         return response()->json([
             'title' => $category->title,
+            'show_in_home' => $category->show_in_home,
             'description' => $category->description,
             'image' => $category->image ? asset('storage/' . $category->image) : null,
             'parent' => $category->parent ? ['title' => $category->parent->title] : null,
@@ -336,6 +344,18 @@ class CategoryController extends Controller
         $data = $request->validate($this->rules(), $this->messages());
        
         $category = category::findOrFail($request->input('cat_id'));
+
+        // والد نباید خود دسته یا یکی از زیرمجموعه‌هایش باشد
+        $parentId = $data['parent_id'] ?? null;
+        $checked = [];
+
+        while ($parentId && !in_array($parentId, $checked)) {
+            if ($parentId == $category->id) {
+                return back()->with('message', 'دسته والد انتخاب‌شده معتبر نیست.');
+            }
+            $checked[] = $parentId;
+            $parentId = category::where('id', $parentId)->value('parent_id');
+        }
 
         // تصویر
         $img_path = $category->image;
@@ -377,17 +397,65 @@ class CategoryController extends Controller
 
     public function delete($id)
     {
-        $category = category::find($id);
-        if ($category) {
-            if ($category['image']) {
-                Storage::disk('public')->delete($category['image']);
-            }
-            $name = $category['title'];
-            $category->delete();
-        } else {
-            return to_route('category.adminIndex')->with('message', 'چنین دسته بندی وجود ندارد.');
+        $name = $this->deleteCategory($id);
+
+        if ($name === null) {
+            return to_route('category.adminIndex')->with('message', 'این دسته بندی قابل حذف نیست.');
         }
+
         return to_route('category.adminIndex')->with('message', 'دسته بندی ' . $name . ' حذف شد.');
+    }
+
+    // یک دسته و وابستگی‌هایش را حذف می‌کند و نام آن را برمی‌گرداند
+    private function deleteCategory($id)
+    {
+        $category = category::find($id);
+
+        // دسته پیش‌فرض نباید حذف شود
+        if (!$category || $category->title === 'بدون دسته بندی') {
+            return null;
+        }
+
+        DB::transaction(function () use ($category) {
+            // ۱) زیردسته‌ها یک سطح بالا می‌روند
+            category::where('parent_id', $category->id)
+                ->update(['parent_id' => $category->parent_id ?? 0]);
+
+            // ۲) محصولی که بدون دسته می‌ماند، به «بدون دسته بندی» می‌رود
+            $defaultId = category::where('title', 'بدون دسته بندی')->value('id');
+            $productIds = DB::table('category_products')
+                ->where('category_id', $category->id)
+                ->pluck('product_id');
+
+            DB::table('category_products')->where('category_id', $category->id)->delete();
+
+            foreach ($productIds as $productId) {
+                $hasCategory = DB::table('category_products')->where('product_id', $productId)->exists();
+
+                if (!$hasCategory && $defaultId) {
+                    DB::table('category_products')->insert([
+                        'product_id' => $productId,
+                        'category_id' => $defaultId,
+                    ]);
+                }
+            }
+
+            // ۳) حذف ویژگی‌های دسته (مقدارهای ثبت‌شده در محصولات می‌مانند)
+            $attributeIds = $category->attributes()->pluck('id');
+            package_attribute::whereIn('attribute_id', $attributeIds)->delete();
+            attribute::whereIn('id', $attributeIds)->delete();
+
+            // ۴) حذف ارتباط با کدهای تخفیف و خود دسته
+            $category->discunt_code()->detach();
+            $category->delete();
+        });
+
+        // تصویر بعد از حذف موفق پاک می‌شود
+        if ($category->image) {
+            Storage::disk('public')->delete($category->image);
+        }
+
+        return $category->title;
     }
 
     public function relatedProducts(category $category)
@@ -522,30 +590,55 @@ class CategoryController extends Controller
      */
     private function syncAttributes(category $category, array $items): void
     {
-        $rows = collect($items)
-            ->map(fn($i) => [
-                'id' => $i['id'] ?? null,
-                'key' => trim((string)($i['key'] ?? '')),
-            ])
-            ->filter(fn($i) => $i['key'] !== '')
-            ->unique('key')
-            ->values();
+        DB::transaction(function () use ($category, $items) {
+            // فقط محصولات همین دسته
+            $productIds = DB::table('category_products')
+                ->where('category_id', $category->id)
+                ->pluck('product_id');
 
-        $keep = [];
-        foreach ($rows as $row) {
-            $attr = $category->attributes()->updateOrCreate(
-                ['id' => $row['id'] ?: null],
-                ['key' => $row['key']]
-            );
-            $keep[] = $attr->id;
-        }
+            // اسم‌های قبلی: [id => key]
+            $oldKeys = $category->attributes()->pluck('key', 'id');
 
-        $removedNames = $category->attributes()->whereNotIn('id', $keep)->pluck('key');
-        $removedIds = $category->attributes()->whereNotIn('id', $keep)->pluck('id');
-        if ($removedNames->isNotEmpty()) {
-            package_attribute::whereIn('attribute_id', $removedIds)->delete();
-            product_attributes::whereIn('attribute_name', $removedNames)->delete();
-            attribute::whereIn('id', $removedIds)->delete();
-        }
+            $keepIds = [];  // ویژگی‌هایی که می‌مانند
+            $usedKeys = []; // برای جلوگیری از نام تکراری
+
+            foreach ($items as $item) {
+                $key = trim((string) ($item['key'] ?? ''));
+
+                if ($key === '' || in_array($key, $usedKeys)) {
+                    continue;
+                }
+                $usedKeys[] = $key;
+
+                // اگر id داشت ویرایش کن، وگرنه بساز
+                $attr = $category->attributes()->updateOrCreate(
+                    ['id' => $item['id'] ?? null],
+                    ['key' => $key]
+                );
+                $keepIds[] = $attr->id;
+
+                // اگر اسم عوض شده، در محصولات هم عوض کن
+                if (isset($oldKeys[$attr->id]) && $oldKeys[$attr->id] !== $key) {
+                    product_attributes::whereIn('product_id', $productIds)
+                        ->where('attribute_name', $oldKeys[$attr->id])
+                        ->update(['attribute_name' => $key]);
+                }
+            }
+
+            // ویژگی‌هایی که کاربر حذف کرده
+            $removed = $category->attributes()->whereNotIn('id', $keepIds)->get();
+
+            foreach ($removed as $attr) {
+                // اگر همین اسم دوباره اضافه شده، مقدار محصولات بماند
+                if (!in_array($attr->key, $usedKeys)) {
+                    product_attributes::whereIn('product_id', $productIds)
+                        ->where('attribute_name', $attr->key)
+                        ->delete();
+                }
+
+                package_attribute::where('attribute_id', $attr->id)->delete();
+                $attr->delete();
+            }
+        });
     }
 }
