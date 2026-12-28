@@ -209,7 +209,7 @@ class CategoryController extends Controller
         $this->normalizeParent($request);
         $this->normalizeAttributes($request);
         $data = $request->validate($this->rules(), $this->messages());
-        array_unshift($data['attributes'], ['id' => null, 'key' => 'رنگ']);
+        // array_unshift($data['attributes'], ['id' => null, 'key' => 'رنگ']);
 
         $imgPath = null;
         if ($request->hasFile('image')) {
@@ -320,7 +320,7 @@ class CategoryController extends Controller
             'cat' => $cat,
             'attributes' => $cat
                 ->attributes()
-                ->where('key', '!=', 'رنگ')
+                // ->where('key', '!=', 'رنگ')
                 ->get(['id', 'key']),
             // لیست درختی برای انتخاب والد
             'cats' => $this->categoryTree($cat->id),
@@ -329,11 +329,12 @@ class CategoryController extends Controller
 
     public function update(Request $request)
     {
+        
         $this->normalizeParent($request);
         $this->normalizeAttributes($request);
 
         $data = $request->validate($this->rules(), $this->messages());
-
+       
         $category = category::findOrFail($request->input('cat_id'));
 
         // تصویر
@@ -354,19 +355,20 @@ class CategoryController extends Controller
             'description' => $data['description'] ?? null,
             'parent_id' => $data['parent_id'] ?? 0,
             'image' => $img_path,
+            'show_in_home'=>$data['show_in_home'] ?? 0
         ]);
 
         $attributes = $data['attributes'] ?? [];
 
-        $colorId = $category->attributes()->where('key', 'رنگ')->value('id');
+        // $colorId = $category->attributes()->where('key', 'رنگ')->value('id');
 
         // اگه کاربر خودش «رنگ» فرستاده، تکراری نشه
-        $attributes = array_values(array_filter(
-            $attributes,
-            fn($a) => trim((string) ($a['key'] ?? '')) !== 'رنگ'
-        ));
+        // $attributes = array_values(array_filter(
+        //     $attributes,
+        //     fn($a) => trim((string) ($a['key'] ?? '')) !== 'رنگ'
+        // ));
 
-        array_unshift($attributes, ['id' => $colorId, 'key' => 'رنگ']);
+        // array_unshift($attributes, ['id' => $colorId, 'key' => 'رنگ']);
 
         $this->syncAttributes($category, $attributes);
 
@@ -490,6 +492,7 @@ class CategoryController extends Controller
         return [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'show_in_home' => ['nullable', 'integer'],
             'parent_id' => ['nullable', 'exists:categories,id'],
             'image' => ['nullable', 'image', 'max:2048'],
             'attributes' => ['nullable', 'array'],
@@ -522,7 +525,7 @@ class CategoryController extends Controller
         $rows = collect($items)
             ->map(fn($i) => [
                 'id' => $i['id'] ?? null,
-                'key' => trim((string) ($i['key'] ?? '')),
+                'key' => trim((string)($i['key'] ?? '')),
             ])
             ->filter(fn($i) => $i['key'] !== '')
             ->unique('key')
@@ -537,10 +540,11 @@ class CategoryController extends Controller
             $keep[] = $attr->id;
         }
 
+        $removedNames = $category->attributes()->whereNotIn('id', $keep)->pluck('key');
         $removedIds = $category->attributes()->whereNotIn('id', $keep)->pluck('id');
-        if ($removedIds->isNotEmpty()) {
+        if ($removedNames->isNotEmpty()) {
             package_attribute::whereIn('attribute_id', $removedIds)->delete();
-            product_attributes::whereIn('attribute_id', $removedIds)->delete();
+            product_attributes::whereIn('attribute_name', $removedNames)->delete();
             attribute::whereIn('id', $removedIds)->delete();
         }
     }
