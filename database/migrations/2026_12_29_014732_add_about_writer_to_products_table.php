@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->longText('secondary_weight')->nullable()->after('weight');
+            $table->integer('secondary_weight')->nullable()->after('weight');
             $table->longText('about_writer')->nullable()->after('description');
             $table->tinyInteger('buy_with_old_price')->default(0)->after('about_writer');
         });
