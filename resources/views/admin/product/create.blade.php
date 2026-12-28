@@ -1247,7 +1247,7 @@
                 </span>
             </div>
 
-            <div id="category-options" class="max-h-64 overflow-y-auto p-2">
+            <div id="category-options" class="max-h-74 overflow-y-auto p-2">
 
                 {{-- جست‌وجوی دسته‌بندی --}}
                 <div class="sticky top-0 z-10 mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">
@@ -1313,7 +1313,7 @@
                                             <button type="button"
                                                 data-category-toggle
                                                 aria-expanded="false"
-                                                class="flex size-7 flex-none items-center justify-center rounded-lg text-[#87978F] hover:bg-[#E8E3DA]">
+                                                class="flex size-7 flex-none items-center justify-center rounded-lg text-[#87978F] hover:bg-[#E8E3DA] rotate-90">
 
                                                 <svg data-category-arrow
                                                     class="size-3.5 transition-transform"
@@ -2167,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const isOpen = !children.classList.contains('hidden');
 
-        arrow.classList.toggle('rotate-90', isOpen);
+        arrow.classList.toggle('rotate-180', isOpen);
 
         button.setAttribute('aria-expanded', isOpen);
 
@@ -2350,7 +2350,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 if (arrow) {
-                    arrow.classList.add('rotate-90');
+                    arrow.classList.add('rotate-180');
                 }
 
             } else if (searchText === '') {
@@ -2362,7 +2362,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 if (arrow) {
-                    arrow.classList.remove('rotate-90');
+                    arrow.classList.remove('rotate-180');
                 }
 
             }

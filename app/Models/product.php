@@ -28,6 +28,10 @@ class product extends Model
         return $this->hasMany(product_media::class);
     }
 
+    public function publication(){
+        return $this->belongsTo(publication::class);
+    }
+
     public function categories()
     {
         return $this->belongsToMany(category::class, 'category_products');
