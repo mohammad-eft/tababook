@@ -21,6 +21,10 @@ class product extends Model
         'translator',
         'featured',
         'is_active',
+        'secondary_weight',
+        'translator',
+        'about_writer',
+        'buy_with_old_price',
     ];
 
     public function media()

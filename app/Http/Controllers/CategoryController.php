@@ -231,6 +231,17 @@ class CategoryController extends Controller
         ]);
 
         $this->syncAttributes($category, $data['attributes'] ?? []);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'دسته «' . $category->title . '» با موفقیت ایجاد شد.',
+                'category' => [
+                    'id' => $category->id,
+                    'name' => $category->title,
+                    'parent_id' => $category->parent_id,
+                    'attributes' => $category->attributes()->get(['id', 'key']),
+                ],
+            ]);
+        }
 
         return redirect()
             ->back()
@@ -338,12 +349,11 @@ class CategoryController extends Controller
 
     public function update(Request $request)
     {
-        
         $this->normalizeParent($request);
         $this->normalizeAttributes($request);
 
         $data = $request->validate($this->rules(), $this->messages());
-       
+
         $category = category::findOrFail($request->input('cat_id'));
 
         // والد نباید خود دسته یا یکی از زیرمجموعه‌هایش باشد
@@ -376,7 +386,7 @@ class CategoryController extends Controller
             'description' => $data['description'] ?? null,
             'parent_id' => $data['parent_id'] ?? 0,
             'image' => $img_path,
-            'show_in_home'=>$data['show_in_home'] ?? 0
+            'show_in_home' => $data['show_in_home'] ?? 0
         ]);
 
         $attributes = $data['attributes'] ?? [];
@@ -392,6 +402,8 @@ class CategoryController extends Controller
         // array_unshift($attributes, ['id' => $colorId, 'key' => 'رنگ']);
 
         $this->syncAttributes($category, $attributes);
+
+        // اگر درخواست AJAX بود، به‌جای redirect، JSON برگردان
 
         return redirect()->back()->with('message', 'دسته‌بندی به‌روزرسانی شد.');
     }
@@ -601,7 +613,7 @@ class CategoryController extends Controller
             $oldKeys = $category->attributes()->pluck('key', 'id');
 
             $keepIds = [];  // ویژگی‌هایی که می‌مانند
-            $usedKeys = []; // برای جلوگیری از نام تکراری
+            $usedKeys = [];  // برای جلوگیری از نام تکراری
 
             foreach ($items as $item) {
                 $key = trim((string) ($item['key'] ?? ''));

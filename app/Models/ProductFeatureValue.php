@@ -18,6 +18,7 @@ class ProductFeatureValue extends Model
         'is_default',
         'sort_order',
         'weight',
+        'secondary_weight',
     ];
 
     protected $casts = [

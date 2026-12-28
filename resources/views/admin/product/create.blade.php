@@ -1207,6 +1207,16 @@
                         </div>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
+                                <label for="about_writer">درباره نویسنده</label>
+                                <textarea rows="4" name="about_writer" id="about_writer" placeholder="قسمتی از زندگی یا ..."
+                                    value="{{ old('about_writer') }}"></textarea>
+                                @error('about_writer')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                            <div class="pf-field sm:col-span-2">
                                 <label for="translator">مترجم</label>
                                 <input  type="text" name="translator" id="translator" placeholder="آرش  حجازی"
                                     value="{{ old('translator') }}">
@@ -1217,19 +1227,28 @@
                         </div>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
-                                <label for="weight">وزن (کیلوگرم)<span class="text-[#D96F7D]">*</span></label>
-                                <input  type="number" min="0" step="any" min="0" name="weight" class="in-fa" id="weight" placeholder="1 کیلوگرم"
-                                    value="{{ old('weight', 1) }}" required>
+                                <label for="weight">وزن خالص (گرم)<span class="text-[#D96F7D]">*</span></label>
+                                <input  type="number" min="0" step="any" min="0" name="weight" class="in-fa" id="weight" placeholder="1 گرم"
+                                    value="{{ old('weight') }}" required>
                                 @error('weight')
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
                         </div>
+                        <div class="mt-3.5">
+                            <label for="secondary_weight">وزن با بسته‌بندی (گرم)</label>
+                            <input type="number" min="0" step="any" name="secondary_weight" id="secondary_weight"
+                                class="in-fa" value="{{ old('secondary_weight') }}" placeholder="وزن با بسته‌بندی">
+                            @error('secondary_weight')
+                                <span class="pf-error">{{ $message }}</span>
+                            @enderror
+                        </div>
                     </section>
 
                     <section class="pf-card">
-    <div class="pf-card-head">
+    <div class="pf-card-head w-full flex justify-between items-center">
         <h3 class="pf-card-title">دسته‌بندی محصول</h3>
+        <button type="button" id="open-category-modal" class="pf-btn pf-btn-soft">＋ دسته جدید</button>
     </div>
 
     <div class="relative">
@@ -1528,6 +1547,12 @@
                                 </svg></span>
                         </div>
                         <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3"><span
+                                class="text-sm font-bold text-[#465F56]">خرید به قیمت قدیم</span><label
+                                for="buy_with_old_price" class="pf-switch mb-0"><input type="checkbox" name="buy_with_old_price"
+                                    value="1" id="buy_with_old_price"
+                                    @if (old('buy_with_old_price')) checked @endif><span></span><span></span></label>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3"><span
                                 class="text-sm font-bold text-[#465F56]">نمایش در صفحه اصلی</span><label
                                 for="show_in_home" class="pf-switch mb-0"><input type="checkbox" name="show_in_home"
                                     value="1" id="show_in_home"
@@ -1601,7 +1626,8 @@
                         </div>
                         <div class="space-y-4">
                             <div><label for="primary_price">قیمت اصلی</label><input type="number" name="primary_price"
-                                    id="primary_price" min="0" value="{{ old('primary_price') }}"
+                                    id="primary_price" min="0" class="in-fa"
+                                    value="{{ old('primary_price') }}"
                                     placeholder="مبلغ به تومان">
                                 @error('primary_price')
                                     <span class="pf-error">{{ $message }}</span>
@@ -1610,7 +1636,7 @@
                                     برای محصولاتی که نیاز به استعلام قیمت دارند، این فیلد را خالی بگذارید.</p>
                             </div>
                             <div><label for="secondary_price">قیمت ویژه</label><input type="number"
-                                    name="secondary_price" id="secondary_price" min="0"
+                                    name="secondary_price" id="secondary_price" min="0" class="in-fa"
                                     value="{{ old('secondary_price') }}" placeholder="مبلغ به تومان">
                                 @error('secondary_price')
                                     <span class="pf-error">{{ $message }}</span>
@@ -1700,6 +1726,48 @@
     <script>
         window.PRODUCT_FEATURES = @json(old('product_features', []));
         window.CATEGORIES = @json($categoriesData);
+        (function () {
+        const byId = {};
+
+        // ۱) همه دسته‌ها، در هر عمقی، در یک لیست تخت
+        (function walk(list, parentId) {
+            Object.values(list || {}).forEach(cat => {
+                const old = byId[cat.id] || {};
+
+                byId[cat.id] = {
+                    ...old,
+                    ...cat,
+                    parent_id: cat.parent_id ?? parentId ?? old.parent_id
+                };
+
+                walk(cat.children, cat.id);
+            });
+        })(window.CATEGORIES, null);
+
+        // ۲) ویژگی‌های هر دسته + همه والدهایش
+        const result = {};
+
+        Object.values(byId).forEach(cat => {
+            const attributes = new Map();
+            const visited = new Set();
+            let current = cat;
+
+            while (current && !visited.has(current.id)) {
+                visited.add(current.id);
+
+                Object.values(current.attributes || {}).forEach(attr => {
+                    const key = String(attr.key ?? '').trim();
+                    if (key && !attributes.has(key)) attributes.set(key, attr);
+                });
+
+                current = byId[current.parent_id];
+            }
+
+            result[cat.id] = { ...cat, attributes: Array.from(attributes.values()) };
+        });
+
+        window.CATEGORIES = result;
+    })();
     </script>
 
 
@@ -1832,7 +1900,8 @@
             const NO_ORIGINAL = 'ابتدا قیمت اصلی را وارد کنید.';
             let syncing = false;
 
-            const isNumberInput = el => el && el.tagName === 'INPUT' && el.type === 'number';
+            // const isNumberInput = el => el && el.tagName === 'INPUT' && el.type === 'number';
+            const isNumberInput = el => el && el.tagName === 'INPUT' && (el.type === 'number' || el.dataset.number);
             const isSpecial = el => isNumberInput(el) && (el.name === 'secondary_price' || /\[special_price\]$/.test(el.name));
             const isOriginal = el => isNumberInput(el) && (el.name === 'primary_price' || /\[original_price\]$/.test(el.name));
 
@@ -2074,7 +2143,7 @@
 
             const isPriceInput = input => input &&
                 input.tagName === 'INPUT' &&
-                input.type === 'number' &&
+                (input.type === 'number' || input.dataset.number) &&
                 (
                     input.name === 'primary_price' ||
                     input.name === 'secondary_price' ||
@@ -2148,7 +2217,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const resultCount = document.getElementById('category-result-count');
     const noResults = document.getElementById('category-no-results');
 
-    const checkboxes = categoryTree.querySelectorAll('.category-checkbox');
+    // const checkboxes = categoryTree.querySelectorAll('.category-checkbox');
+    // هر بار چک‌باکس‌ها را دوباره پیدا می‌کند، حتی آن‌هایی که بعداً اضافه شده‌اند
+    const checkboxes = {
+        forEach: callback => categoryTree.querySelectorAll('.category-checkbox').forEach(callback)
+    };
 
     // باز و بسته کردن دسته‌بندی‌ها
     categoryTree.addEventListener('click', function (event) {
@@ -2429,7 +2502,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+<script src="{{ asset('js/numberFormat.js') }}"></script>
 
 
-
+@include('admin.product.categoryCreatePopup')
 @endsection

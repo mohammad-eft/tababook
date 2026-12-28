@@ -81,6 +81,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     weight:
                         value.weight ??
                         '',
+                    secondaryWeight:
+                        value.secondary_weight ??
+                        value.secondaryWeight ??
+                        '',
 
                     open: value.open !== false,
 
@@ -505,11 +509,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const specialName = `${valuePath}[special_price]`;
         const countName = `${valuePath}[count]`;
         const weightName = `${valuePath}[weight]`;
-
+        const secondaryWeightName = `${valuePath}[secondary_weight]`;
+        
         const originalValue = escapeHTML(value.originalPrice);
         const specialValue = escapeHTML(value.specialPrice);
         const countValue = escapeHTML(value.count);
         const weightValue = escapeHTML(value.weight);
+        const secondaryWeightValue = escapeHTML(value.secondaryWeight);
 
         if (value.children.length) {
             return `
@@ -536,6 +542,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     name="${weightName}"
                     value="${weightValue}"
                 >
+
+                <input
+                    type="hidden"
+                    name="${secondaryWeightName}"
+                    value="${secondaryWeightValue}"
+                >
             `;
         }
 
@@ -550,6 +562,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         min="0"
                         name="${originalName}"
                         value="${originalValue}"
+                        class="in-fa"
                         data-price-field="originalPrice"
                         data-value-id="${value.id}"
                         placeholder="قیمت اصلی"
@@ -564,6 +577,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         min="0"
                         name="${specialName}"
                         value="${specialValue}"
+                        class="in-fa"
                         data-price-field="specialPrice"
                         data-value-id="${value.id}"
                         placeholder="قیمت ویژه"
@@ -585,19 +599,16 @@ document.addEventListener('DOMContentLoaded', function () {
                     >
                 </div>
                 <div>
-                    <label>وزن (کیلوگرم)</label>
-                    <input
-                        type="number"
-                        min="0"
-                        step="any"
-                        name="${weightName}"
-                        value="${weightValue}"
-                        data-weight-field
-                        data-value-id="$ {value.id}"
-                        value="1"
-                        class="in-fa"
-                        placeholder="1"
-                    >
+                    <label>وزن خالص (گرم)</label>
+                    <input type="number" min="0" step="any" class="in-fa"
+                        name="${weightName}" value="${weightValue}"
+                        data-weight-field data-value-id="${value.id}">
+                </div>
+                <div>
+                    <label>وزن با بسته‌بندی (گرم)</label>
+                    <input type="number" min="0" step="any" class="in-fa"
+                        name="${secondaryWeightName}" value="${secondaryWeightValue}"
+                        data-secondary-weight-field data-value-id="${value.id}">
                 </div>
 
             </div>
@@ -1065,6 +1076,7 @@ document.addEventListener('DOMContentLoaded', function () {
             specialPrice: '',
             count: '0',
             weight: '',
+            secondaryWeight: '',
 
             open: true,
             children: []
@@ -1262,6 +1274,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 value.weight = weightInput.value;
             }
 
+            return;
+        }
+
+        const secondaryWeightInput = target.closest('[data-secondary-weight-field]');
+
+        if (secondaryWeightInput) {
+            const value = findValue(secondaryWeightInput.dataset.valueId);
+            if (value) value.secondaryWeight = secondaryWeightInput.value;
             return;
         }
 

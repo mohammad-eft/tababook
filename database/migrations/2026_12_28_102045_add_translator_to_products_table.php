@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('products', function (Blueprint $table) {
             $table->string('translator')->nullable()->after('writer');
+            $table->integer('secondary_weight')->nullable()->after('translator');
         });
     }
 
@@ -22,7 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            //
+            $table->dropColumn('translator');
+            $table->dropColumn('secondary_weight');
         });
     }
 };

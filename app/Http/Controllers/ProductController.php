@@ -884,15 +884,42 @@ class ProductController extends Controller
     public function create()
     {
         $categories = category::with('attributes')->get();
-        $publications = publication::all();
-        $brands = brand::all();
+        $this->addParentAttributes($categories);
+
         return view('admin.product.create', [
             'categories' => $categories,
             'categoriesData' => $this->buildCategoriesData($categories),
             'setting' => homeSetting::document(),
-            'publications' => $publications,
-            'brands' => $brands,
+            'publications' => publication::all(),
+            'brands' => brand::all(),
         ]);
+    }
+
+    private function addParentAttributes($categories): void
+    {
+        $byId = $categories->keyBy('id');
+
+        // ویژگی‌های اصلی هر دسته، قبل از اضافه‌کردن والدها
+        $own = $categories->mapWithKeys(
+            fn($category) => [$category->id => $category->getRelation('attributes')]
+        );
+
+        foreach ($categories as $category) {
+            $all = collect();
+            $current = $category;
+            $visited = [];  // جلوگیری از حلقه بی‌نهایت
+
+            while ($current && !isset($visited[$current->id])) {
+                $visited[$current->id] = true;
+                $all = $all->concat($own[$current->id]);
+                $current = $byId->get($current->parent_id);
+            }
+
+            $category->setRelation(
+                'attributes',
+                $all->unique(fn($attribute) => trim($attribute->key))->values()
+            );
+        }
     }
 
     public function store(Request $request)
@@ -922,7 +949,10 @@ class ProductController extends Controller
             'weight' => $weight,
             'publication_id' => $request->publication_id ?? null,
             'writer' => $request->writer ?? null,
+            'about_writer' => $request->about_writer ?? null,
             'translator' => $request->translator ?? null,
+            'buy_with_old_price' => $request->buy_with_old_price ?? 0,
+            'secondary_weight' => $request->secondary_weight ?? null,
             'primary_price' => $request->primary_price ?? null,
             'secondary_price' => $request->secondary_price ?? null,
             'show_in_home' => $request->show_in_home ?? 0,
