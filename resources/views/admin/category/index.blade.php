@@ -888,7 +888,7 @@
         </div>
     @endif
 
-    <div class="w-full lg:w-11/12 mx-auto pb-6">
+    <div class="w-full pb-6">
         <div class="pf-card pf-surface-gradient overflow-hidden">
 
             {{-- هدر --}}
@@ -927,7 +927,7 @@
             {{-- هدر ستون‌ها + ردیف‌ها --}}
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
                 <div class="min-w-[700px]">
-                    <div class="grid grid-cols-12 px-4 py-3 pf-table-head text-[11px] font-bold uppercase tracking-wide">
+                    <div class="grid grid-cols-12 pl-4 py-3 pf-table-head text-[11px] font-bold uppercase tracking-wide">
                         <div class="col-span-1 text-center">#</div>
                         <div class="col-span-7">دسته‌بندی</div>
                         {{-- <div class="col-span-3 text-center">زیر دسته‌ها</div> --}}
@@ -938,7 +938,7 @@
                     <div class="divide-y divide-[#F0EAE2]">
                         @php $i = 1; @endphp
                         @forelse ($categories as $category)
-                            <div class="pf-table-row grid grid-cols-12 items-center px-4 py-3 gap-2 row-item">
+                            <div class="pf-table-row grid grid-cols-12 items-center pl-4 py-3 gap-2 row-item">
                                 <div class="col-span-1 flex items-center justify-center gap-2">
                                     <input type="checkbox" class="check pf-checkbox w-4 h-4" name="categories[]"
                                         value="{{ $category->id }}">
@@ -968,11 +968,11 @@
 
                                         <div class="flex items-center gap-2">
 
-                                            @if (($category->level ?? 0) > 0)
+                                            {{-- @if (($category->level ?? 0) > 0)
                                                 <span class="text-[#95ADA2] text-sm">└</span>
                                             @else
                                                 <span class="w-2 h-2 rounded-full bg-[#4C6B62] shrink-0"></span>
-                                            @endif
+                                            @endif --}}
 
                                             <p class="text-sm font-bold pf-text truncate" title="{{ $category->title }}">
                                                 {{ $category->title }}
@@ -981,12 +981,12 @@
                                         </div>
 
                                         <p class="text-[11px] pf-text-muted mt-1 in-fa">
-                                            شناسه: {{ $category->id }}
+                                            {{-- شناسه: {{ $category->id }} --}}
                                             @if (($category->level ?? 0) > 0)
-                                                <span class="mx-1">•</span>
+                                                {{-- <span class="mx-1">•</span> --}}
                                                 سطح {{ $category->level + 1 }}
                                             @else
-                                                <span class="mx-1">•</span>
+                                                {{-- <span class="mx-1">•</span> --}}
                                                سطح 1
                                             @endif
                                         </p>
@@ -1021,13 +1021,19 @@
                                 <div class="col-span-2 flex justify-center">
                                     @if ($category->show_in_home == 1)
                                         <span class="pf-badge-success">
-                                            <span class="pf-dot-success"></span>
-                                            فعال
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current"
+                                                viewBox="0 0 448 512">
+                                                <path
+                                                    d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.2 0z" />
+                                            </svg>
                                         </span>
                                     @else
                                         <span class="pf-badge-danger">
-                                            <span class="pf-dot-danger"></span>
-                                            غیر فعال
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current"
+                                                viewBox="0 0 384 512">
+                                                <path
+                                                    d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256l105.3-105.4z" />
+                                            </svg>
                                         </span>
                                     @endif
                                 </div>
