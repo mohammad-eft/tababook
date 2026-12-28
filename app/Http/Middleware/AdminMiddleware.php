@@ -15,12 +15,12 @@ class AdminMiddleware
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, $permission): Response
     {
         if(!Auth::check()){
             return to_route('login');
         }
-        if(!Gate::allows('access', ['admin'])){
+        if(!Gate::allows('access', [$permission])){
             abort(403, 'شما به این صفحه دسترسی ندارید');
         }
         return $next($request);

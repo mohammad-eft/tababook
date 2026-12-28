@@ -1152,14 +1152,11 @@
                                         d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                 </svg>
                             </span>
-                            <p class="absolute text-xs w-[165px] left-1/10 invisible opacity-0 transition-all duration-300">
-                                عنوان و اطلاعات شناسنامه‌ای محصول را وارد کنید.
-                            </p>
                         </div>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div class="pf-field sm:col-span-2">
                                 <label for="title">نام محصول <span class="text-[#D96F7D]">*</span></label>
-                                <input type="text" name="title" id="title" placeholder="مثلاً:لباس پشمی"
+                                <input type="text" name="title" id="title" placeholder="مثلاً:کتاب کیمیاگر"
                                     value="{{ old('title') }}" required>
                                 @error('title')
                                     <span class="pf-error">{{ $message }}</span>
@@ -1168,7 +1165,7 @@
                         </div>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
                             <div class="pf-field sm:col-span-2">
-                                <label for="title">برند</label>
+                                <label for="brand_id">برند</label>
                                 <select name="brand_id" id="brand_id" class="text-black">
                                     <option value="">انتخاب برند</option>
                                     @foreach($brands as $brand)
@@ -1182,7 +1179,43 @@
                                 @enderror
                             </div>
                         </div>
-                        {{-- <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="publication_id">انتشارات</label>
+                                <select name="publication_id" id="publication_id" class="text-black">
+                                    <option value="">انتخاب انتشارات</option>
+                                    @foreach($publications as $publication)
+                                        <option value="{{ $publication->id }}" {{ old('publication_id') == $publication->id ? 'selected' : '' }}>
+                                            {{ $publication->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('publication_id')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="writer">نویسنده</label>
+                                <input  type="text" name="writer" id="writer" placeholder="پائولو کوئیلو"
+                                    value="{{ old('writer') }}">
+                                @error('writer')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="translator">مترجم</label>
+                                <input  type="text" name="translator" id="translator" placeholder="آرش  حجازی"
+                                    value="{{ old('translator') }}">
+                                @error('translator')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
                                 <label for="weight">وزن (کیلوگرم)<span class="text-[#D96F7D]">*</span></label>
                                 <input  type="number" min="0" step="any" min="0" name="weight" class="in-fa" id="weight" placeholder="1 کیلوگرم"
@@ -1191,7 +1224,7 @@
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
                             </div>
-                        </div> --}}
+                        </div>
                     </section>
 
                     <section class="pf-card">

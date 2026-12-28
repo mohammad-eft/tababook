@@ -1495,14 +1495,46 @@
                                 @enderror
                             </div>
                         </div>
-                       {{-- <div id="fixed-product-weight-field" class="pf-field !mt-3.5">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="publication_id">انتشارات</label>
+                                <select name="publication_id" id="publication_id" class="text-black">
+                                    <option value="">انتخاب انتشارات</option>
+                                    @foreach($publications as $publication)
+                                        <option value="{{ $publication->id }}" {{ old('publication_id') == $publication->id ? 'selected' : '' }}>
+                                            {{ $publication->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('publication_id')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                       <div class="pf-field !mt-3.5">
+                            <label for="writer">نویسنده</label>
+                            <input type="text" name="writer" id="writer" value=""
+                                placeholder="پائولو کوئیلو">
+                            @error('writer')
+                                <span class="pf-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+                       <div class="pf-field !mt-3.5">
+                            <label for="translator">مترجم</label>
+                            <input type="text" name="translator" id="translator" value=""
+                                placeholder="آرش حجازی">
+                            @error('translator')
+                                <span class="pf-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+                       <div id="fixed-product-weight-field" class="pf-field !mt-3.5">
                             <label for="weight">وزن (کیلوگرم)</label>
                             <input type="number" name="weight" id="weight" min="0" step="0.001" value=""
                                 placeholder="مثلاً ۱.۵" dir="ltr">
                             @error('weight')
                                 <span class="pf-error">{{ $message }}</span>
                             @enderror
-                        </div> --}}
+                        </div>
                     </section>
 
                     <section class="pf-card">
@@ -2267,7 +2299,7 @@
 
                             count: value.count ?? 0,
 
-                            // weight: value.weight ?? '',
+                            weight: value.weight ?? '',
 
                             open: value.open !== false,
 
@@ -2657,8 +2689,8 @@
                 const originalValue = escapeHTML(value.originalPrice);
                 const specialValue = escapeHTML(value.specialPrice);
                 const countValue = escapeHTML(value.count ?? 0);
-                // const weightName = `${valuePath}[weight]`;
-                // const weightValue = escapeHTML(value.weight ?? '');
+                const weightName = `${valuePath}[weight]`;
+                const weightValue = escapeHTML(value.weight ?? '');
 
                 if (value.children.length) {
                     return `
@@ -2678,7 +2710,7 @@
                     name="${countName}"
                     value="${countValue}"
                 >
-                <!-- <input type="hidden" name="$ {weightName}" value="$ {weightValue}"> -->
+                <input type="hidden" name="${weightName}" value="${weightValue}">
             `;
                 }
 
@@ -2730,16 +2762,16 @@
                 <div>
     <label>وزن (کیلوگرم)</label>
 
-    <!-- <input
+    <input
         type="number"
         min="0"
         step="0.001"
-        name="$ {weightName}"
-        value="$ {weightValue}"
+        name="${weightName}"
+        value="${weightValue}"
         data-weight-field
         data-value-id="$ {value.id}"
         placeholder="وزن"
-    > -->
+    >
 </div>
 
             </div>
@@ -3078,39 +3110,41 @@
 
                 // در ویرایش نیز قیمت ثابت فقط زمانی نمایش داده می‌شود
                 // که هیچ ویژگی اصلی ثبت نشده و فرم افزودن ویژگی اصلی باز نباشد.
-                // const fixedPricingCard = document.getElementById('fixed-product-pricing-card');
+                // =====================================================================================================================================================
+                const fixedPricingCard = document.getElementById('fixed-product-pricing-card');
 
-                // if (fixedPricingCard) {
-                //     const shouldHideFixedPricing =
-                //         productFeatures.length > 0 || activeForm?.type === 'root';
+                if (fixedPricingCard) {
+                    const shouldHideFixedPricing =
+                        productFeatures.length > 0 || activeForm?.type === 'root';
 
-                //     // استفاده از display inline برای جلوگیری از تداخل احتمالی کلاس‌های CSS
-                //     // و اطمینان از اعمال وضعیت هنگام باز و بسته شدن پاپ‌آپ و بارگذاری AJAX.
-                //     if (shouldHideFixedPricing) {
-                //         fixedPricingCard.style.setProperty('display', 'none', 'important');
-                //     } else {
-                //         fixedPricingCard.style.removeProperty('display');
-                //     }
+                    // استفاده از display inline برای جلوگیری از تداخل احتمالی کلاس‌های CSS
+                    // و اطمینان از اعمال وضعیت هنگام باز و بسته شدن پاپ‌آپ و بارگذاری AJAX.
+                    if (shouldHideFixedPricing) {
+                        fixedPricingCard.style.setProperty('display', 'none', 'important');
+                    } else {
+                        fixedPricingCard.style.removeProperty('display');
+                    }
 
-                //     fixedPricingCard.classList.toggle('hidden', shouldHideFixedPricing);
-                // }
+                    fixedPricingCard.classList.toggle('hidden', shouldHideFixedPricing);
+                }
 
-                // const fixedWeightField = document.getElementById('fixed-product-weight-field');
+                const fixedWeightField = document.getElementById('fixed-product-weight-field');
 
-                // if (fixedWeightField) {
-                //     const shouldHideFixedWeight =
-                //         productFeatures.length > 0 || activeForm?.type === 'root';
+                if (fixedWeightField) {
+                    const shouldHideFixedWeight =
+                        productFeatures.length > 0 || activeForm?.type === 'root';
 
-                //     fixedWeightField.style.setProperty(
-                //         'display',
-                //         shouldHideFixedWeight ? 'none' : 'block',
-                //         shouldHideFixedWeight ? 'important' : ''
-                //     );
+                    fixedWeightField.style.setProperty(
+                        'display',
+                        shouldHideFixedWeight ? 'none' : 'block',
+                        shouldHideFixedWeight ? 'important' : ''
+                    );
 
-                //     // فیلد مخفی ارسال نشه
-                //     const weightInput = document.getElementById('weight');
-                //     if (weightInput) weightInput.disabled = shouldHideFixedWeight;
-                // }
+                    // فیلد مخفی ارسال نشه
+                    const weightInput = document.getElementById('weight');
+                    if (weightInput) weightInput.disabled = shouldHideFixedWeight;
+                }
+                // ===============================================================================================================================================
 
                 const counts = countTree(productFeatures);
 
@@ -3445,17 +3479,17 @@
                     return;
                 }
 
-                // const weightInput = target.closest('[data-weight-field]');
+                const weightInput = target.closest('[data-weight-field]');
 
-                // if (weightInput) {
-                //     const value = findValue(weightInput.dataset.valueId);
+                if (weightInput) {
+                    const value = findValue(weightInput.dataset.valueId);
 
-                //     if (value) {
-                //         value.weight = weightInput.value;
-                //     }
+                    if (value) {
+                        value.weight = weightInput.value;
+                    }
 
-                //     return;
-                // }
+                    return;
+                }
 
                 const priceInput = target.closest('[data-price-field]');
 
@@ -3850,7 +3884,10 @@
                     document.getElementById('primary_price').value = product.primary_price ?? '';
                     document.getElementById('secondary_price').value = product.secondary_price ?? '';
                     document.getElementById('brand_id').value = product.brand_id ?? '';
-                    // document.getElementById('weight').value = product.weight ?? '';
+                    document.getElementById('publication_id').value = product.publication_id ?? '';
+                    document.getElementById('writer').value = product.writer ?? '';
+                    document.getElementById('translator').value = product.translator ?? '';
+                    document.getElementById('weight').value = product.weight ?? '';
                     document.getElementById('show_in_home').checked = !!Number(product.show_in_home);
                     document.getElementById('featured').checked = !!Number(product.featured);
                     document.getElementById('is_active').checked = !!Number(product.is_active);

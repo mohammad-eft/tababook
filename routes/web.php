@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DiscuntCodeController;
+use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\StaticUserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Middleware\AuthMiddleware;
@@ -182,6 +183,21 @@ Route::group([
     // Route::post('/', 'search')->name('search');
     Route::get('/', 'page')->name('page');
     Route::post('/getPaginatedFilters', 'getPaginatedFilters')->name('paginatedFilters');
+});
+
+Route::group([
+    'prefix'=>'publication',
+    'controller'=>PublicationController::class,
+    'middleware'=>[AuthMiddleware::class],
+    'as'=>'publication.'
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(AdminMiddleware::class . ':create_publication');
+    Route::Post('/store', 'store')->name('store')->middleware(AdminMiddleware::class . ':create_publication');
+    Route::get('/list', 'list')->name('list')->middleware(AdminMiddleware::class . ':list_publication');
+    Route::get('/edit/{publication}', 'edit')->name('edit')->middleware(AdminMiddleware::class . ':edit_publication');
+    Route::post('/update/{publication}', 'update')->name('update')->middleware(AdminMiddleware::class . ':edit_publication');
+    Route::get('/delete/{publication}', 'delete')->name('delete')->middleware(AdminMiddleware::class . ':delete_publication');
+    Route::get('/single/{publication}', 'single')->name('single')->middleware(AdminMiddleware::class . ':create_publication');
 });
 
 Route::group([

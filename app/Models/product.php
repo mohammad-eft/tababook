@@ -16,6 +16,11 @@ class product extends Model
         'count',
         'show_in_home',
         'weight',
+        'brand_id',
+        'publication_id',
+        'translator',
+        'featured',
+        'is_active',
     ];
 
     public function media()

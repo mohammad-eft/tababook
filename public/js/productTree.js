@@ -78,9 +78,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         value.stock ??
                         '',
 
-                    // weight:
-                    //     value.weight ??
-                    //     '',
+                    weight:
+                        value.weight ??
+                        '',
 
                     open: value.open !== false,
 
@@ -504,12 +504,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const originalName = `${valuePath}[original_price]`;
         const specialName = `${valuePath}[special_price]`;
         const countName = `${valuePath}[count]`;
-        // const weightName = `${valuePath}[weight]`;
+        const weightName = `${valuePath}[weight]`;
 
         const originalValue = escapeHTML(value.originalPrice);
         const specialValue = escapeHTML(value.specialPrice);
         const countValue = escapeHTML(value.count);
-        // const weightValue = escapeHTML(value.weight);
+        const weightValue = escapeHTML(value.weight);
 
         if (value.children.length) {
             return `
@@ -531,11 +531,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     value="${countValue}"
                 >
 
-                <!-- <input
+                <input
                     type="hidden"
-                    name="$ {weightName}"
-                    value="$ {weightValue}"
-                > -->
+                    name="${weightName}"
+                    value="${weightValue}"
+                >
             `;
         }
 
@@ -584,21 +584,21 @@ document.addEventListener('DOMContentLoaded', function () {
                         placeholder="تعداد "
                     >
                 </div>
-                <!--<div>
+                <div>
                     <label>وزن (کیلوگرم)</label>
                     <input
                         type="number"
                         min="0"
                         step="any"
-                        name="$ {weightName}"
-                        value="$ {weightValue}"
+                        name="${weightName}"
+                        value="${weightValue}"
                         data-weight-field
                         data-value-id="$ {value.id}"
                         value="1"
                         class="in-fa"
                         placeholder="1"
                     >
-                </div> -->
+                </div>
 
             </div>
         `;
@@ -1064,7 +1064,7 @@ document.addEventListener('DOMContentLoaded', function () {
             originalPrice: '',
             specialPrice: '',
             count: '0',
-            // weight: '',
+            weight: '',
 
             open: true,
             children: []
@@ -1253,17 +1253,17 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // const weightInput = target.closest('[data-weight-field]');
+        const weightInput = target.closest('[data-weight-field]');
 
-        // if (weightInput) {
-        //     const value = findValue(weightInput.dataset.valueId);
+        if (weightInput) {
+            const value = findValue(weightInput.dataset.valueId);
 
-        //     if (value) {
-        //         value.weight = weightInput.value;
-        //     }
+            if (value) {
+                value.weight = weightInput.value;
+            }
 
-        //     return;
-        // }
+            return;
+        }
 
         const priceInput = target.closest('[data-price-field]');
 

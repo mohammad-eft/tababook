@@ -833,11 +833,13 @@ class ProductController extends Controller
     public function create()
     {
         $categories = category::with('attributes')->get();
+        $publications=publication::all();
         $brands = brand::all();
         return view('admin.product.create', [
             'categories' => $categories,
             'categoriesData' => $this->buildCategoriesData($categories),
             'setting' => homeSetting::document(),
+            'publications' => $publications,
             'brands' => $brands,
         ]);
     }
@@ -867,9 +869,12 @@ class ProductController extends Controller
             'summary' => $request->summary ?? null,
             'count' => $request->count ?? 0,
             'weight' => $weight,
+            'publication_id' => $request->publication_id ?? null,
+            'writer' => $request->writer ?? null,
+            'translator' => $request->translator ?? null,
             'primary_price' => $request->primary_price ?? null,
             'secondary_price' => $request->secondary_price ?? null,
-            'show_in_home' => $request->boolean('show_in_home'),
+            'show_in_home' => $request->show_in_home ?? 0,
             'is_active' => $request->is_active ?? 0,
             'featured' => $request->featured ?? 0,
             'created_at' => now(),
@@ -964,11 +969,13 @@ class ProductController extends Controller
         $setting = homeSetting::document();
         $categories = category::all();
         $brands = brand::all();
+        $publications = publication::all();
         return view('admin.product.index', [
             'products' => $products,
             'categories' => $categories,
             'setting' => $setting,
             'brands' => $brands,
+            'publications' => $publications,
         ]);
     }
 
@@ -983,6 +990,7 @@ class ProductController extends Controller
         $product = product::with([
             'media',
             'categories',
+            'publication',
         ])->findOrFail($product->id);
 
         $product->media->each(function ($media) {
@@ -1025,6 +1033,8 @@ class ProductController extends Controller
         $productData['product_features'] = $productFeatures;
 
         $categories = category::with('attributes')->get();
+        $brands = brand::all();
+        $publications = publication::all();
 
         return response()->json([
             'product' => $productData,
@@ -1034,6 +1044,8 @@ class ProductController extends Controller
             ])->values(),
             'catIds' => $product->categories->pluck('id'),
             'categoriesData' => $this->buildCategoriesData($categories),
+            'brands'=>$brands,
+            'publications'=>$publications
         ]);
     }
 
@@ -1074,6 +1086,9 @@ class ProductController extends Controller
             'description',
             'summary',
             'writer',
+            'translator',
+            'publication_id',
+            'brand_id',
             'count',
             'primary_price',
             'secondary_price',
