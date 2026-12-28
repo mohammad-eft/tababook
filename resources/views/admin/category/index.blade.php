@@ -758,6 +758,118 @@
         .pf-img-remove-btn svg {
             fill: currentColor;
         }
+
+        /* ===== بهبود ظاهر جدول دسته‌بندی ===== */
+
+        .pf-card {
+            border-radius: 20px;
+            border-color: #E9E2D9;
+            box-shadow: 0 8px 30px rgba(52, 75, 67, 0.06);
+        }
+
+        .pf-table-head {
+            background: #F8F7F3;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            color: #718078;
+        }
+
+        .pf-table-row {
+            min-height: 82px;
+            background: #fff;
+            border-bottom: 1px solid #F1EEE8;
+            transition: background .2s ease, box-shadow .2s ease;
+        }
+
+        .pf-table-row:hover {
+            background: #F8FBF8;
+            box-shadow: inset -3px 0 0 #95ADA2;
+        }
+
+        .pf-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            border: 1px solid #EAEDE8;
+            background: #F7F8F5;
+            transition: all .2s ease;
+        }
+
+        .pf-table-row:hover .pf-thumb {
+            border-color: #95ADA2;
+            transform: translateY(-1px);
+        }
+
+        .pf-thumb-placeholder svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .pf-subcat-btn {
+            padding: 7px 12px;
+            border-radius: 9px;
+            background: #EDF3EF;
+            font-size: 11px;
+            transition: all .2s ease;
+        }
+
+        .pf-subcat-btn:hover {
+            background: #DCE8DF;
+            transform: translateY(-1px);
+        }
+
+        .pf-badge-success,
+        .pf-badge-danger {
+            padding: 6px 11px;
+            font-size: 11px;
+            border-radius: 8px;
+        }
+
+        .pf-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            transition: all .2s ease;
+        }
+
+        .pf-action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .pf-subcat-list {
+            border-radius: 14px;
+            padding: 5px;
+            box-shadow: 0 12px 35px rgba(52, 75, 67, .12);
+        }
+
+        .pf-subcat-list li {
+            padding: 11px 12px;
+            border-radius: 8px;
+            border-bottom: none;
+        }
+
+        .pf-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: #4C6B62;
+        }
+
+        /* نمایش بهتر در موبایل */
+        @media (max-width: 768px) {
+            .pf-table-row {
+                min-height: 76px;
+            }
+
+            .pf-thumb {
+                width: 44px;
+                height: 44px;
+            }
+
+            .pf-action-btn {
+                width: 36px;
+                height: 36px;
+            }
+        }
     </style>
 
     {{-- پیام موفقیت --}}
@@ -780,7 +892,8 @@
         <div class="pf-card pf-surface-gradient overflow-hidden">
 
             {{-- هدر --}}
-            <div class="px-5 py-4 flex flex-row justify-between items-center gap-3 flex-wrap pf-header-gradient border-b border-[#F0EAE2]">
+            <div
+                class="px-5 py-4 flex flex-row justify-between items-center gap-3 flex-wrap pf-header-gradient border-b border-[#F0EAE2]">
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 pf-icon-box">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 512 512">
@@ -795,14 +908,13 @@
                 </div>
 
                 <div class="flex items-center gap-2 flex-wrap">
-                    <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#E8E3DA] cursor-pointer hover:border-[#95ADA2] transition-colors">
+                    <span id="selected-count" class="hidden text-xs font-medium pf-badge-primary"></span>
+                    <label
+                        class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#E8E3DA] cursor-pointer hover:border-[#95ADA2] transition-colors">
                         <input type="checkbox" id="all" class="pf-checkbox w-4 h-4">
                         <span class="text-xs pf-text-secondary select-none">انتخاب همه</span>
                     </label>
-                    <span id="selected-count"
-                        class="hidden text-xs font-medium pf-badge-primary"></span>
-                    <button type="button" id="bulk-delete-btn" disabled
-                        class="pf-btn-danger flex items-center gap-1.5">
+                    <button type="button" id="bulk-delete-btn" disabled class="pf-btn-danger flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5 fill-current" viewBox="0 0 448 512">
                             <path
                                 d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z" />
@@ -815,54 +927,76 @@
             {{-- هدر ستون‌ها + ردیف‌ها --}}
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
                 <div class="min-w-[700px]">
-                    <div class="grid grid-cols-12 px-4 py-3 pf-table-head text-[11px] font-bold uppercase tracking-wide">
+                    {{-- <div class="grid grid-cols-12 px-4 py-3 pf-table-head text-[11px] font-bold uppercase tracking-wide">
                         <div class="col-span-1 text-center">#</div>
                         <div class="col-span-4">دسته‌بندی</div>
                         <div class="col-span-3 text-center">زیر دسته‌ها</div>
                         <div class="col-span-2 text-center">نمایش در خانه</div>
                         <div class="col-span-2 text-center">عملیات</div>
-                    </div>
+                    </div> --}}
 
                     <div class="divide-y divide-[#F0EAE2]">
                         @php $i = 1; @endphp
                         @forelse ($categories as $category)
                             <div class="pf-table-row grid grid-cols-12 items-center px-4 py-3 gap-2 row-item">
                                 <div class="col-span-1 flex items-center justify-center gap-2">
-                                    <input type="checkbox" class="check pf-checkbox w-4 h-4"
-                                        name="categories[]" value="{{ $category->id }}">
+                                    <input type="checkbox" class="check pf-checkbox w-4 h-4" name="categories[]"
+                                        value="{{ $category->id }}">
                                     <span class="text-xs pf-text-muted tabular-nums">{{ $i }}</span>
                                 </div>
 
-                                <div class="col-span-4 flex items-center gap-3 min-w-0">
+                                <div class="col-span-4 flex items-center gap-3 min-w-0"
+                                    style="padding-right: {{ ($category->level ?? 0) * 24 }}px;">
+
                                     <div class="pf-thumb w-12 h-12">
                                         @if ($category->image)
-                                            <img class="w-full h-full object-cover" style="transition: transform .3s;"
-                                                onmouseover="this.style.transform='scale(1.1)'"
-                                                onmouseout="this.style.transform='scale(1)'"
+                                            <img class="w-full h-full object-cover"
                                                 src="{{ asset('storage/' . $category->image) }}"
                                                 alt="{{ $category->title }}" loading="lazy">
                                         @else
                                             <span class="pf-thumb-placeholder">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 512 512">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5"
+                                                    viewBox="0 0 512 512">
                                                     <path
-                                                        d="M0 96C0 60.7 28.7 32 64 32H196.1c19.1 0 37.4 7.6 50.9 21.1L289.9 96H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM64 80c-8.8 0-16 7.2-16 16V416c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V160c0-8.8-7.2-16-16-16H289.9c-10.6 0-20.7-4.2-28.3-11.7l-42.9-42.9c-3.8-3.8-8.9-5.4-14.1-5.4H64z" />
+                                                        d="M0 96C0 60.7 28.7 32 64 32H196.1c19.1 0 37.4 7.6 50.9 21.1L289.9 96H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96z" />
                                                 </svg>
                                             </span>
                                         @endif
                                     </div>
-                                    <div class="min-w-0">
-                                        <p class="text-sm font-bold pf-text truncate" title="{{ $category->title }}">
-                                            {{ $category->title }}
+
+                                    <div class="min-w-0 flex-1">
+
+                                        <div class="flex items-center gap-2">
+
+                                            @if (($category->level ?? 0) > 0)
+                                                <span class="text-[#95ADA2] text-sm">└</span>
+                                            @else
+                                                <span class="w-2 h-2 rounded-full bg-[#4C6B62] shrink-0"></span>
+                                            @endif
+
+                                            <p class="text-sm font-bold pf-text truncate" title="{{ $category->title }}">
+                                                {{ $category->title }}
+                                            </p>
+
+                                        </div>
+
+                                        <p class="text-[11px] pf-text-muted mt-1">
+                                            شناسه: {{ $category->id }}
+                                            @if (($category->level ?? 0) > 0)
+                                                <span class="mx-1">•</span>
+                                                سطح {{ $category->level + 1 }}
+                                            @else
+                                                <span class="mx-1">•</span>
+                                                دسته اصلی
+                                            @endif
                                         </p>
-                                        <p class="text-[11px] pf-text-muted mt-0.5">ID: {{ $category->id }}</p>
+
                                     </div>
                                 </div>
 
-                                <div class="col-span-3 flex justify-center relative">
+                                {{-- <div class="col-span-3 flex justify-center relative">
                                     @if ($category->children->isNotEmpty())
-                                        <button type="button"
-                                            class="pf-subcat-btn subCats-btn"
-                                            aria-expanded="false">
+                                        <button type="button" class="pf-subcat-btn subCats-btn" aria-expanded="false">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 448 512">
                                                 <path
                                                     d="M201.4 342.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 274.7 86.6 137.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
@@ -882,10 +1016,10 @@
                                     @else
                                         <span class="text-xs pf-text-muted">—</span>
                                     @endif
-                                </div>
+                                </div> --}}
 
                                 <div class="col-span-2 flex justify-center">
-                                    @if($category->show_in_home==1)
+                                    @if ($category->show_in_home == 1)
                                         <span class="pf-badge-success">
                                             <span class="pf-dot-success"></span>
                                             فعال
@@ -899,7 +1033,7 @@
                                 </div>
 
                                 <div class="col-span-2 flex items-center justify-center gap-1.5">
-                                    @can('access',['single_category'])
+                                    @can('access', ['single_category'])
                                         <button type="button" data-action="show" data-id="{{ $category->id }}" title="مشاهده"
                                             class="pf-action-btn pf-action-view">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current"
@@ -909,7 +1043,7 @@
                                             </svg>
                                         </button>
                                     @endcan
-                                    @can('access',['edit_category'])
+                                    @can('access', ['edit_category'])
                                         <button type="button" data-action="edit" data-id="{{ $category->id }}" title="ویرایش"
                                             class="pf-action-btn pf-action-edit">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current"
@@ -919,7 +1053,7 @@
                                             </svg>
                                         </button>
                                     @endcan
-                                    @can('access',['delete_category'])
+                                    @can('access', ['delete_category'])
                                         <button type="button" data-action="delete" data-id="{{ $category->id }}"
                                             data-title="{{ $category->title }}" title="حذف"
                                             class="pf-action-btn pf-action-delete">
@@ -991,7 +1125,8 @@
                             <div class="flex items-center gap-2 mb-2">
                                 <span class="pf-icon-box w-7 h-7">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 448 512">
-                                        <path d="M0 64C0 28.7 28.7 0 64 0H384c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64z" />
+                                        <path
+                                            d="M0 64C0 28.7 28.7 0 64 0H384c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64z" />
                                     </svg>
                                 </span>
                                 <h4 class="text-xs font-bold pf-text-primary">عنوان</h4>
@@ -1094,7 +1229,8 @@
             <div class="relative w-full max-w-2xl pf-modal max-h-[90vh] overflow-hidden flex flex-col">
 
                 {{-- هدر --}}
-                <div class="flex items-center justify-between gap-3 px-6 py-4 pf-modal-header pf-modal-gradient-accent shrink-0">
+                <div
+                    class="flex items-center justify-between gap-3 px-6 py-4 pf-modal-header pf-modal-gradient-accent shrink-0">
                     <div class="flex items-center gap-3">
                         <span class="pf-modal-icon-circle">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 512 512">
@@ -1127,10 +1263,12 @@
                             <label for="catTitle" class="flex items-center gap-2 mb-3">
                                 <span class="pf-icon-box w-7 h-7">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 448 512">
-                                        <path d="M0 64C0 28.7 28.7 0 64 0H384c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64z" />
+                                        <path
+                                            d="M0 64C0 28.7 28.7 0 64 0H384c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64z" />
                                     </svg>
                                 </span>
-                                <span class="text-xs font-bold pf-text-secondary">عنوان دسته‌بندی <span class="pf-text-danger">*</span></span>
+                                <span class="text-xs font-bold pf-text-secondary">عنوان دسته‌بندی <span
+                                        class="pf-text-danger">*</span></span>
                             </label>
                             <input type="text" name="title" id="catTitle" placeholder="نام دسته را وارد کنید"
                                 required class="pf-input">
@@ -1154,31 +1292,73 @@
                         {{-- والد + تصویر --}}
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="pf-modal-card">
-                                <label for="parent_id" class="flex items-center gap-2 mb-3">
-                                    <span class="pf-icon-box-success w-7 h-7">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 448 512">
-                                            <path
-                                                d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32L109.2 224 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
-                                        </svg>
-                                    </span>
-                                    <span class="text-xs font-bold pf-text-secondary">دسته والد</span>
+                                <label for="editParentSearch" class="mb-2 text-sm font-bold text-[#4C6B62]">
+                                    دسته والد:
                                 </label>
-                                <select name="parent_id" id="parent_id" class="pf-input">
-                                    <option value="0">بدون والد</option>
-                                </select>
+
+                                <div class="relative">
+
+                                    <!-- فیلد جستجو -->
+                                    <div class="relative">
+
+                                        <input type="text" id="editParentSearch" placeholder="جستجوی نام دسته..."
+                                            autocomplete="off"
+                                            class="w-full bg-[#FBF6EF] border border-[#E8E2D9] py-3 pr-11 pl-4 rounded-xl text-sm text-[#29251F] outline-none transition-all focus:border-[#4C6B62] focus:ring-4 focus:ring-[#4C6B62]/10">
+
+                                        <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7B8495]"
+                                            fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+                                            <circle cx="11" cy="11" r="7" />
+                                            <path d="m16 16 4 4" />
+
+                                        </svg>
+
+                                    </div>
+
+                                    <!-- لیست دسته‌ها -->
+                                    <div id="editParentDropdown"
+                                        class="hidden absolute top-full right-0 left-0 mt-2 bg-white border border-[#E8E2D9] rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto">
+
+                                        <!-- گزینه دسته اصلی -->
+                                        <div class="edit-parent-option px-4 py-3 text-sm cursor-pointer hover:bg-[#FBF6EF] transition"
+                                            data-value="0" data-title="">
+                                            <span class="block text-xs text-[#7B8495] mt-1">ایجاد دسته اصلی</span>
+                                        </div>
+
+                                        <!-- دسته‌ها با جاوااسکریپت اضافه می‌شوند -->
+
+                                        <div id="editParentEmpty"
+                                            class="hidden px-4 py-5 text-center text-xs text-[#7B8495]">
+
+                                            دسته‌ای با این نام پیدا نشد.
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- مقدار واقعی که به کنترلر ارسال می‌شود -->
+                                <input type="hidden" name="parent_id" id="edit_parent_id" value="0">
+
+                                <!-- نمایش دسته انتخاب‌شده -->
+                                <div id="editSelectedParent" class="mt-2 text-xs text-[#4C6B62]"></div>
+
                             </div>
 
                             <div class="pf-modal-card">
                                 <label for="image" class="flex items-center gap-2 mb-3">
                                     <span class="pf-icon-box-accent w-7 h-7">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 512 512">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5"
+                                            viewBox="0 0 512 512">
                                             <path
                                                 d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM323.8 202.5c-4.5-6.6-11.9-10.5-19.8-10.5s-15.4 3.9-19.8 10.5l-87 127.6L170.7 297c-4.6-5.7-11.5-9-18.7-9s-14.2 3.3-18.7 9l-64 80c-5.8 7.2-6.9 17.1-2.9 25.4s12.4 13.6 21.6 13.6h96 32H424c8.9 0 17.1-4.9 21.2-12.8s3.6-17.4-1.4-24.7l-120-176zM112 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z" />
                                         </svg>
                                     </span>
                                     <span class="text-xs font-bold pf-text-secondary">تصویر دسته‌بندی</span>
                                 </label>
-                                <input type="file" name="image" id="image" accept="image/*" class="pf-file-input">
+                                <input type="file" name="image" id="image" accept="image/*"
+                                    class="pf-file-input">
                             </div>
                         </div>
 
@@ -1186,7 +1366,8 @@
                         <div id="cat_img" class="relative hidden"></div>
                         <div class="pf-switch-row">
                             <span class="label">نمایش در صفحه اصلی</span>
-                            <input type="checkbox" name="show_in_home" value="1" id="edit_show_in_home" class="pf-checkbox-lg">
+                            <input type="checkbox" name="show_in_home" value="1" id="edit_show_in_home"
+                                class="pf-checkbox-lg">
                         </div>
 
                         {{-- ویژگی‌ها --}}
@@ -1194,7 +1375,8 @@
                             <div class="flex items-center justify-between mb-3">
                                 <div class="flex items-center gap-2">
                                     <span class="pf-icon-box w-7 h-7">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 512 512">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5"
+                                            viewBox="0 0 512 512">
                                             <path
                                                 d="M40 48C26.7 48 16 58.7 16 72v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V72c0-13.3-10.7-24-24-24H40zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zM192 224c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zM192 384c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zM16 232v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V232c0-13.3-10.7-24-24-24H40c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V392c0-13.3-10.7-24-24-24H40z" />
                                         </svg>
@@ -1220,8 +1402,7 @@
                                     <input type="hidden" name="attributes[__i__][id]" class="attr-id">
                                     <input type="text" name="attributes[__i__][key]" placeholder="مثلاً: جنس، سایز..."
                                         class="attr-key" />
-                                    <button type="button"
-                                        class="remove-edit-attribute-btn">
+                                    <button type="button" class="remove-edit-attribute-btn">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5"
                                             viewBox="0 0 448 512">
                                             <path
@@ -1238,7 +1419,8 @@
                 <div class="px-6 py-3 pf-modal-footer flex justify-end gap-2 shrink-0">
                     <button type="button" data-close="edit" class="pf-btn-ghost">انصراف</button>
                     <button type="submit" form="editForm" class="pf-btn-primary flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" style="fill: #fff;" viewBox="0 0 448 512">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" style="fill: #fff;"
+                            viewBox="0 0 448 512">
                             <path
                                 d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V173.3c0-17-6.7-33.3-18.7-45.3L352 50.7C340 38.7 323.7 32 306.7 32H64zm0 96c0-17.7 14.3-32 32-32H288c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V128zM224 288a64 64 0 1 1 0 128 64 64 0 1 1 0-128z" />
                         </svg>
@@ -1444,10 +1626,147 @@
             document.addEventListener('click', e => {
                 const btn = e.target.closest('[data-action]');
                 if (!btn) return;
-                const { action, id, title } = btn.dataset;
+                const {
+                    action,
+                    id,
+                    title
+                } = btn.dataset;
                 if (action === 'show') showCategory(id);
                 if (action === 'edit') editCategory(id);
                 if (action === 'delete') openDeleteConfirm(id, title);
+            });
+
+            /* ═══ دسته والد ═══ */
+            const parentSearch = document.getElementById('editParentSearch'); // کادر جستجو
+            const parentDropdown = document.getElementById('editParentDropdown'); // لیست بازشو
+            const parentInput = document.getElementById('edit_parent_id'); // مقداری که ارسال می‌شود
+            const parentText = document.getElementById('editSelectedParent'); // متن زیر کادر
+            const parentEmpty = document.getElementById('editParentEmpty'); // پیام «پیدا نشد»
+
+            // ۱) ساختن لیست دسته‌ها
+            function renderParentOptions(categories) {
+                // گزینه‌های دفعه قبل را پاک کن
+                const oldOptions = parentDropdown.querySelectorAll('.edit-parent-item');
+                for (const oldOption of oldOptions) {
+                    oldOption.remove();
+                }
+
+                for (const category of categories) {
+                    const option = document.createElement('div');
+                    option.className = 'edit-parent-option edit-parent-item px-4 py-3 text-sm cursor-pointer hover:bg-[#FBF6EF] transition border-t border-[#E8E2D9]/60';
+
+                    // هر سطح 24 پیکسل تورفتگی بیشتر
+                    option.style.paddingRight = (16 + category.level * 24) + 'px';
+
+                    option.setAttribute('data-value', category.id);
+                    option.setAttribute('data-title', category.title);
+
+                    let dotClass = 'w-2 h-2 bg-[#4C6B62]';
+                    let textClass = 'text-[#29251F] font-bold';
+
+                    // ظاهر زیردسته فرق دارد
+                    if (category.level > 0) {
+                        option.classList.add('bg-[#FBF6EF]/50');
+                        dotClass = 'w-1.5 h-1.5 bg-[#95ADA2]';
+                        textClass = 'text-[#7B8495]';
+                    }
+
+                    // escapeHtml جلوی اجرای کد داخل عنوان را می‌گیرد
+                    option.innerHTML =
+                        '<div class="flex items-center gap-2">' +
+                        '<span class="rounded-full ' + dotClass + '"></span>' +
+                        '<span class="' + textClass + '">' + escapeHtml(category.title) + '</span>' +
+                        '</div>';
+
+                    // وقتی روی گزینه کلیک شد
+                    option.addEventListener('click', function() {
+                        selectParent(option);
+                    });
+
+                    parentDropdown.insertBefore(option, parentEmpty);
+                }
+            }
+
+            // ۲) انتخاب یک گزینه
+            function selectParent(option) {
+                const value = option.getAttribute('data-value');
+                const title = option.getAttribute('data-title');
+
+                parentInput.value = value;
+                parentSearch.value = title;
+
+                if (value == 0) {
+                    parentText.textContent = 'دسته اصلی انتخاب شده است.';
+                } else {
+                    parentText.textContent = 'دسته والد انتخاب‌شده: ' + title;
+                }
+
+                parentDropdown.classList.add('hidden');
+            }
+
+            // ۳) جستجو: فقط گزینه‌هایی که متن را دارند نشان بده
+            function filterParents(text) {
+                const keyword = text.trim().toLowerCase();
+                const options = parentDropdown.querySelectorAll('.edit-parent-item');
+                let found = 0;
+
+                for (const option of options) {
+                    const title = option.getAttribute('data-title').toLowerCase();
+
+                    if (title.includes(keyword)) {
+                        option.classList.remove('hidden');
+                        found = found + 1;
+                    } else {
+                        option.classList.add('hidden');
+                    }
+                }
+
+                if (found == 0 && keyword != '') {
+                    parentEmpty.classList.remove('hidden');
+                } else {
+                    parentEmpty.classList.add('hidden');
+                }
+            }
+
+            // گزینه «دسته اصلی» همیشه هست، پس یک بار رویدادش را می‌گذاریم
+            const rootOption = parentDropdown.querySelector('[data-value="0"]');
+            rootOption.addEventListener('click', function() {
+                selectParent(rootOption);
+            });
+
+            // باز کردن لیست با همه گزینه‌ها
+            function openParentList() {
+                parentSearch.select();
+                parentDropdown.classList.remove('hidden');
+                filterParents('');
+            }
+
+            parentSearch.addEventListener('focus', openParentList);
+            parentSearch.addEventListener('click', openParentList);
+
+            // هنگام تایپ، انتخاب قبلی پاک می‌شود
+            parentSearch.addEventListener('input', function() {
+                parentInput.value = 0;
+                parentText.textContent = 'دسته اصلی انتخاب شده است.';
+                parentDropdown.classList.remove('hidden');
+                filterParents(parentSearch.value);
+            });
+
+            // زدن Enter فرم را ارسال نکند
+            parentSearch.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                }
+            });
+
+            // کلیک بیرون از لیست، آن را می‌بندد
+            document.addEventListener('click', function(event) {
+                const clickedSearch = event.target.closest('#editParentSearch');
+                const clickedList = event.target.closest('#editParentDropdown');
+
+                if (!clickedSearch && !clickedList) {
+                    parentDropdown.classList.add('hidden');
+                }
             });
 
             /* ═══ پاپ‌آپ مشاهده ═══ */
@@ -1459,7 +1778,9 @@
                             'X-CSRF-TOKEN': csrfToken,
                             'Accept': 'application/json',
                         },
-                        body: JSON.stringify({ id })
+                        body: JSON.stringify({
+                            id
+                        })
                     })
                     .then(r => r.json())
                     .then(data => {
@@ -1542,7 +1863,9 @@
                             'X-CSRF-TOKEN': csrfToken,
                             'Accept': 'application/json'
                         },
-                        body: JSON.stringify({ id })
+                        body: JSON.stringify({
+                            id
+                        })
                     })
                     .then(r => r.json())
                     .then(data => {
@@ -1591,17 +1914,14 @@
                             imgBox.className = 'relative hidden';
                         }
 
-                        const select = $('#parent_id');
-                        select.innerHTML = '<option value="0">بدون والد</option>';
-                        (data.cats || []).forEach(c => {
-                            if (c.id === cat.id) return;
-                            const opt = document.createElement('option');
-                            opt.value = c.id;
-                            opt.textContent = c.title;
-                            if (c.id === cat.parent_id) opt.selected = true;
-                            select.appendChild(opt);
-                        });
-                        if (!cat.parent_id) select.value = '0';
+                        renderParentOptions(data.cats);
+
+                        // والد فعلی را پیدا و انتخاب کن
+                        let current = parentDropdown.querySelector('[data-value="' + cat.parent_id + '"]');
+                        if (current == null) {
+                            current = rootOption;
+                        }
+                        selectParent(current);
 
                         editAttrList.innerHTML = '';
                         editAttrIndex = 0;

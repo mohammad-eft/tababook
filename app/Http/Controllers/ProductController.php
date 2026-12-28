@@ -128,6 +128,17 @@ class ProductController extends Controller
 
         unset($category);
 
+        // انتقال دسته بدون دسته بندی به اولین جایگاه
+        foreach ($tree as $id => $category) {
+            if (trim($category['name']) == 'بدون دسته بندی') {
+                unset($tree[$id]);
+
+                $tree = [$id => $category] + $tree;
+
+                break;
+            }
+        }
+
         return $tree;
     }
 

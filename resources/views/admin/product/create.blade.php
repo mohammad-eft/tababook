@@ -1288,9 +1288,9 @@
                         $selectedCategories = old('category_ids', []);
 
                         $renderCategories = function ($items, $level = 0) use (&$renderCategories, $selectedCategories) {
-
+                    
                             foreach ($items as $category) {
-
+                                
                                 $hasChildren = !empty($category['children']);
 
                                 $isChecked = in_array(
@@ -1298,83 +1298,83 @@
                                     $selectedCategories
                                 );
 
-                    @endphp
+                            @endphp
 
-                        <div data-category-node
-                            data-category-id="{{ $category['id'] }}"
-                            data-category-title="{{ mb_strtolower($category['name']) }}">
+                                <div data-category-node
+                                    data-category-id="{{ $category['id'] }}"
+                                    data-category-title="{{ mb_strtolower($category['name']) }}">
 
-                            <div class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-[#f8f9fb] transition"
-                                style="padding-right: {{ 8 + ($level * 18) }}px">
+                                    <div class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-[#f8f9fb] transition"
+                                        style="padding-right: {{ 8 + ($level * 18) }}px">
 
-                                {{-- دکمه باز و بسته کردن --}}
-                                @if ($hasChildren)
+                                        {{-- دکمه باز و بسته کردن --}}
+                                        @if ($hasChildren)
 
-                                    <button type="button"
-                                        data-category-toggle
-                                        aria-expanded="false"
-                                        class="flex size-7 flex-none items-center justify-center rounded-lg text-[#87978F] hover:bg-[#E8E3DA]">
+                                            <button type="button"
+                                                data-category-toggle
+                                                aria-expanded="false"
+                                                class="flex size-7 flex-none items-center justify-center rounded-lg text-[#87978F] hover:bg-[#E8E3DA]">
 
-                                        <svg data-category-arrow
-                                            class="size-3.5 transition-transform"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2">
-                                            <path stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                d="m9 18 6-6-6-6" />
-                                        </svg>
+                                                <svg data-category-arrow
+                                                    class="size-3.5 transition-transform"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <path stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        d="m9 18 6-6-6-6" />
+                                                </svg>
 
-                                    </button>
+                                            </button>
 
-                                @else
+                                        @else
 
-                                    <span class="size-7 flex-none"></span>
+                                            <span class="size-7 flex-none"></span>
 
-                                @endif
+                                        @endif
 
-                                {{-- checkbox و عنوان دسته‌بندی --}}
-                                <label class="!mb-0 flex min-w-0 flex-1 cursor-pointer items-center gap-3">
+                                        {{-- checkbox و عنوان دسته‌بندی --}}
+                                        <label class="!mb-0 !flex min-w-0 cursor-pointer items-center gap-3">
 
-                                    <input type="checkbox"
-                                        name="category_ids[]"
-                                        value="{{ $category['id'] }}"
-                                        class="category-checkbox size-4 flex-none accent-[#4C6B62]"
-                                        @checked($isChecked)>
+                                            <input type="checkbox"
+                                                name="category_ids[]"
+                                                value="{{ $category['id'] }}"
+                                                class="category-checkbox size-4 flex-none accent-[#4C6B62]"
+                                                @checked($isChecked)>
 
-                                    <span class="min-w-0 flex-1 truncate text-xs
-                                        {{ $hasChildren ? 'font-bold text-[#465F56]' : 'font-medium text-[#87978F]' }}">
-                                        {{ $category['name'] }}
-                                    </span>
+                                            <span class="min-w-0 flex-1 truncate text-xs
+                                                {{ $hasChildren ? 'font-bold text-[#465F56]' : 'font-medium text-[#87978F]' }}">
+                                                {{ $category['name'] }}
+                                            </span>
 
-                                    <span class="category-check-indicator hidden text-xs font-bold text-[#4C6B62]">
-                                        ✓
-                                    </span>
+                                            <span class="category-check-indicator hidden text-xs font-bold text-[#4C6B62]">
+                                                ✓
+                                            </span>
 
-                                </label>
+                                        </label>
 
-                            </div>
+                                    </div>
 
-                            {{-- زیرمجموعه‌ها --}}
-                            @if ($hasChildren)
+                                    {{-- زیرمجموعه‌ها --}}
+                                    @if ($hasChildren)
 
-                                <div data-category-children class="hidden">
+                                        <div data-category-children class="hidden">
 
-                                    @php
-                                        $renderCategories(
-                                            $category['children'],
-                                            $level + 1
-                                        );
-                                    @endphp
+                                            @php
+                                                $renderCategories(
+                                                    $category['children'],
+                                                    $level + 1
+                                                );
+                                            @endphp
+
+                                        </div>
+
+                                    @endif
 
                                 </div>
 
-                            @endif
-
-                        </div>
-
-                    @php
+                            @php
                             }
                         };
 
