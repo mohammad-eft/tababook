@@ -6,6 +6,7 @@ use App\classes\homeSetting;
 use App\Models\brand;
 use App\Models\category;
 use App\Models\category_product;
+use App\Models\favorite_product;
 use App\Models\package;
 use App\Models\package_attribute;
 use App\Models\product;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Log;
-use App\Models\favorite_product;
+
 class ProductController extends Controller
 {
     /*
@@ -73,22 +74,61 @@ class ProductController extends Controller
         return false;
     }
 
+    // private function buildCategoriesData($categories)
+    // {
+    //     return $categories->mapWithKeys(function ($category) {
+    //         return [
+    //             $category->id => [
+    //                 'name' => $category->title,
+    //                 'attributes' => $category->attributes->map(function ($attribute) {
+    //                     return [
+    //                         'id' => $attribute->id,
+    //                         'key' => $attribute->key,
+    //                         'type' => $attribute->type ?? null,
+    //                     ];
+    //                 })->values(),
+    //             ],
+    //         ];
+    //     });
+    // }
+
     private function buildCategoriesData($categories)
     {
-        return $categories->mapWithKeys(function ($category) {
-            return [
-                $category->id => [
-                    'name' => $category->title,
-                    'attributes' => $category->attributes->map(function ($attribute) {
-                        return [
-                            'id' => $attribute->id,
-                            'key' => $attribute->key,
-                            'type' => $attribute->type ?? null,
-                        ];
-                    })->values(),
-                ],
+        $categoriesData = [];
+
+        foreach ($categories as $category) {
+            $categoriesData[$category->id] = [
+                'id' => $category->id,
+                'name' => $category->title,
+                'parent_id' => $category->parent_id,
+                'attributes' => $category->attributes->map(function ($attribute) {
+                    return [
+                        'id' => $attribute->id,
+                        'key' => $attribute->key,
+                        'type' => $attribute->type ?? null,
+                    ];
+                })->values(),
+                'children' => [],
             ];
-        });
+        }
+
+        $tree = [];
+
+        foreach ($categoriesData as $id => &$category) {
+            if ($category['parent_id'] == null) {
+                $tree[$id] = &$category;
+            } else {
+                $parentId = $category['parent_id'];
+
+                if (isset($categoriesData[$parentId])) {
+                    $categoriesData[$parentId]['children'][$id] = &$category;
+                }
+            }
+        }
+
+        unset($category);
+
+        return $tree;
     }
 
     private function productRules(bool $isUpdate): array
@@ -757,7 +797,7 @@ class ProductController extends Controller
                             'special_price' => $value->special_price,
                             'third_price' => $value->third_price,
                             'count' => (int) ($value->count ?? 0),
-                            'weight' => $value->weight,                      // ← اضافه شد
+                            'weight' => $value->weight,  // ← اضافه شد
                             'is_default' => (bool) ($value->is_default ?? false),
                             'children' => $this->buildFeatureNodes(
                                 $features,
@@ -833,7 +873,7 @@ class ProductController extends Controller
     public function create()
     {
         $categories = category::with('attributes')->get();
-        $publications=publication::all();
+        $publications = publication::all();
         $brands = brand::all();
         return view('admin.product.create', [
             'categories' => $categories,
@@ -848,8 +888,8 @@ class ProductController extends Controller
     {
         // اگر درخت ویژگی هیچ مقداری نداشته باشد، محصول به‌صورت ساده ذخیره می‌شود.
         $productFeatures = $request->input('product_features', []);
-        $isVariableProduct = is_array($productFeatures)
-            && $this->hasProductFeatureValues($productFeatures);
+        $isVariableProduct = is_array($productFeatures) &&
+            $this->hasProductFeatureValues($productFeatures);
         // return $request->all();
         // $validated = $this->validateProductRequest($request, false);
         // return $validated;
@@ -1044,8 +1084,8 @@ class ProductController extends Controller
             ])->values(),
             'catIds' => $product->categories->pluck('id'),
             'categoriesData' => $this->buildCategoriesData($categories),
-            'brands'=>$brands,
-            'publications'=>$publications
+            'brands' => $brands,
+            'publications' => $publications
         ]);
     }
 
@@ -1061,8 +1101,8 @@ class ProductController extends Controller
 
         // اگر درخت ویژگی هیچ مقداری نداشته باشد، محصول پس از ویرایش ساده محسوب می‌شود.
         $productFeatures = $request->input('product_features', []);
-        $isVariableProduct = is_array($productFeatures)
-            && $this->hasProductFeatureValues($productFeatures);
+        $isVariableProduct = is_array($productFeatures) &&
+            $this->hasProductFeatureValues($productFeatures);
 
         $product = product::findOrFail($request->product_id);
 
@@ -1100,8 +1140,8 @@ class ProductController extends Controller
 
         // اگر count ارسال نشده باشد، مقدار قبلی حفظ می‌شود.
         $product->show_in_home = $request->boolean('show_in_home');
-            $product['is_active'] = $request->is_active ?? 0;
-            $product['featured'] = $request->featured ?? 0;
+        $product['is_active'] = $request->is_active ?? 0;
+        $product['featured'] = $request->featured ?? 0;
         $product->save();
 
         // جایگزینی دسته‌بندی‌ها
@@ -1319,7 +1359,7 @@ class ProductController extends Controller
 
     public function deleteAll(Request $request)
     {
-        if(!isset($request->products))
+        if (!isset($request->products))
             return redirect()->back()->with('deleteAllMessage', 'هیچ آیتمی برای حذف وجود ندارد');
         $validated = $request->validate([
             'products' => ['required', 'array', 'min:1'],
@@ -1407,7 +1447,7 @@ class ProductController extends Controller
                 }
 
                 $selectedValue = collect($values)->first(
-                    fn ($value) => !empty($value['is_default'])
+                    fn($value) => !empty($value['is_default'])
                 ) ?? $values[0];
 
                 $children = $selectedValue['children'] ?? [];

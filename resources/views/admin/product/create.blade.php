@@ -1228,6 +1228,193 @@
                     </section>
 
                     <section class="pf-card">
+    <div class="pf-card-head">
+        <h3 class="pf-card-title">دسته‌بندی محصول</h3>
+    </div>
+
+    <div class="relative">
+
+        <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
+
+            {{-- عنوان و تعداد دسته‌بندی‌ها --}}
+            <div class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
+                <span class="text-xs font-bold text-[#465F56]">
+                    همه دسته‌بندی‌ها
+                </span>
+
+                <span id="category-result-count" class="text-[11px] text-[#87978F]">
+                    {{ $categories->count() }} دسته‌بندی
+                </span>
+            </div>
+
+            <div id="category-options" class="max-h-64 overflow-y-auto p-2">
+
+                {{-- جست‌وجوی دسته‌بندی --}}
+                <div class="sticky top-0 z-10 mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">
+
+                    <svg class="size-4 flex-none text-[#87978F]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path stroke-linecap="round" d="m16 16 4 4"></path>
+                    </svg>
+
+                    <input type="search"
+                        id="category-search"
+                        autocomplete="off"
+                        class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
+                        placeholder="جست‌وجوی دسته‌بندی..."
+                        aria-label="جست‌وجوی دسته‌بندی">
+
+                    <button type="button"
+                        id="clear-category-search"
+                        class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
+                        پاک کردن
+                    </button>
+                </div>
+
+                {{-- دسته‌بندی‌های انتخاب‌شده --}}
+                <div id="selected-category-chips"
+                    class="mb-3 flex flex-wrap gap-2"
+                    aria-live="polite">
+                </div>
+
+                {{-- درخت دسته‌بندی‌ها --}}
+                <div id="category-tree">
+
+                    @php
+                        $selectedCategories = old('category_ids', []);
+
+                        $renderCategories = function ($items, $level = 0) use (&$renderCategories, $selectedCategories) {
+
+                            foreach ($items as $category) {
+
+                                $hasChildren = !empty($category['children']);
+
+                                $isChecked = in_array(
+                                    $category['id'],
+                                    $selectedCategories
+                                );
+
+                    @endphp
+
+                        <div data-category-node
+                            data-category-id="{{ $category['id'] }}"
+                            data-category-title="{{ mb_strtolower($category['name']) }}">
+
+                            <div class="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-[#f8f9fb] transition"
+                                style="padding-right: {{ 8 + ($level * 18) }}px">
+
+                                {{-- دکمه باز و بسته کردن --}}
+                                @if ($hasChildren)
+
+                                    <button type="button"
+                                        data-category-toggle
+                                        aria-expanded="false"
+                                        class="flex size-7 flex-none items-center justify-center rounded-lg text-[#87978F] hover:bg-[#E8E3DA]">
+
+                                        <svg data-category-arrow
+                                            class="size-3.5 transition-transform"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2">
+                                            <path stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="m9 18 6-6-6-6" />
+                                        </svg>
+
+                                    </button>
+
+                                @else
+
+                                    <span class="size-7 flex-none"></span>
+
+                                @endif
+
+                                {{-- checkbox و عنوان دسته‌بندی --}}
+                                <label class="!mb-0 flex min-w-0 flex-1 cursor-pointer items-center gap-3">
+
+                                    <input type="checkbox"
+                                        name="category_ids[]"
+                                        value="{{ $category['id'] }}"
+                                        class="category-checkbox size-4 flex-none accent-[#4C6B62]"
+                                        @checked($isChecked)>
+
+                                    <span class="min-w-0 flex-1 truncate text-xs
+                                        {{ $hasChildren ? 'font-bold text-[#465F56]' : 'font-medium text-[#87978F]' }}">
+                                        {{ $category['name'] }}
+                                    </span>
+
+                                    <span class="category-check-indicator hidden text-xs font-bold text-[#4C6B62]">
+                                        ✓
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            {{-- زیرمجموعه‌ها --}}
+                            @if ($hasChildren)
+
+                                <div data-category-children class="hidden">
+
+                                    @php
+                                        $renderCategories(
+                                            $category['children'],
+                                            $level + 1
+                                        );
+                                    @endphp
+
+                                </div>
+
+                            @endif
+
+                        </div>
+
+                    @php
+                            }
+                        };
+
+                        $renderCategories($categoriesData);
+                    @endphp
+
+                </div>
+
+                {{-- پیام عدم وجود نتیجه --}}
+                <p id="category-no-results"
+                    class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
+                    دسته‌بندی‌ای با این عبارت پیدا نشد.
+                </p>
+
+            </div>
+        </div>
+
+        {{-- Select مخفی برای سازگاری با اسکریپت قبلی --}}
+        <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true">
+
+            @foreach ($categories as $category)
+
+                <option value="{{ $category->id }}"
+                    @if (in_array($category->id, old('category_ids', []))) selected @endif>
+                    {{ $category->title }}
+                </option>
+
+            @endforeach
+
+        </select>
+
+    </div>
+
+    @error('category_ids')
+        <span class="pf-error">{{ $message }}</span>
+    @enderror
+
+</section>
+
+                    <section class="pf-card">
                         <div class="pf-card-head relative">
                             <div>
                                 <h3 class="pf-card-title">معرفی محصول</h3>
@@ -1329,75 +1516,6 @@
 
                 {{-- سایدبار تنظیمات --}}
                 <aside class="min-w-0 space-y-5 xl:col-span-1">
-                    <section class="pf-card">
-                        <div class="pf-card-head">
-                            <h3 class="pf-card-title">دسته‌بندی محصول</h3>
-                        </div>
-                        <div class="relative">
-
-                            <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
-                                <div
-                                    class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
-                                    <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>
-                                    <span id="category-result-count" class="text-[11px] text-[#87978F]">
-                                        {{ $categories->count() }} دسته‌بندی
-                                    </span>
-                                </div>
-                                <div id="category-options" class="max-h-64 overflow-y-auto p-2">
-                                    <div
-                                        class="mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10 sticky top-0 z-2">
-                                        <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
-                                            <circle cx="11" cy="11" r="7"></circle>
-                                            <path stroke-linecap="round" d="m16 16 4 4"></path>
-                                        </svg>
-                                        <input type="search" id="category-search" autocomplete="off"
-                                            class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
-                                            placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">
-                                        <button type="button" id="clear-category-search"
-                                            class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
-                                            پاک کردن
-                                        </button>
-                                    </div>
-                                    {{-- min-h-8 --}}
-                                    <div id="selected-category-chips" class="mb-3 flex flex-wrap gap-2"
-                                        aria-live="polite">
-                                    </div>
-                                    @foreach ($categories as $category)
-                                        <label data-category-option
-                                            data-category-title="{{ mb_strtolower($category->title) }}"
-                                            class="!mb-0 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-[#f8f9fb]">
-                                            <input type="checkbox" name="category_ids[]" value="{{ $category->id }}"
-                                                class="category-checkbox size-4 flex-none accent-[#4C6B62]"
-                                                @if (in_array($category->id, old('category_ids', []))) checked @endif>
-                                            <span class="min-w-0 flex-1 truncate text-xs font-medium text-[#465F56]">
-                                                {{ $category->title }}
-                                            </span>
-                                            <span
-                                                class="category-check-indicator hidden text-xs font-bold text-[#4C6B62]">✓</span>
-                                        </label>
-                                    @endforeach
-                                    <p id="category-no-results"
-                                        class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
-                                        دسته‌بندی‌ای با این عبارت پیدا نشد.
-                                    </p>
-                                </div>
-                            </div>
-
-                            {{-- این select برای سازگاری با اسکریپت قبلی ویژگی‌ها حفظ شده است. --}}
-                            <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true">
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}" @if (in_array($category->id, old('category_ids', []))) selected @endif>
-                                        {{ $category->title }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        @error('category_ids')
-                            <span class="pf-error">{{ $message }}</span>
-                        @enderror
-                    </section>
-
                     <section class="pf-card">
                         <div class="pf-card-head">
                             <div>
@@ -2017,6 +2135,300 @@
             });
         })();
     </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const categoryTree = document.getElementById('category-tree');
+    const categorySearch = document.getElementById('category-search');
+    const clearSearch = document.getElementById('clear-category-search');
+    const selectedChips = document.getElementById('selected-category-chips');
+    const hiddenSelect = document.getElementById('category_ids');
+    const resultCount = document.getElementById('category-result-count');
+    const noResults = document.getElementById('category-no-results');
+
+    const checkboxes = categoryTree.querySelectorAll('.category-checkbox');
+
+    // باز و بسته کردن دسته‌بندی‌ها
+    categoryTree.addEventListener('click', function (event) {
+
+        const button = event.target.closest('[data-category-toggle]');
+
+        if (!button) {
+            return;
+        }
+
+        const node = button.closest('[data-category-node]');
+        const children = node.querySelector('[data-category-children]');
+        const arrow = button.querySelector('[data-category-arrow]');
+
+        children.classList.toggle('hidden');
+
+        const isOpen = !children.classList.contains('hidden');
+
+        arrow.classList.toggle('rotate-90', isOpen);
+
+        button.setAttribute('aria-expanded', isOpen);
+
+    });
+
+    // هماهنگ کردن Select مخفی با checkboxها
+    function updateHiddenSelect() {
+
+        checkboxes.forEach(function (checkbox) {
+
+            const option = hiddenSelect.querySelector(
+                'option[value="' + checkbox.value + '"]'
+            );
+
+            if (option) {
+                option.selected = checkbox.checked;
+            }
+
+        });
+
+        hiddenSelect.dispatchEvent(
+            new Event('change', { bubbles: true })
+        );
+
+    }
+
+    // بروزرسانی علامت انتخاب
+    function updateIndicators() {
+
+        checkboxes.forEach(function (checkbox) {
+
+            const label = checkbox.closest('label');
+
+            const indicator = label.querySelector(
+                '.category-check-indicator'
+            );
+
+            indicator.classList.toggle('hidden', !checkbox.checked);
+
+        });
+
+    }
+
+    // بروزرسانی چیپ‌های انتخاب‌شده
+    function updateChips() {
+
+        selectedChips.innerHTML = '';
+
+        checkboxes.forEach(function (checkbox) {
+
+            if (!checkbox.checked) {
+                return;
+            }
+
+            const node = checkbox.closest('[data-category-node]');
+
+            const title = node.dataset.categoryTitle;
+
+            const chip = document.createElement('span');
+
+            chip.className =
+                'inline-flex items-center gap-2 rounded-lg bg-[#f8f9fb] px-2.5 py-1.5 text-xs font-medium text-[#465F56]';
+
+            const name = document.createElement('span');
+
+            name.textContent = title;
+
+            const removeButton = document.createElement('button');
+
+            removeButton.type = 'button';
+            removeButton.dataset.categoryId = checkbox.value;
+            removeButton.textContent = '×';
+
+            removeButton.className =
+                'font-bold text-[#87978F] hover:text-red-500';
+
+            chip.appendChild(name);
+            chip.appendChild(removeButton);
+
+            selectedChips.appendChild(chip);
+
+        });
+
+    }
+
+    // بروزرسانی اطلاعات انتخاب‌ها
+    function updateSelection() {
+
+        updateHiddenSelect();
+
+        updateIndicators();
+
+        updateChips();
+
+    }
+
+    // حذف انتخاب از طریق چیپ
+    selectedChips.addEventListener('click', function (event) {
+
+        const button = event.target.closest('[data-category-id]');
+
+        if (!button) {
+            return;
+        }
+
+        const categoryId = button.dataset.categoryId;
+
+        checkboxes.forEach(function (checkbox) {
+
+            if (checkbox.value === categoryId) {
+                checkbox.checked = false;
+            }
+
+        });
+
+        updateSelection();
+
+    });
+
+    // تغییر checkboxها
+    categoryTree.addEventListener('change', function (event) {
+
+        if (event.target.classList.contains('category-checkbox')) {
+            updateSelection();
+        }
+
+    });
+
+    // جست‌وجوی دسته‌بندی‌ها
+    function filterCategory(node, searchText) {
+
+        const title = node.dataset.categoryTitle;
+
+        const isMatch = title.includes(searchText);
+
+        const childrenBox = node.querySelector(
+            ':scope > [data-category-children]'
+        );
+
+        let childMatch = false;
+
+        if (childrenBox) {
+
+            const children = childrenBox.querySelectorAll(
+                ':scope > [data-category-node]'
+            );
+
+            children.forEach(function (child) {
+
+                const found = filterCategory(child, searchText);
+
+                if (found) {
+                    childMatch = true;
+                }
+
+            });
+
+        }
+
+        const shouldShow = isMatch || childMatch;
+
+        node.hidden = !shouldShow;
+
+        if (childrenBox) {
+
+            const button = node.querySelector(
+                ':scope > div [data-category-toggle]'
+            );
+
+            const arrow = button
+                ? button.querySelector('[data-category-arrow]')
+                : null;
+
+            if (searchText !== '' && childMatch) {
+
+                childrenBox.classList.remove('hidden');
+
+                if (button) {
+                    button.setAttribute('aria-expanded', 'true');
+                }
+
+                if (arrow) {
+                    arrow.classList.add('rotate-90');
+                }
+
+            } else if (searchText === '') {
+
+                childrenBox.classList.add('hidden');
+
+                if (button) {
+                    button.setAttribute('aria-expanded', 'false');
+                }
+
+                if (arrow) {
+                    arrow.classList.remove('rotate-90');
+                }
+
+            }
+
+        }
+
+        return shouldShow;
+
+    }
+
+    // اجرای جست‌وجو
+    function searchCategories() {
+
+        const searchText = categorySearch.value.trim().toLowerCase();
+
+        let totalResults = 0;
+
+        const rootCategories = categoryTree.querySelectorAll(
+            ':scope > [data-category-node]'
+        );
+
+        rootCategories.forEach(function (category) {
+
+            filterCategory(category, searchText);
+
+        });
+
+        checkboxes.forEach(function (checkbox) {
+
+            const node = checkbox.closest('[data-category-node]');
+
+            if (node.dataset.categoryTitle.includes(searchText)) {
+                totalResults++;
+            }
+
+        });
+
+        resultCount.textContent = totalResults + ' دسته‌بندی';
+
+        noResults.classList.toggle('hidden', totalResults !== 0);
+
+        clearSearch.classList.toggle('hidden', searchText === '');
+
+    }
+
+    // تایپ در جست‌وجو
+    categorySearch.addEventListener('input', searchCategories);
+
+    // پاک کردن جست‌وجو
+    clearSearch.addEventListener('click', function () {
+
+        categorySearch.value = '';
+
+        searchCategories();
+
+        categorySearch.focus();
+
+    });
+
+    // اجرای اولیه
+    updateSelection();
+
+    searchCategories();
+
+});
+</script>
 
 
 
