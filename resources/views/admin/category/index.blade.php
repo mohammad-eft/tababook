@@ -888,7 +888,7 @@
         </div>
     @endif
 
-    <div class="w-11/12 mx-auto pb-6">
+    <div class="w-full lg:w-11/12 mx-auto pb-6">
         <div class="pf-card pf-surface-gradient overflow-hidden">
 
             {{-- هدر --}}
