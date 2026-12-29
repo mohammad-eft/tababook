@@ -707,7 +707,7 @@ class ProductController extends Controller
         array $features,
         ?int $parentValueId = null
     ): void {
-        Log::info($features);
+       
         foreach ($features as $featureIndex => $featureData) {
             $featureId = DB::table('product_features')->insertGetId([
                 'product_id' => $productId,
@@ -724,6 +724,7 @@ class ProductController extends Controller
                 $originalPrice = $valueData['original_price'] ?? null;
                 $specialPrice = $valueData['special_price'] ?? null;
                 $weight = $valueData['weight'] ?? null;
+                $secondaryWeight = $valueData['secondary_weight'] ?? null;
 
                 $valueId = DB::table('product_feature_values')->insertGetId([
                     'product_feature_id' => $featureId,
@@ -736,6 +737,7 @@ class ProductController extends Controller
                     ) ? $specialPrice : null,
                     'count' => (int) ($valueData['count'] ?? 0),
                     'weight' => ($weight !== '' && $weight !== null) ? $weight : null,
+                    'secondary_weight' => filled($secondaryWeight) ? $secondaryWeight : null,
                     'is_default' => filter_var(
                         $valueData['is_default'] ?? false,
                         FILTER_VALIDATE_BOOLEAN
@@ -809,6 +811,7 @@ class ProductController extends Controller
                             'third_price' => $value->third_price,
                             'count' => (int) ($value->count ?? 0),
                             'weight' => $value->weight,  // ← اضافه شد
+                            'secondary_weight' => $value->secondary_weight,
                             'is_default' => (bool) ($value->is_default ?? false),
                             'children' => $this->buildFeatureNodes(
                                 $features,
@@ -1114,6 +1117,16 @@ class ProductController extends Controller
         $productData['product_features'] = $productFeatures;
 
         $categories = category::with('attributes')->get();
+        // ویژگی‌های پدر، پدربزرگ و ... به هر دسته اضافه می‌شود
+        $this->addParentAttributes($categories);
+
+        // لیست تخت با کلید آیدی دسته
+        $categoriesData = $categories->keyBy('id')->map(fn($category) => [
+            'id' => $category->id,
+            'name' => $category->title,
+            'parent_id' => $category->parent_id,
+            'attributes' => $category->attributes->values(),
+        ]);
         $brands = brand::all();
         $publications = publication::all();
 
@@ -1124,7 +1137,7 @@ class ProductController extends Controller
                 'title' => $category->title,
             ])->values(),
             'catIds' => $product->categories->pluck('id'),
-            'categoriesData' => $this->buildCategoriesData($categories),
+            'categoriesData' => $categoriesData,
             'brands' => $brands,
             'publications' => $publications
         ]);
@@ -1171,6 +1184,9 @@ class ProductController extends Controller
             'publication_id',
             'brand_id',
             'count',
+            'weight',
+            'secondary_weight',
+            'about_writer',
             'primary_price',
             'secondary_price',
         ] as $field) {
@@ -1181,6 +1197,7 @@ class ProductController extends Controller
 
         // اگر count ارسال نشده باشد، مقدار قبلی حفظ می‌شود.
         $product->show_in_home = $request->boolean('show_in_home');
+        $product['buy_with_old_price'] = $request->buy_with_old_price ?? 0;
         $product['is_active'] = $request->is_active ?? 0;
         $product['featured'] = $request->featured ?? 0;
         $product->save();

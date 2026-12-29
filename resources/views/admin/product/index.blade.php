@@ -140,7 +140,7 @@
                             <th scope="col" class="w-[22%] px-4 py-4">عنوان محصول</th>
                             <th scope="col" class="w-28 px-4 py-4 text-center">تصویر</th>
                             <th scope="col" class="w-[25%] px-4 py-4">خلاصه</th>
-                            <th scope="col" class="w-[22%] px-4 py-4">قیمت‌ها</th>
+                            <th scope="col" class="w-[22%] px-4 py-4">قیمت (تومان)</th>
                             <th scope="col" class="w-[22%] px-4 py-4">دسته‌بندی‌ها</th>
                             <th scope="col" class="w-36 px-4 py-4 text-center">عملیات</th>
                         </tr>
@@ -194,13 +194,13 @@
                                     @endphp
                                     <div class="space-y-1 text-xs">
                                         @if ($listPrimaryPrice !== null && $listPrimaryPrice !== '')
-                                            <div class="text-slate-500">اصلی: <span class="tabular-nums">{{ number_format((float) $listPrimaryPrice) }}</span> تومان</div>
+                                            <div class="text-slate-500">اصلی: <span class="tabular-nums in-fa">{{ number_format((float) $listPrimaryPrice) }}</span></div>
                                         @endif
                                         @if ($listSecondaryPrice !== null && $listSecondaryPrice !== '')
-                                            <div class="text-slate-500">تخفیف خورده: <span class="tabular-nums">{{ number_format((float) $listSecondaryPrice) }}</span> تومان</div>
+                                            <div class="text-slate-500">تخفیف خورده: <span class="tabular-nums in-fa">{{ number_format((float) $listSecondaryPrice) }}</span></div>
                                         @endif
                                         @if ($listThirdPrice !== null && $listThirdPrice !== '')
-                                            <div class="text-slate-500">ویژه: <span class="tabular-nums">{{ number_format((float) $listThirdPrice) }}</span> تومان</div>
+                                            <div class="text-slate-500">ویژه: <span class="tabular-nums in-fa">{{ number_format((float) $listThirdPrice) }}</span></div>
                                         @endif
                                         @if (($listPrimaryPrice === null || $listPrimaryPrice === '') && ($listSecondaryPrice === null || $listSecondaryPrice === '') && ($listThirdPrice === null || $listThirdPrice === ''))
                                             <span class="text-slate-400">استعلام قیمت</span>
@@ -1554,6 +1554,57 @@
                     </section>
 
                     <section class="pf-card">
+                        <div class="pf-card-head">
+                            <div>
+                                <h3 class="pf-card-title">دسته‌بندی محصول</h3>
+                                <p class="pf-card-desc">محصول را در دسته‌های مرتبط قرار دهید.</p>
+                            </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 5.75A1.75 1.75 0 0 1 5.75 4h4.5L12 6h6.25A1.75 1.75 0 0 1 20 7.75v10.5A1.75 1.75 0 0 1 18.25 20h-12.5A1.75 1.75 0 0 1 4 18.25z" />
+                                </svg></span>
+                        </div>
+                        <div class="relative">
+                                    <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
+                                        <div class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
+                                            <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>
+                                            <span id="category-result-count" class="text-[11px] text-[#87978F]"></span>
+                                        </div>
+                                        <div id="category-options" class="max-h-74 overflow-y-auto p-2">
+                                            <div class="sticky top-0 z-10 mb-3 flex items-center gap-2 rounded-xl border border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">
+                                                <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <circle cx="11" cy="11" r="7"></circle>
+                                                    <path stroke-linecap="round" d="m16 16 4 4"></path>
+                                                </svg>
+                                                <input type="search" id="category-search" autocomplete="off"
+                                                    class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
+                                                    placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">
+                                                <button type="button" id="clear-category-search"
+                                                    class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
+                                                    پاک کردن
+                                                </button>
+                                            </div>
+
+                                            <div id="selected-category-chips" class="mb-3 flex flex-wrap gap-2" aria-live="polite"></div>
+
+                                            {{-- درخت بعد از دریافت اطلاعات محصول با AJAX ساخته می‌شود --}}
+                                            <div id="category-tree"></div>
+
+                                            <p id="category-no-results" class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
+                                                دسته‌بندی‌ای با این عبارت پیدا نشد.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {{-- این select برای سازگاری با اسکریپت ویژگی‌ها حفظ شده است. --}}
+                                    <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true"></select>
+                                </div>
+                        @error('category_ids')
+                            <span class="pf-error">{{ $message }}</span>
+                        @enderror
+                    </section>
+
+                    <section class="pf-card">
                         <div class="pf-card-head relative">
                             <div>
                                 <h3 class="pf-card-title">معرفی محصول</h3>
@@ -1655,71 +1706,7 @@
 
                 {{-- سایدبار تنظیمات --}}
                         <aside class="min-w-0 space-y-5 xl:col-span-1">
-                            <section class="pf-card">
-                                <div class="pf-card-head">
-                                    <div>
-                                        <h3 class="pf-card-title">دسته‌بندی محصول</h3>
-                                        <p class="pf-card-desc">محصول را در دسته‌های مرتبط قرار دهید.</p>
-                                    </div><span class="pf-icon"><svg class="size-5" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="1.8">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M4 5.75A1.75 1.75 0 0 1 5.75 4h4.5L12 6h6.25A1.75 1.75 0 0 1 20 7.75v10.5A1.75 1.75 0 0 1 18.25 20h-12.5A1.75 1.75 0 0 1 4 18.25z" />
-                                        </svg></span>
-                                </div>
-                                <div class="relative">
-                                    <div
-                                        class="mb-3 flex items-center gap-2 rounded-xl border border-[#E8E3DA] bg-[#FBF6EF] px-3 py-2.5 focus-within:border-[#95ADA2] focus-within:ring-4 focus-within:ring-[#4C6B62]/10">
-                                        <svg class="size-4 flex-none text-[#87978F]" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
-                                            <circle cx="11" cy="11" r="7"></circle>
-                                            <path stroke-linecap="round" d="m16 16 4 4"></path>
-                                        </svg>
-                                        <input type="search" id="category-search" autocomplete="off"
-                                            class="!border-0 !bg-transparent !p-0 !shadow-none !ring-0"
-                                            placeholder="جست‌وجوی دسته‌بندی..." aria-label="جست‌وجوی دسته‌بندی">
-                                        <button type="button" id="clear-category-search"
-                                            class="hidden flex-none rounded-lg px-2 py-1 text-xs font-bold text-[#4C6B62] hover:bg-white">
-                                            پاک کردن
-                                        </button>
-                                    </div>
-
-                                    <div id="selected-category-chips" class="mb-3 flex min-h-8 flex-wrap gap-2"
-                                        aria-live="polite">
-                                        <span id="category-empty-selection" class="text-xs text-[#A6ADA6]">
-                                            هنوز دسته‌بندی‌ای انتخاب نشده است.
-                                        </span>
-                                    </div>
-
-                                    <div class="overflow-hidden rounded-xl border border-[#E8E3DA] bg-white">
-                                        <div
-                                            class="flex items-center justify-between border-b border-[#F0EAE2] bg-[#FCF9F4] px-3 py-2.5">
-                                            <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>
-                                            <span id="category-result-count" class="text-[11px] text-[#87978F]">
-                                                دسته‌بندی‌ها
-                                            </span>
-                                        </div>
-                                        <div id="category-options" class="max-h-64 overflow-y-auto p-2">
-                                            {{-- گزینه‌ها پس از دریافت اطلاعات محصول از AJAX ساخته می‌شوند. --}}
-                                            <p id="category-no-results"
-                                                class="hidden px-3 py-8 text-center text-xs text-[#87978F]">
-                                                دسته‌بندی‌ای با این عبارت پیدا نشد.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <p class="pf-hint mt-2">
-                                        می‌توانید نام دسته‌بندی را جست‌وجو کنید و چند مورد را هم‌زمان انتخاب کنید.
-                                    </p>
-
-                                    {{-- این select برای سازگاری با اسکریپت قبلی ویژگی‌ها حفظ شده است. --}}
-                                    <select id="category_ids" multiple hidden tabindex="-1" aria-hidden="true">
-
-                                    </select>
-                                </div>
-                                @error('category_ids')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </section>
+                            
 
                             <section class="pf-card">
                                 <div class="pf-card-head">
@@ -1738,7 +1725,7 @@
                                             name="buy_with_old_price" value="1"
                                             id="buy_with_old_price"><span></span><span></span></label>
                                 </div>
-                                <div class="flex items-center justify-between gap-3 rounded-xl bg-[#FBF6EF] p-3"><span
+                                <div class="flex items-center justify-between gap-3 rounded-xl bg-[#FBF6EF] p-3 mt-3"><span
                                         class="text-sm font-bold text-[#465F56]">نمایش در صفحه اصلی</span><label
                                         for="show_in_home" class="pf-switch mb-0"><input type="checkbox"
                                             name="show_in_home" value="1"
@@ -1814,7 +1801,7 @@
                                 </div>
                                 <div class="space-y-4">
                                     <div><label for="primary_price">قیمت اصلی</label><input type="number"
-                                            name="primary_price" id="primary_price" min="0" value=""
+                                            name="primary_price" class="in-fa" id="primary_price" min="0" value=""
                                             placeholder="مبلغ به تومان">
                                         @error('primary_price')
                                             <span class="pf-error">{{ $message }}</span>
@@ -1823,7 +1810,7 @@
                                             برای محصولاتی که نیاز به استعلام قیمت دارند، این فیلد را خالی بگذارید.</p>
                                     </div>
                                     <div><label for="secondary_price">قیمت تخفیف خورده</label><input type="number"
-                                            name="secondary_price" id="secondary_price" min="0" value=""
+                                            name="secondary_price" class="in-fa" id="secondary_price" min="0" value=""
                                             placeholder="مبلغ به تومان">
                                         @error('secondary_price')
                                             <span class="pf-error">{{ $message }}</span>
@@ -1886,9 +1873,9 @@
                 <div><label class="mb-2 block text-xs">تعداد</label><input type="number" class="package-count"
                         min="1" value="1" required></div>
                 <div><label class="mb-2 block text-xs">قیمت اصلی</label><input type="number"
-                        class="package-primary-price" min="0" placeholder="قیمت اصلی"></div>
+                        class="package-primary-price in-fa" min="0" placeholder="قیمت اصلی"></div>
                 <div><label class="mb-2 block text-xs">قیمت تخفیف خورده</label><input type="number"
-                        class="package-secondary-price" min="0" placeholder="قیمت تخفیف خورده"></div>
+                        class="package-secondary-price in-fa" min="0" placeholder="قیمت تخفیف خورده"></div>
             </div>
             <div class="package-attributes-section border-t border-[#E8E3DA] pt-4">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -1911,128 +1898,246 @@
             const root = document.querySelector('#editFormPopup .product-form-shell');
             if (!root) return;
 
+            const tree = root.querySelector('#category-tree');
             const searchInput = root.querySelector('#category-search');
-            const clearSearchButton = root.querySelector('#clear-category-search');
-            const getOptionLabels = () => Array.from(root.querySelectorAll('[data-category-option]'));
-            const getCheckboxes = () => Array.from(root.querySelectorAll('.category-checkbox'));
-            const chipsContainer = root.querySelector('#selected-category-chips');
-            const emptySelection = root.querySelector('#category-empty-selection');
+            const clearButton = root.querySelector('#clear-category-search');
+            const chips = root.querySelector('#selected-category-chips');
+            const hiddenSelect = root.querySelector('#category_ids');
             const resultCount = root.querySelector('#category-result-count');
             const noResults = root.querySelector('#category-no-results');
-            const compatibilitySelect = root.querySelector('#category_ids');
 
-            function updateSelectedCategories() {
-                const selected = getCheckboxes().filter(input => input.checked);
-                chipsContainer.querySelectorAll('.category-chip').forEach(chip => chip.remove());
-                emptySelection.classList.toggle('hidden', selected.length > 0);
+            const getCheckboxes = () => Array.from(tree.querySelectorAll('.category-checkbox'));
+            const childNodes = box => Array.from(box.children).filter(el => el.matches('[data-category-node]'));
 
-                selected.forEach(input => {
-                    const label = input.closest('[data-category-option]');
-                    const title = label.querySelector('span.flex-1').textContent.trim();
+            // باز یا بسته کردن زیرمجموعه‌های یک دسته
+            function setOpen(node, open) {
+                const box = node.querySelector(':scope > [data-category-children]');
+                if (!box) return;
+
+                box.classList.toggle('hidden', !open);
+
+                const button = node.querySelector(':scope > div [data-category-toggle]');
+                button.setAttribute('aria-expanded', open);
+                button.querySelector('[data-category-arrow]').classList.toggle('rotate-180', open);
+            }
+
+            function updateSelection() {
+                chips.innerHTML = '';
+
+                getCheckboxes().forEach(checkbox => {
+                    const option = hiddenSelect.querySelector(`option[value="${checkbox.value}"]`);
+                    if (option) option.selected = checkbox.checked;
+
+                    checkbox.closest('label').querySelector('.category-check-indicator')
+                        .classList.toggle('hidden', !checkbox.checked);
+
+                    if (!checkbox.checked) return;
+
                     const chip = document.createElement('span');
-                    chip.className = 'category-chip';
-                    const chipText = document.createElement('span');
-                    chipText.textContent = title;
-                    const removeButton = document.createElement('button');
-                    removeButton.type = 'button';
-                    removeButton.setAttribute('aria-label', 'حذف ' + title);
-                    removeButton.textContent = '×';
-                    removeButton.addEventListener('click', function() {
-                        input.checked = false;
-                        input.dispatchEvent(new Event('change', {
-                            bubbles: true
-                        }));
-                    });
-                    chip.append(chipText, removeButton);
-                    chipsContainer.appendChild(chip);
+                    chip.className =
+                        'inline-flex items-center gap-2 rounded-lg bg-[#f8f9fb] px-2.5 py-1.5 text-xs font-medium text-[#465F56]';
+
+                    const name = document.createElement('span');
+                    name.textContent = checkbox.dataset.title;
+
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.dataset.categoryId = checkbox.value;
+                    remove.className = 'font-bold text-[#87978F] hover:text-red-500';
+                    remove.textContent = '×';
+
+                    chip.append(name, remove);
+                    chips.appendChild(chip);
                 });
 
-                Array.from(compatibilitySelect.options).forEach(option => {
-                    option.selected = selected.some(input => input.value === option.value);
-                });
-                compatibilitySelect.dispatchEvent(new Event('change', {
+                // اسکریپت ویژگی‌ها به تغییر این select گوش می‌دهد
+                hiddenSelect.dispatchEvent(new Event('change', {
                     bubbles: true
                 }));
-
-                getOptionLabels().forEach(label => {
-                    const input = label.querySelector('.category-checkbox');
-                    const indicator = label.querySelector('.category-check-indicator');
-                    label.classList.toggle('is-selected', input.checked);
-                    indicator.classList.toggle('hidden', !input.checked);
-                });
-                resultCount.textContent = selected.length + ' مورد انتخاب شده';
             }
 
-            function filterCategories() {
-                const query = (searchInput.value || '').trim().toLocaleLowerCase('fa');
-                let visibleCount = 0;
-                getOptionLabels().forEach(label => {
-                    const title = (label.dataset.categoryTitle || '').toLocaleLowerCase('fa');
-                    const matches = !query || title.includes(query);
-                    label.classList.toggle('hidden', !matches);
-                    if (matches) visibleCount++;
-                });
-                noResults.classList.toggle('hidden', visibleCount !== 0);
-                clearSearchButton.classList.toggle('hidden', query.length === 0);
-                resultCount.textContent = visibleCount + ' از ' + getOptionLabels().length + ' دسته‌بندی';
+            function createNode(category, level, childrenOf) {
+                const children = childrenOf.get(String(category.id)) || [];
+                const hasChildren = children.length > 0;
+
+                const node = document.createElement('div');
+                node.dataset.categoryNode = '';
+                node.dataset.categoryId = category.id;
+                node.dataset.categoryTitle = category.title.toLowerCase();
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-[#f8f9fb] transition';
+                row.style.paddingRight = `${8 + level * 18}px`;
+
+                if (hasChildren) {
+                    row.innerHTML = `
+                        <button type="button" data-category-toggle aria-expanded="false"
+                            class="flex size-7 flex-none items-center justify-center rounded-lg text-[#87978F] hover:bg-[#E8E3DA] rotate-90">
+                            <svg data-category-arrow class="size-3.5 transition-transform" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+                            </svg>
+                        </button>`;
+                } else {
+                    row.innerHTML = '<span class="size-7 flex-none"></span>';
+                }
+
+                const label = document.createElement('label');
+                label.className = '!mb-0 !flex min-w-0 cursor-pointer items-center gap-3';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.name = 'category_ids[]';
+                checkbox.value = category.id;
+                checkbox.dataset.title = category.title;
+                checkbox.className = 'category-checkbox size-4 flex-none accent-[#4C6B62]';
+
+                const title = document.createElement('span');
+                title.className = 'min-w-0 flex-1 truncate text-xs ' +
+                    (hasChildren ? 'font-bold text-[#465F56]' : 'font-medium text-[#87978F]');
+                title.textContent = category.title;
+
+                const indicator = document.createElement('span');
+                indicator.className = 'category-check-indicator hidden text-xs font-bold text-[#4C6B62]';
+                indicator.textContent = '✓';
+
+                label.append(checkbox, title, indicator);
+                row.appendChild(label);
+                node.appendChild(row);
+
+                if (hasChildren) {
+                    const box = document.createElement('div');
+                    box.dataset.categoryChildren = '';
+                    box.className = 'hidden';
+                    children.forEach(child => box.appendChild(createNode(child, level + 1, childrenOf)));
+                    node.appendChild(box);
+                }
+
+                return node;
             }
 
-            getCheckboxes().forEach(input => input.addEventListener('change', updateSelectedCategories));
-            searchInput.addEventListener('input', filterCategories);
-            clearSearchButton.addEventListener('click', function() {
+            // جست‌وجو: دسته‌های منطبق و والدهایشان نمایش داده می‌شوند
+            function filterNode(node, text) {
+                const box = node.querySelector(':scope > [data-category-children]');
+                let childMatch = false;
+
+                if (box) {
+                    childNodes(box).forEach(child => {
+                        if (filterNode(child, text)) childMatch = true;
+                    });
+                }
+
+                const show = node.dataset.categoryTitle.includes(text) || childMatch;
+                node.hidden = !show;
+
+                if (text === '') setOpen(node, false);
+                else if (childMatch) setOpen(node, true);
+
+                return show;
+            }
+
+            function searchCategories() {
+                const text = searchInput.value.trim().toLowerCase();
+
+                childNodes(tree).forEach(node => filterNode(node, text));
+
+                const total = Array.from(tree.querySelectorAll('[data-category-node]'))
+                    .filter(node => node.dataset.categoryTitle.includes(text)).length;
+
+                resultCount.textContent = total + ' دسته‌بندی';
+                noResults.classList.toggle('hidden', total !== 0);
+                clearButton.classList.toggle('hidden', text === '');
+            }
+
+            tree.addEventListener('click', event => {
+                const button = event.target.closest('[data-category-toggle]');
+                if (!button) return;
+
+                setOpen(button.closest('[data-category-node]'), button.getAttribute('aria-expanded') !== 'true');
+            });
+
+            tree.addEventListener('change', event => {
+                if (event.target.classList.contains('category-checkbox')) updateSelection();
+            });
+
+            chips.addEventListener('click', event => {
+                const button = event.target.closest('[data-category-id]');
+                if (!button) return;
+
+                getCheckboxes().forEach(checkbox => {
+                    if (checkbox.value === button.dataset.categoryId) checkbox.checked = false;
+                });
+                updateSelection();
+            });
+
+            searchInput.addEventListener('input', searchCategories);
+            searchInput.addEventListener('keydown', event => {
+                if (event.key === 'Enter') event.preventDefault();
+            });
+
+            clearButton.addEventListener('click', () => {
                 searchInput.value = '';
-                filterCategories();
+                searchCategories();
                 searchInput.focus();
             });
 
             window.populateEditCategories = function(categories) {
-                const optionsContainer = root.querySelector('#category-options');
-                optionsContainer.querySelectorAll('[data-category-option]').forEach(node => node.remove());
-                compatibilitySelect.innerHTML = '';
+                // parent_id از window.CATEGORIES خوانده می‌شود (لیست تخت یا درختی)
+                const parents = {};
+                (function walk(list) {
+                    Object.values(list || {}).forEach(category => {
+                        parents[category.id] = category.parent_id;
+                        walk(category.children);
+                    });
+                })(window.CATEGORIES);
+
+                const ids = new Set((categories || []).map(category => String(category.id)));
+                const childrenOf = new Map();
 
                 (categories || []).forEach(category => {
-                    const option = document.createElement('option');
-                    option.value = category.id;
-                    option.textContent = category.title;
-                    compatibilitySelect.appendChild(option);
+                    const parentId = String(parents[category.id] ?? '');
+                    const key = ids.has(parentId) ? parentId : 'root';
 
-                    const label = document.createElement('label');
-                    label.dataset.categoryOption = '';
-                    label.dataset.categoryTitle = String(category.title || '').toLocaleLowerCase('fa');
-                    label.className =
-                        '!mb-0 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-[#FBF6EF]';
-
-                    const checkbox = document.createElement('input');
-                    checkbox.type = 'checkbox';
-                    checkbox.name = 'category_ids[]';
-                    checkbox.value = category.id;
-                    checkbox.className = 'category-checkbox size-4 flex-none accent-[#4C6B62]';
-                    checkbox.addEventListener('change', updateSelectedCategories);
-
-                    const title = document.createElement('span');
-                    title.className = 'min-w-0 flex-1 truncate text-xs font-medium text-[#465F56]';
-                    title.textContent = category.title;
-
-                    const indicator = document.createElement('span');
-                    indicator.className =
-                        'category-check-indicator hidden text-xs font-bold text-[#4C6B62]';
-                    indicator.textContent = '✓';
-
-                    label.append(checkbox, title, indicator);
-                    optionsContainer.insertBefore(label, noResults);
+                    if (!childrenOf.has(key)) childrenOf.set(key, []);
+                    childrenOf.get(key).push({
+                        id: category.id,
+                        title: String(category.title || '')
+                    });
                 });
 
-                filterCategories();
+                const roots = childrenOf.get('root') || [];
+
+                // «بدون دسته‌بندی» اول لیست
+                const isDefault = category => category.title.replace(/[\s\u200c]/g, '') === 'بدوندستهبندی';
+                roots.sort((a, b) => isDefault(b) - isDefault(a));
+
+                tree.innerHTML = '';
+                roots.forEach(category => tree.appendChild(createNode(category, 0, childrenOf)));
+
+                hiddenSelect.innerHTML = '';
+                (categories || []).forEach(category => hiddenSelect.add(new Option(category.title, category.id)));
+
+                searchInput.value = '';
+                searchCategories();
             };
 
-            window.setEditCategorySelection = function(ids) {
-                const selectedIds = (ids || []).map(String);
-                getCheckboxes().forEach(input => input.checked = selectedIds.includes(String(input.value)));
-                updateSelectedCategories();
-            };
+            window.setEditCategorySelection = function(selected) {
+                const selectedIds = (selected || []).map(String);
 
-            updateSelectedCategories();
-            filterCategories();
+                getCheckboxes().forEach(checkbox => {
+                    checkbox.checked = selectedIds.includes(checkbox.value);
+                    if (!checkbox.checked) return;
+
+                    // والدهای دسته انتخاب‌شده باز می‌شوند تا دیده شود
+                    let parent = checkbox.closest('[data-category-node]').parentElement.closest('[data-category-node]');
+                    while (parent) {
+                        setOpen(parent, true);
+                        parent = parent.parentElement.closest('[data-category-node]');
+                    }
+                });
+
+                updateSelection();
+            };
         });
     </script>
 
@@ -2322,6 +2427,11 @@
                             count: value.count ?? 0,
 
                             weight: value.weight ?? '',
+
+                            secondaryWeight:
+                                value.secondary_weight ??
+                                value.secondaryWeight ??
+                                '',
 
                             open: value.open !== false,
 
@@ -2707,12 +2817,14 @@
                 const originalName = `${valuePath}[original_price]`;
                 const specialName = `${valuePath}[special_price]`;
                 const countName = `${valuePath}[count]`;
+                const weightName = `${valuePath}[weight]`;
+                const secondaryWeightName = `${valuePath}[secondary_weight]`;
 
                 const originalValue = escapeHTML(value.originalPrice);
                 const specialValue = escapeHTML(value.specialPrice);
                 const countValue = escapeHTML(value.count ?? 0);
-                const weightName = `${valuePath}[weight]`;
                 const weightValue = escapeHTML(value.weight ?? '');
+                const secondaryWeightValue = escapeHTML(value.secondaryWeight);
 
                 if (value.children.length) {
                     return `
@@ -2733,6 +2845,12 @@
                     value="${countValue}"
                 >
                 <input type="hidden" name="${weightName}" value="${weightValue}">
+
+                <input
+                    type="hidden"
+                    name="${secondaryWeightName}"
+                    value="${secondaryWeightValue}"
+                >
             `;
                 }
 
@@ -2747,6 +2865,7 @@
                         min="0"
                         name="${originalName}"
                         value="${originalValue}"
+                        class="in-fa"
                         data-price-field="originalPrice"
                         data-value-id="${value.id}"
                         placeholder="قیمت اصلی"
@@ -2761,6 +2880,7 @@
                         min="0"
                         name="${specialName}"
                         value="${specialValue}"
+                        class="in-fa"
                         data-price-field="specialPrice"
                         data-value-id="${value.id}"
                         placeholder="قیمت تخفیف خورده"
@@ -2782,19 +2902,17 @@
                     >
                 </div>
                 <div>
-    <label>وزن (گرم)</label>
-
-    <input
-        type="number"
-        min="0"
-        step="0.001"
-        name="${weightName}"
-        value="${weightValue}"
-        data-weight-field
-        data-value-id="$ {value.id}"
-        placeholder="وزن"
-    >
-</div>
+                    <label>وزن خالص (گرم)</label>
+                    <input type="number" min="0" step="any" class="in-fa"
+                        name="${weightName}" value="${weightValue}"
+                        data-weight-field data-value-id="${value.id}">
+                </div>
+                <div>
+                    <label>وزن با بسته‌بندی (گرم)</label>
+                    <input type="number" min="0" step="any" class="in-fa"
+                        name="${secondaryWeightName}" value="${secondaryWeightValue}"
+                        data-secondary-weight-field data-value-id="${value.id}">
+                </div>
 
             </div>
         `;
@@ -3165,6 +3283,7 @@
                     // فیلد مخفی ارسال نشه
                     const weightInput = document.getElementById('weight');
                     if (weightInput) weightInput.disabled = shouldHideFixedWeight;
+                    
                 }
                 // ===============================================================================================================================================
 
@@ -3510,6 +3629,14 @@
                         value.weight = weightInput.value;
                     }
 
+                    return;
+                }
+
+                const secondaryWeightInput = target.closest('[data-secondary-weight-field]');
+
+                if (secondaryWeightInput) {
+                    const value = findValue(secondaryWeightInput.dataset.valueId);
+                    if (value) value.secondaryWeight = secondaryWeightInput.value;
                     return;
                 }
 
@@ -4127,5 +4254,6 @@
     </script>
 
     <script src="{{ asset('js/checkAll.js') }}"></script>
+    <script src="{{ asset('js/numberFormat.js') }}"></script>
 
 @endsection
