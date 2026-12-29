@@ -1520,6 +1520,14 @@
                             @enderror
                         </div>
                        <div class="pf-field !mt-3.5">
+                            <label for="about_writer">نویسنده</label>
+                            <textarea type="text" name="about_writer" id="about_writer" value=""
+                                placeholder="داستان زندگی نویسنده یا ..." rows="4"></textarea>
+                            @error('about_writer')
+                                <span class="pf-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+                       <div class="pf-field !mt-3.5">
                             <label for="translator">مترجم</label>
                             <input type="text" name="translator" id="translator" value=""
                                 placeholder="آرش حجازی">
@@ -1528,10 +1536,18 @@
                             @enderror
                         </div>
                        <div id="fixed-product-weight-field" class="pf-field !mt-3.5">
-                            <label for="weight">وزن (کیلوگرم)</label>
+                            <label for="weight">وزن خالص (گرم)</label>
                             <input type="number" name="weight" id="weight" min="0" step="0.001" value=""
-                                placeholder="مثلاً ۱.۵" dir="ltr">
+                                placeholder="1 گرم" dir="ltr">
                             @error('weight')
+                                <span class="pf-error">{{ $message }}</span>
+                            @enderror
+                        </div>
+                       <div class="pf-field !mt-3.5">
+                            <label for="secondary_weight">وزن با بسته‌بندی (گرم)</label>
+                            <input type="number" name="secondary_weight" id="secondary_weight" min="0" step="0.001" value=""
+                                placeholder="1 گرم" dir="ltr">
+                            @error('secondary_weight')
                                 <span class="pf-error">{{ $message }}</span>
                             @enderror
                         </div>
@@ -1715,6 +1731,12 @@
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5" />
                                         </svg></span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 rounded-xl bg-[#FBF6EF] p-3"><span
+                                        class="text-sm font-bold text-[#465F56]">خرید به قیمت قدیم</span><label
+                                        for="buy_with_old_price" class="pf-switch mb-0"><input type="checkbox"
+                                            name="buy_with_old_price" value="1"
+                                            id="buy_with_old_price"><span></span><span></span></label>
                                 </div>
                                 <div class="flex items-center justify-between gap-3 rounded-xl bg-[#FBF6EF] p-3"><span
                                         class="text-sm font-bold text-[#465F56]">نمایش در صفحه اصلی</span><label
@@ -2760,7 +2782,7 @@
                     >
                 </div>
                 <div>
-    <label>وزن (کیلوگرم)</label>
+    <label>وزن (گرم)</label>
 
     <input
         type="number"
@@ -3884,6 +3906,9 @@
                     document.getElementById('primary_price').value = product.primary_price ?? '';
                     document.getElementById('secondary_price').value = product.secondary_price ?? '';
                     document.getElementById('brand_id').value = product.brand_id ?? '';
+                    document.getElementById('about_writer').value = product.about_writer ?? '';
+                    document.getElementById('secondary_weight').value = product.secondary_weight ?? '';
+                    product.buy_with_old_price == 1? document.getElementById('buy_with_old_price').checked = true : document.getElementById('buy_with_old_price').checked = false;
                     document.getElementById('publication_id').value = product.publication_id ?? '';
                     document.getElementById('writer').value = product.writer ?? '';
                     document.getElementById('translator').value = product.translator ?? '';
