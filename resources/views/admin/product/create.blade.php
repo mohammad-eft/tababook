@@ -1195,26 +1195,7 @@
                                 @enderror
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
-                            <div class="pf-field sm:col-span-2">
-                                <label for="writer">نویسنده</label>
-                                <input  type="text" name="writer" id="writer" placeholder="پائولو کوئیلو"
-                                    value="{{ old('writer') }}">
-                                @error('writer')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
-                            <div class="pf-field sm:col-span-2">
-                                <label for="about_writer">درباره نویسنده</label>
-                                <textarea rows="4" name="about_writer" id="about_writer" placeholder="قسمتی از زندگی یا ..."
-                                    value="{{ old('about_writer') }}"></textarea>
-                                @error('about_writer')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
+                      
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
                                 <label for="translator">مترجم</label>
@@ -1244,6 +1225,129 @@
                             @enderror
                         </div>
                     </section>
+
+
+
+                    <section class="pf-card">
+                        
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+
+                            
+
+                            <!-- تصویر نویسنده - سمت راست -->
+                            <div class="pf-field">
+                                <label>تصویر نویسنده</label>
+
+                                <div class="flex items-center gap-3 mt-2">
+
+                                    <div class="relative shrink-0">
+                                        <img
+                                            id="writerImagePreview"
+                                            src=""
+                                            class="hidden w-20 h-20 rounded-full object-cover border-2 border-gray-200"
+                                            alt="تصویر نویسنده"
+                                        >
+
+                                        <div
+                                            id="writerImagePlaceholder"
+                                            class="w-20 h-20 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center"
+                                        >
+                                            <i class="fa-solid fa-user text-2xl text-gray-400"></i>
+                                        </div>
+
+                                        <label
+                                            for="writer_image"
+                                            class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-gray-800 text-white !flex items-center justify-center border-2 border-white cursor-pointer"
+                                        >
+                                            <svg class="size-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                                <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M4 18V8a1 1 0 0 1 1-1h1.5l1.707-1.707A1 1 0 0 1 8.914 5h6.172a1 1 0 0 1 .707.293L17.5 7H19a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/>
+                                                <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                            </svg>
+
+                                        </label>
+                                    </div>
+
+                                    <div class="flex flex-col gap-2 min-w-0">
+                                        <span class="text-sm font-medium text-gray-700">
+                                            تصویر پروفایل
+                                        </span>
+
+                                        <label
+                                            for="writer_image"
+                                            class="w-fit px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-medium text-gray-700 cursor-pointer transition"
+                                        >
+                                            انتخاب تصویر
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                                <input
+                                    type="file"
+                                    name="writer_image"
+                                    id="writer_image"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    class="hidden"
+                                >
+
+                                @error('writer_image')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <!-- نام نویسنده - سمت چپ -->
+                            <div class="pf-field">
+                                <label for="writer">نام نویسنده</label>
+
+                                <input
+                                    type="text"
+                                    name="writer"
+                                    id="writer"
+                                    placeholder="مثلاً پائولو کوئیلو"
+                                    value="{{ old('writer') }}"
+                                >
+
+                                @error('writer')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                        </div>
+
+                    
+
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="about_writer">درباره نویسنده</label>
+                                <textarea rows="4" name="about_writer" id="about_writer" placeholder="قسمتی از زندگی یا ..."
+                                    value="{{ old('about_writer') }}"></textarea>
+                                @error('about_writer')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
+                            <div class="pf-field sm:col-span-2">
+                                <label for="translator">مترجم</label>
+                                <input  type="text" name="translator" id="translator" placeholder="آرش  حجازی"
+                                    value="{{ old('translator') }}">
+                                @error('translator')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        
+
+                    </section>
+
+
+
+
+
+
+
+
 
                     <section class="pf-card">
     <div class="pf-card-head w-full flex justify-between items-center">
@@ -2208,6 +2312,19 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
+    document.getElementById('writer_image').addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const preview = document.getElementById('writerImagePreview');
+        const placeholder = document.getElementById('writerImagePlaceholder');
+
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+    });
 
     const categoryTree = document.getElementById('category-tree');
     const categorySearch = document.getElementById('category-search');

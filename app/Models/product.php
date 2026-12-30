@@ -24,6 +24,7 @@ class product extends Model
         'secondary_weight',
         'translator',
         'about_writer',
+        'writer_image',
         'buy_with_old_price',
     ];
 

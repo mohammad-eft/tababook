@@ -943,6 +943,11 @@ class ProductController extends Controller
         // }
         $weight = $request->filled('weight') ? $request->weight : null;
         // ایجاد محصول
+        $writerImage = null;
+        if(isset($request->writer_image)){
+            $writerImageName = time()."_".$request->file('wirter_image')->getClientOriginalName();
+            $writerImage = $request->file('writer_image')->storeAs('writers', $writerImageName, 'public');
+        }
         $productId = product::insertGetId([
             'title' => $request->title,
             'brand_id' => $request->brand_id ?? null,
@@ -953,6 +958,7 @@ class ProductController extends Controller
             'publication_id' => $request->publication_id ?? null,
             'writer' => $request->writer ?? null,
             'about_writer' => $request->about_writer ?? null,
+            'writer_image' => $writerImage,
             'translator' => $request->translator ?? null,
             'buy_with_old_price' => $request->buy_with_old_price ?? 0,
             'secondary_weight' => $request->secondary_weight ?? null,
@@ -1151,8 +1157,7 @@ class ProductController extends Controller
 
     public function update(Request $request)
     {
-        //        $validated = $this->validateProductRequest($request, true);
-
+     
         // اگر درخت ویژگی هیچ مقداری نداشته باشد، محصول پس از ویرایش ساده محسوب می‌شود.
         $productFeatures = $request->input('product_features', []);
         $isVariableProduct = is_array($productFeatures) &&
@@ -1195,6 +1200,14 @@ class ProductController extends Controller
             }
         }
 
+        if(isset($request->writer_image)){
+            if($product->writer_image){
+                Storage::disk('public')->delete($product->writer_image);
+            }
+            $imageName = time()."_".$request->file('writer_image')->getClientOriginalName();
+            $imagePath = $request->file('writer_image')->storeAs('writers', $imageName, 'public');
+            $product->writer_image = $imagePath;
+        }
         // اگر count ارسال نشده باشد، مقدار قبلی حفظ می‌شود.
         $product->show_in_home = $request->boolean('show_in_home');
         $product['buy_with_old_price'] = $request->buy_with_old_price ?? 0;
