@@ -685,7 +685,7 @@
                     </div>
                     <!-- وزن -->
                     <div>
-                        <label class="pf-label">وزن (کیلو)</label>
+                        <label class="pf-label">وزن (گرم)</label>
                         <input id="packWeight" name="weight" value="{{ old('weight', $pack->weight ?? 0) }}" inputmode="decimal"
                             class="pf-input in-fa">
                     </div>

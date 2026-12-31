@@ -939,7 +939,7 @@
             if (shippingElement) shippingElement.textContent = formatPrice(currentShipping);
             if (shippingWeightInfo) {
                 shippingWeightInfo.textContent = hasItems
-                    ? `وزن: ${totalWeight.toLocaleString('fa-IR')} کیلو (مبنای محاسبه: ${billableKg(totalWeight).toLocaleString('fa-IR')} کیلو)`
+                    ? `وزن: ${totalWeight.toLocaleString('fa-IR')} گرم (مبنای محاسبه: ${billableKg(totalWeight).toLocaleString('fa-IR')} گرم)`
                     : '';
             }
 

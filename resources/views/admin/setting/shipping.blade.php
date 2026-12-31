@@ -133,10 +133,10 @@
                 {{-- Helper --}}
                 <div class="flex items-start gap-2 mt-5 p-4 bg-blue-50 border border-blue-100 rounded-xl">
                     <i class="fa-solid fa-circle-info text-blue-500 mt-0.5"></i>
-                    <p class="text-xs text-blue-700 leading-7">
+                    {{-- <p class="text-xs text-blue-700 leading-7">
                         وزن هر گزینه را بر حسب کیلوگرم وارد کنید. قیمت نیز به تومان ثبت می‌شود.
                         برای تعریف وزن‌های بیشتر از دکمه افزودن وزن استفاده کنید.
-                    </p>
+                    </p> --}}
                 </div>
 
             </div>

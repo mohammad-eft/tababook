@@ -88,7 +88,7 @@
             </div>
             <div class="bg-[#ECEEEB] rounded-xl p-3 flex flex-col gap-1">
                 <span class="text-[#474948]">وزن پک</span>
-                <span class="font-bold in-fa">{{ $weightLabel }} کیلوگرم</span>
+                <span class="font-bold in-fa">{{ $weightLabel }} گرم</span>
             </div>
             <div class="bg-[#ECEEEB] rounded-xl p-3 flex flex-col gap-1">
                 <span class="text-[#474948]">ارزش اقلام جداگانه</span>
@@ -144,7 +144,7 @@
                         <span class="text-xs text-[#474948]">
                             تعداد در پک: <b class="in-fa">{{ $item['quantity'] }}</b> عدد
                             @if ($item['unit_weight'] > 0)
-                            · وزن هر عدد: <b class="in-fa">{{ rtrim(rtrim(number_format($item['unit_weight'], 3, '.', ''), '0'), '.') }}</b> کیلوگرم
+                            · وزن هر عدد: <b class="in-fa">{{ rtrim(rtrim(number_format($item['unit_weight'], 3, '.', ''), '0'), '.') }}</b> گرم
                             @endif
                         </span>
                     </div>
