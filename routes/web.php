@@ -23,9 +23,9 @@ use App\Http\Controllers\SearchController;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controllers\BrandController;
-use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\ShippingRatesController;
+use App\Http\Controllers\TranslatorController;
+use App\Http\Controllers\WriterController;
 use App\Models\permision;
 use App\Models\role;
 use App\Models\role_permision;
@@ -351,4 +351,36 @@ Route::group([
         Route::post('/update' , 'update')->name('update')->middleware(checkAccess::class . ':edit_story');
         Route::post('/add/story' , 'add_store')->name('add_store')->withoutMiddleware([AuthMiddleware::class]);
         Route::get('/story/content/{main_story}' , 'store_content')->name('store_content')->withoutMiddleware([AuthMiddleware::class]);
+});
+
+Route::group([
+    'prefix'=>'writer',
+    'as'=>'writer.',
+    'controller'=>WriterController::class
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_writer');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_writer');
+    Route::get('/edit/{writer}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_writer');
+    Route::post('/update/{writer}', 'update')->name('update')->middleware(checkAccess::class . ':edit_writer');
+    Route::get('/delete/{writer}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_writer');
+    Route::get('/admin-index', 'adminList')->name('adminList')->middleware(checkAccess::class . ':list_writer');
+    Route::get('/admin-show/{writer}', 'adminSingle')->name('adminSingle')->middleware(checkAccess::class . ':list_writer');
+    Route::get('/list', 'list')->name('list');
+    Route::get('/show/{writer}', 'show')->name('show');
+});
+
+Route::group([
+    'prefix'=>'translator',
+    'as'=>'translator.',
+    'controller'=>TranslatorController::class
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_translator');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_translator');
+    Route::get('/edit/{translator}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_translator');
+    Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':edit_translator');
+    Route::get('/delete/{translator}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_translator');
+    Route::get('/admin-index', 'adminList')->name('adminList')->middleware(checkAccess::class . ':list_translator');
+    Route::get('/admin-show/{translator}', 'adminSingle')->name('adminSingle')->middleware(checkAccess::class . ':list_translator');
+    Route::get('/list', 'list')->name('list');
+    Route::get('/show/{translator}', 'show')->name('show');
 });
