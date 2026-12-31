@@ -1165,6 +1165,16 @@
                         </div>
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
                             <div class="pf-field sm:col-span-2">
+                                <label for="barcode">بارکد</label>
+                                <input type="text" name="barcode" id="barcode"
+                                    value="{{ old('barcode') }}" required>
+                                @error('barcode')
+                                    <span class="pf-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3">
+                            <div class="pf-field sm:col-span-2">
                                 <label for="brand_id">برند</label>
                                 <select name="brand_id" id="brand_id" class="text-black">
                                     <option value="">انتخاب برند</option>
@@ -1196,16 +1206,7 @@
                             </div>
                         </div>
                       
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
-                            <div class="pf-field sm:col-span-2">
-                                <label for="translator">مترجم</label>
-                                <input  type="text" name="translator" id="translator" placeholder="آرش  حجازی"
-                                    value="{{ old('translator') }}">
-                                @error('translator')
-                                    <span class="pf-error">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
+                       
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
                                 <label for="weight">وزن خالص (گرم)<span class="text-[#D96F7D]">*</span></label>

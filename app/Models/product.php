@@ -26,6 +26,7 @@ class product extends Model
         'about_writer',
         'writer_image',
         'buy_with_old_price',
+        'barcode'
     ];
 
     public function media()
