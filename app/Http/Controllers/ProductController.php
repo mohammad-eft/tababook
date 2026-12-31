@@ -945,8 +945,8 @@ class ProductController extends Controller
         // ایجاد محصول
         $writerImage = null;
         if(isset($request->writer_image)){
-            $writerImageName = time()."_".$request->file('wirter_image')->getClientOriginalName();
-            $writerImage = $request->file('writer_image')->storeAs('writers', $writerImageName, 'public');
+            $writerImageName = time()."_".$request->writer_image->getClientOriginalName();
+            $writerImage = $request->writer_image->storeAs('writers', $writerImageName, 'public');
         }
         $productId = product::insertGetId([
             'title' => $request->title,
@@ -967,6 +967,7 @@ class ProductController extends Controller
             'show_in_home' => $request->show_in_home ?? 0,
             'is_active' => $request->is_active ?? 0,
             'featured' => $request->featured ?? 0,
+            'barcode' => $request->barcode ?? null,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
