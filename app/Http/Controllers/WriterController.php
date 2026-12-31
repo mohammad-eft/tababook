@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\writer;
 use Illuminate\Http\Request;
+use App\Models\writer;
 use Illuminate\Support\Facades\Storage;
-
-use function PHPUnit\Framework\isArray;
 
 class WriterController extends Controller
 {
@@ -95,7 +93,9 @@ class WriterController extends Controller
             }
         } 
         if($status == 'single'){
-            $datas->image = 'default.png';
+            if(!$datas->image){
+                $datas->image = 'default.png';
+            }
         }
         return $datas;
     }

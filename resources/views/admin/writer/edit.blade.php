@@ -1,5 +1,7 @@
 @extends('admin.app.dashboard')
-@section('title', 'طبابوک | ایجاد نویسنده')
+@section('title')
+    طبابوک | ویرایش {{ $writer->fullName }}
+@endsection
 @section('content')
     <style>
         :root {

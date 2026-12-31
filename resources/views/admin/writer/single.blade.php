@@ -1,6 +1,8 @@
 
 @extends('admin.app.dashboard')
-
+@section('title')
+    طبابوک | {{ $translator->fullName }}
+@endsection
 @section('content')
 
 <div class="w-full space-y-5">
