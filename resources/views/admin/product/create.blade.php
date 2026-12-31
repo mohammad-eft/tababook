@@ -1209,9 +1209,9 @@
                        
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-3.5">
                             <div class="pf-field sm:col-span-2">
-                                <label for="weight">وزن خالص (گرم)<span class="text-[#D96F7D]">*</span></label>
+                                <label for="weight">وزن خالص (گرم)</label>
                                 <input  type="number" min="0" step="any" min="0" name="weight" class="in-fa" id="weight" placeholder="1 گرم"
-                                    value="{{ old('weight') }}" required>
+                                    value="{{ old('weight') }}">
                                 @error('weight')
                                     <span class="pf-error">{{ $message }}</span>
                                 @enderror
