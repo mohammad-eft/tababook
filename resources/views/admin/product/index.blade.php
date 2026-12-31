@@ -4144,6 +4144,9 @@
                         previewEdit.src = imgPath+product.writer_image
                         previewEdit.classList.remove('hidden');
                         placeholderEdit.classList.add('hidden');
+                    } else {
+                        placeholderEdit.classList.remove('hidden');
+                        previewEdit.classList.add('hidden');
                     }
 
                     // دسته‌بندی‌ها و ویژگی‌های قابل انتخاب
