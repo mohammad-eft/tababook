@@ -13,6 +13,8 @@ use App\Models\product;
 use App\Models\product_attributes;
 use App\Models\product_media;
 use App\Models\publication;
+use App\Models\translator;
+use App\Models\writer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -887,6 +889,7 @@ class ProductController extends Controller
     {
         $categories = category::with('attributes')->get();
         $this->addParentAttributes($categories);
+      
 
         return view('admin.product.create', [
             'categories' => $categories,
@@ -894,6 +897,8 @@ class ProductController extends Controller
             'setting' => homeSetting::document(),
             'publications' => publication::all(),
             'brands' => brand::all(),
+            'translators' => translator::all(),
+            'writers' => writer::all(),
         ]);
     }
 
@@ -942,11 +947,7 @@ class ProductController extends Controller
         // }
         $weight = $request->filled('weight') ? $request->weight : null;
         // ایجاد محصول
-        $writerImage = null;
-        if(isset($request->writer_image)){
-            $writerImageName = time()."_".$request->writer_image->getClientOriginalName();
-            $writerImage = $request->writer_image->storeAs('writers', $writerImageName, 'public');
-        }
+    
         $productId = product::insertGetId([
             'title' => $request->title,
             'brand_id' => $request->brand_id ?? null,
@@ -955,10 +956,8 @@ class ProductController extends Controller
             'count' => $request->count ?? 0,
             'weight' => $weight,
             'publication_id' => $request->publication_id ?? null,
-            'writer' => $request->writer ?? null,
-            'about_writer' => $request->about_writer ?? null,
-            'writer_image' => $writerImage,
-            'translator' => $request->translator ?? null,
+            'writer_id' => $request->writer_id ?? null,
+            'translator_id' => $request->translator_id ?? null,
             'buy_with_old_price' => $request->buy_with_old_price ?? 0,
             'secondary_weight' => $request->secondary_weight ?? null,
             'primary_price' => $request->primary_price ?? null,
@@ -1060,12 +1059,16 @@ class ProductController extends Controller
         $categories = category::all();
         $brands = brand::all();
         $publications = publication::all();
+        $writers = writer::all();
+        $translators = translator::all();
         return view('admin.product.index', [
             'products' => $products,
             'categories' => $categories,
             'setting' => $setting,
             'brands' => $brands,
             'publications' => $publications,
+            'writers' => $writers,
+            'translators' => $translators,
         ]);
     }
 
@@ -1119,6 +1122,8 @@ class ProductController extends Controller
         $productData = $product->toArray();
 
         $productData['attributes'] = $attributes;
+        $productData['writer'] = $product->writer;
+        $productData['translator'] = $product->translator;
         $productData['packages'] = $packages;
         $productData['product_features'] = $productFeatures;
 
@@ -1135,6 +1140,8 @@ class ProductController extends Controller
         ]);
         $brands = brand::all();
         $publications = publication::all();
+        $writers = writer::all();
+        $translators = translator::all();
 
         return response()->json([
             'product' => $productData,
@@ -1145,7 +1152,9 @@ class ProductController extends Controller
             'catIds' => $product->categories->pluck('id'),
             'categoriesData' => $categoriesData,
             'brands' => $brands,
-            'publications' => $publications
+            'publications' => $publications,
+            'writers' => $writers,
+            'translators' => $translators,
         ]);
     }
 
@@ -1184,14 +1193,13 @@ class ProductController extends Controller
         foreach ([
             'description',
             'summary',
-            'writer',
-            'translator',
+            'writer_id',
+            'translator_id',
             'publication_id',
             'brand_id',
             'count',
             'weight',
             'secondary_weight',
-            'about_writer',
             'primary_price',
             'secondary_price',
         ] as $field) {
@@ -1200,14 +1208,7 @@ class ProductController extends Controller
             }
         }
 
-        if(isset($request->writer_image)){
-            if($product->writer_image){
-                Storage::disk('public')->delete($product->writer_image);
-            }
-            $imageName = time()."_".$request->file('writer_image')->getClientOriginalName();
-            $imagePath = $request->file('writer_image')->storeAs('writers', $imageName, 'public');
-            $product->writer_image = $imagePath;
-        }
+       
         // اگر count ارسال نشده باشد، مقدار قبلی حفظ می‌شود.
         $product->show_in_home = $request->boolean('show_in_home');
         $product['buy_with_old_price'] = $request->buy_with_old_price ?? 0;

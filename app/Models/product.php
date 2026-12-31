@@ -89,7 +89,7 @@ class product extends Model
         return $this->belongsTo(brand::class);
     }
 
-    public function wirter(){
+    public function writer(){
         return $this->belongsTo(writer::class);
     }
     
