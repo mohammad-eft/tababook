@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\subscription_cost;
+use App\classes\homeSetting;
 
 class SubscriptionCostController extends Controller
 {
@@ -56,4 +57,5 @@ class SubscriptionCostController extends Controller
 
         return redirect()->back()->with('message', 'پلن با موفقیت حذف شد.');
     }
+    
 }

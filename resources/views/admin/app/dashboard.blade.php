@@ -618,7 +618,7 @@
                
                 
                 
-                @can('access', ['create_plan','list_plans'])
+                @can('access', ['create_plan','list_plans','create_cat','cat_list'])
                     <div class="pb-3">
                         <div
                             class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('debt.*') || Route::is('debt.*')) bg-[#383c4d] @endif">
@@ -648,6 +648,20 @@
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('debt.index') }}"
                                             class="py-1 @if (Route::is('debt.index')) text-[#FF0000] @endif">  لیست پلن ها  </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['create_cat'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dCat.create') }}"
+                                            class="py-1 @if (Route::is('dCat.create')) text-[#FF0000] @endif">  ایجاد دسته بندی  </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['cat_list'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dCat.index') }}"
+                                            class="py-1 @if (Route::is('dCat.index')) text-[#FF0000] @endif"> لیست دسته ها </a>
                                     </li>
                                 @endcan
                             </ul>
