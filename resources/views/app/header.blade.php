@@ -109,7 +109,7 @@
                         
                     </ul>
                     <div class="w-1/6 h-full flex justify-end items-center gap-5">
-                        <a href="{{ route('debt.index') }}"
+                        <a href="{{ route('debt.userIndex') }}"
                         class="h-8 px-3 rounded-lg flex items-center gap-1.5
                                 bg-[#315F50] text-white
                                 hover:bg-[#315F50] hover:text-white

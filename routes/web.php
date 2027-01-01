@@ -20,6 +20,7 @@ use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\PackController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\RentalController;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controllers\BrandController;
@@ -400,43 +401,45 @@ Route::group([
     Route::get('/edit/{id}', 'edit')->name('edit');
     Route::post('/update/{id}', 'update')->name('update');
     Route::post('/delete/{id}', 'delete')->name('delete');
-    // Route::post('/admin/show', 'adminShow')->name('adminShow')->middleware(checkAccess::class . ':single_category');
-    // Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
-    // Route::get('/list', 'index')->name('index')->withoutMiddleware([AuthMiddleware::class]);;
-    // Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
-    //     return to_route('missing');
-    // })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);;
-    // Route::get('/show', 'show')->name('show')->withoutMiddleware([AuthMiddleware::class]);;
-    // Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
+    Route::get('/bookList', 'userIndex')->name('userIndex');
 });
 Route::group([
     'prefix' => 'dCat',
     'controller' => DCatsController::class,
     'as' => 'dCat.',
-    'middleware' => [AuthMiddleware::class],
 ], function () {
-    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_category');
-    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_category');
-    Route::get('/list', 'adminIndex')->name('index')->middleware(checkAccess::class . ':list_category');
-    Route::get('/show/{id}', 'adminShow')->name('show')->middleware(checkAccess::class . ':single_category');
-    Route::get('/edit/{id}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
-    Route::post('/update/{id}', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
-    Route::post('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
-    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete')->middleware(checkAccess::class . ':delete_category');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/list', 'adminIndex')->name('index');
+    Route::get('/show/{id}', 'adminShow')->name('show');
+    Route::get('/edit/{id}', 'edit')->name('edit');
+    Route::post('/update/{id}', 'update')->name('update');
+    Route::post('/delete/{id}', 'delete')->name('delete');
+    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
 });
 
 Route::group([
     'prefix' => 'dBook',
     'controller' => DBooksController::class,
     'as' => 'dBook.',
-    'middleware' => [AuthMiddleware::class],
 ], function () {
-    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_category');
-    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_category');
-    Route::get('/list', 'adminIndex')->name('index')->middleware(checkAccess::class . ':list_category');
-    Route::get('/show/{id}', 'adminShow')->name('show')->middleware(checkAccess::class . ':single_category');
-    Route::get('/edit/{id}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
-    Route::post('/update/{id}', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
-    Route::post('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
-    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete')->middleware(checkAccess::class . ':delete_category');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/list', 'adminIndex')->name('index');
+    Route::get('/show/{id}', 'adminShow')->name('show');
+    Route::get('/edit/{id}', 'edit')->name('edit');
+    Route::post('/update/{id}', 'update')->name('update');
+    Route::post('/delete/{id}', 'delete')->name('delete');
+    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
+});
+
+
+
+Route::group([
+    'prefix' => 'rental',
+    'as' => 'rental.',
+    'controller' => RentalController::class,
+    'middleware' => AuthMiddleware::class,
+], function () {
+    Route::get('/books', 'books')->name('books');
 });
