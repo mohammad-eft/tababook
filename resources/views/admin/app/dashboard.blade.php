@@ -618,12 +618,12 @@
                
                 
                 
-                @can('access', ['create_plan','list_plans','create_cat','cat_list'])
+                @can('access', ['create_plan','list_plans','create_cat','cat_list' ,'dBook_create' ,'dBook_list'])
                     <div class="pb-3">
                         <div
-                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('debt.*') || Route::is('debt.*')) bg-[#383c4d] @endif">
+                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('debt.*') || Route::is('dCat.*') || Route::is('dBook.*'))) bg-[#383c4d] @endif">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('debt.*') || Route::is('debt.*')) rotate-180 @endif">
+                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('debt.*') || Route::is('dCat.*') || Route::is('dBook.*'))) rotate-180 @endif">
                                 <path fill-rule="evenodd"
                                     d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
                                     clip-rule="evenodd" />
@@ -633,7 +633,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-5 text-white"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
                             </div>
                         </div>
-                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('debt.*') || Route::is('debt.*')) max-h-100 @else max-h-0 @endif"
+                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('debt.*') || Route::is('dCat.*') || Route::is('dBook.*'))) max-h-100 @else max-h-0 @endif"
                             style="scrollbar-width: none;">
                             <ul class="gap-2.5 pr-3">
                                 @can('access', ['create_plan'])
@@ -662,6 +662,20 @@
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('dCat.index') }}"
                                             class="py-1 @if (Route::is('dCat.index')) text-[#FF0000] @endif"> لیست دسته ها </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['dBook_create'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dBook.create') }}"
+                                            class="py-1 @if (Route::is('dBook.create')) text-[#FF0000] @endif">  ایجاد محصول   </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['dBook_list'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dBook.index') }}"
+                                            class="py-1 @if (Route::is('dBook.index')) text-[#FF0000] @endif"> لیست محصولات  </a>
                                     </li>
                                 @endcan
                             </ul>
@@ -1386,12 +1400,12 @@
                         </div>
                     </div>
                 @endcan
-                @can('access', ['create_plan','list_plans'])
+                @can('access', ['create_plan','list_plans','create_cat','cat_list' ,'dBook_create' ,'dBook_list'])
                     <div class="pb-3">
                         <div
-                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('debt.*') || Route::is('debt.*')) bg-[#383c4d] @endif">
+                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('debt.*') || Route::is('dCat.*') || Route::is('dBook.*'))) bg-[#383c4d] @endif">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('debt.*') || Route::is('story.*')) rotate-180 @endif">
+                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('debt.*') || Route::is('dCat.*') || Route::is('dBook.*'))) rotate-180 @endif">
                                 <path fill-rule="evenodd"
                                     d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
                                     clip-rule="evenodd" />
@@ -1401,7 +1415,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-5 text-white"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
                             </div>
                         </div>
-                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('debt.*') || Route::is('debt.*')) max-h-100 @else max-h-0 @endif"
+                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('debt.*') || Route::is('dCat.*') || Route::is('dBook.*'))) max-h-100 @else max-h-0 @endif"
                             style="scrollbar-width: none;">
                             <ul class="gap-2.5 pr-3">
                                 @can('access', ['create_plan'])
@@ -1416,6 +1430,34 @@
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('debt.index') }}"
                                             class="py-1 @if (Route::is('debt.index')) text-[#FF0000] @endif">  لیست پلن ها  </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['create_cat'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dCat.create') }}"
+                                            class="py-1 @if (Route::is('dCat.create')) text-[#FF0000] @endif">  ایجاد دسته بندی  </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['cat_list'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dCat.index') }}"
+                                            class="py-1 @if (Route::is('dCat.index')) text-[#FF0000] @endif"> لیست دسته ها </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['dBook_create'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dBook.create') }}"
+                                            class="py-1 @if (Route::is('dBook.create')) text-[#FF0000] @endif">  ایجاد محصول   </a>
+                                    </li>
+                                @endcan
+                                @can('access', ['dBook_list'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('dBook.index') }}"
+                                            class="py-1 @if (Route::is('dBook.index')) text-[#FF0000] @endif"> لیست محصولات  </a>
                                     </li>
                                 @endcan
                             </ul>
