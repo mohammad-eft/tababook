@@ -23,6 +23,7 @@ use App\Http\Controllers\SearchController;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\SubscriptionCostController;
 use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ShippingRatesController;
@@ -351,4 +352,25 @@ Route::group([
         Route::post('/update' , 'update')->name('update')->middleware(checkAccess::class . ':edit_story');
         Route::post('/add/story' , 'add_store')->name('add_store')->withoutMiddleware([AuthMiddleware::class]);
         Route::get('/story/content/{main_story}' , 'store_content')->name('store_content')->withoutMiddleware([AuthMiddleware::class]);
+});
+
+Route::group([
+    'prefix' => 'debt',
+    'controller' => SubscriptionCostController::class,
+    'as' => 'debt.',
+], function () {
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/list', 'index')->name('index');
+    Route::get('/edit/{id}', 'edit')->name('edit');
+    Route::post('/update/{id}', 'update')->name('update');
+    Route::post('/delete/{id}', 'delete')->name('delete');
+    // Route::post('/admin/show', 'adminShow')->name('adminShow')->middleware(checkAccess::class . ':single_category');
+    // Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
+    // Route::get('/list', 'index')->name('index')->withoutMiddleware([AuthMiddleware::class]);;
+    // Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
+    //     return to_route('missing');
+    // })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);;
+    // Route::get('/show', 'show')->name('show')->withoutMiddleware([AuthMiddleware::class]);;
+    // Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
 });
