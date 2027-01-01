@@ -578,13 +578,6 @@
                                 @endif
                             </td>
 
-{{--                            <td class="hidden sm:table-cell text-center">--}}
-{{--                            <span class="vafadar-status {{ $publication->show_in_home != 0 ? 'active' : 'inactive' }}">--}}
-{{--                                <span class="dot"></span>--}}
-{{--                                {{ $publication->show_in_home != 0 ? 'فعال' : 'غیرفعال' }}--}}
-{{--                            </span>--}}
-{{--                            </td>--}}
-
                             <td class="hidden sm:table-cell">
                             <span class="vafadar-status {{ $publication->is_active != 0 ? 'active' : 'inactive' }}">
                                 <span class="dot"></span>

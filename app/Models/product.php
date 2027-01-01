@@ -18,13 +18,11 @@ class product extends Model
         'weight',
         'brand_id',
         'publication_id',
-        'translator',
         'featured',
         'is_active',
         'secondary_weight',
-        'translator',
-        'about_writer',
-        'writer_image',
+        'translator_id',
+        'writer_id',
         'buy_with_old_price',
         'barcode'
     ];
@@ -89,5 +87,13 @@ class product extends Model
     public function brand()
     {
         return $this->belongsTo(brand::class);
+    }
+
+    public function writer(){
+        return $this->belongsTo(writer::class);
+    }
+    
+    public function translator(){
+        return $this->belongsTo(translator::class);
     }
 }

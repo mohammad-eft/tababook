@@ -26,7 +26,8 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\SubscriptionCostController;
 use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\ShippingRatesController;
+use App\Http\Controllers\TranslatorController;
+use App\Http\Controllers\WriterController;
 use App\Models\permision;
 use App\Models\role;
 use App\Models\role_permision;
@@ -355,22 +356,33 @@ Route::group([
 });
 
 Route::group([
-    'prefix' => 'debt',
-    'controller' => SubscriptionCostController::class,
-    'as' => 'debt.',
-], function () {
-    Route::get('/create', 'create')->name('create');
-    Route::post('/store', 'store')->name('store');
-    Route::get('/list', 'index')->name('index');
-    Route::get('/edit/{id}', 'edit')->name('edit');
-    Route::post('/update/{id}', 'update')->name('update');
-    Route::post('/delete/{id}', 'delete')->name('delete');
-    // Route::post('/admin/show', 'adminShow')->name('adminShow')->middleware(checkAccess::class . ':single_category');
-    // Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
-    // Route::get('/list', 'index')->name('index')->withoutMiddleware([AuthMiddleware::class]);;
-    // Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
-    //     return to_route('missing');
-    // })->name('relatedProducts')->withoutMiddleware([AuthMiddleware::class]);;
-    // Route::get('/show', 'show')->name('show')->withoutMiddleware([AuthMiddleware::class]);;
-    // Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete');
+    'prefix'=>'writer',
+    'as'=>'writer.',
+    'controller'=>WriterController::class
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_writer');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_writer');
+    Route::get('/edit/{writer}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_writer');
+    Route::post('/update/{writer}', 'update')->name('update')->middleware(checkAccess::class . ':edit_writer');
+    Route::get('/delete/{writer}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_writer');
+    Route::get('/admin-index', 'adminList')->name('adminList')->middleware(checkAccess::class . ':list_writer');
+    Route::get('/admin-show/{writer}', 'adminSingle')->name('adminSingle')->middleware(checkAccess::class . ':list_writer');
+    Route::get('/list', 'list')->name('list');
+    Route::get('/show/{writer}', 'show')->name('show');
+});
+
+Route::group([
+    'prefix'=>'translator',
+    'as'=>'translator.',
+    'controller'=>TranslatorController::class
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_translator');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_translator');
+    Route::get('/edit/{translator}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_translator');
+    Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':edit_translator');
+    Route::get('/delete/{translator}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_translator');
+    Route::get('/admin-index', 'adminList')->name('adminList')->middleware(checkAccess::class . ':list_translator');
+    Route::get('/admin-show/{translator}', 'adminSingle')->name('adminSingle')->middleware(checkAccess::class . ':list_translator');
+    Route::get('/list', 'list')->name('list');
+    Route::get('/show/{translator}', 'show')->name('show');
 });

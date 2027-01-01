@@ -349,7 +349,89 @@
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('publication.list') }}"
                                             class="py-1 @if (Route::is('publication.list')) text-[#FF0000] @endif">لیست
-                                            انتشارات ها</a>
+                                            انتشارات </a>
+                                    </li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </div>
+                @endcan
+                @can('access',['writer'])
+                    <div class="pb-3">
+                        <div
+                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('writer.*')) bg-[#383c4d] @endif">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('writer.*')) rotate-180 @endif">
+                                <path fill-rule="evenodd"
+                                    d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <div class="flex flex-row-reverse items-center gap-2 text-white">
+                                <span class="flex justify-end">نویسنده </span>
+                                
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-white">
+                                    <path d="M364.4 24.4c18.7-18.7 49.1-18.7 67.8 0l55.4 55.4c18.7 18.7 18.7 49.1 0 67.8L183.8 451.4c-6.1 6.1-13.7 10.3-22.1 12.1L32 496c-9.1 2.3-18.8-.4-25.5-7.1S-3 472.5-.7 463.4L32.5 333.7c2.2-8.4 6.4-16 12.5-22.1L364.4 24.4zM335.1 120.1L391.9 176.9L425.8 143L369 86.2L335.1 120.1zM66.9 347.5L46.1 429.9L128.5 409.1L335.1 202.5L278.3 145.7L71.7 352.3L66.9 347.5z"/>
+                                </svg>
+
+                            </div>
+                        </div>
+                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('writer.*')) max-h-100 @else max-h-0 @endif"
+                            style="scrollbar-width: none;">
+                            <ul class="gap-2.5 pr-3">
+                                @can('access',['create_writer'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('writer.create') }}"
+                                            class="py-1 @if (Route::is('writer.create')) text-[#FF0000] @endif">ایجاد نویسنده</a>
+                                    </li>
+                                @endcan
+                                @can('access',['list_writer'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('writer.adminList') }}"
+                                            class="py-1 @if (Route::is('writer.adminList')) text-[#FF0000] @endif">لیست
+                                            نویسنده ها</a>
+                                    </li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </div>
+                @endcan
+                @can('access',['translator'])
+                    <div class="pb-3">
+                        <div
+                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('trnaslator.*')) bg-[#383c4d] @endif">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('translator.*')) rotate-180 @endif">
+                                <path fill-rule="evenodd"
+                                    d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <div class="flex flex-row-reverse items-center gap-2 text-white">
+                                <span class="flex justify-end">مترجم </span>
+                                
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-white">
+                                    <path d="M0 96c0-17.7 14.3-32 32-32h320c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm448 64c17.7 0 32 14.3 32 32v128c0 17.7-14.3 32-32 32s-32-14.3-32-32V269.3L297.4 387.9c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L370.7 224H352c-17.7 0-32-14.3-32-32s14.3-32 32-32h96zM64 352c-17.7 0-32-14.3-32-32V192c0-17.7 14.3-32 32-32s32 14.3 32 32v50.7l118.6-118.6c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3L138.7 288H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H64z"/>
+                                </svg>
+
+                            </div>
+                        </div>
+                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('translator.*')) max-h-100 @else max-h-0 @endif"
+                            style="scrollbar-width: none;">
+                            <ul class="gap-2.5 pr-3">
+                                @can('access',['create_translator'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('translator.create') }}"
+                                            class="py-1 @if (Route::is('translator.create')) text-[#FF0000] @endif">ایجاد مترجم</a>
+                                    </li>
+                                @endcan
+                                @can('access',['list_translator'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('translator.adminList') }}"
+                                            class="py-1 @if (Route::is('translator.adminList')) text-[#FF0000] @endif">لیست
+                                            مترجم ها</a>
                                     </li>
                                 @endcan
                             </ul>
@@ -1043,6 +1125,88 @@
                                         <span class="size-1 bg-white rounded-sm"></span>
                                         <a href="{{ route('publication.list') }}"
                                             class="py-1 @if (Route::is('publication.list')) text-[#FF0000] @endif">لیست انتشارات</a>
+                                    </li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </div>
+                @endcan
+                @can('access', ['writer'])
+                    <div class="pb-3">
+                        <div
+                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('writer.*')) bg-[#383c4d] @endif">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('writer.*')) rotate-180 @endif">
+                                <path fill-rule="evenodd"
+                                    d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            
+                            <div class="flex flex-row-reverse items-center gap-2 text-white">
+                                <span class="flex justify-end">نویسنده</span>
+                                
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-white">
+                                    <path d="M364.4 24.4c18.7-18.7 49.1-18.7 67.8 0l55.4 55.4c18.7 18.7 18.7 49.1 0 67.8L183.8 451.4c-6.1 6.1-13.7 10.3-22.1 12.1L32 496c-9.1 2.3-18.8-.4-25.5-7.1S-3 472.5-.7 463.4L32.5 333.7c2.2-8.4 6.4-16 12.5-22.1L364.4 24.4zM335.1 120.1L391.9 176.9L425.8 143L369 86.2L335.1 120.1zM66.9 347.5L46.1 429.9L128.5 409.1L335.1 202.5L278.3 145.7L71.7 352.3L66.9 347.5z"/>
+                                </svg>
+
+                            </div>
+                        </div>
+                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('writer.*')) max-h-100 @else max-h-0 @endif"
+                            style="scrollbar-width: none;">
+                            <ul class="gap-2.5 pr-3">
+                                @can('access', ['create_writer'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('writer.create') }}"
+                                            class="py-1 @if (Route::is('writer.create')) text-[#FF0000] @endif">ایجاد نویسنده جدید</a>
+                                    </li>
+                                @endcan
+                                @can('access', ['list_writer'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('writer.adminList') }}"
+                                            class="py-1 @if (Route::is('writer.adminList')) text-[#FF0000] @endif">لیست نویسنده</a>
+                                    </li>
+                                @endcan
+                            </ul>
+                        </div>
+                    </div>
+                @endcan
+                @can('access', ['translator'])
+                    <div class="pb-3">
+                        <div
+                            class="arrow-down cursor-pointer flex justify-between items-center flex-row-reverse py-1 px-3 rounded-md @if (Route::is('translator.*')) bg-[#383c4d] @endif">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                class="size-6 fill-white w-[15px] transition-all duration-300 @if (Route::is('translator.*')) rotate-180 @endif">
+                                <path fill-rule="evenodd"
+                                    d="M12.53 16.28a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 0 1 1.06-1.06L12 14.69l6.97-6.97a.75.75 0 1 1 1.06 1.06l-7.5 7.5Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            
+                            <div class="flex flex-row-reverse items-center gap-2 text-white">
+                                <span class="flex justify-end">مترجم</span>
+                                
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-white">
+                                    <path d="M0 96c0-17.7 14.3-32 32-32h320c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm448 64c17.7 0 32 14.3 32 32v128c0 17.7-14.3 32-32 32s-32-14.3-32-32V269.3L297.4 387.9c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L370.7 224H352c-17.7 0-32-14.3-32-32s14.3-32 32-32h96zM64 352c-17.7 0-32-14.3-32-32V192c0-17.7 14.3-32 32-32s32 14.3 32 32v50.7l118.6-118.6c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3L138.7 288H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H64z"/>
+                                </svg>
+
+                            </div>
+                        </div>
+                        <div class="overflow-y-auto transition-all duration-300 @if (Route::is('translator.*')) max-h-100 @else max-h-0 @endif"
+                            style="scrollbar-width: none;">
+                            <ul class="gap-2.5 pr-3">
+                                @can('access', ['create_translator'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('translator.create') }}"
+                                            class="py-1 @if (Route::is('translator.create')) text-[#FF0000] @endif">ایجاد مترجم جدید</a>
+                                    </li>
+                                @endcan
+                                @can('access', ['list_translator'])
+                                    <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                        <span class="size-1 bg-white rounded-sm"></span>
+                                        <a href="{{ route('translator.adminList') }}"
+                                            class="py-1 @if (Route::is('translator.adminList')) text-[#FF0000] @endif">لیست مترجم</a>
                                     </li>
                                 @endcan
                             </ul>

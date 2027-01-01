@@ -9,6 +9,8 @@ use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\PackController;
+use App\Http\Controllers\WriterController;
+use App\Http\Controllers\TranslatorController;
 use App\Http\Controllers\ShippingRatesController;
 
 
@@ -49,3 +51,6 @@ Route::post('/cities', [CartsController::class, 'showCities']);
 
 Route::post('/contact/sendCode', [ContactUsController::class, 'sendCode']);
 Route::post('/contact/checkCode', [ContactUsController::class, 'checkCode']);
+
+Route::post('/writer/uploadImage', [WriterController::class, 'uploadImage']);
+Route::post('/writer/deleteImage', [WriterController::class, 'deleteImage']);
