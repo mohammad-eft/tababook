@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\subscription_cost;
 use App\classes\homeSetting;
+use Illuminate\Support\Facades\Auth;
 
 class SubscriptionCostController extends Controller
 {
@@ -56,6 +57,18 @@ class SubscriptionCostController extends Controller
         $subscriptionCost->delete();
 
         return redirect()->back()->with('message', 'پلن با موفقیت حذف شد.');
+    }
+    public function userIndex()
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login')
+                ->with('message', 'برای مشاهده پلن‌های اجاره ابتدا وارد حساب کاربری شوید.');
+        }
+
+        $plans = subscription_cost::all();
+        $setting = homeSetting::all();
+
+        return view('user.subscriptionCost.index', ['plans'=>$plans , 'setting'=>$setting]);
     }
     
 }
