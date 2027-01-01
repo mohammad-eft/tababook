@@ -69,6 +69,7 @@
                                 </div>
                             </a>
                         </li>
+                        
                         <li>
                             <a href="{{ route('product.index') }}"
                                 class="flex justify-center flex-col items-center group cursor-pointer py-1 transition-all duration-300">
@@ -105,8 +106,27 @@
                                 </div>
                             </a>
                         </li>
+                        
                     </ul>
                     <div class="w-1/6 h-full flex justify-end items-center gap-5">
+                        <a href="{{ route('debt.index') }}"
+                        class="h-8 px-3 rounded-lg flex items-center gap-1.5
+                                bg-[#315F50] text-white
+                                hover:bg-[#315F50] hover:text-white
+                                transition-all duration-300 whitespace-nowrap">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                class="size-4">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 7v14m0-14C10.5 5.5 8.5 5 5 5v14c3.5 0 5.5.5 7 2m0-14c1.5-1.5 3.5-2 7-2v14c-3.5 0-5.5.5-7 2"/>
+                            </svg>
+
+                            <span class="text-[11px] font-bold">اجاره کتاب</span>
+                        </a>
                         <div class="relative cursor-pointer" onclick="search_pupup('open')">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-gray-800">
                                 <path

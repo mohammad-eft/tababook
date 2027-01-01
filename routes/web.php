@@ -23,6 +23,8 @@ use App\Http\Controllers\SearchController;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\SubscriptionCostController;
+use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TranslatorController;
 use App\Http\Controllers\WriterController;
