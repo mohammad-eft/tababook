@@ -27,6 +27,7 @@ use App\Http\Controllers\SubscriptionCostController;
 use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\DCatsController;
+use App\Http\Controllers\DBooksController;
 use App\Http\Controllers\TranslatorController;
 use App\Http\Controllers\WriterController;
 use App\Models\permision;
@@ -417,12 +418,24 @@ Route::group([
     Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_category');
     Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_category');
     Route::get('/list', 'adminIndex')->name('index')->middleware(checkAccess::class . ':list_category');
-
-    // اطلاعات پاپ‌آپ مشاهده و ویرایش
     Route::get('/show/{id}', 'adminShow')->name('show')->middleware(checkAccess::class . ':single_category');
     Route::get('/edit/{id}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
+    Route::post('/update/{id}', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
+    Route::post('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
+    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete')->middleware(checkAccess::class . ':delete_category');
+});
 
-    // ذخیره و حذف دسته‌بندی
+Route::group([
+    'prefix' => 'dBook',
+    'controller' => DBooksController::class,
+    'as' => 'dBook.',
+    'middleware' => [AuthMiddleware::class],
+], function () {
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':create_category');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':create_category');
+    Route::get('/list', 'adminIndex')->name('index')->middleware(checkAccess::class . ':list_category');
+    Route::get('/show/{id}', 'adminShow')->name('show')->middleware(checkAccess::class . ':single_category');
+    Route::get('/edit/{id}', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
     Route::post('/update/{id}', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
     Route::post('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
     Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete')->middleware(checkAccess::class . ':delete_category');
